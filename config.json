@@ -1,6 +1,6 @@
 {
   "project": "Wisconsin DOA Budget & Legislative Tracker",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "biennium": "2027-29",
   "legislative_sessions": ["2027", "2025"],
   "primary_session": "2025",
@@ -10,10 +10,25 @@
     "doa_agency_requests_summary_pdf": "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf",
     "legis_docs_base": "https://docs.legis.wisconsin.gov",
     "legis_feed_base": "https://docs.legis.wisconsin.gov/feed",
-    "legis_proposals_path_template": "/{session}/proposals",
-    "legis_proposals_subpaths": ["/reg", "/ab", "/sb"],
-    "legis_committees_subpaths": ["/joint", "/senate", "/assembly"],
-    "legis_calendars_subpaths": ["/related/calendars/assembly", "/related/calendars/senate"],
+    "legis_proposals_subpaths": [
+      "/reg/asm/bill",
+      "/reg/sen/bill",
+      "/reg"
+    ],
+    "legis_proposals_feed_subpaths": [
+      "/proposals/reg/asm/bill",
+      "/proposals/reg/sen/bill",
+      "/proposals"
+    ],
+    "legis_committees_subpaths": [
+      "/joint",
+      "/senate",
+      "/assembly"
+    ],
+    "legis_calendars_subpaths": [
+      "/related/calendars/assembly",
+      "/related/calendars/senate"
+    ],
     "legis_admin_rules_url": "https://docs.legis.wisconsin.gov/code/chr/all",
     "legis_admin_rules_feed": "https://docs.legis.wisconsin.gov/feed/code/chr/all"
   },
@@ -71,7 +86,8 @@
   "priority_committees": [
     "finance", "audit", "information policy", "technology", "administrative rules",
     "rules", "health", "transportation", "workforce", "children", "education",
-    "ways and means", "government operations", "state affairs"
+    "ways and means", "government operations", "state affairs", "colleges",
+    "universities", "insurance", "economic development", "public benefit"
   ],
   "keywords": {
     "IT Modernization": [

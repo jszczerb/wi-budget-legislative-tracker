@@ -25,10 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
@@ -37,7 +37,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run tracker scraper (v2)
+      - name: Run tracker scraper (v3)
         env:
           ALLOW_SEED_FALLBACK: ${{ github.event.inputs.use_seed_fallback || 'true' }}
         run: |
@@ -49,7 +49,16 @@ jobs:
 
       - name: Print source diagnostics summary
         run: |
-          python -c "import json; d=json.load(open('data/data.json')); print('MODE:', d['metadata']['run_mode'], 'COUNTS:', d['metadata']['counts']); [print(' -', s['source'], '| mode:', s['mode'], '| http:', s.get('http_status'), '| raw:', s.get('raw_links_found'), '| matched:', s.get('matched_count'), '| err:', s.get('error','')) for s in d['metadata']['sources_status']]"
+          python - << 'PY'
+          import json
+          d = json.load(open("data/data.json"))
+          print("VERSION:", d["metadata"]["version"], "MODE:", d["metadata"]["run_mode"], "COUNTS:", d["metadata"]["counts"])
+          for s in d["metadata"]["sources_status"]:
+              print(" -", s["source"], "| mode:", s["mode"], "| http:", s.get("http_status"), "| raw:", s.get("raw_links_found"), "| matched:", s.get("matched_count"), "| err:", s.get("error", ""))
+              samples = s.get("sample_unmatched_hrefs") or []
+              if samples:
+                  print("   sample_unmatched_hrefs:", samples[:5])
+          PY
 
       - name: Commit and push updated data.json if changed
         run: |

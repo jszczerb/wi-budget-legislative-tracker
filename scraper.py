@@ -1,22 +1,19 @@
 #!/usr/bin/env python3
-"""Wisconsin DOA Budget & Legislative Tracker - v2 Scraper & Aggregator.
+"""Wisconsin DOA Budget & Legislative Tracker - v3 Scraper & Aggregator.
 
-Key v2 fixes over v1:
-1. DOA State Budget Office (no more 401 SharePoint directory error):
-   - Scrapes public HTML landing page (CurrentBiennialBudget.aspx) and dynamically
-     follows the 2027-29 Agency Budget Requests HTML page link.
-   - Checks/fetches each focus agency's direct public PDF URL without requesting
-     the SharePoint library listing (/budget/SBO/).
-2. Wisconsin Legislature (fixes ok=true, count=0):
-   - Uses official RSS/Atom XML feeds (/feed/...) first.
-   - Falls back to crawling real subpages (/proposals/reg, /committees/joint,
-     /committees/senate, /committees/assembly) rather than top-level index menus.
-   - Matches agency aliases and keywords against full item/row context instead
-     of short anchor text alone, and includes priority oversight committees.
-   - Supports multi-session config (["2027", "2025"]) for the Jan 2027 transition.
-3. Diagnostics:
-   - Every sources_status entry reports strategy, http_status, raw_links_found,
-     matched_count, mode, ok, count, and error.
+Changes in v3 (following Run #2 commit a16caeb):
+- Preserves winning DOA State Budget Office (live, HTTP 200, 8 matched) and
+  WI Legislature Admin Rules (live, HTTP 200, 30 matched) strategies untouched.
+- Fixes WI Legislature Bills: targets real chamber bill subpaths
+  (/reg/asm/bill, /reg/sen/bill, /reg) and matching RSS feeds
+  (/feed/{session}/proposals/reg/asm/bill, /sen/bill, /proposals), scanning
+  full row/entry context for relating clauses and agency/IT keywords.
+- Fixes WI Legislature Committees: uses case-insensitive /committees/ URL
+  matching (catches /Joint/2926 as well as /joint/2920), accepts numeric
+  committee ID links (/committees/(joint|senate|assembly)/<id>), and evaluates
+  priority_committees against full row context.
+- Adds sample_unmatched_hrefs (up to 10 {href, text} entries) to sources_status
+  whenever raw_links_found > 0 and matched_count == 0.
 """
 
 from __future__ import annotations
@@ -49,9 +46,12 @@ except ImportError:  # pragma: no cover
     PdfReader = None
 
 USER_AGENT = (
-    "Mozilla/5.0 (compatible; WI-Budget-Legislative-Tracker/2.0; "
+    "Mozilla/5.0 (compatible; WI-Budget-Legislative-Tracker/3.0; "
     "+https://github.com/jszczerb)"
 )
+
+COMMITTEE_ID_RE = re.compile(r"/committees/(?:joint|senate|assembly)/\d+", re.IGNORECASE)
+BILL_PATH_RE = re.compile(r"/proposals/(?:reg/)?(?:asm|sen)?/?(?:bill/)?[as]b\d+", re.IGNORECASE)
 
 
 def load_config(config_path: Path) -> dict[str, Any]:
@@ -90,13 +90,35 @@ def is_priority_committee(text: str, priority_terms: list[str]) -> bool:
     return any(term.lower() in low for term in priority_terms)
 
 
+def record_unmatched(
+    samples: list[dict[str, str]],
+    href: str,
+    text: str,
+    limit: int = 10,
+) -> None:
+    if len(samples) >= limit:
+        return
+    clean_text = re.sub(r"\s+", " ", (text or "").strip())[:100]
+    if not href or href.startswith("#") or href.lower().startswith("javascript:"):
+        return
+    if any(s["href"] == href for s in samples):
+        return
+    samples.append({"href": href[:180], "text": clean_text})
+
+
+def finalize_samples(status: dict[str, Any], samples: list[dict[str, str]]) -> None:
+    if status.get("raw_links_found", 0) > 0 and status.get("matched_count", 0) == 0:
+        status["sample_unmatched_hrefs"] = samples[:10]
+    else:
+        status["sample_unmatched_hrefs"] = []
+
+
 def fetch_url(
     url: str,
     timeout: int = 20,
     method: str = "GET",
     stream: bool = False,
 ) -> tuple[bool, int | None, bytes, str]:
-    """Fetch URL content safely. Returns (ok, http_status, body_bytes, error_msg)."""
     if requests is None:
         return False, None, b"", "requests library not installed"
     try:
@@ -124,15 +146,13 @@ def extract_pdf_snippet(pdf_bytes: bytes, max_pages: int = 4) -> str:
         reader = PdfReader(io.BytesIO(pdf_bytes))
         chunks: list[str] = []
         for page in reader.pages[:max_pages]:
-            txt = page.extract_text() or ""
-            chunks.append(txt)
+            chunks.append(page.extract_text() or "")
         return re.sub(r"\s+", " ", " ".join(chunks)).strip()[:2500]
     except Exception:  # noqa: BLE001
         return ""
 
 
 def parse_rss_or_atom(xml_bytes: bytes) -> list[dict[str, str]]:
-    """Parse RSS 2.0 (<item>) or Atom (<entry>) XML without external dependencies."""
     entries: list[dict[str, str]] = []
     if not xml_bytes:
         return entries
@@ -141,12 +161,10 @@ def parse_rss_or_atom(xml_bytes: bytes) -> list[dict[str, str]]:
     except ET.ParseError:
         return entries
 
-    # Strip namespaces for clean matching
     for elem in root.iter():
         if "}" in elem.tag:
             elem.tag = elem.tag.split("}", 1)[1]
 
-    # RSS 2.0
     for item in root.findall(".//item"):
         title = (item.findtext("title") or "").strip()
         link = (item.findtext("link") or "").strip()
@@ -157,7 +175,6 @@ def parse_rss_or_atom(xml_bytes: bytes) -> list[dict[str, str]]:
                 {"title": title, "link": link, "description": re.sub(r"\s+", " ", desc), "date": pub}
             )
 
-    # Atom fallback
     if not entries:
         for entry in root.findall(".//entry"):
             title = (entry.findtext("title") or "").strip()
@@ -182,14 +199,13 @@ def parse_rss_or_atom(xml_bytes: bytes) -> list[dict[str, str]]:
 
 
 def extract_row_context(anchor: Any) -> str:
-    """Return richer parent text (li/tr/p/div) around an <a> element."""
     if anchor is None:
         return ""
-    for parent_name in ("tr", "li", "p", "article", "dd"):
+    for parent_name in ("tr", "li", "p", "article", "dd", "div"):
         parent = anchor.find_parent(parent_name)
         if parent is not None:
             txt = re.sub(r"\s+", " ", parent.get_text(" ", strip=True))
-            if 10 <= len(txt) <= 600:
+            if 10 <= len(txt) <= 800:
                 return txt
     return re.sub(r"\s+", " ", anchor.get_text(" ", strip=True))
 
@@ -199,7 +215,7 @@ def scrape_doa_budget_requests(
     timeout: int,
     parse_pdfs: bool = False,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Scrape public DOA HTML landing page and verify/fetch direct 2027-29 PDFs."""
+    """Unchanged winning v2 strategy (Run #2: live, HTTP 200, 8 matched)."""
     sources = config["sources"]
     agencies = config["agencies"]
     keywords = config["keywords"]
@@ -217,7 +233,7 @@ def scrape_doa_budget_requests(
         "count": 0,
         "error": "",
     }
-
+    samples: list[dict[str, str]] = []
     discovered_pdfs: dict[str, str] = {}
     ok, code, raw, err = fetch_url(landing_url, timeout=timeout)
     status["http_status"] = code
@@ -243,8 +259,9 @@ def scrape_doa_budget_requests(
             ):
                 if href not in subpage_urls:
                     subpage_urls.append(href)
+            else:
+                record_unmatched(samples, href, txt)
 
-        # Follow discovered public HTML subpage (e.g., 2027-29 Agency Budget Requests page)
         for sub_url in subpage_urls[:2]:
             sub_ok, _, sub_raw, _ = fetch_url(sub_url, timeout=timeout)
             if sub_ok:
@@ -257,7 +274,6 @@ def scrape_doa_budget_requests(
                     if href.lower().endswith(".pdf"):
                         discovered_pdfs[href] = txt or Path(href).name
 
-    # Verify/fetch each configured focus agency direct PDF URL (bypasses SharePoint listing!)
     items: list[dict[str, Any]] = []
     for agency in agencies:
         pdf_url = agency["budget_pdf_url"]
@@ -277,18 +293,13 @@ def scrape_doa_budget_requests(
             if head_ok:
                 verified_live = True
                 status["ok"] = True
-            elif head_code in (403, 405):
-                # Some servers block HEAD; consider discovered HTML link valid
-                verified_live = verified_live
-            elif status["http_status"] is None:
+            elif head_code not in (403, 405) and status["http_status"] is None:
                 status["http_status"] = head_code
 
         if not verified_live:
             continue
 
-        title = discovered_pdfs.get(
-            pdf_url, f"2027-29 {agency['code']} Biennial Budget Request"
-        )
+        title = discovered_pdfs.get(pdf_url, f"2027-29 {agency['code']} Biennial Budget Request")
         combined = f"{agency['name']} {agency['code']} {title} {snippet}"
         topics = match_topics(combined, keywords)
         items.append(
@@ -311,7 +322,6 @@ def scrape_doa_budget_requests(
             }
         )
 
-    # Also include 2027-29 statewide summary PDF if reachable
     summary_pdf = sources.get("doa_agency_requests_summary_pdf")
     if summary_pdf and (summary_pdf in discovered_pdfs or parse_pdfs):
         items.append(
@@ -336,6 +346,7 @@ def scrape_doa_budget_requests(
 
     status["matched_count"] = len(items)
     status["count"] = len(items)
+    finalize_samples(status, samples)
     return items, status
 
 
@@ -344,7 +355,7 @@ def scrape_legis_bills(
     timeout: int,
     max_items: int = 40,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Scrape WI Legislature bills via RSS feed first, then session subpages."""
+    """Scrape WI Legislature bills via chamber RSS feeds and /reg/asm/bill, /reg/sen/bill."""
     sources = config["sources"]
     agencies = config["agencies"]
     keywords = config["keywords"]
@@ -354,8 +365,8 @@ def scrape_legis_bills(
 
     status: dict[str, Any] = {
         "source": "WI Legislature - Bills",
-        "url": f"{feed_base}/{sessions[0]}/proposals",
-        "strategy": "rss_feed+html_subpages",
+        "url": f"{base}/{sessions[0]}/proposals/reg/asm/bill",
+        "strategy": "chamber_rss+reg_asm_sen_bill_html",
         "http_status": None,
         "raw_links_found": 0,
         "matched_count": 0,
@@ -367,15 +378,32 @@ def scrape_legis_bills(
     items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     errors: list[str] = []
+    samples: list[dict[str, str]] = []
+
+    feed_subpaths = sources.get(
+        "legis_proposals_feed_subpaths",
+        ["/proposals/reg/asm/bill", "/proposals/reg/sen/bill", "/proposals"],
+    )
+    html_subpaths = sources.get(
+        "legis_proposals_subpaths",
+        ["/reg/asm/bill", "/reg/sen/bill", "/reg"],
+    )
 
     for sess in sessions:
         if len(items) >= max_items:
             break
-        # 1) Try RSS/Atom feed
-        feed_url = f"{feed_base}/{sess}/proposals"
-        ok, code, raw, err = fetch_url(feed_url, timeout=timeout)
-        status["http_status"] = code or status["http_status"]
-        if ok:
+
+        # 1) Try chamber-level RSS/Atom feeds first
+        for fsub in feed_subpaths:
+            if len(items) >= max_items:
+                break
+            feed_url = f"{feed_base}/{sess}{fsub}"
+            ok, code, raw, err = fetch_url(feed_url, timeout=timeout)
+            status["http_status"] = code or status["http_status"]
+            if not ok:
+                if err and code != 404:
+                    errors.append(f"{sess} {fsub} RSS: {err}")
+                continue
             status["ok"] = True
             entries = parse_rss_or_atom(raw)
             status["raw_links_found"] += len(entries)
@@ -387,6 +415,7 @@ def scrape_legis_bills(
                 matched_ag = match_agencies(combined, agencies)
                 matched_tp = match_topics(combined, keywords)
                 if not matched_ag and not matched_tp:
+                    record_unmatched(samples, link, combined)
                     continue
                 seen_urls.add(link)
                 items.append(
@@ -398,19 +427,19 @@ def scrape_legis_bills(
                         "topics": matched_tp or ["IT Modernization"],
                         "date": ent["date"][:16] if ent["date"] else dt.date.today().isoformat(),
                         "status": f"{sess} Session (RSS Feed)",
-                        "summary": ent["description"][:300] or f"Matched from {feed_url}",
+                        "summary": ent["description"][:320] or f"Matched from {feed_url}",
                         "url": link,
                         "data_origin": "live",
                     }
                 )
                 if len(items) >= max_items:
                     break
-        elif err:
-            errors.append(f"{sess} RSS: {err}")
 
-        # 2) Fallback: crawl real proposal subpages (/reg, /ab, /sb)
+        # 2) Crawl real chamber bill HTML listings (/reg/asm/bill, /reg/sen/bill, /reg)
         if len(items) < max_items and BeautifulSoup is not None:
-            for sub in sources.get("legis_proposals_subpaths", ["/reg"]):
+            for sub in html_subpaths:
+                if len(items) >= max_items:
+                    break
                 sub_url = f"{base}/{sess}/proposals{sub}"
                 s_ok, s_code, s_raw, s_err = fetch_url(sub_url, timeout=timeout)
                 if not s_ok:
@@ -424,27 +453,28 @@ def scrape_legis_bills(
                 status["raw_links_found"] += len(anchors)
                 for a in anchors:
                     href = urljoin(sub_url, a["href"])
-                    if href in seen_urls or "/proposals/" not in href:
+                    if href in seen_urls or "/proposals/" not in href.lower():
                         continue
-                    row_text = extract_row_context(a)
                     link_text = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-                    if len(link_text) < 3:
-                        continue
+                    row_text = extract_row_context(a)
+                    is_bill_link = bool(BILL_PATH_RE.search(href))
                     matched_ag = match_agencies(row_text, agencies)
                     matched_tp = match_topics(row_text, keywords)
-                    if not matched_ag and not matched_tp:
+                    if not (matched_ag or matched_tp):
+                        if is_bill_link or "bill" in href.lower():
+                            record_unmatched(samples, href, row_text or link_text)
                         continue
                     seen_urls.add(href)
                     items.append(
                         {
                             "id": f"bill-{sess}-{len(items) + 1}",
-                            "bill_number": link_text[:30],
+                            "bill_number": link_text[:32] or "Proposal",
                             "title": row_text[:200],
                             "agencies": matched_ag or ["Cross-Agency"],
                             "topics": matched_tp or ["Procurement & Contracting"],
                             "date": dt.date.today().isoformat(),
                             "status": f"{sess} Session ({sub.strip('/').upper()})",
-                            "summary": row_text[:300],
+                            "summary": row_text[:320],
                             "url": href,
                             "data_origin": "live",
                         }
@@ -455,6 +485,7 @@ def scrape_legis_bills(
     status["matched_count"] = len(items)
     status["count"] = len(items)
     status["error"] = "; ".join(errors[:3])
+    finalize_samples(status, samples)
     return items, status
 
 
@@ -463,7 +494,7 @@ def scrape_legis_committees(
     timeout: int,
     max_items: int = 40,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Scrape WI Legislature committee subpages (/joint, /senate, /assembly) & RSS."""
+    """Scrape WI Legislature committees with case-insensitive /committees/(joint|senate|assembly)/<id> matching."""
     sources = config["sources"]
     agencies = config["agencies"]
     keywords = config["keywords"]
@@ -475,7 +506,7 @@ def scrape_legis_committees(
     status: dict[str, Any] = {
         "source": "WI Legislature - Committees",
         "url": f"{base}/{sessions[0]}/committees/joint",
-        "strategy": "rss_feed+chamber_subpages",
+        "strategy": "rss_feed+case_insensitive_committee_ids",
         "http_status": None,
         "raw_links_found": 0,
         "matched_count": 0,
@@ -487,10 +518,12 @@ def scrape_legis_committees(
     items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     errors: list[str] = []
+    samples: list[dict[str, str]] = []
 
     for sess in sessions:
         if len(items) >= max_items:
             break
+
         # 1) Try RSS feed first
         feed_url = f"{feed_base}/{sess}/committees"
         ok, code, raw, err = fetch_url(feed_url, timeout=timeout)
@@ -507,6 +540,7 @@ def scrape_legis_committees(
                 matched_ag = match_agencies(combined, agencies)
                 matched_tp = match_topics(combined, keywords)
                 if not (matched_ag or matched_tp or is_priority_committee(combined, priority)):
+                    record_unmatched(samples, link, ent["title"])
                     continue
                 seen_urls.add(link)
                 items.append(
@@ -524,12 +558,14 @@ def scrape_legis_committees(
                 )
                 if len(items) >= max_items:
                     break
-        elif err:
+        elif err and code != 404:
             errors.append(f"{sess} RSS: {err}")
 
-        # 2) Crawl real chamber subpages (/joint, /senate, /assembly)
-        if BeautifulSoup is not None:
+        # 2) Crawl chamber subpages (/joint, /senate, /assembly) with case-insensitive matching
+        if len(items) < max_items and BeautifulSoup is not None:
             for sub in sources.get("legis_committees_subpaths", ["/joint", "/senate", "/assembly"]):
+                if len(items) >= max_items:
+                    break
                 sub_url = f"{base}/{sess}/committees{sub}"
                 s_ok, s_code, s_raw, s_err = fetch_url(sub_url, timeout=timeout)
                 if not s_ok:
@@ -543,15 +579,30 @@ def scrape_legis_committees(
                 status["raw_links_found"] += len(anchors)
                 for a in anchors:
                     href = urljoin(sub_url, a["href"])
+                    href_low = href.lower()
                     name = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-                    if href in seen_urls or len(name) < 5 or "/committees/" not in href:
+                    if href in seen_urls or len(name) < 4:
                         continue
-                    if href.rstrip("/") == sub_url.rstrip("/"):
+                    if "/committees/" not in href_low:
                         continue
-                    matched_ag = match_agencies(name, agencies)
-                    matched_tp = match_topics(name, keywords)
-                    if not (matched_ag or matched_tp or is_priority_committee(name, priority)):
+                    if href_low.rstrip("/") == sub_url.lower().rstrip("/"):
                         continue
+
+                    row_text = extract_row_context(a)
+                    matched_ag = match_agencies(row_text, agencies)
+                    matched_tp = match_topics(row_text, keywords)
+                    has_id_path = bool(COMMITTEE_ID_RE.search(href))
+                    prio = is_priority_committee(name, priority) or is_priority_committee(row_text, priority)
+
+                    if not (prio or matched_ag or matched_tp or has_id_path):
+                        record_unmatched(samples, href, name)
+                        continue
+                    # If only generic id path matched, keep priority/agency/topic or clean committee names
+                    if has_id_path and not (prio or matched_ag or matched_tp):
+                        if len(name) < 8 or name.lower() in ("home", "menu", "feed", "back"):
+                            record_unmatched(samples, href, name)
+                            continue
+
                     seen_urls.add(href)
                     items.append(
                         {
@@ -561,7 +612,7 @@ def scrape_legis_committees(
                             "topics": matched_tp or ["Procurement & Contracting"],
                             "date": dt.date.today().isoformat(),
                             "status": f"{sess} {sub.strip('/').title()} Committee",
-                            "summary": f"Active Wisconsin Legislature {sub.strip('/')} committee tracked for focus agencies and IT/budget activity.",
+                            "summary": f"Active Wisconsin Legislature {sub.strip('/')} committee page tracked for budget, IT, and agency oversight.",
                             "url": href,
                             "data_origin": "live",
                         }
@@ -572,6 +623,7 @@ def scrape_legis_committees(
     status["matched_count"] = len(items)
     status["count"] = len(items)
     status["error"] = "; ".join(errors[:3])
+    finalize_samples(status, samples)
     return items, status
 
 
@@ -580,7 +632,7 @@ def scrape_admin_rules(
     timeout: int,
     max_items: int = 30,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Scrape Clearinghouse Rules via RSS feed first, then full-row HTML scan."""
+    """Unchanged winning v2 strategy (Run #2: live, HTTP 200, 30 matched from 13,299 raw)."""
     sources = config["sources"]
     agencies = config["agencies"]
     keywords = config["keywords"]
@@ -602,8 +654,8 @@ def scrape_admin_rules(
     items: list[dict[str, Any]] = []
     seen_urls: set[str] = set()
     errors: list[str] = []
+    samples: list[dict[str, str]] = []
 
-    # 1) Try RSS feed
     ok, code, raw, err = fetch_url(feed_url, timeout=timeout)
     status["http_status"] = code
     if ok:
@@ -618,6 +670,7 @@ def scrape_admin_rules(
             matched_ag = match_agencies(combined, agencies)
             matched_tp = match_topics(combined, keywords)
             if not matched_ag and not matched_tp:
+                record_unmatched(samples, link, ent["title"])
                 continue
             seen_urls.add(link)
             items.append(
@@ -639,7 +692,6 @@ def scrape_admin_rules(
     elif err:
         errors.append(f"RSS: {err}")
 
-    # 2) Fallback: HTML row scan of /code/chr/all
     if not items and BeautifulSoup is not None:
         p_ok, p_code, p_raw, p_err = fetch_url(page_url, timeout=timeout)
         status["http_status"] = p_code or status["http_status"]
@@ -650,12 +702,13 @@ def scrape_admin_rules(
             status["raw_links_found"] += len(anchors)
             for a in anchors:
                 href = urljoin(page_url, a["href"])
-                if href in seen_urls or "/code/chr/" not in href:
+                if href in seen_urls or "/code/chr/" not in href.lower():
                     continue
                 row_text = extract_row_context(a)
                 matched_ag = match_agencies(row_text, agencies)
                 matched_tp = match_topics(row_text, keywords)
                 if not matched_ag and not matched_tp:
+                    record_unmatched(samples, href, row_text)
                     continue
                 seen_urls.add(href)
                 label = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
@@ -681,11 +734,11 @@ def scrape_admin_rules(
     status["matched_count"] = len(items)
     status["count"] = len(items)
     status["error"] = "; ".join(errors[:3])
+    finalize_samples(status, samples)
     return items, status
 
 
 def build_seeded_dataset(config: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
-    """Return clearly labeled seeded dataset referencing verified public WI URLs."""
     sources = config["sources"]
     budget_requests = [
         {
@@ -812,41 +865,41 @@ def build_seeded_dataset(config: dict[str, Any]) -> dict[str, list[dict[str, Any
 
     bills = [
         {
-            "id": "bill-2025-sb45",
-            "bill_number": "2025 SB 45",
-            "title": "State Biennial Budget Act Reference (2025-27 Biennium Appropriations & IT Provisions)",
-            "agencies": ["DOA/DET", "DHS", "DOT"],
-            "topics": ["IT Modernization", "Procurement & Contracting", "Citizen & Digital Services"],
-            "date": "2025-06-30",
-            "status": "Reference / Enacted Session Context",
-            "summary": "Seeded reference bill link for tracking DOA contracting duties, DHS pilot grants, DOT appropriations, and statutory emergency rule sunset dates.",
-            "url": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/SB45,1645,22",
+            "id": "bill-2025-ab1078",
+            "bill_number": "2025 AB 1078",
+            "title": "2025 Assembly Bill 1078 (Verified Real Proposal URL Format)",
+            "agencies": ["Cross-Agency"],
+            "topics": ["IT Modernization"],
+            "date": "2026-12-18",
+            "status": "Seeded Reference Format",
+            "summary": "Demonstrates the verified /2025/proposals/reg/asm/bill/ab1078 URL structure scraped in v3.",
+            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab1078",
             "data_origin": "seeded_sample",
         },
         {
-            "id": "bill-2025-ab860",
-            "bill_number": "2025 AB 860",
-            "title": "DOA Contracting for Written Resource Guides (s. 20.505(1)(a) Appropriation)",
-            "agencies": ["DOA/DET"],
-            "topics": ["Procurement & Contracting"],
-            "date": "2026-01-16",
-            "status": "Introduced (Sample Tracking Item)",
-            "summary": "Illustrative legislative item showing DOA procurement and contracting authority ($200,000 FY25-26 increase under s. 20.505(1)(a)).",
-            "url": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB860",
+            "id": "bill-2025-sb45",
+            "bill_number": "2025 SB 45",
+            "title": "State Biennial Budget Act Reference (2025-27 Biennium)",
+            "agencies": ["DOA/DET", "DHS", "DOT"],
+            "topics": ["IT Modernization", "Procurement & Contracting"],
+            "date": "2025-06-30",
+            "status": "Reference / Enacted Session Context",
+            "summary": "Seeded reference bill link for DOA contracting duties, DHS pilot grants, and DOT appropriations.",
+            "url": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/SB45,1645,22",
             "data_origin": "seeded_sample",
         },
     ]
 
     committees = [
         {
-            "id": "comm-jfc-sample",
-            "committee_name": "Joint Committee on Finance (JFC) - 2027-29 Budget Cycle Watch",
+            "id": "comm-2025-jfc",
+            "committee_name": "Joint Committee on Finance (JFC)",
             "date": "2026-12-18",
-            "status": "Monitoring Configured",
+            "status": "Verified Committee URL Format",
             "agencies": ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"],
             "topics": ["IT Modernization", "Cybersecurity & Risk", "Procurement & Contracting"],
-            "summary": "Tracks Joint Committee on Finance notices, s. 13.10 requests, and executive budget deliberations.",
-            "url": "https://docs.legis.wisconsin.gov/2025/committees/joint",
+            "summary": "Verified Joint Committee on Finance URL (/2025/committees/joint/2920) used by v3 committee matcher.",
+            "url": "https://docs.legis.wisconsin.gov/2025/committees/joint/2920",
             "data_origin": "seeded_sample",
         }
     ]
@@ -898,6 +951,7 @@ def run_tracker(
                 "http_status": None,
                 "raw_links_found": 0,
                 "matched_count": sum(len(v) for v in seeded.values()),
+                "sample_unmatched_hrefs": [],
                 "mode": "seeded_only",
                 "ok": True,
                 "count": sum(len(v) for v in seeded.values()),
@@ -969,9 +1023,7 @@ def run_tracker(
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Wisconsin DOA Budget & Legislative Tracker v2 scraper"
-    )
+    parser = argparse.ArgumentParser(description="Wisconsin DOA Budget & Legislative Tracker v3 scraper")
     parser.add_argument("--config", type=Path, default=Path("config.json"))
     parser.add_argument("--output", type=Path, default=Path("data/data.json"))
     parser.add_argument("--seed-only", action="store_true")
