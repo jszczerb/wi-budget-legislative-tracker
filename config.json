@@ -1,6 +1,6 @@
 {
   "project": "Wisconsin DOA Budget & Legislative Tracker",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "biennium": "2027-29",
   "legislative_sessions": [
     "2027",
@@ -15,9 +15,14 @@
     "backoff_base_sec": 1.5,
     "admin_rules_html_first": true,
     "lobbying_max_principals": 40,
-    "lobbying_max_bill_lookups": 25,
+    "lobbying_max_bill_lookups": 20,
     "officials_fetch_profiles": true,
-    "officials_max_profiles": 132
+    "officials_max_profiles": 132,
+    "subrequest_timeout": 10,
+    "subrequest_max_retries": 1,
+    "lobbying_budget_sec": 60,
+    "officials_budget_sec": 90,
+    "officials_cache_max_age_days": 7
   },
   "sources": {
     "doa_current_budget_page": "https://doa.wi.gov/Pages/StateFinances/CurrentBiennialBudget.aspx",

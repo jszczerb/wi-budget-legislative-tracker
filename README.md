@@ -1,10 +1,11 @@
-# Wisconsin DOA Budget & Legislative Tracker (v5.1.0)
+# Wisconsin DOA Budget & Legislative Tracker (v5.2.0)
 
 Static, GitHub Pages-ready tracker aggregating **only official public Wisconsin government sources** (no The Wheeler Report, no paid/third-party news services, and no LinkedIn scraping).
 
-## What's New in v5.1.0
-- **Real Visual Calendar UI (`Daybook Calendar` tab):** Switch seamlessly between **Month Grid** (Sun–Sat, Prev/Next/Today buttons, highlighted current day), **Week / Agenda View**, and the classic **List / Table** view.
-- **Color-coded event pills:** Floor Session, Committee Hearing, JFC / Budget, Executive Action, and Admin Rule / Deadline — click any day or pill to open a crisp detail drawer/panel with full title, parsed time, agency tags, summary, and official source link.
-- **Quick calendar filter chips:** All, Floor, Hearings, Budget/JFC, Exec/Rules, Focus Agencies only, plus a collapsible **Upcoming / Undated Items** strip so zero scraped records disappear.
-- **Normalized ISO dates & times in `scraper.py`:** Automatically parses `YYYY-MM-DD`, `MM/DD/YYYY`, and `Month D, YYYY` plus times across `daybook`, `lfb_motions`, `executive_actions`, and `admin_rules`.
-- Preserves all v5.0.0 capabilities: Admin Rules HTML-first (`45s` timeout), Eye on Lobbying `2025REG`/`2027REG` two-way bill crosswalk, and `localStorage`-backed Officials CRM.
+## What's New in v5.2.0 (Runtime Guards & Fast Daily Runs)
+- **Target ~2–4 min daily runs (fixes 23+ min stall in v5.1):**
+  - Hard wall-clock time budgets per slow stage: **`60s`** for Eye on Lobbying per-bill lookups (capped at top 20 focus bills) and **`90s`** for legislator profile enrichment, exiting cleanly while preserving already-fetched and cached items.
+  - Shorter per-item sub-request timeouts (`timeout=10s`, `max_retries=1`) on individual legislator profiles and per-bill lobbying lookups, while keeping the **`45s`** timeout on the single Admin Rules `/code/chr/all` HTML-first request.
+  - **7-day legislator profile cache:** Reuses cached `officials` profiles from `--cache-from data/data.json` when `< 7 days` old unless `--refresh-officials` is passed.
+  - **Job guardrails & live logs:** Added `timeout-minutes: 10` and `refresh_officials` boolean input in `.github/workflows/update.yml`, plus flushed elapsed-time progress logs (`flush=True`) at every stage and every 20 sub-requests.
+- Preserves all v5.1.0 features: Visual Month/Week/List Daybook Calendar, Admin Rules HTML-first speedup, Eye on Lobbying `2025REG`/`2027REG` two-way bill crosswalk, and `localStorage`-backed Officials CRM (`wi_tracker_crm_v5`).

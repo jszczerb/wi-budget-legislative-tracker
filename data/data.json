@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "5.1.0",
+    "version": "5.2.0",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,7 +9,8 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-18T21:58:06+00:00",
+    "generated_at_utc": "2026-12-18T22:41:02+00:00",
+    "officials_refreshed_at_utc": "2026-12-18T22:41:02+00:00",
     "run_mode": "seeded_only",
     "contains_seeded_data": true,
     "focus_agencies": [
@@ -50,14 +51,14 @@
         "mode": "seeded_only",
         "ok": true,
         "count": 34,
-        "checked_at_utc": "2026-12-18T21:58:06+00:00",
+        "checked_at_utc": "2026-12-18T22:41:02+00:00",
         "error": "Run with --seed-only; using clearly labeled seeded baseline data.",
         "sample_unmatched_hrefs": []
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-18T21:58:06+00:00",
+    "generated_at_utc": "2026-12-18T22:41:02+00:00",
     "highlights": [
       {
         "section": "daybook",

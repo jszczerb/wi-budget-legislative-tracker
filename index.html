@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wisconsin DOA Budget &amp; Legislative Tracker (v5.1.0)</title>
+  <title>Wisconsin DOA Budget &amp; Legislative Tracker (v5.2.0)</title>
   <style>
     :root {
       --navy: #0f2a4a;
@@ -230,7 +230,7 @@
       .item-grid, .agency-grid, .crm-form-row { grid-template-columns: 1fr; }
     }
 
-    /* Visual Calendar (v5.1.0) */
+    /* Visual Calendar (v5.2.0) */
     .cal-toolbar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -396,7 +396,7 @@
         <p class="subtitle">Official public Wisconsin government sources only &mdash; 2027&ndash;29 Budget, Legislature, Daybook, LFB/JFC, Executive Actions, Eye on Lobbying &amp; Officials CRM</p>
       </div>
       <div class="meta-badges">
-        <span class="badge badge-version" id="badgeVersion">v5.1.0</span>
+        <span class="badge badge-version" id="badgeVersion">v5.2.0</span>
         <span class="badge badge-neutral" id="badgeLobSession">2025REG</span>
         <span class="badge badge-neutral" id="badgeRunMode">loading...</span>
         <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
@@ -461,7 +461,7 @@
     const FALLBACK_DATA = {
       metadata: {
         project: "Wisconsin DOA Budget & Legislative Tracker",
-        version: "5.1.0",
+        version: "5.2.0",
         biennium: "2027-29",
         lobbying_session: "2025REG",
         generated_at_utc: "2026-12-18T21:55:00+00:00",
@@ -866,7 +866,7 @@
 
       const bk = document.getElementById("crmBackupBtn");
       if (bk) bk.addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify({ version: "5.1.0", exported_at_utc: new Date().toISOString(), crm: state.crm }, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify({ version: "5.2.0", exported_at_utc: new Date().toISOString(), crm: state.crm }, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url; a.download = "wi-tracker-crm-backup.json";

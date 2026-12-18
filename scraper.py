@@ -248,6 +248,41 @@ def make_status(source: str, url: str, strategy: str) -> dict[str, Any]:
     }
 
 
+
+def _log(msg: str) -> None:
+    print(f"[{dt.datetime.now(dt.timezone.utc).strftime('%H:%M:%S')}Z] {msg}", flush=True)
+
+
+def _sub_net_kwargs(config: dict[str, Any]) -> dict[str, Any]:
+    """Shorter timeout & fewer retries for per-item sub-requests (bill lookups / leg profiles)."""
+    net = config.get("network", {})
+    return {
+        "timeout": int(net.get("subrequest_timeout", 10)),
+        "max_retries": int(net.get("subrequest_max_retries", 1)),
+        "backoff_base_sec": 0.75,
+        "legis_delay_sec": min(float(net.get("legis_request_delay_sec", 1.0)), 0.35),
+    }
+
+
+def is_officials_cache_fresh(cache_data: dict[str, Any], max_age_days: int = 7) -> bool:
+    """Return True if cached officials exist and were refreshed within max_age_days."""
+    rows = cache_data.get("officials") or []
+    if len(rows) < 10:
+        return False
+    meta = cache_data.get("metadata") or {}
+    ts = meta.get("officials_refreshed_at_utc") or meta.get("generated_at_utc")
+    if not ts:
+        return False
+    try:
+        ref_dt = dt.datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+        if ref_dt.tzinfo is None:
+            ref_dt = ref_dt.replace(tzinfo=dt.timezone.utc)
+        age = (dt.datetime.now(dt.timezone.utc) - ref_dt).total_seconds() / 86400.0
+        return age < max_age_days
+    except Exception:
+        return False
+
+
 def _net_kwargs(config: dict[str, Any], timeout_override: int | None = None) -> dict[str, Any]:
     net = config.get("network", {})
     return {
@@ -935,6 +970,7 @@ def scrape_lobbying(
     config: dict[str, Any],
     bills: list[dict[str, Any]] | None = None,
     max_items: int | None = None,
+    cache_data: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """v5 full Eye on Lobbying scraper using configurable session (default 2025REG)."""
     sources, agencies, keywords = config["sources"], config["agencies"], config["keywords"]
@@ -973,19 +1009,33 @@ def scrape_lobbying(
     elif err:
         errors.append(f"Principals: {err}")
 
-    # 2. Bill-level lobbying lookup & crosswalk (for matched bills)
+    # 2. Bill-level lobbying lookup & crosswalk (hard wall-clock budget + short sub-request timeout)
+    budget_sec = float(net.get("lobbying_budget_sec", 60))
+    sub_kw = _sub_net_kwargs(config)
+    cached_bills_by_key: dict[str, dict[str, Any]] = {}
+    for cb in (cache_data or {}).get("bills") or []:
+        ck = _extract_bill_key(cb.get("bill_number") or cb.get("title", ""))
+        if ck and cb.get("lobbying_principals"):
+            cached_bills_by_key[ck] = cb
+
     bills_list = bills or []
     looked_up = 0
+    lob_t0 = time.monotonic()
     for b in bills_list:
-        if looked_up >= max_bill_lookups:
-            break
         bkey = _extract_bill_key(b.get("bill_number") or b.get("title", ""))
         if not bkey:
             continue
         b_url = bill_tpl.format(session=session, bill_key=bkey)
         b.setdefault("lobbying_url", b_url)
-        b_ok, b_code, b_raw, b_err = fetch_url(b_url, **kw)
+        if looked_up >= max_bill_lookups or (time.monotonic() - lob_t0) >= budget_sec:
+            if bkey in cached_bills_by_key and not b.get("lobbying_principals"):
+                b["lobbying_principals"] = cached_bills_by_key[bkey]["lobbying_principals"]
+                b["lobbying_count"] = len(b["lobbying_principals"])
+            continue
+        b_ok, b_code, b_raw, b_err = fetch_url(b_url, **sub_kw)
         looked_up += 1
+        if looked_up % 5 == 0:
+            _log(f"  [lobbying] checked {looked_up}/{min(len(bills_list), max_bill_lookups)} bills ({time.monotonic() - lob_t0:.1f}s / {budget_sec:.0f}s budget)")
         if not b_ok:
             if b_err and len(errors) < 3:
                 errors.append(f"Bill {bkey}: {b_err}")
@@ -1242,20 +1292,28 @@ def scrape_officials(
     config: dict[str, Any],
     bills: list[dict[str, Any]] | None = None,
     fetch_profiles: bool = True,
+    cache_data: dict[str, Any] | None = None,
+    refresh_officials: bool = False,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Scrape all 132 WI legislators + official DOA/DET leadership & constitutional/agency directory links."""
+    """Scrape all 132 WI legislators with 7-day profile cache reuse, 90s wall-clock budget, and short sub-request timeouts."""
     sources = config["sources"]
     net = config.get("network", {})
     session = config.get("primary_session", "2025")
     tag_map = config.get("focus_committee_tags", {})
     max_profiles = int(net.get("officials_max_profiles", 132))
+    budget_sec = float(net.get("officials_budget_sec", 90))
+    max_age_days = int(net.get("officials_cache_max_age_days", 7))
     sen_url = sources.get("legislators_senate_url_template", "https://docs.legis.wisconsin.gov/{session}/legislators/senate").format(session=session)
     asm_url = sources.get("legislators_assembly_url_template", "https://docs.legis.wisconsin.gov/{session}/legislators/assembly").format(session=session)
     kw = _net_kwargs(config)
+    sub_kw = _sub_net_kwargs(config)
 
-    status = make_status("WI Officials CRM (Legislators + Exec)", sen_url, "legislator_dirs+profiles+exec_seed")
+    status = make_status("WI Officials CRM (Legislators + Exec)", sen_url, "legislator_dirs+cached_profiles_7d+budget_90s")
     officials: list[dict[str, Any]] = []
     errors: list[str] = []
+
+    cached_by_url = {r.get("url"): r for r in ((cache_data or {}).get("officials") or []) if r.get("url")}
+    cache_fresh = (not refresh_officials) and is_officials_cache_fresh(cache_data or {}, max_age_days=max_age_days)
 
     for chamber, url in [("Senate", sen_url), ("Assembly", asm_url)]:
         ok, code, raw, err = fetch_url(url, **kw)
@@ -1268,11 +1326,39 @@ def scrape_officials(
         elif err:
             errors.append(f"{chamber}: {err}")
 
-    if fetch_profiles and officials:
-        for leg in officials[:max_profiles]:
-            p_ok, _, p_raw, _ = fetch_url(leg["url"], **kw)
+    if cache_fresh and officials:
+        _log(f"  [officials] reusing cached profile details (<{max_age_days}d old); pass --refresh-officials to force re-scrape")
+        for leg in officials:
+            c = cached_by_url.get(leg["url"])
+            if c:
+                for field in ("email", "phone_madison", "phone_district", "office", "staff", "committees", "term_info", "focus_tags"):
+                    if c.get(field) and not leg.get(field):
+                        leg[field] = c[field]
+        status["strategy"] = "legislator_dirs+cached_profiles_reused"
+    elif fetch_profiles and officials:
+        t0 = time.monotonic()
+        enriched = 0
+        budget_hit = False
+        for idx, leg in enumerate(officials[:max_profiles], 1):
+            if (time.monotonic() - t0) >= budget_sec:
+                budget_hit = True
+                _log(f"  [officials] hit {budget_sec:.0f}s budget after {enriched} profiles; preserving cached details for remaining")
+                # preserve cached fields for remaining legislators
+                for rem in officials[idx - 1:]:
+                    c = cached_by_url.get(rem["url"])
+                    if c:
+                        for field in ("email", "phone_madison", "phone_district", "office", "staff", "committees", "term_info", "focus_tags"):
+                            if c.get(field) and not rem.get(field):
+                                rem[field] = c[field]
+                break
+            p_ok, _, p_raw, _ = fetch_url(leg["url"], **sub_kw)
             if p_ok:
                 _enrich_legislator_profile(leg, p_raw, tag_map)
+                enriched += 1
+            if idx % 20 == 0:
+                _log(f"  [officials] enriched {idx}/{min(len(officials), max_profiles)} profiles ({time.monotonic() - t0:.1f}s / {budget_sec:.0f}s budget)")
+        if budget_hit:
+            errors.append(f"Profile enrichment stopped cleanly at {budget_sec:.0f}s budget ({enriched} refreshed)")
 
     if officials:
         officials.extend(build_seeded_executive_officials(config))
@@ -1523,6 +1609,7 @@ def run_tracker(
     cache_from: Path | None = None,
     allow_seed_fallback: bool = True,
     fetch_profiles: bool = True,
+    refresh_officials: bool = False,
 ) -> dict[str, Any]:
     config = load_config(config_path)
     seeded = build_seeded_dataset(config)
@@ -1546,18 +1633,30 @@ def run_tracker(
         ]
         run_mode = "seeded_only"
     else:
-        budget_res = scrape_doa_budget_requests(config, parse_pdfs=parse_pdfs)
-        bills_rows, bills_st = scrape_legis_bills(config)
-        comms_res = scrape_legis_committees(config)
-        rules_res = scrape_admin_rules(config)
-        daybook_res = scrape_daybook(config)
-        lfb_res = scrape_lfb_motions(config)
-        exec_res = scrape_executive_actions(config)
-        lob_rows, lob_st = scrape_lobbying(config, bills=bills_rows)
-        off_rows, off_st = scrape_officials(
-            config,
-            bills=bills_rows,
-            fetch_profiles=fetch_profiles and bool(config.get("network", {}).get("officials_fetch_profiles", True)),
+        def _timed(label: str, fn):
+            _log(f"-> Starting {label}...")
+            t0 = time.monotonic()
+            res = fn()
+            _log(f"<- Finished {label} in {time.monotonic() - t0:.1f}s")
+            return res
+
+        budget_res = _timed("DOA Budget Requests", lambda: scrape_doa_budget_requests(config, parse_pdfs=parse_pdfs))
+        bills_rows, bills_st = _timed("WI Legislature Bills", lambda: scrape_legis_bills(config))
+        comms_res = _timed("WI Legislature Committees", lambda: scrape_legis_committees(config))
+        rules_res = _timed("WI Admin Rules (HTML-first 45s)", lambda: scrape_admin_rules(config))
+        daybook_res = _timed("Capitol Daybook", lambda: scrape_daybook(config))
+        lfb_res = _timed("JFC & LFB Motions", lambda: scrape_lfb_motions(config))
+        exec_res = _timed("Executive & Floor Actions", lambda: scrape_executive_actions(config))
+        lob_rows, lob_st = _timed("Eye on Lobbying (60s budget)", lambda: scrape_lobbying(config, bills=bills_rows, cache_data=cache_data))
+        off_rows, off_st = _timed(
+            "Officials CRM (90s budget, 7d cache)",
+            lambda: scrape_officials(
+                config,
+                bills=bills_rows,
+                fetch_profiles=fetch_profiles and bool(config.get("network", {}).get("officials_fetch_profiles", True)),
+                cache_data=cache_data,
+                refresh_officials=refresh_officials,
+            ),
         )
 
         jobs = [
@@ -1595,6 +1694,7 @@ def run_tracker(
             "primary_session": config.get("primary_session", "2025"),
             "lobbying_session": lob_session,
             "generated_at_utc": utc_now_iso(),
+            "officials_refreshed_at_utc": utc_now_iso() if (refresh_officials or not is_officials_cache_fresh(cache_data, int(config.get("network", {}).get("officials_cache_max_age_days", 7)))) else (cache_data.get("metadata", {}).get("officials_refreshed_at_utc") or cache_data.get("metadata", {}).get("generated_at_utc") or utc_now_iso()),
             "run_mode": run_mode,
             "contains_seeded_data": any(
                 item.get("data_origin") == "seeded_sample"
@@ -1624,6 +1724,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--seed-only", action="store_true")
     p.add_argument("--parse-pdfs", action="store_true")
     p.add_argument("--no-profiles", action="store_true", help="Skip fetching individual legislator profile pages")
+    p.add_argument("--refresh-officials", action="store_true", help="Force re-scraping all 132 legislator profiles even if cache is <7d old")
     return p.parse_args(argv)
 
 
@@ -1638,6 +1739,7 @@ def main() -> int:
         cache_from=args.cache_from,
         allow_seed_fallback=allow_seed,
         fetch_profiles=not args.no_profiles,
+        refresh_officials=args.refresh_officials,
     )
     m = payload["metadata"]
     print(f"[OK] v{m['version']} generated {args.output} | mode={m['run_mode']} | counts={m['counts']} | digest={len(payload['digest']['highlights'])}")
