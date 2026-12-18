@@ -4,8 +4,8 @@
     "version": "1.0.0",
     "biennium": "2027-29",
     "legislative_session": "2025",
-    "generated_at_utc": "2026-12-18T18:08:32+00:00",
-    "run_mode": "seeded_only",
+    "generated_at_utc": "2026-12-18T19:54:24+00:00",
+    "run_mode": "seeded_fallback",
     "contains_seeded_data": true,
     "focus_agencies": [
       "DOA/DET",
@@ -31,12 +31,36 @@
     },
     "sources_status": [
       {
-        "source": "All Sources",
+        "source": "DOA State Budget Office (2027-29)",
         "url": "https://doa.wi.gov/budget/SBO/",
-        "mode": "seeded_only",
+        "mode": "seeded_fallback",
+        "ok": false,
+        "count": 0,
+        "error": "401 Client Error: Unauthorized for url: https://doa.wi.gov/budget/Forms/AllItems.aspx?RootFolder=%2fbudget%2fSBO&FolderCTID=0x01200065B184F348D86A4E825C3FFFFD8FC10A"
+      },
+      {
+        "source": "WI Legislature - Bills",
+        "url": "https://docs.legis.wisconsin.gov/2025/proposals",
+        "mode": "seeded_fallback",
         "ok": true,
-        "count": 14,
-        "error": "Run with --seed-only; using clearly labeled seeded baseline data."
+        "count": 0,
+        "error": ""
+      },
+      {
+        "source": "WI Legislature - Committees",
+        "url": "https://docs.legis.wisconsin.gov/2025/committees",
+        "mode": "seeded_fallback",
+        "ok": true,
+        "count": 0,
+        "error": ""
+      },
+      {
+        "source": "WI Legislature - Admin Rules",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all",
+        "mode": "seeded_fallback",
+        "ok": true,
+        "count": 0,
+        "error": ""
       }
     ]
   },
