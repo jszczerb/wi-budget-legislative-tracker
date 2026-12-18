@@ -8,8 +8,8 @@
       "2025"
     ],
     "primary_session": "2025",
-    "generated_at_utc": "2026-12-18T20:01:17+00:00",
-    "run_mode": "seeded_only",
+    "generated_at_utc": "2026-12-18T20:34:18+00:00",
+    "run_mode": "hybrid",
     "contains_seeded_data": true,
     "focus_agencies": [
       "DOA/DET",
@@ -31,20 +31,56 @@
       "budget_requests": 8,
       "bills": 2,
       "committees": 1,
-      "admin_rules": 1
+      "admin_rules": 30
     },
     "sources_status": [
       {
-        "source": "All Sources",
+        "source": "DOA State Budget Office (2027-29)",
         "url": "https://doa.wi.gov/Pages/StateFinances/CurrentBiennialBudget.aspx",
-        "strategy": "seed_only",
-        "http_status": null,
-        "raw_links_found": 0,
-        "matched_count": 12,
-        "mode": "seeded_only",
+        "strategy": "html_index_follow+direct_pdf",
+        "http_status": 200,
+        "raw_links_found": 322,
+        "matched_count": 8,
+        "mode": "live",
         "ok": true,
-        "count": 12,
-        "error": "Run with --seed-only; using clearly labeled seeded baseline data."
+        "count": 8,
+        "error": ""
+      },
+      {
+        "source": "WI Legislature - Bills",
+        "url": "https://docs.legis.wisconsin.gov/feed/2027/proposals",
+        "strategy": "rss_feed+html_subpages",
+        "http_status": 200,
+        "raw_links_found": 190,
+        "matched_count": 0,
+        "mode": "seeded_fallback",
+        "ok": true,
+        "count": 0,
+        "error": ""
+      },
+      {
+        "source": "WI Legislature - Committees",
+        "url": "https://docs.legis.wisconsin.gov/2027/committees/joint",
+        "strategy": "rss_feed+chamber_subpages",
+        "http_status": 200,
+        "raw_links_found": 337,
+        "matched_count": 0,
+        "mode": "seeded_fallback",
+        "ok": true,
+        "count": 0,
+        "error": ""
+      },
+      {
+        "source": "WI Legislature - Admin Rules",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all",
+        "strategy": "rss_feed+html_row_scan",
+        "http_status": 200,
+        "raw_links_found": 13299,
+        "matched_count": 30,
+        "mode": "live",
+        "ok": true,
+        "count": 30,
+        "error": ""
       }
     ]
   },
@@ -54,145 +90,138 @@
       "agency_code": "DOA/DET",
       "agency_num": "505",
       "agency_name": "Department of Administration / Division of Enterprise Technology",
-      "title": "2027-29 DOA Biennial Budget Request (incl. DET Enterprise Security & Baseline Endpoint Program)",
+      "title": "505 - Administration, Department of​​",
       "biennium": "2027-29",
       "date": "2026-09-15",
-      "status": "Submitted to SBO (Reviewed Nov 20, 2026)",
+      "status": "Live Direct PDF Verified",
       "appropriation_ref": "Wis. Stat. s. 20.505",
-      "summary": "Covers enterprise security program roadmap, agency compliance monitoring, centralized baseline security profile for state-owned endpoints, and DOA IT rate-setting.",
+      "summary": "State of Wisconsin Department of Administration Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Table of Contents Cover Letter ................................................................................................................................................. 3 Description .......................................",
       "topics": [
-        "IT Modernization",
-        "Cybersecurity & Risk"
+        "IT Modernization"
       ],
       "url": "https://doa.wi.gov/budget/SBO/2027-29%20505%20DOA%20Budget%20Request.pdf",
-      "data_origin": "seeded_sample"
+      "data_origin": "live"
     },
     {
       "id": "doa-435-2027-29",
       "agency_code": "DHS",
       "agency_num": "435",
       "agency_name": "Department of Health Services",
-      "title": "2027-29 DHS Biennial Budget Request (Medicaid, FoodShare & Care Programs)",
+      "title": "435 - Health Services, Department of",
       "biennium": "2027-29",
       "date": "2026-09-15",
-      "status": "Submitted to SBO",
+      "status": "Live Direct PDF Verified",
       "appropriation_ref": "Wis. Stat. s. 20.435",
-      "summary": "Biennial request addressing Medicaid intensity/caseload adjustments, FoodShare Employment and Training (FSET), and state health center program operations.",
+      "summary": "State of Wisconsin Department of Health Services Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Page 2 of 386 Table of Contents Cover Letter ................................................................................................................................................. 3 Description ........................",
       "topics": [
-        "Citizen & Digital Services",
         "IT Modernization"
       ],
       "url": "https://doa.wi.gov/budget/SBO/2027-29%20435%20DHS%20Budget%20Request.pdf",
-      "data_origin": "seeded_sample"
+      "data_origin": "live"
     },
     {
       "id": "doa-445-2027-29",
       "agency_code": "DWD",
       "agency_num": "445",
       "agency_name": "Department of Workforce Development",
-      "title": "2027-29 DWD Biennial Budget Request",
+      "title": "445 - Workforce Development, Department of",
       "biennium": "2027-29",
       "date": "2026-09-15",
-      "status": "Submitted to SBO",
+      "status": "Live Direct PDF Verified",
       "appropriation_ref": "Wis. Stat. s. 20.445",
-      "summary": "Formal 2027-29 agency budget submittal for workforce programs and operations under DOA zero-growth / 5%-reduction scenario instructions.",
+      "summary": "State of Wisconsin Department of Workforce Development Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Page 2 of 108 Table of Contents Cover Letter ......................................................................................................................................3 Description ..............................",
       "topics": [
-        "IT Modernization",
         "Citizen & Digital Services"
       ],
       "url": "https://doa.wi.gov/budget/SBO/2027-29%20445%20DWD%20Budget%20Request.pdf",
-      "data_origin": "seeded_sample"
+      "data_origin": "live"
     },
     {
       "id": "doa-395-2027-29",
       "agency_code": "DOT",
       "agency_num": "395",
       "agency_name": "Department of Transportation",
-      "title": "2027-29 WisDOT Biennial Budget Request (Part 2 Submission)",
+      "title": "395 - Transportation, Department of",
       "biennium": "2027-29",
-      "date": "2026-11-13",
-      "status": "Submitted to SBO",
+      "date": "2026-09-15",
+      "status": "Live Direct PDF Verified",
       "appropriation_ref": "Wis. Stat. s. 20.395",
-      "summary": "Second portion of WisDOT's 2027-29 biennial budget request transmitted to DOA State Budget Office.",
+      "summary": "State of Wisconsin Department of Transportation Agency Budget Request 2027 – 2029 Biennium November 12, 2026 1 Table of Contents Cover Letter ................................................................................................................................................. 3 Description ......................................",
       "topics": [
-        "Citizen & Digital Services",
-        "Procurement & Contracting"
+        "IT Modernization"
       ],
       "url": "https://doa.wi.gov/budget/SBO/2027-29%20395%20DOT%20Budget%20Request.pdf",
-      "data_origin": "seeded_sample"
+      "data_origin": "live"
     },
     {
       "id": "doa-515-2027-29",
       "agency_code": "ETF",
       "agency_num": "515",
       "agency_name": "Department of Employee Trust Funds",
-      "title": "2027-29 ETF Biennial Budget Request (Modernization & Performance Architecture)",
+      "title": "515 - Employee Trust Funds, Department of​",
       "biennium": "2027-29",
       "date": "2026-09-15",
-      "status": "Submitted to SBO",
+      "status": "Live Direct PDF Verified",
       "appropriation_ref": "Wis. Stat. s. 20.515",
-      "summary": "Highlights outcomes-driven performance measurement and optimizing processes to leverage modernization initiatives, including Performance Architecture Phase 1.",
+      "summary": "State of Wisconsin Department of Employee Trust Funds Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Page 2 of 122 Table of Contents Cover Letter ................................................................................................................................................. 3 Description ...................",
       "topics": [
-        "IT Modernization",
-        "AI & Automation"
+        "IT Modernization"
       ],
       "url": "https://doa.wi.gov/budget/SBO/2027-29%20515%20ETF%20Budget%20Request.pdf",
-      "data_origin": "seeded_sample"
+      "data_origin": "live"
     },
     {
       "id": "doa-437-2027-29",
       "agency_code": "DCF",
       "agency_num": "437",
       "agency_name": "Department of Children and Families",
-      "title": "2027-29 DCF Biennial Budget Request (Child Support & Early Care)",
+      "title": "437 - Children and Families, Department of*",
       "biennium": "2027-29",
-      "date": "2026-11-13",
-      "status": "Submitted to SBO",
+      "date": "2026-09-15",
+      "status": "Live Direct PDF Verified",
       "appropriation_ref": "Wis. Stat. s. 20.437",
-      "summary": "Biennial request targeting child support court order/payment performance, out-of-home care permanency, and early care & education access.",
+      "summary": "State of Wisconsin Department of Children and Families Agency Budget Request 2027 – 2029 Biennium November 13, 2026 Page 2 of 170 Table of Contents Cover Letter ................................................................................................................................................. 3 Description ...................",
       "topics": [
-        "Citizen & Digital Services",
         "IT Modernization"
       ],
       "url": "https://doa.wi.gov/budget/SBO/2027-29%20437%20DCF%20Budget%20Request.pdf",
-      "data_origin": "seeded_sample"
+      "data_origin": "live"
     },
     {
       "id": "doa-285-2027-29",
       "agency_code": "UW System",
       "agency_num": "285",
       "agency_name": "Universities of Wisconsin (UW System)",
-      "title": "2027-29 Universities of Wisconsin Biennial Budget Request",
+      "title": "285 - University of Wisconsin System​",
       "biennium": "2027-29",
       "date": "2026-09-15",
-      "status": "Submitted to SBO",
+      "status": "Live Direct PDF Verified",
       "appropriation_ref": "Wis. Stat. s. 20.285",
-      "summary": "Tracks undergraduate degrees conferred, access, retention, and 6-year graduation rate performance measures alongside Chapter 20 fund summaries.",
+      "summary": "State of Wisconsin University of Wisconsin System Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Page 2 of 101 Table of Contents Cover Letter ................................................................................................................................................. 3 Description .......................",
       "topics": [
-        "IT Modernization",
-        "Citizen & Digital Services"
+        "IT Modernization"
       ],
       "url": "https://doa.wi.gov/budget/SBO/2027-29%20285%20UWS%20Budget%20Request.pdf",
-      "data_origin": "seeded_sample"
+      "data_origin": "live"
     },
     {
       "id": "doa-policy-2027-29",
       "agency_code": "DOA/DET",
       "agency_num": "505",
       "agency_name": "DOA State Budget Office (Statewide Policy)",
-      "title": "2027-29 Major Budget Policies & November 20 Summary Report",
+      "title": "Agency Budget Requests & Revenue Estimates 1​1/20/2​026",
       "biennium": "2027-29",
       "date": "2026-11-20",
       "status": "Published",
       "appropriation_ref": "Wis. Stat. s. 16.423 / s. 16.43",
-      "summary": "Statewide instructions requiring 0% growth and 5% reduction scenarios, standard ROI calculations for IT projects, mandatory DET impact review, and nearly $2.1B Budget Stabilization Fund note.",
+      "summary": "Statewide 2027-29 budget request summary and revenue estimates published by DOA State Budget Office.",
       "topics": [
         "IT Modernization",
         "Procurement & Contracting",
         "Cybersecurity & Risk"
       ],
       "url": "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf",
-      "data_origin": "seeded_sample"
+      "data_origin": "live"
     }
   ],
   "bills": [
@@ -260,27 +289,486 @@
   ],
   "admin_rules": [
     {
-      "id": "rule-chr-watch",
-      "rule_code": "Clearinghouse Rules (CR) Watch",
-      "title": "Wisconsin Administrative Code & Clearinghouse Rules Index",
+      "id": "rule-1",
+      "rule_code": "CR 26-060",
+      "title": "CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, removal and reduction of lead-based paint hazards and affecting small business.",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, removal and reduction of lead-based paint hazards and affecting small business.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_060",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-2",
+      "rule_code": "CR 26-059",
+      "title": "CR 26-059 ( Text ) Department of Employee Trust Funds (ETF) Relating to technical and minor substantive changes to update ETF rules.",
+      "agencies": [
+        "ETF"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-059 ( Text ) Department of Employee Trust Funds (ETF) Relating to technical and minor substantive changes to update ETF rules.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_059",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-3",
+      "rule_code": "CR 26-057",
+      "title": "CR 26-057 ( Text ) Department of Health Services (DHS) Relating to trauma care.",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-057 ( Text ) Department of Health Services (DHS) Relating to trauma care.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_057",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-4",
+      "rule_code": "CR 26-044",
+      "title": "CR 26-044 ( Text ) Department of Workforce Development (DWD) Department of Administration-Division of Hearings and Appeals (HA) Relating to worker's compensation hearings and adjudicatory functions.",
       "agencies": [
         "DOA/DET",
-        "DHS",
-        "DWD",
-        "DOT",
-        "ETF",
+        "DWD"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-044 ( Text ) Department of Workforce Development (DWD) Department of Administration-Division of Hearings and Appeals (HA) Relating to worker's compensation hearings and adjudicatory functions.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_044",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-5",
+      "rule_code": "CR 26-040",
+      "title": "CR 26-040 ( Text ) Department of Workforce Development (DWD) Relating to mandatory training regarding human trafficking for employees who are likely to interact with the public and vulnerable individu",
+      "agencies": [
+        "DWD"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-040 ( Text ) Department of Workforce Development (DWD) Relating to mandatory training regarding human trafficking for employees who are likely to interact with the public and vulnerable individuals, and affecting small business, as defined under s. 227.114 (1).",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_040",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-6",
+      "rule_code": "CR 26-039",
+      "title": "CR 26-039 ( Text ) Department of Health Services (DHS) Relating to crisis hostels.",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-039 ( Text ) Department of Health Services (DHS) Relating to crisis hostels.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_039",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-7",
+      "rule_code": "CR 26-035",
+      "title": "CR 26-035 ( Text ) Department of Natural Resources (NR) Relating to setting numeric standards to minimize the concentration of polluting substances for certain Per- and Polyfluoroalkyl Substances (PFA",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-035 ( Text ) Department of Natural Resources (NR) Relating to setting numeric standards to minimize the concentration of polluting substances for certain Per- and Polyfluoroalkyl Substances (PFAS) in groundwater based on the 2025 DHS recommendations.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_035",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-8",
+      "rule_code": "CR 26-033",
+      "title": "CR 26-033 ( Text ) Department of Health Services (DHS) Relating to adiation protection requirements for radiation producing machines and radioactive materials.",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-033 ( Text ) Department of Health Services (DHS) Relating to adiation protection requirements for radiation producing machines and radioactive materials.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_033",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-9",
+      "rule_code": "CR 26-026",
+      "title": "CR 26-026 ( Text ) Department of Health Services (DHS) Relating to licensed adult family homes.",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-026 ( Text ) Department of Health Services (DHS) Relating to licensed adult family homes.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_026",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-10",
+      "rule_code": "CR 26-015",
+      "title": "CR 26-015 ( Text ) Department of Workforce Development (DWD) Relating to child labor and street trades.",
+      "agencies": [
+        "DWD"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-015 ( Text ) Department of Workforce Development (DWD) Relating to child labor and street trades.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_015",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-11",
+      "rule_code": "CR 26-014",
+      "title": "CR 26-014 ( Text ) Department of Children and Families (DCF) Relating to Wisconsin Works whole family approach to case management.",
+      "agencies": [
+        "DCF"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-014 ( Text ) Department of Children and Families (DCF) Relating to Wisconsin Works whole family approach to case management.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_014",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-12",
+      "rule_code": "CR 26-012",
+      "title": "CR 26-012 ( Text ) Department of Children and Families (DCF) Relating to Wisconsin Works required hours.",
+      "agencies": [
+        "DCF"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-012 ( Text ) Department of Children and Families (DCF) Relating to Wisconsin Works required hours.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_012",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-13",
+      "rule_code": "CR 26-011",
+      "title": "CR 26-011 ( Text ) Department of Children and Families (DCF) Relating to child care subsidy with federal CCDF requirements and other updates.",
+      "agencies": [
+        "DCF"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-011 ( Text ) Department of Children and Families (DCF) Relating to child care subsidy with federal CCDF requirements and other updates.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_011",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-14",
+      "rule_code": "CR 26-010",
+      "title": "CR 26-010 ( Text ) Department of Children and Families (DCF) Relating to large family child care centers and assistant child care teachers.",
+      "agencies": [
+        "DCF"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-010 ( Text ) Department of Children and Families (DCF) Relating to large family child care centers and assistant child care teachers.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_010",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-15",
+      "rule_code": "CR 26-009",
+      "title": "CR 26-009 ( Text ) Department of Children and Families (DCF) Relating to child care certification and licensing compliance with federal Child Care Development Fund (CCDF) requirements.",
+      "agencies": [
         "DCF"
       ],
       "topics": [
         "Citizen & Digital Services",
-        "Cybersecurity & Risk",
-        "AI & Automation"
+        "Cybersecurity & Risk"
       ],
       "date": "2026-12-18",
-      "status": "Live Feed Endpoint Configured",
-      "summary": "Monitors pending permanent and emergency administrative rules under Wis. Stat. ch. 227.",
-      "url": "https://docs.legis.wisconsin.gov/code/chr/all",
-      "data_origin": "seeded_sample"
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-009 ( Text ) Department of Children and Families (DCF) Relating to child care certification and licensing compliance with federal Child Care Development Fund (CCDF) requirements.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_009",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-16",
+      "rule_code": "CR 26-008",
+      "title": "CR 26-008 ( Text ) Department of Health Services (DHS) Relating to support for persons with dementia and their caregivers.",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-008 ( Text ) Department of Health Services (DHS) Relating to support for persons with dementia and their caregivers.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_008",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-17",
+      "rule_code": "CR 26-005",
+      "title": "CR 26-005 ( Text ) Department of Children and Families (DCF) Relating to group home licensing.",
+      "agencies": [
+        "DCF"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 26-005 ( Text ) Department of Children and Families (DCF) Relating to group home licensing.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_005",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-18",
+      "rule_code": "CR 25-087",
+      "title": "CR 25-087 ( Text ) Department of Transportation (Trans) Relating to construction site erosion control and storm water management procedures for department actions.",
+      "agencies": [
+        "DOT"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-087 ( Text ) Department of Transportation (Trans) Relating to construction site erosion control and storm water management procedures for department actions.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_087",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-19",
+      "rule_code": "CR 25-086",
+      "title": "CR 25-086 ( Text ) Department of Health Services (DHS) Relating to the Wisconsin birth defect and surveillance system.",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-086 ( Text ) Department of Health Services (DHS) Relating to the Wisconsin birth defect and surveillance system.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_086",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-20",
+      "rule_code": "CR 25-078",
+      "title": "CR 25-078 ( Text ) Department of Health Services (DHS) Relating to school-based services and school-based service providers under Medical Assistance.",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-078 ( Text ) Department of Health Services (DHS) Relating to school-based services and school-based service providers under Medical Assistance.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_078",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-21",
+      "rule_code": "CR 25-072",
+      "title": "CR 25-072 ( Text ) Department of Health Services (DHS) Relating to redistribution of closed nursing home beds.",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-072 ( Text ) Department of Health Services (DHS) Relating to redistribution of closed nursing home beds.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_072",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-22",
+      "rule_code": "CR 25-055",
+      "title": "CR 25-055 ( Text ) Department of Health Services (DHS) Relating to the 2023 biennial review of rules under s. 227.29, Stats.",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-055 ( Text ) Department of Health Services (DHS) Relating to the 2023 biennial review of rules under s. 227.29, Stats.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_055",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-23",
+      "rule_code": "CR 25-054",
+      "title": "CR 25-054 ( Text ) Department of Health Services (DHS) Relating to community substance use services standards and medical assistance certification and reimbursement for certain substance use services.",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-054 ( Text ) Department of Health Services (DHS) Relating to community substance use services standards and medical assistance certification and reimbursement for certain substance use services.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_054",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-24",
+      "rule_code": "CR 25-051",
+      "title": "CR 25-051 ( Text ) Department of Health Services (DHS) Relating to crisis urgent care and observation facilities.",
+      "agencies": [
+        "DHS"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-051 ( Text ) Department of Health Services (DHS) Relating to crisis urgent care and observation facilities.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_051",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-25",
+      "rule_code": "CR 25-049",
+      "title": "CR 25-049 ( Text ) Department of Transportation (Trans) Relating to vehicle odometer disclosure requirements.",
+      "agencies": [
+        "DOT"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-049 ( Text ) Department of Transportation (Trans) Relating to vehicle odometer disclosure requirements.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_049",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-26",
+      "rule_code": "CR 25-046",
+      "title": "CR 25-046 ( Text ) Department of Workforce Development (DWD) Relating to technical education equipment.",
+      "agencies": [
+        "DWD"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-046 ( Text ) Department of Workforce Development (DWD) Relating to technical education equipment.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_046",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-27",
+      "rule_code": "CR 25-043",
+      "title": "CR 25-043 ( Text ) Department of Children and Families (DCF) Relating to foster home licensing.",
+      "agencies": [
+        "DCF"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-043 ( Text ) Department of Children and Families (DCF) Relating to foster home licensing.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_043",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-28",
+      "rule_code": "CR 25-030",
+      "title": "CR 25-030 ( Text ) Department of Safety and Professional Services (SPS) Relating to online auctions.",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-030 ( Text ) Department of Safety and Professional Services (SPS) Relating to online auctions.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_030",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-29",
+      "rule_code": "CR 25-022",
+      "title": "CR 25-022 ( Text ) Department of Transportation (Trans) Relating to standards for inspection for local bridge program.",
+      "agencies": [
+        "DOT"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-022 ( Text ) Department of Transportation (Trans) Relating to standards for inspection for local bridge program.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_022",
+      "data_origin": "live"
+    },
+    {
+      "id": "rule-30",
+      "rule_code": "CR 25-014",
+      "title": "CR 25-014 ( Text ) Department of Natural Resources (NR) Relating to water well driller, heat exchange driller, and pump installer licensing and registration; and drilling rig operator registration, an",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [
+        "Citizen & Digital Services"
+      ],
+      "date": "2026-12-18",
+      "status": "Pending / Posted Rule",
+      "summary": "CR 25-014 ( Text ) Department of Natural Resources (NR) Relating to water well driller, heat exchange driller, and pump installer licensing and registration; and drilling rig operator registration, and affecting small business.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_014",
+      "data_origin": "live"
     }
   ]
 }
