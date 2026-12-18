@@ -1,36 +1,36 @@
 {
   "project": "Wisconsin DOA Budget & Legislative Tracker",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "biennium": "2027-29",
   "legislative_sessions": ["2027", "2025"],
   "primary_session": "2025",
+  "network": {
+    "default_timeout": 20,
+    "admin_rules_html_timeout": 45,
+    "legis_request_delay_sec": 1.0,
+    "max_retries": 3,
+    "backoff_base_sec": 1.5
+  },
   "sources": {
     "doa_current_budget_page": "https://doa.wi.gov/Pages/StateFinances/CurrentBiennialBudget.aspx",
     "doa_major_policies_pdf": "https://doa.wi.gov/budget/SBO/2027-29%20Major%20Budget%20Policies.pdf",
     "doa_agency_requests_summary_pdf": "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf",
     "legis_docs_base": "https://docs.legis.wisconsin.gov",
     "legis_feed_base": "https://docs.legis.wisconsin.gov/feed",
-    "legis_proposals_subpaths": [
-      "/reg/asm/bill",
-      "/reg/sen/bill",
-      "/reg"
-    ],
-    "legis_proposals_feed_subpaths": [
-      "/proposals/reg/asm/bill",
-      "/proposals/reg/sen/bill",
-      "/proposals"
-    ],
-    "legis_committees_subpaths": [
-      "/joint",
-      "/senate",
-      "/assembly"
-    ],
-    "legis_calendars_subpaths": [
-      "/related/calendars/assembly",
-      "/related/calendars/senate"
-    ],
+    "legis_proposals_subpaths": ["/reg/asm/bill", "/reg/sen/bill", "/reg"],
+    "legis_proposals_feed_subpaths": ["/proposals/reg/asm/bill", "/proposals/reg/sen/bill", "/proposals"],
+    "legis_committees_subpaths": ["/joint", "/senate", "/assembly"],
     "legis_admin_rules_url": "https://docs.legis.wisconsin.gov/code/chr/all",
-    "legis_admin_rules_feed": "https://docs.legis.wisconsin.gov/feed/code/chr/all"
+    "legis_admin_rules_feed": "https://docs.legis.wisconsin.gov/feed/code/chr/all",
+    "daybook_urls": [
+      "https://legis.wisconsin.gov/today",
+      "https://insession.legis.wisconsin.gov/assembly",
+      "https://insession.legis.wisconsin.gov/senate"
+    ],
+    "lfb_jfc_motions_url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/",
+    "lfb_budget_url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/",
+    "exec_actions_subpaths": ["/related/acts", "/related/vetoes", "/related/calendars/assembly", "/related/calendars/senate"],
+    "lobbying_home_url": "https://lobbying.wi.gov/"
   },
   "agencies": [
     {
