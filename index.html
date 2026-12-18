@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wisconsin DOA Budget &amp; Legislative Tracker (v4.0.0)</title>
+  <title>Wisconsin DOA Budget &amp; Legislative Tracker (v5.1.0)</title>
   <style>
     :root {
       --navy: #0f2a4a;
@@ -35,11 +35,11 @@
     header {
       background: linear-gradient(135deg, var(--navy-dark), var(--navy));
       color: #fff;
-      padding: 1.25rem 1.5rem 1.1rem;
+      padding: 1.2rem 1.5rem 1.05rem;
       border-bottom: 4px solid var(--gold);
     }
     .header-inner {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -47,30 +47,16 @@
       align-items: center;
       gap: 0.75rem;
     }
-    header h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    header .subtitle {
-      margin: 0.25rem 0 0;
-      font-size: 0.88rem;
-      color: #cfdbe8;
-    }
-    .meta-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      align-items: center;
-    }
+    header h1 { margin: 0; font-size: 1.35rem; font-weight: 700; }
+    header .subtitle { margin: 0.25rem 0 0; font-size: 0.86rem; color: #cfdbe8; }
+    .meta-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      padding: 0.22rem 0.6rem;
+      gap: 0.28rem;
+      padding: 0.2rem 0.56rem;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -80,339 +66,325 @@
     .badge-seeded { background: var(--amber-bg); color: var(--amber-fg); }
     .badge-error { background: var(--red-bg); color: var(--red-fg); }
     .badge-neutral { background: #e9eef4; color: #314254; }
+    .badge-tag { background: #eef4fb; color: #1d5488; }
+    .badge-lobby { background: #f3e8fd; color: #6b21a8; }
     .badge-header-time { background: rgba(255,255,255,0.12); color: #e6eef7; }
 
-    main {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 1rem 1.25rem 2.5rem;
-    }
+    main { max-width: 1360px; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; }
 
-    /* Health Strip */
-    .health-card {
+    .health-card, .controls, .crm-toolbar {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.8rem 1rem;
-      margin-bottom: 1rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.9rem;
       box-shadow: 0 1px 2px rgba(15,42,74,0.04);
     }
-    .health-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.55rem;
-    }
-    .health-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--navy);
-    }
-    .health-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    .health-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; }
+    .health-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--navy); }
+    .health-strip { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .health-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.3rem 0.65rem;
+      gap: 0.35rem;
+      padding: 0.28rem 0.6rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: #fafbfd;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
     }
-    .health-pill .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
+    .health-pill .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .dot-live { background: #188038; }
     .dot-cached { background: #1967d2; }
     .dot-seeded { background: #e37400; }
     .dot-error { background: #d93025; }
-    .health-pill small { color: var(--muted); font-size: 0.7rem; }
+    .health-pill small { color: var(--muted); font-size: 0.69rem; }
 
-    details.diag-box {
-      margin-top: 0.65rem;
-      border-top: 1px solid var(--border);
-      padding-top: 0.5rem;
-    }
-    details.diag-box summary {
-      cursor: pointer;
-      font-size: 0.79rem;
-      font-weight: 600;
-      color: var(--steel);
-      user-select: none;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 0.6rem;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      background: var(--card);
-    }
-    th, td {
-      padding: 0.5rem 0.6rem;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-    th {
-      background: #f0f4f8;
-      color: var(--navy);
-      font-weight: 600;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-    }
-    .diag-table { font-size: 0.76rem; }
-    .unmatched-list {
-      margin: 0.2rem 0 0;
-      padding-left: 1rem;
-      color: var(--muted);
-      font-size: 0.71rem;
-    }
+    details.diag-box { margin-top: 0.6rem; border-top: 1px solid var(--border); padding-top: 0.45rem; }
+    details.diag-box summary { cursor: pointer; font-size: 0.79rem; font-weight: 600; color: var(--steel); }
+    .table-wrap { overflow-x: auto; margin-top: 0.55rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; background: var(--card); }
+    th, td { padding: 0.48rem 0.58rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f0f4f8; color: var(--navy); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+    .unmatched-list { margin: 0.2rem 0 0; padding-left: 1rem; color: var(--muted); font-size: 0.71rem; }
 
-    /* Notice Banner */
     .notice-banner {
       display: none;
       background: var(--amber-bg);
       color: var(--amber-fg);
       border: 1px solid #f2d28b;
       border-radius: 8px;
-      padding: 0.6rem 0.9rem;
+      padding: 0.58rem 0.88rem;
       font-size: 0.82rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
     .notice-banner.visible { display: block; }
 
-    /* Filters */
-    .controls {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .search-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      flex: 1;
-      min-width: 240px;
-    }
-    input[type="search"], select {
-      padding: 0.45rem 0.7rem;
+    .controls { display: flex; flex-direction: column; gap: 0.65rem; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; justify-content: space-between; }
+    .search-group { display: flex; flex-wrap: wrap; gap: 0.48rem; flex: 1; min-width: 240px; }
+    input[type="search"], input[type="text"], input[type="url"], input[type="date"], select, textarea {
+      padding: 0.42rem 0.65rem;
       border: 1px solid #c6d2de;
       border-radius: 7px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       background: #fff;
       color: var(--text);
+      font-family: inherit;
     }
     input[type="search"] { flex: 1; min-width: 200px; }
-    button.btn {
-      padding: 0.45rem 0.85rem;
+    button.btn, label.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.42rem 0.8rem;
       border: 1px solid var(--navy);
       background: var(--navy);
       color: #fff;
       border-radius: 7px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
-    button.btn:hover { background: var(--steel); border-color: var(--steel); }
-    button.btn-ghost {
-      background: #fff;
-      color: var(--navy);
-      border: 1px solid #c6d2de;
-    }
-    button.btn-ghost:hover { background: #f0f4f8; }
-    .agency-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      align-items: center;
-    }
+    button.btn:hover, label.btn:hover { background: var(--steel); border-color: var(--steel); }
+    button.btn-ghost, label.btn-ghost { background: #fff; color: var(--navy); border: 1px solid #c6d2de; }
+    button.btn-ghost:hover, label.btn-ghost:hover { background: #f0f4f8; }
+    button.btn-sm { padding: 0.28rem 0.58rem; font-size: 0.74rem; }
+
+    .agency-pills { display: flex; flex-wrap: wrap; gap: 0.38rem; align-items: center; }
     .pill {
-      padding: 0.28rem 0.7rem;
+      padding: 0.26rem 0.66rem;
       border-radius: 999px;
       border: 1px solid #c6d2de;
       background: #f7f9fc;
       color: #2b3e50;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.12s ease;
     }
     .pill:hover { border-color: var(--steel); color: var(--steel); }
-    .pill.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
+    .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    /* Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      border-bottom: 2px solid var(--border);
-      margin-bottom: 1rem;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; border-bottom: 2px solid var(--border); margin-bottom: 1rem; }
     .tab-btn {
       background: transparent;
       border: none;
       border-bottom: 3px solid transparent;
-      padding: 0.55rem 0.8rem;
-      font-size: 0.84rem;
+      padding: 0.52rem 0.74rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.32rem;
       margin-bottom: -2px;
     }
     .tab-btn:hover { color: var(--navy); }
-    .tab-btn.active {
-      color: var(--navy);
-      border-bottom-color: var(--gold);
-    }
-    .tab-count {
-      background: #e6ecf2;
-      color: var(--navy);
-      border-radius: 999px;
-      padding: 0.08rem 0.45rem;
-      font-size: 0.72rem;
-    }
-    .tab-btn.active .tab-count {
-      background: var(--navy);
-      color: #fff;
-    }
+    .tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); }
+    .tab-count { background: #e6ecf2; color: var(--navy); border-radius: 999px; padding: 0.06rem 0.42rem; font-size: 0.71rem; }
+    .tab-btn.active .tab-count { background: var(--navy); color: #fff; }
 
-    /* Cards & Digest */
-    .agency-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 0.8rem;
-      margin-bottom: 1.25rem;
-    }
-    .card {
+    .agency-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.8rem; margin-bottom: 1.2rem; }
+    .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 0.85rem; }
+    .card, .item-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 0.9rem 1rem;
       box-shadow: 0 1px 2px rgba(15,42,74,0.03);
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.45rem;
-    }
-    .card h3 {
-      margin: 0;
-      font-size: 0.96rem;
-      color: var(--navy);
-    }
-    .card ul {
-      margin: 0.35rem 0 0;
-      padding-left: 1.1rem;
-      font-size: 0.8rem;
-    }
-    .card ul li { margin-bottom: 0.28rem; }
-    .item-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 0.85rem;
-    }
-    .item-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.42rem;
-    }
-    .item-card h4 {
-      margin: 0;
-      font-size: 0.94rem;
-      line-height: 1.32;
-    }
-    .item-card a, table a, .card a {
-      color: var(--steel);
-      text-decoration: none;
-    }
-    .item-card a:hover, table a:hover, .card a:hover {
-      text-decoration: underline;
-    }
-    .item-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      align-items: center;
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-    .item-summary {
-      margin: 0;
-      font-size: 0.82rem;
-      color: #364554;
-    }
-    .section-heading {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin: 0.2rem 0 0.65rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .empty-state {
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 1.6rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    footer {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0.75rem 1.25rem 2rem;
+    .item-card { display: flex; flex-direction: column; gap: 0.42rem; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+    .card h3 { margin: 0; font-size: 0.95rem; color: var(--navy); }
+    .card ul { margin: 0.32rem 0 0; padding-left: 1.1rem; font-size: 0.8rem; }
+    .card ul li { margin-bottom: 0.25rem; }
+    .item-card h4 { margin: 0; font-size: 0.94rem; line-height: 1.32; }
+    .item-card a, table a, .card a { color: var(--steel); text-decoration: none; }
+    .item-card a:hover, table a:hover, .card a:hover { text-decoration: underline; }
+    .item-meta { display: flex; flex-wrap: wrap; gap: 0.32rem; align-items: center; font-size: 0.74rem; color: var(--muted); }
+    .item-summary { margin: 0; font-size: 0.81rem; color: #364554; }
+    .section-heading { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin: 0.2rem 0 0.6rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+    details.sub-panel {
+      border-top: 1px dashed var(--border);
+      padding-top: 0.4rem;
+      margin-top: 0.2rem;
       font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
     }
+    details.sub-panel summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+    .crm-form { display: grid; gap: 0.45rem; margin-top: 0.5rem; }
+    .crm-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+    .crm-form label { display: flex; flex-direction: column; gap: 0.16rem; font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+    .crm-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
+    .crm-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .crm-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+
+    .empty-state { background: var(--card); border: 1px dashed var(--border); border-radius: 10px; padding: 1.5rem; text-align: center; color: var(--muted); font-size: 0.87rem; }
+    footer { max-width: 1360px; margin: 0 auto; padding: 0.75rem 1.25rem 2rem; font-size: 0.77rem; color: var(--muted); text-align: center; }
     @media (max-width: 640px) {
       header { padding: 1rem; }
       main { padding: 0.75rem; }
-      .item-grid { grid-template-columns: 1fr; }
-      .agency-grid { grid-template-columns: 1fr; }
+      .item-grid, .agency-grid, .crm-form-row { grid-template-columns: 1fr; }
+    }
+
+    /* Visual Calendar (v5.1.0) */
+    .cal-toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .cal-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cal-nav { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .cal-month-label { font-size: 1.05rem; font-weight: 700; color: var(--navy); min-width: 155px; text-align: center; }
+    .cal-view-toggle { display: inline-flex; border: 1px solid #c6d2de; border-radius: 8px; overflow: hidden; }
+    .cal-view-btn {
+      border: none;
+      background: #fff;
+      color: var(--navy);
+      padding: 0.34rem 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cal-view-btn + .cal-view-btn { border-left: 1px solid #c6d2de; }
+    .cal-view-btn.active { background: var(--navy); color: #fff; }
+    .cal-chips { display: flex; flex-wrap: wrap; gap: 0.38rem; align-items: center; }
+    .cal-chip {
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid #c6d2de;
+      background: #f7f9fc;
+      color: #2b3e50;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cal-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .cal-grid-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(115px, 1fr));
+      min-width: 760px;
+    }
+    .cal-dow {
+      background: #f0f4f8;
+      color: var(--navy);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.48rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    .cal-dow:nth-child(7n) { border-right: none; }
+    .cal-cell {
+      min-height: 108px;
+      padding: 0.38rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+      background: #fff;
+      transition: background 0.1s ease;
+    }
+    .cal-cell:hover { background: #f8fbff; }
+    .cal-cell:nth-child(7n) { border-right: none; }
+    .cal-cell.other-month { background: #f7f9fc; color: #96a3b0; }
+    .cal-cell.is-today { background: #fffdf5; box-shadow: inset 0 0 0 2px var(--gold); }
+    .cal-cell.is-selected { box-shadow: inset 0 0 0 2px var(--steel); }
+    .cal-day-num {
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+    }
+    .cal-cell.is-today .cal-day-num { background: var(--navy); color: #fff; }
+    .ev-pill {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-radius: 5px;
+      padding: 0.2rem 0.38rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .ev-floor { background: #e8f0fe; color: #174ea6; border-left: 3px solid #1d6fb8; }
+    .ev-hearing { background: #e6f4ea; color: #137333; border-left: 3px solid #188038; }
+    .ev-budget { background: #fef7e0; color: #9a5b00; border-left: 3px solid #c89b3c; }
+    .ev-exec { background: #f3e8fd; color: #6b21a8; border-left: 3px solid #8b5cf6; }
+    .ev-rule { background: #fce8e6; color: #b31412; border-left: 3px solid #d93025; }
+    .ev-more { font-size: 0.68rem; color: var(--muted); font-weight: 600; padding-left: 0.2rem; }
+    .cal-drawer {
+      margin-top: 0.85rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--steel);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+    .cal-drawer h3 { margin: 0 0 0.5rem; font-size: 0.96rem; color: var(--navy); }
+    .agenda-day {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.78rem 0.95rem;
+      margin-bottom: 0.65rem;
+    }
+    .agenda-day h4 { margin: 0 0 0.45rem; font-size: 0.88rem; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+    .agenda-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed #e6ecf2;
+      font-size: 0.82rem;
+    }
+    .agenda-item:last-child { border-bottom: none; }
+    .undated-box {
+      margin-top: 0.9rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.95rem;
+    }
+    .undated-box summary { cursor: pointer; font-weight: 700; font-size: 0.83rem; color: var(--navy); }
+    @media (max-width: 640px) {
+      .cal-cell { min-height: 82px; }
+      .cal-month-label { min-width: 120px; font-size: 0.95rem; }
     }
   </style>
 </head>
@@ -421,10 +393,11 @@
     <div class="header-inner">
       <div>
         <h1>Wisconsin DOA Budget &amp; Legislative Tracker</h1>
-        <p class="subtitle">Official public Wisconsin government sources only &mdash; 2027&ndash;29 Budget, Legislature, Daybook, LFB/JFC, Executive Actions &amp; Ethics Lobbying</p>
+        <p class="subtitle">Official public Wisconsin government sources only &mdash; 2027&ndash;29 Budget, Legislature, Daybook, LFB/JFC, Executive Actions, Eye on Lobbying &amp; Officials CRM</p>
       </div>
       <div class="meta-badges">
-        <span class="badge badge-version" id="badgeVersion">v4.0.0</span>
+        <span class="badge badge-version" id="badgeVersion">v5.1.0</span>
+        <span class="badge badge-neutral" id="badgeLobSession">2025REG</span>
         <span class="badge badge-neutral" id="badgeRunMode">loading...</span>
         <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
       </div>
@@ -434,17 +407,16 @@
   <main>
     <div class="notice-banner" id="noticeBanner"></div>
 
-    <!-- Per-source live health strip + collapsible diagnostics -->
     <section class="health-card" aria-label="Source health status">
       <div class="health-header">
         <span class="health-title">Official Source Health</span>
-        <span id="healthSummary" style="font-size:0.76rem;color:var(--muted);">Loading status&hellip;</span>
+        <span id="healthSummary" style="font-size:0.75rem;color:var(--muted);">Loading status&hellip;</span>
       </div>
       <div class="health-strip" id="healthStrip"></div>
       <details class="diag-box">
         <summary>Show Full Diagnostics Table (HTTP status, raw links, matched counts, fallback notes &amp; sample unmatched hrefs)</summary>
         <div class="table-wrap">
-          <table class="diag-table">
+          <table>
             <thead>
               <tr>
                 <th>Source</th>
@@ -462,16 +434,13 @@
       </details>
     </section>
 
-    <!-- Filters -->
     <section class="controls" aria-label="Filters">
       <div class="controls-row">
         <div class="search-group">
-          <input type="search" id="searchInput" placeholder="Search bills, budget requests, committees, rules, motions, agencies..." />
-          <select id="topicFilter" aria-label="Filter by topic">
-            <option value="ALL">All Topics</option>
-          </select>
+          <input type="search" id="searchInput" placeholder="Search bills, principals, officials, agencies, topics, committees, motions..." />
+          <select id="topicFilter" aria-label="Filter by topic"><option value="ALL">All Topics</option></select>
         </div>
-        <div style="display:flex;gap:0.45rem;">
+        <div style="display:flex;gap:0.42rem;">
           <button class="btn btn-ghost" id="clearFiltersBtn" type="button">Reset</button>
           <button class="btn" id="exportCsvBtn" type="button">Export View CSV</button>
         </div>
@@ -479,91 +448,42 @@
       <div class="agency-pills" id="agencyPills"></div>
     </section>
 
-    <!-- Tabs -->
     <nav class="tabs" id="tabsNav" aria-label="Tracker sections"></nav>
-
-    <!-- View Container -->
     <section id="viewContainer"></section>
   </main>
 
   <footer>
-    Data aggregated exclusively from official public Wisconsin government portals (doa.wi.gov, docs.legis.wisconsin.gov, legis.wisconsin.gov, insession.legis.wisconsin.gov, lobbying.wi.gov). No third-party or paywalled news sources are scraped.
+    Data aggregated exclusively from official public Wisconsin government portals (doa.wi.gov, det.wi.gov, docs.legis.wisconsin.gov, legis.wisconsin.gov, insession.legis.wisconsin.gov, lobbying.wi.gov). No third-party news or LinkedIn scraping. Browser CRM notes are stored strictly locally in your browser via <code>localStorage</code>.
   </footer>
 
   <script>
+    const CRM_STORAGE_KEY = "wi_tracker_crm_v5";
     const FALLBACK_DATA = {
       metadata: {
         project: "Wisconsin DOA Budget & Legislative Tracker",
-        version: "4.0.0",
+        version: "5.1.0",
         biennium: "2027-29",
-        legislative_sessions: ["2027", "2025"],
-        primary_session: "2025",
-        generated_at_utc: "2026-12-18T21:08:29+00:00",
+        lobbying_session: "2025REG",
+        generated_at_utc: "2026-12-18T21:55:00+00:00",
         run_mode: "seeded_only",
         contains_seeded_data: true,
         focus_agencies: ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"],
-        topic_categories: [
-          "IT Modernization",
-          "Cybersecurity & Risk",
-          "AI & Automation",
-          "Procurement & Contracting",
-          "Citizen & Digital Services"
-        ],
-        counts: {
-          budget_requests: 8, bills: 1, committees: 1, admin_rules: 1,
-          daybook: 3, lfb_motions: 1, executive_actions: 1, lobbying: 1
-        },
+        topic_categories: ["IT Modernization", "Cybersecurity & Risk", "AI & Automation", "Procurement & Contracting", "Citizen & Digital Services"],
+        counts: {},
         sources_status: [{
           source: "Embedded Offline Fallback",
           url: "https://doa.wi.gov/Pages/StateFinances/CurrentBiennialBudget.aspx",
           strategy: "embedded_fallback",
-          http_status: null,
-          raw_links_found: 0,
-          matched_count: 17,
-          mode: "seeded_fallback",
-          ok: true,
-          count: 17,
-          checked_at_utc: "2026-12-18T21:08:29+00:00",
-          error: "Could not load data/data.json (e.g. opened via file://). Showing embedded reference data.",
+          http_status: null, raw_links_found: 0, matched_count: 0,
+          mode: "seeded_fallback", ok: true, count: 0,
+          checked_at_utc: "2026-12-18T21:55:00+00:00",
+          error: "Could not load data/data.json (e.g. opened via file://). Showing embedded reference.",
           sample_unmatched_hrefs: []
         }]
       },
-      digest: {
-        generated_at_utc: "2026-12-18T21:08:29+00:00",
-        highlights: [
-          {
-            section: "budget_requests",
-            title: "2027-29 DOA Biennial Budget Request (incl. DET Security & Endpoints)",
-            agencies: ["DOA/DET"],
-            topics: ["IT Modernization", "Cybersecurity & Risk"],
-            date: "2026-09-15",
-            status: "Submitted to SBO",
-            data_origin: "seeded_sample",
-            url: "https://doa.wi.gov/budget/SBO/2027-29%20505%20DOA%20Budget%20Request.pdf"
-          },
-          {
-            section: "committees",
-            title: "Joint Committee on Finance (JFC)",
-            agencies: ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"],
-            topics: ["Procurement & Contracting", "IT Modernization"],
-            date: "2026-12-18",
-            status: "Seeded Reference",
-            data_origin: "seeded_sample",
-            url: "https://docs.legis.wisconsin.gov/2025/committees/joint/2920"
-          }
-        ],
-        by_agency: {
-          "DOA/DET": { count: 1, top_items: [{ section: "budget_requests", title: "2027-29 DOA Biennial Budget Request", url: "https://doa.wi.gov/budget/SBO/2027-29%20505%20DOA%20Budget%20Request.pdf", date: "2026-09-15" }] }
-        }
-      },
-      budget_requests: [],
-      bills: [],
-      committees: [],
-      admin_rules: [],
-      daybook: [],
-      lfb_motions: [],
-      executive_actions: [],
-      lobbying: []
+      digest: { generated_at_utc: "2026-12-18T21:55:00+00:00", highlights: [], by_agency: {} },
+      budget_requests: [], bills: [], committees: [], admin_rules: [],
+      daybook: [], lfb_motions: [], executive_actions: [], lobbying: [], officials: []
     };
 
     const TABS = [
@@ -575,18 +495,14 @@
       { key: "daybook", label: "Daybook Calendar" },
       { key: "lfb_motions", label: "JFC/LFB Motions" },
       { key: "executive_actions", label: "Executive & Floor" },
-      { key: "lobbying", label: "Lobbying" }
+      { key: "lobbying", label: "Lobbying" },
+      { key: "officials", label: "Officials CRM" }
     ];
 
     const SECTION_LABELS = {
-      budget_requests: "DOA Budget",
-      bills: "Bill",
-      committees: "Committee",
-      admin_rules: "Admin Rule",
-      daybook: "Daybook",
-      lfb_motions: "JFC/LFB",
-      executive_actions: "Exec/Floor",
-      lobbying: "Lobbying"
+      budget_requests: "DOA Budget", bills: "Bill", committees: "Committee",
+      admin_rules: "Admin Rule", daybook: "Daybook", lfb_motions: "JFC/LFB",
+      executive_actions: "Exec/Floor", lobbying: "Lobbying", officials: "Official"
     };
 
     const state = {
@@ -594,21 +510,40 @@
       activeTab: "digest",
       agency: "ALL",
       topic: "ALL",
-      query: ""
+      query: "",
+      crmChamber: "ALL",
+      crmTag: "ALL",
+      crmStatus: "ALL",
+      calView: "month",
+      calChip: "ALL",
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(),
+      calSelectedDate: new Date().toISOString().slice(0, 10),
+      calSelectedEventId: null,
+      crm: loadCrm()
     };
+
+    function loadCrm() {
+      try { return JSON.parse(localStorage.getItem(CRM_STORAGE_KEY) || "{}") || {}; }
+      catch { return {}; }
+    }
+    function saveCrm() {
+      try { localStorage.setItem(CRM_STORAGE_KEY, JSON.stringify(state.crm)); }
+      catch (e) { alert("Could not save CRM data to localStorage: " + e.message); }
+    }
+    function getCrmEntry(id) {
+      return state.crm[id] || { status: "New", last_outreach: "", tags: "", linkedin_url: "", notes: "" };
+    }
 
     function esc(v) {
       return String(v ?? "").replace(/[&<>"']/g, ch => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       })[ch]);
     }
-
     function safeUrl(u) {
       const s = String(u || "").trim();
-      if (/^https?:\/\//i.test(s)) return s;
-      return "#";
+      return /^https?:\/\//i.test(s) ? s : "#";
     }
-
     function modeClass(mode, ok) {
       const m = String(mode || "").toLowerCase();
       if (m === "live") return "live";
@@ -616,12 +551,9 @@
       if (m.includes("seed")) return "seeded";
       return ok ? "neutral" : "error";
     }
-
     function modeBadge(mode, ok) {
-      const cls = modeClass(mode, ok);
-      return `<span class="badge badge-${cls}">${esc(mode || (ok ? "ok" : "error"))}</span>`;
+      return `<span class="badge badge-${modeClass(mode, ok)}">${esc(mode || (ok ? "ok" : "error"))}</span>`;
     }
-
     function originBadge(origin) {
       const o = String(origin || "").toLowerCase();
       if (o === "live") return `<span class="badge badge-live">live</span>`;
@@ -629,88 +561,113 @@
       if (o.includes("seed")) return `<span class="badge badge-seeded">seeded</span>`;
       return origin ? `<span class="badge badge-neutral">${esc(origin)}</span>` : "";
     }
-
+    function fmtUtc(ts) {
+      if (!ts) return "—";
+      const d = new Date(ts);
+      return isNaN(d.getTime()) ? String(ts) : d.toISOString().replace("T", " ").slice(0, 19) + " UTC";
+    }
     function itemAgencies(item) {
       if (Array.isArray(item.agencies) && item.agencies.length) return item.agencies;
       if (item.agency_code) return [item.agency_code];
+      if (item.agency) return [item.agency];
       return ["Cross-Agency"];
     }
 
     function matchesFilters(item) {
-      if (state.agency !== "ALL") {
-        const ags = itemAgencies(item);
-        if (!ags.includes(state.agency)) return false;
-      }
+      if (state.agency !== "ALL" && !itemAgencies(item).includes(state.agency)) return false;
       if (state.topic !== "ALL") {
         const tops = Array.isArray(item.topics) ? item.topics : [];
         if (!tops.includes(state.topic)) return false;
       }
       if (state.query) {
         const q = state.query.toLowerCase();
+        const extra = [];
+        if (Array.isArray(item.lobbying_principals)) extra.push(...item.lobbying_principals.map(p => p.name));
+        if (Array.isArray(item.bills)) extra.push(...item.bills);
+        if (Array.isArray(item.lobbyists)) extra.push(...item.lobbyists);
+        if (Array.isArray(item.budget_subjects)) extra.push(...item.budget_subjects);
+        if (Array.isArray(item.committees)) extra.push(...item.committees.map(c => c.name || c));
+        if (Array.isArray(item.focus_tags)) extra.push(...item.focus_tags);
         const hay = [
           item.title, item.bill_number, item.committee_name, item.rule_code,
-          item.agency_code, item.agency_name, item.summary, item.status,
-          item.appropriation_ref, item.section,
-          (item.agencies || []).join(" "), (item.topics || []).join(" ")
+          item.principal_name, item.name, item.agency_code, item.agency_name, item.agency,
+          item.summary, item.status, item.appropriation_ref, item.section,
+          (item.agencies || []).join(" "), (item.topics || []).join(" "),
+          extra.join(" ")
         ].join(" ").toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     }
 
-    function fmtUtc(ts) {
-      if (!ts) return "—";
-      const d = new Date(ts);
-      if (isNaN(d.getTime())) return String(ts);
-      return d.toISOString().replace("T", " ").slice(0, 19) + " UTC";
+    function getFilteredOfficials() {
+      const list = Array.isArray(state.data.officials) ? state.data.officials : [];
+      return list.filter(o => {
+        if (state.crmChamber !== "ALL" && o.chamber !== state.crmChamber) return false;
+        if (state.crmTag !== "ALL" && !(o.focus_tags || []).includes(state.crmTag)) return false;
+        const crm = getCrmEntry(o.id);
+        if (state.crmStatus !== "ALL" && crm.status !== state.crmStatus) return false;
+        if (state.query) {
+          const q = state.query.toLowerCase();
+          const hay = [
+            o.name, o.title, o.chamber, o.party, o.district, o.agency, o.email, o.office,
+            (o.focus_tags || []).join(" "), (o.committees || []).map(c => c.name).join(" "),
+            crm.tags, crm.notes, crm.status
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getFilteredList(key) {
+      if (key === "officials") return getFilteredOfficials();
+      if (key === "digest") {
+        const hl = (state.data.digest && Array.isArray(state.data.digest.highlights)) ? state.data.digest.highlights : [];
+        return hl.filter(matchesFilters);
+      }
+      return (Array.isArray(state.data[key]) ? state.data[key] : []).filter(matchesFilters);
     }
 
     function renderHeaderAndHealth() {
       const meta = state.data.metadata || {};
-      document.getElementById("badgeVersion").textContent = "v" + (meta.version || "4.0.0");
-
+      document.getElementById("badgeVersion").textContent = "v" + (meta.version || "5.0.0");
+      document.getElementById("badgeLobSession").textContent = meta.lobbying_session || "2025REG";
       const rm = String(meta.run_mode || "unknown");
       const rmEl = document.getElementById("badgeRunMode");
       rmEl.textContent = "mode: " + rm;
       rmEl.className = "badge badge-" + (rm === "live" ? "live" : rm === "hybrid" ? "cached" : rm.includes("seed") ? "seeded" : "neutral");
-
       document.getElementById("badgeTimestamp").textContent = "Updated: " + fmtUtc(meta.generated_at_utc);
 
       const banner = document.getElementById("noticeBanner");
       if (meta.contains_seeded_data) {
         banner.classList.add("visible");
-        banner.innerHTML = `<strong>Notice:</strong> One or more feeds are currently showing <em>seeded fallback</em> reference entries (run mode: <code>${esc(rm)}</code>). Live feeds update automatically via GitHub Actions.`;
+        banner.innerHTML = `<strong>Notice:</strong> One or more sections include <em>seeded fallback</em> reference records (run mode: <code>${esc(rm)}</code>). Live feeds update daily via GitHub Actions.`;
       } else {
         banner.classList.remove("visible");
       }
 
       const statuses = Array.isArray(meta.sources_status) ? meta.sources_status : [];
-      const liveCount = statuses.filter(s => s.mode === "live").length;
-      const cachedCount = statuses.filter(s => s.mode === "cached").length;
-      const seedCount = statuses.filter(s => String(s.mode || "").includes("seed")).length;
-      document.getElementById("healthSummary").textContent =
-        `${liveCount} live • ${cachedCount} cached • ${seedCount} seeded (${statuses.length} total)`;
+      const liveC = statuses.filter(s => s.mode === "live").length;
+      const cacheC = statuses.filter(s => s.mode === "cached").length;
+      const seedC = statuses.filter(s => String(s.mode || "").includes("seed")).length;
+      document.getElementById("healthSummary").textContent = `${liveC} live • ${cacheC} cached • ${seedC} seeded (${statuses.length} total)`;
 
-      const strip = document.getElementById("healthStrip");
-      strip.innerHTML = statuses.map(s => {
+      document.getElementById("healthStrip").innerHTML = statuses.map(s => {
         const cls = modeClass(s.mode, s.ok);
         const dotCls = cls === "live" ? "dot-live" : cls === "cached" ? "dot-cached" : cls === "seeded" ? "dot-seeded" : "dot-error";
-        const count = s.matched_count ?? s.count ?? 0;
         const tsShort = s.checked_at_utc ? String(s.checked_at_utc).slice(11, 16) + "Z" : "";
         return `<div class="health-pill" title="${esc(s.url || "")} ${esc(s.error || "")}">
           <span class="dot ${dotCls}"></span>
           <strong>${esc(s.source || "Source")}</strong>
-          <span>${esc(s.mode || "ok")} (${count})</span>
+          <span>${esc(s.mode || "ok")} (${esc(s.matched_count ?? s.count ?? 0)})</span>
           ${tsShort ? `<small>${esc(tsShort)}</small>` : ""}
         </div>`;
       }).join("");
 
-      const diagBody = document.getElementById("diagBody");
-      diagBody.innerHTML = statuses.map(s => {
+      document.getElementById("diagBody").innerHTML = statuses.map(s => {
         const samples = Array.isArray(s.sample_unmatched_hrefs) ? s.sample_unmatched_hrefs : [];
-        const samplesHtml = samples.length
-          ? `<ul class="unmatched-list">${samples.slice(0, 6).map(x => `<li><code>${esc(x.href || x)}</code> ${esc(x.text || "")}</li>`).join("")}</ul>`
-          : "";
+        const samplesHtml = samples.length ? `<ul class="unmatched-list">${samples.slice(0, 6).map(x => `<li><code>${esc(x.href || x)}</code> ${esc(x.text || "")}</li>`).join("")}</ul>` : "";
         return `<tr>
           <td><a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(s.source)}</a></td>
           <td>${modeBadge(s.mode, s.ok)}</td>
@@ -718,11 +675,7 @@
           <td>${esc(s.raw_links_found ?? 0)}</td>
           <td><strong>${esc(s.matched_count ?? s.count ?? 0)}</strong></td>
           <td style="white-space:nowrap;">${esc(fmtUtc(s.checked_at_utc))}</td>
-          <td>
-            <div><code>${esc(s.strategy || "")}</code></div>
-            ${s.error ? `<div style="color:#a50e0e;margin-top:0.15rem;">${esc(s.error)}</div>` : ""}
-            ${samplesHtml}
-          </td>
+          <td><div><code>${esc(s.strategy || "")}</code></div>${s.error ? `<div style="color:#a50e0e;margin-top:0.15rem;">${esc(s.error)}</div>` : ""}${samplesHtml}</td>
         </tr>`;
       }).join("");
     }
@@ -731,47 +684,30 @@
       const meta = state.data.metadata || {};
       const agencies = ["ALL", ...(meta.focus_agencies || ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"])];
       const pillsEl = document.getElementById("agencyPills");
-      pillsEl.innerHTML = `<span style="font-size:0.76rem;color:var(--muted);font-weight:600;margin-right:0.2rem;">Focus Agency:</span>` +
+      pillsEl.innerHTML = `<span style="font-size:0.75rem;color:var(--muted);font-weight:600;margin-right:0.2rem;">Focus Agency:</span>` +
         agencies.map(ag => `<button type="button" class="pill ${state.agency === ag ? "active" : ""}" data-agency="${esc(ag)}">${ag === "ALL" ? "All Agencies" : esc(ag)}</button>`).join("");
       pillsEl.querySelectorAll(".pill").forEach(btn => {
         btn.addEventListener("click", () => {
           state.agency = btn.dataset.agency;
-          renderFilterControls();
-          renderTabs();
-          renderView();
+          renderFilterControls(); renderTabs(); renderView();
         });
       });
 
       const topicSel = document.getElementById("topicFilter");
-      const currentVal = state.topic;
-      const topics = meta.topic_categories || [];
       topicSel.innerHTML = `<option value="ALL">All Topics</option>` +
-        topics.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
-      topicSel.value = currentVal;
-    }
-
-    function getFilteredList(key) {
-      if (key === "digest") {
-        const hl = (state.data.digest && Array.isArray(state.data.digest.highlights)) ? state.data.digest.highlights : [];
-        return hl.filter(matchesFilters);
-      }
-      const list = Array.isArray(state.data[key]) ? state.data[key] : [];
-      return list.filter(matchesFilters);
+        (meta.topic_categories || []).map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+      topicSel.value = state.topic;
     }
 
     function renderTabs() {
       const nav = document.getElementById("tabsNav");
-      nav.innerHTML = TABS.map(t => {
-        const cnt = getFilteredList(t.key).length;
-        return `<button type="button" class="tab-btn ${state.activeTab === t.key ? "active" : ""}" data-tab="${t.key}">
-          ${esc(t.label)} <span class="tab-count">${cnt}</span>
-        </button>`;
-      }).join("");
+      nav.innerHTML = TABS.map(t => `<button type="button" class="tab-btn ${state.activeTab === t.key ? "active" : ""}" data-tab="${t.key}">
+        ${esc(t.label)} <span class="tab-count">${getFilteredList(t.key).length}</span>
+      </button>`).join("");
       nav.querySelectorAll(".tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           state.activeTab = btn.dataset.tab;
-          renderTabs();
-          renderView();
+          renderTabs(); renderView();
         });
       });
     }
@@ -779,20 +715,195 @@
     function renderItemCard(item) {
       const heading = item.bill_number
         ? `${item.bill_number} — ${item.title || ""}`
-        : (item.committee_name || item.title || item.rule_code || "Untitled");
+        : (item.committee_name || item.principal_name || item.title || item.rule_code || "Untitled");
       const ags = itemAgencies(item).map(a => `<span class="badge badge-neutral">${esc(a)}</span>`).join("");
-      const tops = (Array.isArray(item.topics) ? item.topics : []).map(t => `<span class="badge" style="background:#eef4fb;color:#1d5488;">${esc(t)}</span>`).join("");
+      const tops = (Array.isArray(item.topics) ? item.topics : []).map(t => `<span class="badge badge-tag">${esc(t)}</span>`).join("");
+
+      // Bill lobbying crosswalk badge + expandable principal list
+      let lobHtml = "";
+      if (state.activeTab === "bills" || item.lobbying_url) {
+        const principals = Array.isArray(item.lobbying_principals) ? item.lobbying_principals : [];
+        const cnt = item.lobbying_count ?? principals.length;
+        const badge = `<span class="badge badge-lobby">Lobbying: ${esc(cnt)}</span>`;
+        if (principals.length) {
+          lobHtml = `<details class="sub-panel">
+            <summary>${badge} View ${principals.length} principal(s)</summary>
+            <ul style="margin:0.35rem 0 0;padding-left:1rem;">
+              ${principals.map(p => `<li><a href="${safeUrl(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a> <span class="badge badge-neutral">${esc(p.position || "Undisclosed")}</span></li>`).join("")}
+            </ul>
+            ${item.lobbying_url ? `<div style="margin-top:0.25rem;"><a href="${safeUrl(item.lobbying_url)}" target="_blank" rel="noopener">Open official Eye on Lobbying bill page &rarr;</a></div>` : ""}
+          </details>`;
+        } else if (item.lobbying_url) {
+          lobHtml = `<div class="item-meta">${badge} <a href="${safeUrl(item.lobbying_url)}" target="_blank" rel="noopener">Eye on Lobbying Lookup &rarr;</a></div>`;
+        }
+      }
+
+      // Lobbying tab extra bill/rule/subject links
+      let prinMetaHtml = "";
+      if (state.activeTab === "lobbying") {
+        const bills = Array.isArray(item.bills) ? item.bills : [];
+        const rules = Array.isArray(item.admin_rules) ? item.admin_rules : [];
+        const subjects = Array.isArray(item.budget_subjects) ? item.budget_subjects : [];
+        const pos = item.positions || {};
+        if (bills.length) {
+          prinMetaHtml += `<div class="item-meta"><strong>Bills:</strong> ${bills.map(b => `<span class="badge badge-lobby">${esc(b)}${pos[b] ? " (" + esc(pos[b]) + ")" : ""}</span>`).join("")}</div>`;
+        }
+        if (subjects.length) {
+          prinMetaHtml += `<div class="item-meta"><strong>Budget Subjects:</strong> ${subjects.map(s => `<span class="badge badge-neutral">${esc(s)}</span>`).join("")}</div>`;
+        }
+        if (rules.length) {
+          prinMetaHtml += `<div class="item-meta"><strong>Admin Rules:</strong> ${rules.map(r => `<span class="badge badge-neutral">${esc(r)}</span>`).join("")}</div>`;
+        }
+      }
+
       return `<article class="item-card">
         <div class="item-meta">
           ${originBadge(item.data_origin)}
           ${item.status ? `<span class="badge badge-neutral">${esc(item.status)}</span>` : ""}
+          ${item.session ? `<span class="badge badge-tag">${esc(item.session)}</span>` : ""}
           ${item.date ? `<span>${esc(item.date)}</span>` : ""}
         </div>
         <h4><a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${esc(heading)}</a></h4>
-        ${item.agency_name ? `<div style="font-size:0.78rem;color:var(--muted);">${esc(item.agency_name)}${item.appropriation_ref ? " • " + esc(item.appropriation_ref) : ""}</div>` : ""}
+        ${item.agency_name ? `<div style="font-size:0.77rem;color:var(--muted);">${esc(item.agency_name)}${item.appropriation_ref ? " • " + esc(item.appropriation_ref) : ""}</div>` : ""}
         ${item.summary ? `<p class="item-summary">${esc(item.summary)}</p>` : ""}
+        ${prinMetaHtml}
         <div class="item-meta">${ags}${tops}</div>
+        ${lobHtml}
       </article>`;
+    }
+
+    function renderOfficialsCrm() {
+      const allOfficials = Array.isArray(state.data.officials) ? state.data.officials : [];
+      const tagSet = new Set();
+      allOfficials.forEach(o => (o.focus_tags || []).forEach(t => tagSet.add(t)));
+      const tags = ["ALL", ...Array.from(tagSet).sort()];
+      const filtered = getFilteredOfficials();
+
+      const statusBadgeCls = st => st === "Active" ? "live" : st === "Follow-Up" ? "seeded" : st === "Cold" ? "error" : "neutral";
+
+      const cards = filtered.map(o => {
+        const crm = getCrmEntry(o.id);
+        const liHref = crm.linkedin_url && /^https?:\/\//i.test(crm.linkedin_url) ? crm.linkedin_url : o.linkedin_search_url;
+        const liLabel = crm.linkedin_url ? "Verified LinkedIn" : "LinkedIn Search";
+        const comms = Array.isArray(o.committees) ? o.committees : [];
+        return `<article class="item-card" data-official-id="${esc(o.id)}">
+          <div class="item-meta">
+            ${originBadge(o.data_origin)}
+            <span class="badge badge-neutral">${esc(o.chamber || o.official_type)}</span>
+            ${o.party ? `<span class="badge badge-tag">${esc(o.party)}${o.district ? " • Dist " + esc(o.district) : ""}</span>` : ""}
+            <span class="badge badge-${statusBadgeCls(crm.status)}">${esc(crm.status)}</span>
+          </div>
+          <h4><a href="${safeUrl(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a></h4>
+          <div style="font-size:0.8rem;color:var(--muted);">${esc(o.title || "")}${o.agency ? " • " + esc(o.agency) : ""}</div>
+          <div class="item-meta">
+            ${o.email ? `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>` : ""}
+            ${o.phone_madison ? `<span>📞 ${esc(o.phone_madison)}</span>` : ""}
+            ${o.office ? `<span>🏛 ${esc(o.office)}</span>` : ""}
+          </div>
+          ${o.term_info ? `<div style="font-size:0.74rem;color:var(--muted);">${esc(o.term_info)}</div>` : ""}
+          ${comms.length ? `<div style="font-size:0.76rem;"><strong>Committees:</strong> ${comms.slice(0, 5).map(c => `${esc(c.name)} (${esc(c.role)})`).join("; ")}</div>` : ""}
+          <div class="item-meta">
+            ${(o.focus_tags || []).map(t => `<span class="badge badge-tag">${esc(t)}</span>`).join("")}
+            <a class="badge badge-cached" href="${safeUrl(liHref)}" target="_blank" rel="noopener">${esc(liLabel)} &nearr;</a>
+          </div>
+          <details class="sub-panel">
+            <summary>My CRM Notes &amp; Status${crm.last_outreach ? " • Last: " + esc(crm.last_outreach) : ""}</summary>
+            <form class="crm-form" data-crm-id="${esc(o.id)}">
+              <div class="crm-form-row">
+                <label>Status
+                  <select name="status">
+                    ${["New", "Active", "Follow-Up", "Cold"].map(s => `<option value="${s}" ${crm.status === s ? "selected" : ""}>${s}</option>`).join("")}
+                  </select>
+                </label>
+                <label>Last Outreach Date
+                  <input type="date" name="last_outreach" value="${esc(crm.last_outreach || "")}" />
+                </label>
+              </div>
+              <label>Custom Tags (comma-separated)
+                <input type="text" name="tags" value="${esc(crm.tags || "")}" placeholder="e.g. Champion, Budget, AI" />
+              </label>
+              <label>Manual Verified LinkedIn URL
+                <input type="url" name="linkedin_url" value="${esc(crm.linkedin_url || "")}" placeholder="https://www.linkedin.com/in/..." />
+              </label>
+              <label>Personal Notes
+                <textarea name="notes" rows="2" placeholder="Outreach context, follow-ups...">${esc(crm.notes || "")}</textarea>
+              </label>
+              <div><button class="btn btn-sm" type="submit">Save to Browser</button></div>
+            </form>
+          </details>
+        </article>`;
+      }).join("");
+
+      return `
+        <div class="crm-toolbar">
+          <div class="crm-filters">
+            <select id="crmChamberSel">
+              ${["ALL", "Senate", "Assembly", "Executive"].map(c => `<option value="${c}" ${state.crmChamber === c ? "selected" : ""}>${c === "ALL" ? "All Chambers/Exec" : c}</option>`).join("")}
+            </select>
+            <select id="crmTagSel">
+              ${tags.map(t => `<option value="${esc(t)}" ${state.crmTag === t ? "selected" : ""}>${t === "ALL" ? "All Focus Tags" : esc(t)}</option>`).join("")}
+            </select>
+            <select id="crmStatusSel">
+              ${["ALL", "New", "Active", "Follow-Up", "Cold"].map(s => `<option value="${s}" ${state.crmStatus === s ? "selected" : ""}>${s === "ALL" ? "All CRM Statuses" : s}</option>`).join("")}
+            </select>
+          </div>
+          <div class="crm-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="crmBackupBtn">Backup CRM JSON</button>
+            <label class="btn btn-ghost btn-sm" style="margin:0;">Import CRM JSON<input type="file" id="crmImportInput" accept=".json,application/json" style="display:none;" /></label>
+          </div>
+        </div>
+        ${cards ? `<div class="item-grid">${cards}</div>` : `<div class="empty-state">No officials match your current filters.</div>`}
+      `;
+    }
+
+    function bindCrmEvents() {
+      const ch = document.getElementById("crmChamberSel");
+      if (ch) ch.addEventListener("change", e => { state.crmChamber = e.target.value; renderTabs(); renderView(); });
+      const tg = document.getElementById("crmTagSel");
+      if (tg) tg.addEventListener("change", e => { state.crmTag = e.target.value; renderTabs(); renderView(); });
+      const st = document.getElementById("crmStatusSel");
+      if (st) st.addEventListener("change", e => { state.crmStatus = e.target.value; renderTabs(); renderView(); });
+
+      const bk = document.getElementById("crmBackupBtn");
+      if (bk) bk.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ version: "5.1.0", exported_at_utc: new Date().toISOString(), crm: state.crm }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "wi-tracker-crm-backup.json";
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      });
+
+      const imp = document.getElementById("crmImportInput");
+      if (imp) imp.addEventListener("change", async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          const incoming = parsed.crm && typeof parsed.crm === "object" ? parsed.crm : parsed;
+          state.crm = { ...state.crm, ...incoming };
+          saveCrm();
+          renderTabs(); renderView();
+        } catch (err) {
+          alert("Invalid CRM backup JSON: " + err.message);
+        }
+      });
+
+      document.querySelectorAll("form.crm-form").forEach(form => {
+        form.addEventListener("submit", e => {
+          e.preventDefault();
+          const id = form.dataset.crmId;
+          const fd = new FormData(form);
+          state.crm[id] = {
+            status: String(fd.get("status") || "New"),
+            last_outreach: String(fd.get("last_outreach") || ""),
+            tags: String(fd.get("tags") || "").trim(),
+            linkedin_url: String(fd.get("linkedin_url") || "").trim(),
+            notes: String(fd.get("notes") || "").trim()
+          };
+          saveCrm();
+          renderTabs(); renderView();
+        });
+      });
     }
 
     function renderDigest() {
@@ -803,14 +914,10 @@
         const entry = byAgency[ag];
         const top = Array.isArray(entry.top_items) ? entry.top_items : [];
         return `<div class="card">
-          <div class="card-top">
-            <h3>${esc(ag)}</h3>
-            <span class="badge badge-neutral">${esc(entry.count ?? 0)} items</span>
-          </div>
-          ${top.length ? `<ul>${top.map(it => `<li><span style="font-size:0.71rem;color:var(--muted);text-transform:uppercase;">[${esc(SECTION_LABELS[it.section] || it.section)}]</span> <a href="${safeUrl(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></li>`).join("")}</ul>` : `<p class="item-summary">No items matched yet.</p>`}
+          <div class="card-top"><h3>${esc(ag)}</h3><span class="badge badge-neutral">${esc(entry.count ?? 0)} items</span></div>
+          ${top.length ? `<ul>${top.map(it => `<li><span style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;">[${esc(SECTION_LABELS[it.section] || it.section)}]</span> <a href="${safeUrl(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></li>`).join("")}</ul>` : `<p class="item-summary">No items matched yet.</p>`}
         </div>`;
       }).join("");
-
       const highlights = getFilteredList("digest");
       const hlHtml = highlights.length
         ? `<div class="item-grid">${highlights.map(h => `
@@ -823,25 +930,237 @@
               <h4><a href="${safeUrl(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a></h4>
               <div class="item-meta">
                 ${(h.agencies || []).map(a => `<span class="badge badge-neutral">${esc(a)}</span>`).join("")}
-                ${(h.topics || []).map(t => `<span class="badge" style="background:#eef4fb;color:#1d5488;">${esc(t)}</span>`).join("")}
+                ${(h.topics || []).map(t => `<span class="badge badge-tag">${esc(t)}</span>`).join("")}
               </div>
             </article>`).join("")}</div>`
         : `<div class="empty-state">No digest highlights match your current filters.</div>`;
+      return `<div class="section-heading"><span>Focus Agency Snapshot</span><span style="font-size:0.75rem;color:var(--muted);font-weight:400;">Generated ${esc(fmtUtc(digest.generated_at_utc))}</span></div>
+        <div class="agency-grid">${agencyCards || `<div class="empty-state">No agency breakdown available.</div>`}</div>
+        <div class="section-heading"><span>Daily Digest Highlights (${highlights.length})</span></div>${hlHtml}`;
+    }
+
+
+    function calCategoryInfo(item, sourceSection) {
+      const cat = String(item.calendar_category || "").toLowerCase();
+      const txt = `${item.title || ""} ${item.status || ""} ${item.summary || ""}`.toLowerCase();
+      if (cat.includes("budget") || cat.includes("jfc") || sourceSection === "lfb_motions" || /\b(jfc|budget|lfb|finance)\b/.test(txt)) {
+        return { label: "JFC / Budget", chip: "BUDGET", cls: "ev-budget" };
+      }
+      if (cat.includes("exec") || sourceSection === "executive_actions" || /\b(veto|enacted|governor|act)\b/.test(txt)) {
+        return { label: "Executive Action", chip: "EXEC_RULE", cls: "ev-exec" };
+      }
+      if (cat.includes("rule") || sourceSection === "admin_rules" || /\b(clearinghouse|admin rule|ch\. 227|deadline)\b/.test(txt)) {
+        return { label: "Admin Rule / Deadline", chip: "EXEC_RULE", cls: "ev-rule" };
+      }
+      if (cat.includes("floor") || /\b(floor|insession|assembly calendar|senate calendar)\b/.test(txt)) {
+        return { label: "Floor Session", chip: "FLOOR", cls: "ev-floor" };
+      }
+      return { label: "Committee Hearing", chip: "HEARING", cls: "ev-hearing" };
+    }
+
+    function getIsoDate(d) {
+      const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(d || "").trim());
+      return m ? m[1] : "";
+    }
+
+    function getCalendarEvents() {
+      const focus = new Set((state.data.metadata && state.data.metadata.focus_agencies) || ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"]);
+      const out = [];
+      ["daybook", "lfb_motions", "executive_actions", "admin_rules"].forEach(sec => {
+        (Array.isArray(state.data[sec]) ? state.data[sec] : []).forEach(it => {
+          if (!matchesFilters(it)) return;
+          const ci = calCategoryInfo(it, sec);
+          const ags = itemAgencies(it);
+          const hasFocus = ags.some(a => focus.has(a));
+          if (state.calChip === "FLOOR" && ci.chip !== "FLOOR") return;
+          if (state.calChip === "HEARING" && ci.chip !== "HEARING") return;
+          if (state.calChip === "BUDGET" && ci.chip !== "BUDGET") return;
+          if (state.calChip === "EXEC_RULE" && ci.chip !== "EXEC_RULE") return;
+          if (state.calChip === "FOCUS" && !hasFocus) return;
+          out.push({
+            ...it,
+            _section: sec,
+            _isoDate: getIsoDate(it.date),
+            _cat: ci,
+            _uid: `${sec}:${it.id || it.title}`
+          });
+        });
+      });
+      return out;
+    }
+
+    function renderCalDrawer(events) {
+      const selDate = state.calSelectedDate;
+      const selEv = state.calSelectedEventId ? events.find(e => e._uid === state.calSelectedEventId) : null;
+      const dayEvents = selDate ? events.filter(e => e._isoDate === selDate) : [];
+      const toShow = selEv ? [selEv] : dayEvents;
+      if (!selDate && !selEv) return "";
+      const heading = selEv
+        ? `Selected Event &mdash; ${esc(selEv._isoDate || "Undated")}`
+        : `Events for ${esc(selDate)} (${dayEvents.length})`;
+      const body = toShow.length
+        ? toShow.map(ev => `
+            <div style="padding:0.5rem 0;border-bottom:1px solid #eef2f6;">
+              <div class="item-meta">
+                <span class="ev-pill ${ev._cat.cls}" style="width:auto;display:inline-block;">${esc(ev._cat.label)}</span>
+                ${ev.time ? `<span class="badge badge-neutral">🕒 ${esc(ev.time)}</span>` : ""}
+                ${originBadge(ev.data_origin)}
+                ${(ev.agencies || []).map(a => `<span class="badge badge-neutral">${esc(a)}</span>`).join("")}
+              </div>
+              <h4 style="margin:0.35rem 0 0.2rem;font-size:0.93rem;"><a href="${safeUrl(ev.url)}" target="_blank" rel="noopener">${esc(ev.title || "Untitled")}</a></h4>
+              ${ev.summary ? `<p class="item-summary">${esc(ev.summary)}</p>` : ""}
+              <div style="margin-top:0.25rem;font-size:0.75rem;"><a href="${safeUrl(ev.url)}" target="_blank" rel="noopener">Open official source &rarr;</a></div>
+            </div>`).join("")
+        : `<p class="item-summary">No scheduled events recorded for ${esc(selDate)} with the active filters.</p>`;
+      return `<div class="cal-drawer"><h3>${heading}</h3>${body}</div>`;
+    }
+
+    function renderDaybookCalendar() {
+      const events = getCalendarEvents();
+      const dated = events.filter(e => e._isoDate);
+      const undated = events.filter(e => !e._isoDate);
+      const byDate = {};
+      dated.forEach(e => { (byDate[e._isoDate] = byDate[e._isoDate] || []).push(e); });
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const monthDate = new Date(state.calYear, state.calMonth, 1);
+      const monthLabel = monthDate.toLocaleString("en-US", { month: "long", year: "numeric" });
+
+      const chips = [
+        ["ALL", "All"], ["FLOOR", "Floor"], ["HEARING", "Hearings"],
+        ["BUDGET", "Budget / JFC"], ["EXEC_RULE", "Exec / Rules"], ["FOCUS", "Focus Agencies Only"]
+      ];
+
+      let mainHtml = "";
+      if (state.calView === "month") {
+        const firstDow = monthDate.getDay();
+        const startDate = new Date(state.calYear, state.calMonth, 1 - firstDow);
+        const cells = [];
+        ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(d => cells.push(`<div class="cal-dow">${d}</div>`));
+        for (let i = 0; i < 42; i++) {
+          const cur = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
+          const iso = `${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,"0")}-${String(cur.getDate()).padStart(2,"0")}`;
+          const inMonth = cur.getMonth() === state.calMonth;
+          const evs = byDate[iso] || [];
+          const pills = evs.slice(0, 3).map(ev => `<button type="button" class="ev-pill ${ev._cat.cls}" data-ev-uid="${esc(ev._uid)}" data-cal-date="${iso}" title="${esc(ev.title)}">${ev.time ? esc(ev.time.replace(":00 ", "")) + " " : ""}${esc(ev.title)}</button>`).join("");
+          const more = evs.length > 3 ? `<div class="ev-more">+${evs.length - 3} more</div>` : "";
+          cells.push(`<div class="cal-cell ${inMonth ? "" : "other-month"} ${iso === todayIso ? "is-today" : ""} ${iso === state.calSelectedDate ? "is-selected" : ""}" data-cal-date="${iso}">
+            <span class="cal-day-num">${cur.getDate()}</span>${pills}${more}
+          </div>`);
+        }
+        mainHtml = `<div class="cal-grid-wrap"><div class="cal-grid">${cells.join("")}</div></div>${renderCalDrawer(events)}`;
+      } else if (state.calView === "week") {
+        const base = state.calSelectedDate ? new Date(state.calSelectedDate + "T12:00:00") : new Date();
+        const sun = new Date(base.getFullYear(), base.getMonth(), base.getDate() - base.getDay());
+        const days = [];
+        for (let i = 0; i < 7; i++) {
+          const cur = new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() + i);
+          const iso = `${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,"0")}-${String(cur.getDate()).padStart(2,"0")}`;
+          const label = cur.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+          const evs = byDate[iso] || [];
+          days.push(`<div class="agenda-day">
+            <h4>${esc(label)}${iso === todayIso ? ' <span class="badge badge-version" style="color:#8a5d00;">Today</span>' : ""}</h4>
+            ${evs.length ? evs.map(ev => `<div class="agenda-item">
+              <div><span class="ev-pill ${ev._cat.cls}" style="width:auto;display:inline-block;margin-right:0.35rem;">${esc(ev._cat.label)}</span>
+              ${ev.time ? `<strong>${esc(ev.time)}</strong> &mdash; ` : ""}
+              <a href="${safeUrl(ev.url)}" target="_blank" rel="noopener">${esc(ev.title)}</a></div>
+              <div class="item-meta">${(ev.agencies || []).slice(0,3).map(a => `<span class="badge badge-neutral">${esc(a)}</span>`).join("")}</div>
+            </div>`).join("") : `<div style="font-size:0.78rem;color:var(--muted);">No events scheduled.</div>`}
+          </div>`);
+        }
+        mainHtml = days.join("");
+      } else {
+        const sorted = [...events].sort((a, b) => (b._isoDate || "").localeCompare(a._isoDate || ""));
+        mainHtml = sorted.length ? `<div class="item-grid">${sorted.map(renderItemCard).join("")}</div>` : `<div class="empty-state">No calendar items match your current filters.</div>`;
+      }
+
+      const undatedHtml = undated.length ? `<details class="undated-box">
+        <summary>Upcoming / Undated Items (${undated.length})</summary>
+        <div class="item-grid" style="margin-top:0.65rem;">${undated.map(renderItemCard).join("")}</div>
+      </details>` : "";
 
       return `
-        <div class="section-heading"><span>Focus Agency Snapshot</span><span style="font-size:0.76rem;color:var(--muted);font-weight:400;">Generated ${esc(fmtUtc(digest.generated_at_utc))}</span></div>
-        <div class="agency-grid">${agencyCards || `<div class="empty-state">No agency breakdown available.</div>`}</div>
-        <div class="section-heading"><span>Daily Digest Highlights (${highlights.length})</span></div>
-        ${hlHtml}
+        <div class="cal-toolbar">
+          <div class="cal-top-row">
+            <div class="cal-nav">
+              <button type="button" class="btn btn-ghost btn-sm" id="calPrevBtn" aria-label="Previous">&#9664;</button>
+              <span class="cal-month-label">${esc(monthLabel)}</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="calNextBtn" aria-label="Next">&#9654;</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="calTodayBtn">Today</button>
+            </div>
+            <div class="cal-view-toggle">
+              <button type="button" class="cal-view-btn ${state.calView === "month" ? "active" : ""}" data-cal-view="month">Month Grid</button>
+              <button type="button" class="cal-view-btn ${state.calView === "week" ? "active" : ""}" data-cal-view="week">Week / Agenda</button>
+              <button type="button" class="cal-view-btn ${state.calView === "list" ? "active" : ""}" data-cal-view="list">List / Table</button>
+            </div>
+          </div>
+          <div class="cal-chips">
+            <span style="font-size:0.73rem;color:var(--muted);font-weight:600;margin-right:0.2rem;">Calendar Filter:</span>
+            ${chips.map(([k, lbl]) => `<button type="button" class="cal-chip ${state.calChip === k ? "active" : ""}" data-cal-chip="${k}">${lbl}</button>`).join("")}
+            <span style="margin-left:auto;font-size:0.73rem;color:var(--muted);">${dated.length} dated • ${undated.length} undated</span>
+          </div>
+        </div>
+        ${mainHtml}
+        ${undatedHtml}
       `;
+    }
+
+    function bindCalendarEvents() {
+      const prev = document.getElementById("calPrevBtn");
+      const next = document.getElementById("calNextBtn");
+      const today = document.getElementById("calTodayBtn");
+      if (prev) prev.addEventListener("click", () => {
+        if (state.calView === "week" && state.calSelectedDate) {
+          const d = new Date(state.calSelectedDate + "T12:00:00"); d.setDate(d.getDate() - 7);
+          state.calSelectedDate = d.toISOString().slice(0, 10); state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
+        } else {
+          state.calMonth -= 1; if (state.calMonth < 0) { state.calMonth = 11; state.calYear -= 1; }
+        }
+        state.calSelectedEventId = null; renderView();
+      });
+      if (next) next.addEventListener("click", () => {
+        if (state.calView === "week" && state.calSelectedDate) {
+          const d = new Date(state.calSelectedDate + "T12:00:00"); d.setDate(d.getDate() + 7);
+          state.calSelectedDate = d.toISOString().slice(0, 10); state.calYear = d.getFullYear(); state.calMonth = d.getMonth();
+        } else {
+          state.calMonth += 1; if (state.calMonth > 11) { state.calMonth = 0; state.calYear += 1; }
+        }
+        state.calSelectedEventId = null; renderView();
+      });
+      if (today) today.addEventListener("click", () => {
+        const now = new Date();
+        state.calYear = now.getFullYear(); state.calMonth = now.getMonth();
+        state.calSelectedDate = now.toISOString().slice(0, 10); state.calSelectedEventId = null;
+        renderView();
+      });
+      document.querySelectorAll(".cal-view-btn").forEach(btn => {
+        btn.addEventListener("click", () => { state.calView = btn.dataset.calView; renderView(); });
+      });
+      document.querySelectorAll(".cal-chip").forEach(btn => {
+        btn.addEventListener("click", () => { state.calChip = btn.dataset.calChip; state.calSelectedEventId = null; renderView(); });
+      });
+      document.querySelectorAll("[data-ev-uid]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          state.calSelectedDate = btn.dataset.calDate;
+          state.calSelectedEventId = btn.dataset.evUid;
+          renderView();
+        });
+      });
+      document.querySelectorAll(".cal-cell[data-cal-date]").forEach(cell => {
+        cell.addEventListener("click", () => {
+          state.calSelectedDate = cell.dataset.calDate;
+          state.calSelectedEventId = null;
+          renderView();
+        });
+      });
     }
 
     function renderView() {
       const container = document.getElementById("viewContainer");
-      if (state.activeTab === "digest") {
-        container.innerHTML = renderDigest();
-        return;
-      }
+      if (state.activeTab === "digest") { container.innerHTML = renderDigest(); return; }
+      if (state.activeTab === "officials") { container.innerHTML = renderOfficialsCrm(); bindCrmEvents(); return; }
+      if (state.activeTab === "daybook") { container.innerHTML = renderDaybookCalendar(); bindCalendarEvents(); return; }
       const items = getFilteredList(state.activeTab);
       if (!items.length) {
         container.innerHTML = `<div class="empty-state">No items in <strong>${esc(TABS.find(t => t.key === state.activeTab)?.label || state.activeTab)}</strong> match your current filters.</div>`;
@@ -852,30 +1171,25 @@
 
     function exportCurrentCsv() {
       const rows = getFilteredList(state.activeTab);
-      const headers = ["section_or_id", "title", "agencies", "topics", "date", "status", "data_origin", "url"];
       const csvEscape = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const lines = [headers.join(",")];
-      rows.forEach(r => {
-        lines.push([
-          r.section || r.id || state.activeTab,
-          r.bill_number ? `${r.bill_number} - ${r.title || ""}` : (r.committee_name || r.title || ""),
-          itemAgencies(r).join("; "),
-          (r.topics || []).join("; "),
-          r.date || "",
-          r.status || "",
-          r.data_origin || "",
-          r.url || ""
-        ].map(csvEscape).join(","));
-      });
+      let lines = [];
+      if (state.activeTab === "officials") {
+        lines.push(["id", "name", "chamber", "party", "district", "title", "agency", "email", "phone_madison", "office", "focus_tags", "crm_status", "last_outreach", "custom_tags", "linkedin_url", "notes", "profile_url"].join(","));
+        rows.forEach(o => {
+          const crm = getCrmEntry(o.id);
+          lines.push([o.id, o.name, o.chamber, o.party, o.district, o.title, o.agency, o.email, o.phone_madison, o.office, (o.focus_tags || []).join("; "), crm.status, crm.last_outreach, crm.tags, crm.linkedin_url || o.linkedin_search_url, crm.notes, o.url].map(csvEscape).join(","));
+        });
+      } else {
+        lines.push(["section_or_id", "title", "agencies", "topics", "date", "status", "data_origin", "lobbying_count", "url"].join(","));
+        rows.forEach(r => {
+          lines.push([r.section || r.id || state.activeTab, r.bill_number ? `${r.bill_number} - ${r.title || ""}` : (r.committee_name || r.principal_name || r.title || ""), itemAgencies(r).join("; "), (r.topics || []).join("; "), r.date || "", r.status || "", r.data_origin || "", r.lobbying_count ?? "", r.url || ""].map(csvEscape).join(","));
+        });
+      }
       const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `wi-tracker-${state.activeTab}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      a.href = url; a.download = `wi-tracker-${state.activeTab}.csv`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
     }
 
     async function init() {
@@ -892,28 +1206,16 @@
       renderTabs();
       renderView();
 
-      document.getElementById("searchInput").addEventListener("input", e => {
-        state.query = e.target.value.trim();
-        renderTabs();
-        renderView();
-      });
-      document.getElementById("topicFilter").addEventListener("change", e => {
-        state.topic = e.target.value;
-        renderTabs();
-        renderView();
-      });
+      document.getElementById("searchInput").addEventListener("input", e => { state.query = e.target.value.trim(); renderTabs(); renderView(); });
+      document.getElementById("topicFilter").addEventListener("change", e => { state.topic = e.target.value; renderTabs(); renderView(); });
       document.getElementById("clearFiltersBtn").addEventListener("click", () => {
-        state.agency = "ALL";
-        state.topic = "ALL";
-        state.query = "";
+        state.agency = "ALL"; state.topic = "ALL"; state.query = "";
+        state.crmChamber = "ALL"; state.crmTag = "ALL"; state.crmStatus = "ALL";
         document.getElementById("searchInput").value = "";
-        renderFilterControls();
-        renderTabs();
-        renderView();
+        renderFilterControls(); renderTabs(); renderView();
       });
       document.getElementById("exportCsvBtn").addEventListener("click", exportCurrentCsv);
     }
-
     init();
   </script>
 </body>

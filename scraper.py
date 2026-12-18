@@ -567,51 +567,22 @@ def scrape_legis_committees(config: dict[str, Any], max_items: int = 40) -> tupl
 
 
 def scrape_admin_rules(config: dict[str, Any], max_items: int = 30) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Uses 45s timeout for /code/chr/all HTML fallback to eliminate Run #3 timeout."""
+    """v5 HTML-first: fetches /code/chr/all directly (45s timeout); RSS only used if HTML fails/empty."""
     sources, agencies, keywords = config["sources"], config["agencies"], config["keywords"]
     feed_url = sources.get("legis_admin_rules_feed", "https://docs.legis.wisconsin.gov/feed/code/chr/all")
     page_url = sources["legis_admin_rules_url"]
-    html_timeout = int(config.get("network", {}).get("admin_rules_html_timeout", 45))
-    status = make_status("WI Legislature - Admin Rules", page_url, "rss_feed+html_row_scan_45s")
+    net = config.get("network", {})
+    html_timeout = int(net.get("admin_rules_html_timeout", 45))
+    html_first = bool(net.get("admin_rules_html_first", True))
+    status = make_status("WI Legislature - Admin Rules", page_url, "html_first_45s+rss_fallback" if html_first else "rss_first+html_45s")
     items: list[dict[str, Any]] = []
     seen: set[str] = set()
     errors: list[str] = []
     samples: list[dict[str, str]] = []
 
-    ok, code, raw, err = fetch_url(feed_url, **_net_kwargs(config))
-    status["http_status"] = code
-    if ok:
-        status["ok"] = True
-        entries = parse_rss_or_atom(raw)
-        status["raw_links_found"] += len(entries)
-        for ent in entries:
-            link = ent["link"]
-            if not link or link in seen:
-                continue
-            combined = f"{ent['title']} {ent['description']}"
-            m_ag, m_tp = match_agencies(combined, agencies), match_topics(combined, keywords)
-            if not m_ag and not m_tp:
-                record_unmatched(samples, link, ent["title"])
-                continue
-            seen.add(link)
-            items.append({
-                "id": f"rule-{len(items) + 1}",
-                "rule_code": ent["title"][:40],
-                "title": ent["title"][:200],
-                "agencies": m_ag or ["Cross-Agency"],
-                "topics": m_tp or ["Citizen & Digital Services"],
-                "date": ent["date"][:16] if ent["date"] else dt.date.today().isoformat(),
-                "status": "Clearinghouse Rule (RSS)",
-                "summary": ent["description"][:280] or f"Matched from {feed_url}",
-                "url": link,
-                "data_origin": "live",
-            })
-            if len(items) >= max_items:
-                break
-    elif err:
-        errors.append(f"RSS: {err}")
-
-    if not items and BeautifulSoup is not None:
+    def _scan_html() -> None:
+        if BeautifulSoup is None:
+            return
         p_ok, p_code, p_raw, p_err = fetch_url(page_url, **_net_kwargs(config, timeout_override=html_timeout))
         status["http_status"] = p_code or status["http_status"]
         if p_ok:
@@ -646,6 +617,49 @@ def scrape_admin_rules(config: dict[str, Any], max_items: int = 30) -> tuple[lis
                     break
         elif p_err:
             errors.append(f"HTML({html_timeout}s): {p_err}")
+
+    def _scan_rss() -> None:
+        ok, code, raw, err = fetch_url(feed_url, **_net_kwargs(config))
+        status["http_status"] = code or status["http_status"]
+        if ok:
+            status["ok"] = True
+            entries = parse_rss_or_atom(raw)
+            status["raw_links_found"] += len(entries)
+            for ent in entries:
+                link = ent["link"]
+                if not link or link in seen:
+                    continue
+                combined = f"{ent['title']} {ent['description']}"
+                m_ag, m_tp = match_agencies(combined, agencies), match_topics(combined, keywords)
+                if not m_ag and not m_tp:
+                    record_unmatched(samples, link, ent["title"])
+                    continue
+                seen.add(link)
+                items.append({
+                    "id": f"rule-{len(items) + 1}",
+                    "rule_code": ent["title"][:40],
+                    "title": ent["title"][:200],
+                    "agencies": m_ag or ["Cross-Agency"],
+                    "topics": m_tp or ["Citizen & Digital Services"],
+                    "date": ent["date"][:16] if ent["date"] else dt.date.today().isoformat(),
+                    "status": "Clearinghouse Rule (RSS)",
+                    "summary": ent["description"][:280] or f"Matched from {feed_url}",
+                    "url": link,
+                    "data_origin": "live",
+                })
+                if len(items) >= max_items:
+                    break
+        elif err:
+            errors.append(f"RSS: {err}")
+
+    if html_first:
+        _scan_html()
+        if not items:
+            _scan_rss()
+    else:
+        _scan_rss()
+        if not items:
+            _scan_html()
 
     status["matched_count"] = status["count"] = len(items)
     status["error"] = "; ".join(errors[:3])
@@ -823,59 +837,539 @@ def scrape_executive_actions(config: dict[str, Any], max_items: int = 30) -> tup
     return items, status
 
 
-def scrape_lobbying(config: dict[str, Any], max_items: int = 15) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Fetch public links/signals from Wisconsin Ethics Commission Eye on Lobbying."""
-    url = config["sources"]["lobbying_home_url"]
-    agencies, keywords = config["agencies"], config["keywords"]
-    kw = _net_kwargs(config)
-    status = make_status("Eye on Lobbying (Ethics Commission)", url, "public_html_scan")
-    items: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    samples: list[dict[str, str]] = []
+def _linkedin_search_url(name: str, role_hint: str = "Wisconsin") -> str:
+    from urllib.parse import quote_plus
+    q = f"{name} {role_hint}".strip()
+    return f"https://www.linkedin.com/search/results/people/?keywords={quote_plus(q)}"
 
-    ok, code, raw, err = fetch_url(url, **kw)
+
+def _extract_bill_key(bill_number: str) -> str:
+    """Normalize '2025 AB 150' or 'SB 45' -> 'AB150' or 'SB45' for lobbying.wi.gov BillKey."""
+    m = re.search(r"\b(AB|SB|AJR|SJR|AR|SR)\s*(\d+)\b", str(bill_number or "").upper())
+    return f"{m.group(1)}{m.group(2)}" if m else ""
+
+
+def _parse_position(text: str) -> str:
+    low = text.lower()
+    if any(k in low for k in ("in favor", "support", "for")):
+        return "In Favor"
+    if any(k in low for k in ("against", "oppose", "opposed")):
+        return "Against"
+    if any(k in low for k in ("neutral", "monitor", "undisclosed")):
+        return "Undisclosed"
+    return "Undisclosed"
+
+
+def _parse_lobbying_principals_html(html_bytes: bytes, base_url: str, session: str, agencies: list[dict[str, Any]], keywords: dict[str, list[str]], limit: int = 40) -> tuple[list[dict[str, Any]], int, list[dict[str, str]]]:
+    items: list[dict[str, Any]] = []
+    samples: list[dict[str, str]] = []
+    if BeautifulSoup is None:
+        return items, 0, samples
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    anchors = soup.find_all("a", href=True)
+    seen: set[str] = set()
+    for a in anchors:
+        href = urljoin(base_url, a["href"])
+        name = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if not name or len(name) < 3 or href in seen:
+            continue
+        low_href = href.lower()
+        if "/who/principalinformation/" not in low_href and "/who/principals/" not in low_href and "principalid" not in low_href:
+            if len(items) < 5:
+                record_unmatched(samples, href, name)
+            continue
+        if "searchnames" in low_href or "search" in name.lower():
+            continue
+        seen.add(href)
+        ctx = extract_row_context(a)
+        bill_refs = sorted(set(re.findall(r"\b(?:AB|SB)\s*\d+\b", ctx.upper())))
+        items.append({
+            "id": f"lobby-prin-{len(items) + 1}",
+            "record_type": "principal",
+            "principal_name": name[:180],
+            "title": name[:180],
+            "session": session,
+            "lobbyists": [],
+            "bills": bill_refs,
+            "budget_subjects": [],
+            "topics": match_topics(ctx, keywords) or ["Procurement & Contracting"],
+            "admin_rules": sorted(set(re.findall(r"\bCR\s*\d{2}-\d+\b", ctx.upper()))),
+            "positions": {},
+            "agencies": match_agencies(ctx, agencies) or ["Cross-Agency"],
+            "date": dt.date.today().isoformat(),
+            "status": f"Registered Principal ({session})",
+            "summary": ctx[:280] or f"Registered lobbying principal for Wisconsin {session} session.",
+            "url": href,
+            "data_origin": "live",
+        })
+        if len(items) >= limit:
+            break
+    return items, len(anchors), samples
+
+
+def _parse_lobbying_bill_page(html_bytes: bytes, page_url: str) -> list[dict[str, str]]:
+    """Extract registered principals + stated positions from a lobbying.wi.gov BillInformation page."""
+    results: list[dict[str, str]] = []
+    if BeautifulSoup is None:
+        return results
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    seen: set[str] = set()
+    for a in soup.find_all("a", href=True):
+        href = urljoin(page_url, a["href"])
+        if "/who/principalinformation/" not in href.lower() and "principalid" not in href.lower():
+            continue
+        name = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if not name or name.lower() in seen:
+            continue
+        seen.add(name.lower())
+        row_ctx = extract_row_context(a)
+        results.append({
+            "name": name[:160],
+            "position": _parse_position(row_ctx),
+            "url": href,
+        })
+    return results
+
+
+def scrape_lobbying(
+    config: dict[str, Any],
+    bills: list[dict[str, Any]] | None = None,
+    max_items: int | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """v5 full Eye on Lobbying scraper using configurable session (default 2025REG)."""
+    sources, agencies, keywords = config["sources"], config["agencies"], config["keywords"]
+    net = config.get("network", {})
+    session = config.get("lobbying_session", "2025REG")
+    limit = int(max_items or net.get("lobbying_max_principals", 40))
+    max_bill_lookups = int(net.get("lobbying_max_bill_lookups", 25))
+    prin_url = sources.get(
+        "lobbying_principals_url_template",
+        "https://lobbying.wi.gov/Who/Principals/{session}/SearchNames",
+    ).format(session=session)
+    bill_tpl = sources.get(
+        "lobbying_bill_url_template",
+        "https://lobbying.wi.gov/What/BillInformation/{session}/BillKey/REG{bill_key}",
+    )
+    home_url = sources.get("lobbying_home_url", "https://lobbying.wi.gov/")
+    kw = _net_kwargs(config)
+    status = make_status(f"Eye on Lobbying ({session})", prin_url, "principals_search+bill_crosswalk")
+
+    items: list[dict[str, Any]] = []
+    prin_by_name: dict[str, dict[str, Any]] = {}
+    samples: list[dict[str, str]] = []
+    errors: list[str] = []
+
+    # 1. Principals directory
+    ok, code, raw, err = fetch_url(prin_url, **kw)
     status["http_status"] = code
-    if not ok:
-        status["error"] = err
-    elif BeautifulSoup is not None:
+    if ok:
         status["ok"] = True
-        soup = BeautifulSoup(raw, "html.parser")
-        anchors = soup.find_all("a", href=True)
-        status["raw_links_found"] = len(anchors)
-        for a in anchors:
-            href = urljoin(url, a["href"])
-            txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-            if href in seen or len(txt) < 5:
-                continue
-            low = (href + " " + txt).lower()
-            if not any(t in low for t in ("principal", "lobby", "bill", "search", "report", "spending", "session", "client", "topic")):
-                record_unmatched(samples, href, txt)
-                continue
-            seen.add(href)
-            row_text = extract_row_context(a)
-            items.append({
-                "id": f"lobby-{len(items) + 1}",
-                "title": txt[:180],
-                "agencies": match_agencies(row_text, agencies) or ["Cross-Agency"],
-                "topics": match_topics(row_text, keywords) or ["Procurement & Contracting"],
-                "date": dt.date.today().isoformat(),
-                "status": "Public Ethics Lookup",
-                "summary": row_text[:280] or "Official Wisconsin Ethics Commission Eye on Lobbying public resource.",
-                "url": href,
-                "data_origin": "live",
-            })
-            if len(items) >= max_items:
-                break
+        parsed, raw_cnt, smp = _parse_lobbying_principals_html(raw, prin_url, session, agencies, keywords, limit=limit)
+        status["raw_links_found"] += raw_cnt
+        samples.extend(smp)
+        for rec in parsed:
+            items.append(rec)
+            prin_by_name[rec["principal_name"].lower()] = rec
+    elif err:
+        errors.append(f"Principals: {err}")
+
+    # 2. Bill-level lobbying lookup & crosswalk (for matched bills)
+    bills_list = bills or []
+    looked_up = 0
+    for b in bills_list:
+        if looked_up >= max_bill_lookups:
+            break
+        bkey = _extract_bill_key(b.get("bill_number") or b.get("title", ""))
+        if not bkey:
+            continue
+        b_url = bill_tpl.format(session=session, bill_key=bkey)
+        b.setdefault("lobbying_url", b_url)
+        b_ok, b_code, b_raw, b_err = fetch_url(b_url, **kw)
+        looked_up += 1
+        if not b_ok:
+            if b_err and len(errors) < 3:
+                errors.append(f"Bill {bkey}: {b_err}")
+            continue
+        status["ok"] = True
+        status["http_status"] = status["http_status"] or b_code
+        p_hits = _parse_lobbying_bill_page(b_raw, b_url)
+        status["raw_links_found"] += len(p_hits)
+        if p_hits:
+            b["lobbying_principals"] = p_hits
+            b["lobbying_count"] = len(p_hits)
+            bill_label = f"{bkey[:2]} {bkey[2:]}"
+            for ph in p_hits:
+                pkey = ph["name"].lower()
+                if pkey not in prin_by_name and len(items) < limit:
+                    new_rec = {
+                        "id": f"lobby-prin-{len(items) + 1}",
+                        "record_type": "principal",
+                        "principal_name": ph["name"],
+                        "title": ph["name"],
+                        "session": session,
+                        "lobbyists": [],
+                        "bills": [bill_label],
+                        "budget_subjects": [],
+                        "topics": b.get("topics") or ["Procurement & Contracting"],
+                        "admin_rules": [],
+                        "positions": {bill_label: ph["position"]},
+                        "agencies": b.get("agencies") or ["Cross-Agency"],
+                        "date": dt.date.today().isoformat(),
+                        "status": f"Active on {bill_label} ({session})",
+                        "summary": f"Stated position on {bill_label}: {ph['position']}.",
+                        "url": ph["url"],
+                        "data_origin": "live",
+                    }
+                    items.append(new_rec)
+                    prin_by_name[pkey] = new_rec
+                elif pkey in prin_by_name:
+                    rec = prin_by_name[pkey]
+                    if bill_label not in rec["bills"]:
+                        rec["bills"].append(bill_label)
+                    rec.setdefault("positions", {})[bill_label] = ph["position"]
+
+    # 3. Fallback portal scan if SearchNames returned 0 links
+    if not items:
+        h_ok, h_code, h_raw, h_err = fetch_url(home_url, **kw)
+        status["http_status"] = status["http_status"] or h_code
+        if h_ok and BeautifulSoup is not None:
+            status["ok"] = True
+            soup = BeautifulSoup(h_raw, "html.parser")
+            anchors = soup.find_all("a", href=True)
+            status["raw_links_found"] += len(anchors)
+            seen_h: set[str] = set()
+            for a in anchors:
+                href = urljoin(home_url, a["href"])
+                txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+                if href in seen_h or len(txt) < 5:
+                    continue
+                if not any(t in (href + " " + txt).lower() for t in ("principal", "lobby", "bill", "budget", "subject", "rule")):
+                    record_unmatched(samples, href, txt)
+                    continue
+                seen_h.add(href)
+                items.append({
+                    "id": f"lobby-link-{len(items) + 1}",
+                    "record_type": "portal_link",
+                    "principal_name": txt[:160],
+                    "title": txt[:160],
+                    "session": session,
+                    "lobbyists": [],
+                    "bills": [],
+                    "budget_subjects": [],
+                    "topics": ["Procurement & Contracting"],
+                    "admin_rules": [],
+                    "positions": {},
+                    "agencies": ["Cross-Agency"],
+                    "date": dt.date.today().isoformat(),
+                    "status": f"Public Ethics Lookup ({session})",
+                    "summary": f"Official Wisconsin Ethics Commission Eye on Lobbying resource ({session}).",
+                    "url": href,
+                    "data_origin": "live",
+                })
+                if len(items) >= 12:
+                    break
+        elif h_err:
+            errors.append(f"Home: {h_err}")
 
     status["matched_count"] = status["count"] = len(items)
+    status["error"] = "; ".join(errors[:3])
     finalize_samples(status, samples)
     return items, status
 
 
+def crosswalk_bills_and_lobbying(bills: list[dict[str, Any]], lobbying: list[dict[str, Any]], session: str = "2025REG") -> None:
+    """Ensure every bill has normalized lobbying_principals/lobbying_count/lobbying_url."""
+    by_bill: dict[str, list[dict[str, str]]] = {}
+    for rec in lobbying:
+        pname = rec.get("principal_name") or rec.get("title") or ""
+        if not pname:
+            continue
+        positions = rec.get("positions") or {}
+        for bl in rec.get("bills") or []:
+            key = _extract_bill_key(bl)
+            if not key:
+                continue
+            by_bill.setdefault(key, []).append({
+                "name": pname,
+                "position": positions.get(bl, "Undisclosed"),
+                "url": rec.get("url", ""),
+            })
+    for b in bills:
+        bkey = _extract_bill_key(b.get("bill_number") or b.get("title", ""))
+        existing = b.get("lobbying_principals") or []
+        merged: dict[str, dict[str, str]] = {e["name"].lower(): e for e in existing if e.get("name")}
+        for hit in by_bill.get(bkey, []):
+            merged.setdefault(hit["name"].lower(), hit)
+        b["lobbying_principals"] = list(merged.values())
+        b["lobbying_count"] = len(b["lobbying_principals"])
+        if bkey and not b.get("lobbying_url"):
+            b["lobbying_url"] = f"https://lobbying.wi.gov/What/BillInformation/{session}/BillKey/REG{bkey}"
+
+
+def _tag_official_committees(committees: list[dict[str, str]], tag_map: dict[str, list[str]]) -> list[str]:
+    joined = " ".join(c.get("name", "") for c in committees).lower()
+    tags = [tag for tag, terms in tag_map.items() if any(t in joined for t in terms)]
+    return sorted(set(tags))
+
+
+def _parse_legislator_directory(html_bytes: bytes, base_url: str, chamber: str) -> list[dict[str, Any]]:
+    """Parse docs.legis.wisconsin.gov/{session}/legislators/(senate|assembly) listing page."""
+    results: list[dict[str, Any]] = []
+    if BeautifulSoup is None:
+        return results
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    seen: set[str] = set()
+    id_re = re.compile(rf"/legislators/{chamber.lower()}/\d+", re.IGNORECASE)
+    for a in soup.find_all("a", href=True):
+        href = urljoin(base_url, a["href"])
+        if not id_re.search(href) or href in seen:
+            continue
+        name = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if not name or len(name) < 3:
+            continue
+        seen.add(href)
+        ctx = extract_row_context(a)
+        party_m = re.search(r"\b(Republican|Democrat|Democratic|Independent|\(R\)|\(D\)|\(I\))\b", ctx, re.IGNORECASE)
+        party_raw = party_m.group(1) if party_m else ""
+        party = "Republican" if party_raw.lower().startswith("r") else ("Democrat" if party_raw.lower().startswith("d") else ("Independent" if party_raw.lower().startswith("i") else ""))
+        dist_m = re.search(r"(?:District|Dist\.?)[\s#:]*(\d{1,3})", ctx, re.IGNORECASE)
+        email_m = re.search(r"[\w.+-]+@legis\.wisconsin\.gov", ctx, re.IGNORECASE)
+        phone_m = re.search(r"\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}", ctx)
+        results.append({
+            "id": f"leg-{chamber.lower()}-{dist_m.group(1) if dist_m else len(results)+1}",
+            "name": name,
+            "official_type": "Legislator",
+            "chamber": chamber,
+            "party": party,
+            "district": dist_m.group(1) if dist_m else "",
+            "agency": "Wisconsin Legislature",
+            "title": f"State Senator" if chamber == "Senate" else "State Representative",
+            "email": email_m.group(0) if email_m else "",
+            "phone_madison": phone_m.group(0) if phone_m else "",
+            "phone_district": "",
+            "office": "",
+            "staff": [],
+            "committees": [],
+            "term_info": "",
+            "focus_tags": [],
+            "related_items": [],
+            "linkedin_search_url": _linkedin_search_url(name, f"Wisconsin {chamber}"),
+            "url": href,
+            "data_origin": "live",
+        })
+    return results
+
+
+def _enrich_legislator_profile(leg: dict[str, Any], html_bytes: bytes, tag_map: dict[str, list[str]]) -> None:
+    if BeautifulSoup is None:
+        return
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
+    if not leg["email"]:
+        em = re.search(r"[\w.+-]+@legis\.wisconsin\.gov", text, re.IGNORECASE)
+        if em:
+            leg["email"] = em.group(0)
+    phones = re.findall(r"\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}", text)
+    if phones and not leg["phone_madison"]:
+        leg["phone_madison"] = phones[0]
+    if len(phones) > 1 and not leg["phone_district"]:
+        leg["phone_district"] = phones[1]
+    room_m = re.search(r"(Room\s+\d+[A-Z]?\s+(?:North|South|East|West)?\s*(?:State Capitol)?)", text, re.IGNORECASE)
+    if room_m:
+        leg["office"] = room_m.group(1).strip()
+    term_m = re.search(r"(Elected|First elected|Serving since|Term start)[^.]{0,60}", text, re.IGNORECASE)
+    if term_m:
+        leg["term_info"] = term_m.group(0).strip()
+    comms: list[dict[str, str]] = []
+    seen_c: set[str] = set()
+    for a in soup.find_all("a", href=True):
+        if "/committees/" in a["href"].lower():
+            cname = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+            if cname and cname.lower() not in seen_c:
+                seen_c.add(cname.lower())
+                ctx = extract_row_context(a)
+                role = "Chair" if "chair" in ctx.lower() and "vice" not in ctx.lower() else ("Vice Chair" if "vice" in ctx.lower() else "Member")
+                comms.append({"name": cname[:120], "role": role})
+    if comms:
+        leg["committees"] = comms[:12]
+        leg["focus_tags"] = _tag_official_committees(comms, tag_map)
+
+
+def build_seeded_executive_officials(config: dict[str, Any]) -> list[dict[str, Any]]:
+    """Verified public executive/constitutional & focus-agency directory contacts."""
+    rows = [
+        ("exec-gov", "Office of the Governor", "Governor", "Executive", "https://evers.wi.gov/", ["Executive", "Budget"]),
+        ("exec-ltgov", "Office of the Lieutenant Governor", "Lieutenant Governor", "Executive", "https://ltgov.wi.gov/", ["Executive"]),
+        ("exec-ag", "Wisconsin Department of Justice", "Attorney General", "Executive", "https://www.doj.state.wi.us/", ["Executive", "Cybersecurity"]),
+        ("exec-doa-sec", "Kathy Blumenfeld", "Secretary, DOA", "DOA/DET", "https://doa.wi.gov/Pages/AboutDOA/ContactUs.aspx", ["DOA/DET", "Budget", "Procurement"]),
+        ("exec-det-cio", "Trina Zanow", "State Chief Information Officer (DET)", "DOA/DET", "https://det.wi.gov/Pages/Senior-Leadership.aspx", ["DOA/DET", "IT/Tech"]),
+        ("exec-det-ciso", "Bill Brinkley", "State Chief Information Security Officer (DET)", "DOA/DET", "https://det.wi.gov/Pages/Senior-Leadership.aspx", ["DOA/DET", "IT/Tech", "Cybersecurity"]),
+        ("exec-dhs", "DHS Secretary's Office", "Agency Leadership Directory", "DHS", "https://www.dhs.wisconsin.gov/aboutdhs/index.htm", ["DHS", "Health"]),
+        ("exec-dwd", "DWD Secretary's Office", "Agency Leadership Directory", "DWD", "https://dwd.wisconsin.gov/dwd/secretary/", ["DWD", "Workforce"]),
+        ("exec-dot", "WisDOT Secretary's Office", "Agency Leadership Directory", "DOT", "https://wisconsindot.gov/Pages/about-wisdot/who-we-are/sec-office/default.aspx", ["DOT", "Transportation"]),
+        ("exec-etf", "ETF Secretary's Office", "Agency Leadership Directory", "ETF", "https://etf.wi.gov/about-etf", ["ETF", "IT/Tech"]),
+        ("exec-dcf", "DCF Secretary's Office", "Agency Leadership Directory", "DCF", "https://dcf.wisconsin.gov/about", ["DCF", "Health"]),
+        ("exec-uws", "Universities of Wisconsin Administration", "Leadership Directory", "UW System", "https://www.wisconsin.edu/about-the-uw-system/", ["UW System", "Universities"]),
+    ]
+    out: list[dict[str, Any]] = []
+    for oid, name, title, agency, url, tags in rows:
+        out.append({
+            "id": oid,
+            "name": name,
+            "official_type": "Executive / Agency",
+            "chamber": "Executive",
+            "party": "",
+            "district": "",
+            "agency": agency,
+            "title": title,
+            "email": "",
+            "phone_madison": "(608) 266-1741" if oid == "exec-doa-sec" else ("(608) 261-7750" if oid == "exec-det-cio" else ("(608) 712-2376" if oid == "exec-det-ciso" else "")),
+            "phone_district": "",
+            "office": "101 E. Wilson St., Madison, WI" if agency == "DOA/DET" else "Madison, WI",
+            "staff": [],
+            "committees": [],
+            "term_info": "",
+            "focus_tags": tags,
+            "related_items": [],
+            "linkedin_search_url": _linkedin_search_url(name, f"Wisconsin {agency}"),
+            "url": url,
+            "data_origin": "seeded_sample",
+        })
+    return out
+
+
+def scrape_officials(
+    config: dict[str, Any],
+    bills: list[dict[str, Any]] | None = None,
+    fetch_profiles: bool = True,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Scrape all 132 WI legislators + official DOA/DET leadership & constitutional/agency directory links."""
+    sources = config["sources"]
+    net = config.get("network", {})
+    session = config.get("primary_session", "2025")
+    tag_map = config.get("focus_committee_tags", {})
+    max_profiles = int(net.get("officials_max_profiles", 132))
+    sen_url = sources.get("legislators_senate_url_template", "https://docs.legis.wisconsin.gov/{session}/legislators/senate").format(session=session)
+    asm_url = sources.get("legislators_assembly_url_template", "https://docs.legis.wisconsin.gov/{session}/legislators/assembly").format(session=session)
+    kw = _net_kwargs(config)
+
+    status = make_status("WI Officials CRM (Legislators + Exec)", sen_url, "legislator_dirs+profiles+exec_seed")
+    officials: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    for chamber, url in [("Senate", sen_url), ("Assembly", asm_url)]:
+        ok, code, raw, err = fetch_url(url, **kw)
+        status["http_status"] = code or status["http_status"]
+        if ok:
+            status["ok"] = True
+            legs = _parse_legislator_directory(raw, url, chamber)
+            status["raw_links_found"] += len(legs)
+            officials.extend(legs)
+        elif err:
+            errors.append(f"{chamber}: {err}")
+
+    if fetch_profiles and officials:
+        for leg in officials[:max_profiles]:
+            p_ok, _, p_raw, _ = fetch_url(leg["url"], **kw)
+            if p_ok:
+                _enrich_legislator_profile(leg, p_raw, tag_map)
+
+    if officials:
+        officials.extend(build_seeded_executive_officials(config))
+
+    status["matched_count"] = status["count"] = len(officials)
+    status["error"] = "; ".join(errors[:3])
+    return officials, status
+
+
+
+_MONTH_MAP = {
+    "jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3,
+    "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6,
+    "jul": 7, "july": 7, "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9,
+    "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12,
+}
+_ISO_DATE_RE = re.compile(r"\b(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b")
+_SLASH_DATE_RE = re.compile(r"\b(0?[1-9]|1[0-2])/(0?[1-9]|[12]\d|3[01])/(20\d{2}|\d{2})\b")
+_WORD_DATE_RE = re.compile(
+    r"\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t|tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:,\s*(20\d{2}))?\b",
+    re.IGNORECASE,
+)
+_TIME_RE = re.compile(r"\b(\d{1,2}:\d{2}\s*(?:a\.m\.|p\.m\.|AM|PM|am|pm))(?!\w)", re.IGNORECASE)
+
+
+def extract_date_time(text: str, default_year: int | None = None) -> tuple[str, str]:
+    """Extract normalized ISO date (YYYY-MM-DD) and optional time string from title/snippet."""
+    s = str(text or "")
+    yr_default = default_year or dt.date.today().year
+    iso_date = ""
+    m = _ISO_DATE_RE.search(s)
+    if m:
+        iso_date = m.group(0)
+    else:
+        m = _SLASH_DATE_RE.search(s)
+        if m:
+            mo, dy, yr = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            if yr < 100:
+                yr += 2000
+            try:
+                iso_date = dt.date(yr, mo, dy).isoformat()
+            except ValueError:
+                pass
+        else:
+            m = _WORD_DATE_RE.search(s)
+            if m:
+                mo = _MONTH_MAP.get(m.group(1).lower().rstrip("."), 0)
+                dy = int(m.group(2))
+                yr = int(m.group(3)) if m.group(3) else yr_default
+                if mo:
+                    try:
+                        iso_date = dt.date(yr, mo, dy).isoformat()
+                    except ValueError:
+                        pass
+    tm = _TIME_RE.search(s)
+    time_str = re.sub(r"\s+", " ", tm.group(1).upper().replace(".", "")).strip() if tm else ""
+    return iso_date, time_str
+
+
+def classify_calendar_category(section: str, item: dict[str, Any]) -> str:
+    txt = f"{item.get('title', '')} {item.get('status', '')} {item.get('summary', '')}".lower()
+    if section == "lfb_motions" or any(k in txt for k in ("jfc", "joint committee on finance", "budget motion", "lfb", "s. 13.10")):
+        return "JFC / Budget"
+    if section == "executive_actions" or any(k in txt for k in ("veto", "enacted", "governor", "signed", "wisconsin act")):
+        return "Executive Action"
+    if section == "admin_rules" or any(k in txt for k in ("clearinghouse rule", "admin rule", "ch. 227", "deadline", "comment period")):
+        return "Admin Rule / Deadline"
+    if any(k in txt for k in ("hearing", "committee", "executive session", "briefing")):
+        return "Committee Hearing"
+    if any(k in txt for k in ("floor", "insession", "assembly calendar", "senate calendar", "session")):
+        return "Floor Session"
+    return "Committee Hearing"
+
+
+def normalize_calendar_fields(data_sections: dict[str, list[dict[str, Any]]]) -> None:
+    """Attach reliable ISO date, optional time, and calendar_category across calendar-relevant feeds."""
+    for section in ("daybook", "lfb_motions", "executive_actions", "admin_rules"):
+        for item in data_sections.get(section) or []:
+            raw_text = f"{item.get('date', '')} {item.get('title', '')} {item.get('summary', '')}"
+            parsed_date, parsed_time = extract_date_time(raw_text)
+            if parsed_date:
+                item["date"] = parsed_date
+            elif item.get("date"):
+                d_only, _ = extract_date_time(str(item["date"]))
+                item["date"] = d_only  # blank out unparseable strings so UI groups them under Undated
+            if parsed_time and not item.get("time"):
+                item["time"] = parsed_time
+            item.setdefault("time", "")
+            item["calendar_category"] = classify_calendar_category(section, item)
+
+
 def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list[str]) -> dict[str, Any]:
-    """Generate a focus-agency Daily Digest rollup from all collected sections."""
+    """Generate a focus-agency Daily Digest rollup from content sections."""
     candidates: list[dict[str, Any]] = []
     for section_name, rows in sections.items():
+        if section_name == "officials":
+            continue
         for row in rows:
             ags = row.get("agencies") or ([row["agency_code"]] if row.get("agency_code") else [])
             focus_hits = [a for a in ags if a in focus_agencies]
@@ -911,6 +1405,53 @@ def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list
 def build_seeded_dataset(config: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
     sources = config["sources"]
     ag = config["agencies"]
+    lob_sess = config.get("lobbying_session", "2025REG")
+    seeded_legs = [
+        {
+            "id": "leg-sen-jfc-ref",
+            "name": "Joint Committee on Finance Co-Chair (Senate Reference)",
+            "official_type": "Legislator",
+            "chamber": "Senate",
+            "party": "",
+            "district": "",
+            "agency": "Wisconsin Legislature",
+            "title": "State Senator (Live scrape populates all 33 Senators)",
+            "email": "",
+            "phone_madison": "",
+            "phone_district": "",
+            "office": "State Capitol, Madison, WI",
+            "staff": [],
+            "committees": [{"name": "Joint Committee on Finance", "role": "Chair"}],
+            "term_info": "",
+            "focus_tags": ["JFC"],
+            "related_items": [],
+            "linkedin_search_url": _linkedin_search_url("Wisconsin State Senate Finance Committee"),
+            "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate",
+            "data_origin": "seeded_sample",
+        },
+        {
+            "id": "leg-asm-ref",
+            "name": "Assembly Directory (Live scrape populates all 99 Representatives)",
+            "official_type": "Legislator",
+            "chamber": "Assembly",
+            "party": "",
+            "district": "",
+            "agency": "Wisconsin Legislature",
+            "title": "State Representative",
+            "email": "",
+            "phone_madison": "",
+            "phone_district": "",
+            "office": "State Capitol, Madison, WI",
+            "staff": [],
+            "committees": [],
+            "term_info": "",
+            "focus_tags": ["IT/Tech"],
+            "related_items": [],
+            "linkedin_search_url": _linkedin_search_url("Wisconsin State Assembly"),
+            "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly",
+            "data_origin": "seeded_sample",
+        },
+    ]
     return {
         "budget_requests": [
             {"id": "doa-505-2027-29", "agency_code": "DOA/DET", "agency_num": "505", "agency_name": ag[0]["name"], "title": "2027-29 DOA Biennial Budget Request (incl. DET Security & Endpoints)", "biennium": "2027-29", "date": "2026-09-15", "status": "Submitted to SBO", "appropriation_ref": "Wis. Stat. s. 20.505", "summary": "Enterprise security program roadmap, compliance monitoring, and baseline endpoint security profile.", "topics": ["IT Modernization", "Cybersecurity & Risk"], "url": ag[0]["budget_pdf_url"], "data_origin": "seeded_sample"},
@@ -923,7 +1464,7 @@ def build_seeded_dataset(config: dict[str, Any]) -> dict[str, list[dict[str, Any
             {"id": "doa-policy-2027-29", "agency_code": "DOA/DET", "agency_num": "505", "agency_name": "DOA State Budget Office (Statewide Policy)", "title": "2027-29 Agency Budget Requests & Revenue Estimates (Nov 20, 2026)", "biennium": "2027-29", "date": "2026-11-20", "status": "Published", "appropriation_ref": "Wis. Stat. s. 16.423 / s. 16.43", "summary": "Statewide 0%/5% scenarios, IT ROI rule, DET review requirement, and Budget Stabilization Fund summary.", "topics": ["IT Modernization", "Procurement & Contracting", "Cybersecurity & Risk"], "url": sources["doa_agency_requests_summary_pdf"], "data_origin": "seeded_sample"},
         ],
         "bills": [
-            {"id": "bill-2025-ab1078", "bill_number": "2025 AB 1078", "title": "2025 Assembly Bill 1078 (Reference Proposal)", "agencies": ["Cross-Agency"], "topics": ["IT Modernization"], "date": "2026-12-18", "status": "Seeded Reference", "summary": "Replaced by live /reg/asm/bill and /reg/sen/bill records during online runs.", "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab1078", "data_origin": "seeded_sample"},
+            {"id": "bill-2025-ab150", "bill_number": "2025 AB 150", "title": "2025 Assembly Bill 150 (Reference Proposal)", "agencies": ["Cross-Agency"], "topics": ["IT Modernization"], "date": "2026-12-18", "status": "Seeded Reference", "summary": "Replaced by live /reg/asm/bill and /reg/sen/bill records during online runs.", "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab150", "lobbying_principals": [], "lobbying_count": 0, "lobbying_url": f"https://lobbying.wi.gov/What/BillInformation/{lob_sess}/BillKey/REGAB150", "data_origin": "seeded_sample"},
         ],
         "committees": [
             {"id": "comm-2025-jfc", "committee_name": "Joint Committee on Finance (JFC)", "agencies": ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"], "topics": ["Procurement & Contracting", "IT Modernization"], "date": "2026-12-18", "status": "Seeded Reference", "summary": "Monitors budget motions, s. 13.10 requests, and executive budget hearings.", "url": "https://docs.legis.wisconsin.gov/2025/committees/joint/2920", "data_origin": "seeded_sample"},
@@ -932,9 +1473,12 @@ def build_seeded_dataset(config: dict[str, Any]) -> dict[str, list[dict[str, Any
             {"id": "rule-chr-watch", "rule_code": "Clearinghouse Rules (CR)", "title": "Wisconsin Administrative Code & Clearinghouse Rules Index", "agencies": ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF"], "topics": ["Citizen & Digital Services", "Cybersecurity & Risk"], "date": "2026-12-18", "status": "Seeded Reference", "summary": "Tracks pending permanent and emergency rules under Wis. Stat. ch. 227.", "url": sources["legis_admin_rules_url"], "data_origin": "seeded_sample"},
         ],
         "daybook": [
-            {"id": "daybook-today", "title": "Wisconsin Legislature Today — Floor & Committee Schedule", "agencies": ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"], "topics": ["Procurement & Contracting"], "date": dt.date.today().isoformat(), "status": "Capitol Today", "summary": "Official daily schedule portal for Wisconsin Senate, Assembly, and committee hearings.", "url": "https://legis.wisconsin.gov/today", "data_origin": "seeded_sample"},
-            {"id": "daybook-asm", "title": "Assembly InSession Calendar & Floor Agenda", "agencies": ["Cross-Agency"], "topics": ["Procurement & Contracting"], "date": dt.date.today().isoformat(), "status": "Assembly", "summary": "Official Wisconsin State Assembly InSession daily calendar.", "url": "https://insession.legis.wisconsin.gov/assembly", "data_origin": "seeded_sample"},
-            {"id": "daybook-sen", "title": "Senate InSession Calendar & Floor Agenda", "agencies": ["Cross-Agency"], "topics": ["Procurement & Contracting"], "date": dt.date.today().isoformat(), "status": "Senate", "summary": "Official Wisconsin State Senate InSession daily calendar.", "url": "https://insession.legis.wisconsin.gov/senate", "data_origin": "seeded_sample"},
+            {"id": "daybook-today", "title": "Wisconsin Legislature Today — Floor & Committee Schedule", "agencies": ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"], "topics": ["Procurement & Contracting"], "date": dt.date.today().isoformat(), "time": "9:00 AM", "calendar_category": "Floor Session", "status": "Capitol Today", "summary": "Official daily schedule portal for Wisconsin Senate, Assembly, and committee hearings.", "url": "https://legis.wisconsin.gov/today", "data_origin": "seeded_sample"},
+            {"id": "daybook-asm", "title": "Assembly InSession Calendar & Floor Agenda", "agencies": ["Cross-Agency"], "topics": ["Procurement & Contracting"], "date": (dt.date.today() + dt.timedelta(days=1)).isoformat(), "time": "1:00 PM", "calendar_category": "Floor Session", "status": "Assembly", "summary": "Official Wisconsin State Assembly InSession daily calendar.", "url": "https://insession.legis.wisconsin.gov/assembly", "data_origin": "seeded_sample"},
+            {"id": "daybook-sen", "title": "Senate InSession Calendar & Floor Agenda", "agencies": ["Cross-Agency"], "topics": ["Procurement & Contracting"], "date": (dt.date.today() + dt.timedelta(days=3)).isoformat(), "time": "11:00 AM", "calendar_category": "Floor Session", "status": "Senate", "summary": "Official Wisconsin State Senate InSession daily calendar.", "url": "https://insession.legis.wisconsin.gov/senate", "data_origin": "seeded_sample"},
+            {"id": "daybook-jfc-sample", "title": "JFC Budget Briefing & Agency Review (Sample Notice)", "agencies": ["DOA/DET", "DHS", "DOT"], "topics": ["IT Modernization", "Procurement & Contracting"], "date": (dt.date.today() - dt.timedelta(days=2)).isoformat(), "time": "10:00 AM", "calendar_category": "JFC / Budget", "status": "Committee Hearing (Seeded)", "summary": "Seeded calendar sample replaced by live Capitol Daybook events during GitHub Actions runs.", "url": "https://docs.legis.wisconsin.gov/2025/committees/joint/2920", "data_origin": "seeded_sample"},
+            {"id": "daybook-hearing-sample", "title": "Joint Legislative Audit Committee Hearing (Sample Notice)", "agencies": ["DWD", "ETF", "DCF"], "topics": ["Cybersecurity & Risk", "IT Modernization"], "date": (dt.date.today() + dt.timedelta(days=5)).isoformat(), "time": "9:30 AM", "calendar_category": "Committee Hearing", "status": "Committee Hearing (Seeded)", "summary": "Seeded calendar sample highlighting oversight hearings for focus agencies.", "url": "https://docs.legis.wisconsin.gov/2025/committees/Joint/2926", "data_origin": "seeded_sample"},
+            {"id": "daybook-exec-sample", "title": "Governor Action / Enactment Window Check (Sample)", "agencies": ["UW System", "DHS"], "topics": ["Citizen & Digital Services"], "date": (dt.date.today() - dt.timedelta(days=5)).isoformat(), "time": "2:00 PM", "calendar_category": "Executive Action", "status": "Executive Watch (Seeded)", "summary": "Seeded calendar sample for enacted acts and veto message review.", "url": "https://docs.legis.wisconsin.gov/2025/related/acts", "data_origin": "seeded_sample"},
         ],
         "lfb_motions": [
             {"id": "lfb-jfc-motions", "title": "Legislative Fiscal Bureau — JFC Budget Motions Archive", "agencies": ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"], "topics": ["IT Modernization", "Procurement & Contracting"], "date": "2026-12-18", "status": "LFB / JFC Public Doc", "summary": "Adopted Joint Committee on Finance budget motions and LFB agency papers.", "url": sources["lfb_jfc_motions_url"], "data_origin": "seeded_sample"},
@@ -943,8 +1487,9 @@ def build_seeded_dataset(config: dict[str, Any]) -> dict[str, list[dict[str, Any
             {"id": "exec-acts-ref", "title": "Wisconsin Acts & Governor Veto Messages (Official Index)", "agencies": ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"], "topics": ["Procurement & Contracting"], "date": "2026-12-18", "status": "Executive / Floor Reference", "summary": "Official enacted acts, veto messages, and daily floor passage calendars.", "url": "https://docs.legis.wisconsin.gov/2025/related/acts", "data_origin": "seeded_sample"},
         ],
         "lobbying": [
-            {"id": "lobby-ethics-home", "title": "Wisconsin Ethics Commission — Eye on Lobbying Public Portal", "agencies": ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"], "topics": ["Procurement & Contracting", "IT Modernization"], "date": "2026-12-18", "status": "Public Ethics Lookup", "summary": "Search registered principals, lobbyists, lobbying efforts by bill, and spending disclosures.", "url": sources["lobbying_home_url"], "data_origin": "seeded_sample"},
+            {"id": "lobby-ethics-principals", "record_type": "portal_link", "principal_name": f"Eye on Lobbying — Registered Principals ({lob_sess})", "title": f"Eye on Lobbying — Registered Principals ({lob_sess})", "session": lob_sess, "lobbyists": [], "bills": ["AB 150"], "budget_subjects": [], "topics": ["Procurement & Contracting", "IT Modernization"], "admin_rules": [], "positions": {}, "agencies": ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"], "date": "2026-12-18", "status": f"Public Ethics Lookup ({lob_sess})", "summary": "Search registered principals, lobbyists, lobbying efforts by bill, and spending disclosures.", "url": f"https://lobbying.wi.gov/Who/Principals/{lob_sess}/SearchNames", "data_origin": "seeded_sample"},
         ],
+        "officials": seeded_legs + build_seeded_executive_officials(config),
     }
 
 
@@ -977,17 +1522,20 @@ def run_tracker(
     parse_pdfs: bool = False,
     cache_from: Path | None = None,
     allow_seed_fallback: bool = True,
+    fetch_profiles: bool = True,
 ) -> dict[str, Any]:
     config = load_config(config_path)
     seeded = build_seeded_dataset(config)
     cache_data = load_cache(cache_from)
     focus_agencies = [a["code"] for a in config["agencies"]]
+    lob_session = config.get("lobbying_session", "2025REG")
 
     if seed_only:
         data_sections = seeded
+        crosswalk_bills_and_lobbying(data_sections["bills"], data_sections["lobbying"], lob_session)
         source_statuses = [
             {
-                **make_status("All Sources (8 official feeds)", config["sources"]["doa_current_budget_page"], "seed_only"),
+                **make_status("All Sources (9 official feeds)", config["sources"]["doa_current_budget_page"], "seed_only"),
                 "mode": "seeded_only",
                 "ok": True,
                 "count": sum(len(v) for v in seeded.values()),
@@ -998,15 +1546,30 @@ def run_tracker(
         ]
         run_mode = "seeded_only"
     else:
+        budget_res = scrape_doa_budget_requests(config, parse_pdfs=parse_pdfs)
+        bills_rows, bills_st = scrape_legis_bills(config)
+        comms_res = scrape_legis_committees(config)
+        rules_res = scrape_admin_rules(config)
+        daybook_res = scrape_daybook(config)
+        lfb_res = scrape_lfb_motions(config)
+        exec_res = scrape_executive_actions(config)
+        lob_rows, lob_st = scrape_lobbying(config, bills=bills_rows)
+        off_rows, off_st = scrape_officials(
+            config,
+            bills=bills_rows,
+            fetch_profiles=fetch_profiles and bool(config.get("network", {}).get("officials_fetch_profiles", True)),
+        )
+
         jobs = [
-            ("budget_requests", scrape_doa_budget_requests(config, parse_pdfs=parse_pdfs)),
-            ("bills", scrape_legis_bills(config)),
-            ("committees", scrape_legis_committees(config)),
-            ("admin_rules", scrape_admin_rules(config)),
-            ("daybook", scrape_daybook(config)),
-            ("lfb_motions", scrape_lfb_motions(config)),
-            ("executive_actions", scrape_executive_actions(config)),
-            ("lobbying", scrape_lobbying(config)),
+            ("budget_requests", budget_res),
+            ("bills", (bills_rows, bills_st)),
+            ("committees", comms_res),
+            ("admin_rules", rules_res),
+            ("daybook", daybook_res),
+            ("lfb_motions", lfb_res),
+            ("executive_actions", exec_res),
+            ("lobbying", (lob_rows, lob_st)),
+            ("officials", (off_rows, off_st)),
         ]
         data_sections = {}
         source_statuses = []
@@ -1015,10 +1578,13 @@ def run_tracker(
             data_sections[key] = final_rows
             source_statuses.append(st)
 
+        crosswalk_bills_and_lobbying(data_sections["bills"], data_sections["lobbying"], lob_session)
+
         any_live = any(s["mode"] == "live" and s["ok"] and s["count"] > 0 for s in source_statuses)
         all_live = all(s["mode"] == "live" and s["ok"] and s["count"] > 0 for s in source_statuses)
         run_mode = "live" if all_live else ("hybrid" if any_live else "seeded_fallback")
 
+    normalize_calendar_fields(data_sections)
     digest = build_digest(data_sections, focus_agencies)
     payload: dict[str, Any] = {
         "metadata": {
@@ -1027,6 +1593,7 @@ def run_tracker(
             "biennium": config["biennium"],
             "legislative_sessions": config.get("legislative_sessions", ["2025"]),
             "primary_session": config.get("primary_session", "2025"),
+            "lobbying_session": lob_session,
             "generated_at_utc": utc_now_iso(),
             "run_mode": run_mode,
             "contains_seeded_data": any(
@@ -1050,12 +1617,13 @@ def run_tracker(
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Wisconsin DOA Budget & Legislative Tracker v4 scraper")
+    p = argparse.ArgumentParser(description="Wisconsin DOA Budget & Legislative Tracker v5 scraper")
     p.add_argument("--config", type=Path, default=Path("config.json"))
     p.add_argument("--output", type=Path, default=Path("data/data.json"))
     p.add_argument("--cache-from", type=Path, default=None)
     p.add_argument("--seed-only", action="store_true")
     p.add_argument("--parse-pdfs", action="store_true")
+    p.add_argument("--no-profiles", action="store_true", help="Skip fetching individual legislator profile pages")
     return p.parse_args(argv)
 
 
@@ -1069,6 +1637,7 @@ def main() -> int:
         parse_pdfs=args.parse_pdfs,
         cache_from=args.cache_from,
         allow_seed_fallback=allow_seed,
+        fetch_profiles=not args.no_profiles,
     )
     m = payload["metadata"]
     print(f"[OK] v{m['version']} generated {args.output} | mode={m['run_mode']} | counts={m['counts']} | digest={len(payload['digest']['highlights'])}")

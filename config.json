@@ -1,15 +1,23 @@
 {
   "project": "Wisconsin DOA Budget & Legislative Tracker",
-  "version": "4.0.0",
+  "version": "5.1.0",
   "biennium": "2027-29",
-  "legislative_sessions": ["2027", "2025"],
+  "legislative_sessions": [
+    "2027",
+    "2025"
+  ],
   "primary_session": "2025",
   "network": {
     "default_timeout": 20,
     "admin_rules_html_timeout": 45,
     "legis_request_delay_sec": 1.0,
     "max_retries": 3,
-    "backoff_base_sec": 1.5
+    "backoff_base_sec": 1.5,
+    "admin_rules_html_first": true,
+    "lobbying_max_principals": 40,
+    "lobbying_max_bill_lookups": 25,
+    "officials_fetch_profiles": true,
+    "officials_max_profiles": 132
   },
   "sources": {
     "doa_current_budget_page": "https://doa.wi.gov/Pages/StateFinances/CurrentBiennialBudget.aspx",
@@ -17,9 +25,21 @@
     "doa_agency_requests_summary_pdf": "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf",
     "legis_docs_base": "https://docs.legis.wisconsin.gov",
     "legis_feed_base": "https://docs.legis.wisconsin.gov/feed",
-    "legis_proposals_subpaths": ["/reg/asm/bill", "/reg/sen/bill", "/reg"],
-    "legis_proposals_feed_subpaths": ["/proposals/reg/asm/bill", "/proposals/reg/sen/bill", "/proposals"],
-    "legis_committees_subpaths": ["/joint", "/senate", "/assembly"],
+    "legis_proposals_subpaths": [
+      "/reg/asm/bill",
+      "/reg/sen/bill",
+      "/reg"
+    ],
+    "legis_proposals_feed_subpaths": [
+      "/proposals/reg/asm/bill",
+      "/proposals/reg/sen/bill",
+      "/proposals"
+    ],
+    "legis_committees_subpaths": [
+      "/joint",
+      "/senate",
+      "/assembly"
+    ],
     "legis_admin_rules_url": "https://docs.legis.wisconsin.gov/code/chr/all",
     "legis_admin_rules_feed": "https://docs.legis.wisconsin.gov/feed/code/chr/all",
     "daybook_urls": [
@@ -29,8 +49,20 @@
     ],
     "lfb_jfc_motions_url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/",
     "lfb_budget_url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/",
-    "exec_actions_subpaths": ["/related/acts", "/related/vetoes", "/related/calendars/assembly", "/related/calendars/senate"],
-    "lobbying_home_url": "https://lobbying.wi.gov/"
+    "exec_actions_subpaths": [
+      "/related/acts",
+      "/related/vetoes",
+      "/related/calendars/assembly",
+      "/related/calendars/senate"
+    ],
+    "lobbying_home_url": "https://lobbying.wi.gov/",
+    "lobbying_principals_url_template": "https://lobbying.wi.gov/Who/Principals/{session}/SearchNames",
+    "lobbying_bill_url_template": "https://lobbying.wi.gov/What/BillInformation/{session}/BillKey/REG{bill_key}",
+    "lobbying_subjects_url_template": "https://lobbying.wi.gov/What/SubjectInformation/{session}",
+    "legislators_senate_url_template": "https://docs.legis.wisconsin.gov/{session}/legislators/senate",
+    "legislators_assembly_url_template": "https://docs.legis.wisconsin.gov/{session}/legislators/assembly",
+    "doa_contact_url": "https://doa.wi.gov/Pages/AboutDOA/ContactUs.aspx",
+    "det_leadership_url": "https://det.wi.gov/Pages/Senior-Leadership.aspx"
   },
   "agencies": [
     {
@@ -38,79 +70,255 @@
       "agency_num": "505",
       "name": "Department of Administration / Division of Enterprise Technology",
       "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20505%20DOA%20Budget%20Request.pdf",
-      "aliases": ["DOA", "DET", "Department of Administration", "Administration, Department of", "Division of Enterprise Technology", "STAR", "20.505"]
+      "aliases": [
+        "DOA",
+        "DET",
+        "Department of Administration",
+        "Administration, Department of",
+        "Division of Enterprise Technology",
+        "STAR",
+        "20.505"
+      ]
     },
     {
       "code": "DHS",
       "agency_num": "435",
       "name": "Department of Health Services",
       "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20435%20DHS%20Budget%20Request.pdf",
-      "aliases": ["DHS", "Department of Health Services", "Health Services, Department of", "Medicaid", "FoodShare", "ForwardHealth", "20.435"]
+      "aliases": [
+        "DHS",
+        "Department of Health Services",
+        "Health Services, Department of",
+        "Medicaid",
+        "FoodShare",
+        "ForwardHealth",
+        "20.435"
+      ]
     },
     {
       "code": "DWD",
       "agency_num": "445",
       "name": "Department of Workforce Development",
       "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20445%20DWD%20Budget%20Request.pdf",
-      "aliases": ["DWD", "Department of Workforce Development", "Workforce Development, Department of", "Unemployment Insurance", "20.445"]
+      "aliases": [
+        "DWD",
+        "Department of Workforce Development",
+        "Workforce Development, Department of",
+        "Unemployment Insurance",
+        "20.445"
+      ]
     },
     {
       "code": "DOT",
       "agency_num": "395",
       "name": "Department of Transportation",
       "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20395%20DOT%20Budget%20Request.pdf",
-      "aliases": ["DOT", "WisDOT", "Department of Transportation", "Transportation, Department of", "DMV", "20.395"]
+      "aliases": [
+        "DOT",
+        "WisDOT",
+        "Department of Transportation",
+        "Transportation, Department of",
+        "DMV",
+        "20.395"
+      ]
     },
     {
       "code": "ETF",
       "agency_num": "515",
       "name": "Department of Employee Trust Funds",
       "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20515%20ETF%20Budget%20Request.pdf",
-      "aliases": ["ETF", "Department of Employee Trust Funds", "Employee Trust Funds, Department of", "WRS", "20.515"]
+      "aliases": [
+        "ETF",
+        "Department of Employee Trust Funds",
+        "Employee Trust Funds, Department of",
+        "WRS",
+        "20.515"
+      ]
     },
     {
       "code": "DCF",
       "agency_num": "437",
       "name": "Department of Children and Families",
       "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20437%20DCF%20Budget%20Request.pdf",
-      "aliases": ["DCF", "Department of Children and Families", "Children and Families, Department of", "Child Support", "20.437"]
+      "aliases": [
+        "DCF",
+        "Department of Children and Families",
+        "Children and Families, Department of",
+        "Child Support",
+        "20.437"
+      ]
     },
     {
       "code": "UW System",
       "agency_num": "285",
       "name": "Universities of Wisconsin (UW System)",
       "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20285%20UWS%20Budget%20Request.pdf",
-      "aliases": ["UW System", "Universities of Wisconsin", "UWS", "Board of Regents", "University of Wisconsin", "20.285"]
+      "aliases": [
+        "UW System",
+        "Universities of Wisconsin",
+        "UWS",
+        "Board of Regents",
+        "University of Wisconsin",
+        "20.285"
+      ]
     }
   ],
   "priority_committees": [
-    "finance", "audit", "information policy", "technology", "administrative rules",
-    "rules", "health", "transportation", "workforce", "children", "education",
-    "ways and means", "government operations", "state affairs", "colleges",
-    "universities", "insurance", "economic development", "public benefit"
+    "finance",
+    "audit",
+    "information policy",
+    "technology",
+    "administrative rules",
+    "rules",
+    "health",
+    "transportation",
+    "workforce",
+    "children",
+    "education",
+    "ways and means",
+    "government operations",
+    "state affairs",
+    "colleges",
+    "universities",
+    "insurance",
+    "economic development",
+    "public benefit"
   ],
   "keywords": {
     "IT Modernization": [
-      "modernization", "modernize", "legacy", "cloud", "migration", "architecture",
-      "enterprise", "ERP", "STAR", "CRM", "SaaS", "platform", "digital", "API",
-      "interoperability", "data integration", "mainframe", "information technology", "IT "
+      "modernization",
+      "modernize",
+      "legacy",
+      "cloud",
+      "migration",
+      "architecture",
+      "enterprise",
+      "ERP",
+      "STAR",
+      "CRM",
+      "SaaS",
+      "platform",
+      "digital",
+      "API",
+      "interoperability",
+      "data integration",
+      "mainframe",
+      "information technology",
+      "IT "
     ],
     "Cybersecurity & Risk": [
-      "cybersecurity", "cyber", "security", "endpoint", "compliance", "zero trust",
-      "identity", "IAM", "MFA", "ransomware", "audit", "SOC", "SIEM", "NIST", "breach"
+      "cybersecurity",
+      "cyber",
+      "security",
+      "endpoint",
+      "compliance",
+      "zero trust",
+      "identity",
+      "IAM",
+      "MFA",
+      "ransomware",
+      "audit",
+      "SOC",
+      "SIEM",
+      "NIST",
+      "breach"
     ],
     "AI & Automation": [
-      "artificial intelligence", "AI", "machine learning", "automation", "chatbot",
-      "agent", "generative", "analytics", "predictive", "algorithm", "data privacy"
+      "artificial intelligence",
+      "AI",
+      "machine learning",
+      "automation",
+      "chatbot",
+      "agent",
+      "generative",
+      "analytics",
+      "predictive",
+      "algorithm",
+      "data privacy"
     ],
     "Procurement & Contracting": [
-      "RFP", "RFI", "RFB", "procurement", "contract", "vendor", "solicitation",
-      "bidding", "award", "state contract", "IT investment", "ROI", "appropriation"
+      "RFP",
+      "RFI",
+      "RFB",
+      "procurement",
+      "contract",
+      "vendor",
+      "solicitation",
+      "bidding",
+      "award",
+      "state contract",
+      "IT investment",
+      "ROI",
+      "appropriation"
     ],
     "Citizen & Digital Services": [
-      "portal", "self-service", "online", "mobile", "accessibility", "WCAG",
-      "constituent", "call center", "contact center", "unemployment insurance",
-      "Medicaid", "FoodShare", "child support", "licensing", "voter registration"
+      "portal",
+      "self-service",
+      "online",
+      "mobile",
+      "accessibility",
+      "WCAG",
+      "constituent",
+      "call center",
+      "contact center",
+      "unemployment insurance",
+      "Medicaid",
+      "FoodShare",
+      "child support",
+      "licensing",
+      "voter registration"
+    ]
+  },
+  "lobbying_session": "2025REG",
+  "focus_committee_tags": {
+    "JFC": [
+      "joint committee on finance",
+      "finance",
+      "jfc"
+    ],
+    "IT/Tech": [
+      "information policy",
+      "technology",
+      "artificial intelligence",
+      "ai ",
+      "cyber",
+      "broadband",
+      "science"
+    ],
+    "Health": [
+      "health",
+      "mental health",
+      "medicaid",
+      "human services",
+      "aging"
+    ],
+    "Transportation": [
+      "transportation",
+      "highway",
+      "motor vehicle",
+      "dmv"
+    ],
+    "Workforce": [
+      "workforce",
+      "labor",
+      "unemployment",
+      "economic development",
+      "jobs"
+    ],
+    "Universities": [
+      "universit",
+      "higher education",
+      "colleges",
+      "uw ",
+      "education"
+    ],
+    "Audit": [
+      "audit",
+      "legislative audit"
+    ],
+    "Admin Rules": [
+      "administrative rules",
+      "review of administrative rules"
     ]
   }
 }

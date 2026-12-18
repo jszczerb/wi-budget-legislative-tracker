@@ -2,20 +2,18 @@ name: Update Wisconsin Budget & Legislative Tracker Data
 
 on:
   schedule:
-    # Run twice weekly (Tuesdays & Thursdays at 12:30 UTC / 6:30 AM CST / 7:30 AM CDT)
-    - cron: "30 12 * * 2,4"
+    # Runs daily at 12:15 UTC (6:15 AM CST / 7:15 AM CDT)
+    - cron: "15 12 * * *"
   workflow_dispatch:
     inputs:
-      use_seed_fallback:
-        description: "Allow cached/seeded fallback if a live source is unreachable"
-        required: false
-        default: "true"
-        type: string
       parse_pdfs:
-        description: "Download and extract snippets from DOA 2027-29 PDFs"
+        description: "Parse DOA budget PDF snippets"
         required: false
         default: "true"
-        type: string
+      no_profiles:
+        description: "Skip individual legislator profile fetches (faster test run)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -37,13 +35,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run tracker scraper (v4)
+      - name: Run tracker scraper (v5)
         env:
-          ALLOW_SEED_FALLBACK: ${{ github.event.inputs.use_seed_fallback || 'true' }}
+          ALLOW_SEED_FALLBACK: "true"
         run: |
           ARGS="--config config.json --output data/data.json --cache-from data/data.json"
           if [ "${{ github.event.inputs.parse_pdfs || 'true' }}" = "true" ]; then
             ARGS="$ARGS --parse-pdfs"
+          fi
+          if [ "${{ github.event.inputs.no_profiles || 'false' }}" = "true" ]; then
+            ARGS="$ARGS --no-profiles"
           fi
           python scraper.py $ARGS
 
@@ -53,7 +54,7 @@ jobs:
           import json
           d = json.load(open("data/data.json"))
           m = d["metadata"]
-          print("VERSION:", m["version"], "MODE:", m["run_mode"], "COUNTS:", m["counts"])
+          print("VERSION:", m["version"], "MODE:", m["run_mode"], "LOBBYING_SESSION:", m.get("lobbying_session"), "COUNTS:", m["counts"])
           print("DIGEST ITEMS:", len(d.get("digest", {}).get("highlights", [])))
           for s in m["sources_status"]:
               print(
