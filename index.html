@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wisconsin DOA Budget &amp; Legislative Tracker — v1</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --navy: #0f2a4a;
+      --navy-2: #173a63;
+      --accent: #1d6fb8;
+      --accent-soft: #eaf3fb;
+      --text: #1c2430;
+      --muted: #5a6778;
+      --border: #dce3ec;
+      --warn-bg: #fff8e6;
+      --warn-border: #f0c36d;
+      --warn-text: #7a4f01;
+      --ok-bg: #eafaf1;
+      --ok-text: #166534;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(15, 42, 74, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #ffffff;
+      padding: 24px 20px 20px;
+      border-bottom: 4px solid #c89b3c;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.84);
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    main { padding: 20px 20px 44px; }
+
+    .banner {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.9rem;
+    }
+    .banner.show { display: block; }
+    .banner.live {
+      background: var(--ok-bg);
+      border-color: #86efac;
+      color: var(--ok-text);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .control-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    input[type="search"], select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input[type="search"] { flex: 1 1 260px; }
+    select { flex: 0 1 240px; }
+
+    .btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #155a96; }
+    .btn-ghost {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { background: var(--accent-soft); }
+
+    .agency-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .tab {
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab.active {
+      color: var(--navy);
+      border-bottom-color: var(--accent);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .card-summary {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #364152;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--navy);
+    }
+    .badge-seed {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+    .badge-live {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid #86efac;
+    }
+    .card-meta {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #eef2f6;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .card-meta a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .card-meta a:hover { text-decoration: underline; }
+
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px 30px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.25rem; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-row">
+      <div>
+        <h1>Wisconsin DOA Budget &amp; Legislative Tracker</h1>
+        <p class="subtitle">2027–29 Biennial Budget Requests &bull; 2025 Legislative Session &bull; Public Sector IT &amp; Procurement Monitor (v1)</p>
+      </div>
+      <div class="meta-pill" id="updated-pill">Loading dataset…</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner" id="mode-banner"></div>
+
+    <section class="kpi-grid" aria-label="Dataset summary">
+      <div class="kpi"><div class="kpi-label">DOA Budget Requests</div><div class="kpi-value" id="kpi-budget">0</div></div>
+      <div class="kpi"><div class="kpi-label">Legislative Bills</div><div class="kpi-value" id="kpi-bills">0</div></div>
+      <div class="kpi"><div class="kpi-label">Committees &amp; Calendars</div><div class="kpi-value" id="kpi-committees">0</div></div>
+      <div class="kpi"><div class="kpi-label">Admin Rules</div><div class="kpi-value" id="kpi-rules">0</div></div>
+    </section>
+
+    <section class="controls" aria-label="Filters">
+      <div class="control-top">
+        <input type="search" id="search-input" placeholder="Search title, summary, agency, statute, or keyword…" />
+        <select id="topic-select" aria-label="Filter by topic">
+          <option value="ALL">All Topics</option>
+        </select>
+        <button class="btn btn-ghost" id="reset-btn" type="button">Reset</button>
+        <button class="btn" id="export-btn" type="button">Export Filtered CSV</button>
+      </div>
+      <div class="agency-pills" id="agency-pills" role="group" aria-label="Filter by focus agency"></div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="budget_requests" role="tab">DOA Budget Requests</button>
+      <button class="tab" data-tab="bills" role="tab">Legislative Bills</button>
+      <button class="tab" data-tab="committees" role="tab">Committees &amp; Calendars</button>
+      <button class="tab" data-tab="admin_rules" role="tab">Admin Rules</button>
+    </div>
+
+    <section class="cards" id="results-grid"></section>
+  </main>
+
+  <footer>
+    <div>Public Sources: <a href="https://doa.wi.gov/budget/SBO/" target="_blank" rel="noopener">DOA State Budget Office</a> &bull; <a href="https://docs.legis.wisconsin.gov" target="_blank" rel="noopener">Wisconsin Legislature Docs</a></div>
+    <div>Version 1.0.0 &bull; Powered by GitHub Actions + GitHub Pages</div>
+  </footer>
+
+  <script>
+    const FALLBACK_DATA = {
+      metadata: {
+        project: "Wisconsin DOA Budget & Legislative Tracker",
+        version: "1.0.0",
+        biennium: "2027-29",
+        legislative_session: "2025",
+        generated_at_utc: "2026-12-18T18:08:00+00:00",
+        run_mode: "seeded_fallback",
+        contains_seeded_data: true,
+        focus_agencies: ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"],
+        topic_categories: [
+          "IT Modernization",
+          "Cybersecurity & Risk",
+          "AI & Automation",
+          "Procurement & Contracting",
+          "Citizen & Digital Services"
+        ]
+      },
+      budget_requests: [
+        {
+          id: "doa-505-2027-29",
+          agency_code: "DOA/DET",
+          agency_name: "Department of Administration / Division of Enterprise Technology",
+          title: "2027-29 DOA Biennial Budget Request (incl. DET Enterprise Security & Baseline Endpoint Program)",
+          date: "2026-09-15",
+          status: "Submitted to SBO (Reviewed Nov 20, 2026)",
+          appropriation_ref: "Wis. Stat. s. 20.505",
+          summary: "Covers enterprise security program roadmap, agency compliance monitoring, centralized baseline security profile for state-owned endpoints, and DOA IT rate-setting.",
+          topics: ["IT Modernization", "Cybersecurity & Risk"],
+          url: "https://doa.wi.gov/budget/SBO/2027-29%20505%20DOA%20Budget%20Request.pdf",
+          data_origin: "seeded_sample"
+        },
+        {
+          id: "doa-435-2027-29",
+          agency_code: "DHS",
+          agency_name: "Department of Health Services",
+          title: "2027-29 DHS Biennial Budget Request (Medicaid, FoodShare & Care Programs)",
+          date: "2026-09-15",
+          status: "Submitted to SBO",
+          appropriation_ref: "Wis. Stat. s. 20.435",
+          summary: "Biennial request addressing Medicaid intensity/caseload adjustments, FoodShare Employment and Training (FSET), and state health center program operations.",
+          topics: ["Citizen & Digital Services", "IT Modernization"],
+          url: "https://doa.wi.gov/budget/SBO/2027-29%20435%20DHS%20Budget%20Request.pdf",
+          data_origin: "seeded_sample"
+        },
+        {
+          id: "doa-445-2027-29",
+          agency_code: "DWD",
+          agency_name: "Department of Workforce Development",
+          title: "2027-29 DWD Biennial Budget Request",
+          date: "2026-09-15",
+          status: "Submitted to SBO",
+          appropriation_ref: "Wis. Stat. s. 20.445",
+          summary: "Formal 2027-29 agency budget submittal for workforce programs and operations under DOA zero-growth / 5%-reduction scenario instructions.",
+          topics: ["IT Modernization", "Citizen & Digital Services"],
+          url: "https://doa.wi.gov/budget/SBO/2027-29%20445%20DWD%20Budget%20Request.pdf",
+          data_origin: "seeded_sample"
+        },
+        {
+          id: "doa-395-2027-29",
+          agency_code: "DOT",
+          agency_name: "Department of Transportation",
+          title: "2027-29 WisDOT Biennial Budget Request (Part 2 Submission)",
+          date: "2026-11-13",
+          status: "Submitted to SBO",
+          appropriation_ref: "Wis. Stat. s. 20.395",
+          summary: "Second portion of WisDOT's 2027-29 biennial budget request transmitted to DOA State Budget Office.",
+          topics: ["Citizen & Digital Services", "Procurement & Contracting"],
+          url: "https://doa.wi.gov/budget/SBO/2027-29%20395%20DOT%20Budget%20Request.pdf",
+          data_origin: "seeded_sample"
+        },
+        {
+          id: "doa-515-2027-29",
+          agency_code: "ETF",
+          agency_name: "Department of Employee Trust Funds",
+          title: "2027-29 ETF Biennial Budget Request (Modernization & Performance Architecture)",
+          date: "2026-09-15",
+          status: "Submitted to SBO",
+          appropriation_ref: "Wis. Stat. s. 20.515",
+          summary: "Highlights outcomes-driven performance measurement and optimizing processes to leverage modernization initiatives, including Performance Architecture Phase 1.",
+          topics: ["IT Modernization", "AI & Automation"],
+          url: "https://doa.wi.gov/budget/SBO/2027-29%20515%20ETF%20Budget%20Request.pdf",
+          data_origin: "seeded_sample"
+        },
+        {
+          id: "doa-437-2027-29",
+          agency_code: "DCF",
+          agency_name: "Department of Children and Families",
+          title: "2027-29 DCF Biennial Budget Request (Child Support & Early Care)",
+          date: "2026-11-13",
+          status: "Submitted to SBO",
+          appropriation_ref: "Wis. Stat. s. 20.437",
+          summary: "Biennial request targeting child support court order/payment performance, out-of-home care permanency, and early care & education access.",
+          topics: ["Citizen & Digital Services", "IT Modernization"],
+          url: "https://doa.wi.gov/budget/SBO/2027-29%20437%20DCF%20Budget%20Request.pdf",
+          data_origin: "seeded_sample"
+        },
+        {
+          id: "doa-285-2027-29",
+          agency_code: "UW System",
+          agency_name: "Universities of Wisconsin (UW System)",
+          title: "2027-29 Universities of Wisconsin Biennial Budget Request",
+          date: "2026-09-15",
+          status: "Submitted to SBO",
+          appropriation_ref: "Wis. Stat. s. 20.285",
+          summary: "Tracks undergraduate degrees conferred, access, retention, and 6-year graduation rate performance measures alongside Chapter 20 fund summaries.",
+          topics: ["IT Modernization", "Citizen & Digital Services"],
+          url: "https://doa.wi.gov/budget/SBO/2027-29%20285%20UWS%20Budget%20Request.pdf",
+          data_origin: "seeded_sample"
+        }
+      ],
+      bills: [
+        {
+          id: "bill-2025-sb45",
+          bill_number: "2025 SB 45",
+          title: "State Biennial Budget Act Reference (2025-27 Biennium)",
+          agencies: ["DOA/DET", "DHS", "DOT"],
+          topics: ["IT Modernization", "Procurement & Contracting"],
+          date: "2025-06-30",
+          status: "Reference / Enacted Session Context",
+          summary: "Seeded reference bill link for DOA contracting duties, DHS pilot grants, DOT appropriations, and statutory emergency rule dates.",
+          url: "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/SB45,1645,22",
+          data_origin: "seeded_sample"
+        },
+        {
+          id: "bill-2025-ab860",
+          bill_number: "2025 AB 860",
+          title: "DOA Contracting for Written Resource Guides",
+          agencies: ["DOA/DET"],
+          topics: ["Procurement & Contracting"],
+          date: "2026-01-16",
+          status: "Introduced (Sample)",
+          summary: "Illustrative DOA procurement/contracting item ($200,000 FY25-26 under s. 20.505(1)(a)).",
+          url: "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB860",
+          data_origin: "seeded_sample"
+        }
+      ],
+      committees: [
+        {
+          id: "comm-assembly-cal",
+          committee_name: "Wisconsin State Assembly Floor & Rules Calendar",
+          date: "2026-01-13",
+          status: "Live Feed Endpoint Configured",
+          agencies: ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"],
+          topics: ["Procurement & Contracting", "IT Modernization"],
+          summary: "Representative link to the public Assembly calendar feed (/2025/related/calendars/assembly/).",
+          url: "https://docs.legis.wisconsin.gov/2025/related/calendars/assembly/assembly_calendar_26_01_13",
+          data_origin: "seeded_sample"
+        }
+      ],
+      admin_rules: [
+        {
+          id: "rule-chr-watch",
+          rule_code: "Clearinghouse Rules (CR) Watch",
+          title: "Wisconsin Administrative Code & Clearinghouse Rules Index",
+          agencies: ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF"],
+          topics: ["Citizen & Digital Services", "Cybersecurity & Risk", "AI & Automation"],
+          date: "2026-12-18",
+          status: "Live Feed Endpoint Configured",
+          summary: "Monitors pending permanent and emergency administrative rules under Wis. Stat. ch. 227.",
+          url: "https://docs.legis.wisconsin.gov/code/chr/all",
+          data_origin: "seeded_sample"
+        }
+      ]
+    };
+
+    let state = {
+      data: FALLBACK_DATA,
+      tab: "budget_requests",
+      agency: "ALL",
+      topic: "ALL",
+      search: ""
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function itemAgencies(item) {
+      if (Array.isArray(item.agencies)) return item.agencies;
+      if (item.agency_code) return [item.agency_code];
+      return [];
+    }
+
+    function getFilteredItems() {
+      const rows = state.data[state.tab] || [];
+      const q = state.search.trim().toLowerCase();
+      return rows.filter(item => {
+        if (state.agency !== "ALL" && !itemAgencies(item).includes(state.agency)) return false;
+        if (state.topic !== "ALL" && !(item.topics || []).includes(state.topic)) return false;
+        if (q) {
+          const hay = [
+            item.title, item.summary, item.bill_number, item.committee_name,
+            item.rule_code, item.agency_name, item.appropriation_ref, item.status,
+            ...(itemAgencies(item)), ...(item.topics || [])
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderControls() {
+      const meta = state.data.metadata || {};
+      const updatedPill = document.getElementById("updated-pill");
+      updatedPill.textContent = `Updated: ${(meta.generated_at_utc || "").slice(0, 10)} (${meta.run_mode || "unknown"})`;
+
+      const banner = document.getElementById("mode-banner");
+      if (meta.contains_seeded_data) {
+        banner.className = "banner show";
+        banner.innerHTML = "<strong>Seeded / Sample Data Active:</strong> Some records are clearly labeled baseline placeholders grounded in verified public 2027–29 DOA SBO PDF URLs. Run <code>scraper.py</code> online (or via GitHub Actions) to populate live legislative scrapes.";
+      } else {
+        banner.className = "banner show live";
+        banner.innerHTML = "<strong>Live Data Active:</strong> All displayed sections were generated from live public Wisconsin endpoints.";
+      }
+
+      document.getElementById("kpi-budget").textContent = (state.data.budget_requests || []).length;
+      document.getElementById("kpi-bills").textContent = (state.data.bills || []).length;
+      document.getElementById("kpi-committees").textContent = (state.data.committees || []).length;
+      document.getElementById("kpi-rules").textContent = (state.data.admin_rules || []).length;
+
+      const topicSel = document.getElementById("topic-select");
+      topicSel.innerHTML = '<option value="ALL">All Topics</option>';
+      (meta.topic_categories || []).forEach(tp => {
+        const opt = document.createElement("option");
+        opt.value = tp;
+        opt.textContent = tp;
+        if (state.topic === tp) opt.selected = true;
+        topicSel.appendChild(opt);
+      });
+
+      const pillsEl = document.getElementById("agency-pills");
+      const agencies = ["ALL", ...(meta.focus_agencies || [])];
+      pillsEl.innerHTML = agencies.map(ag =>
+        `<button type="button" class="pill ${state.agency === ag ? "active" : ""}" data-agency="${escapeHtml(ag)}">${escapeHtml(ag === "ALL" ? "All Agencies" : ag)}</button>`
+      ).join("");
+      pillsEl.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.agency = btn.dataset.agency;
+          renderControls();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("results-grid");
+      const items = getFilteredItems();
+      if (!items.length) {
+        grid.innerHTML = '<div class="empty">No matching items found for the current filters.</div>';
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const heading = item.title || item.committee_name || item.rule_code || "Item";
+        const subPrefix = item.bill_number ? `${escapeHtml(item.bill_number)} — ` : "";
+        const originBadge = item.data_origin === "live"
+          ? '<span class="badge badge-live">Live</span>'
+          : '<span class="badge badge-seed">Seeded</span>';
+        const agBadges = itemAgencies(item).map(a => `<span class="badge">${escapeHtml(a)}</span>`).join("");
+        const tpBadges = (item.topics || []).map(t => `<span class="badge">${escapeHtml(t)}</span>`).join("");
+        const safeUrl = escapeHtml(item.url || "#");
+        const dateLabel = escapeHtml(item.date || "—");
+        const statusLabel = escapeHtml(item.status || "");
+        const refLabel = item.appropriation_ref ? ` &bull; ${escapeHtml(item.appropriation_ref)}` : "";
+
+        return `
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">${subPrefix}${escapeHtml(heading)}</h2>
+              ${originBadge}
+            </div>
+            <div class="badges">${agBadges}${tpBadges}</div>
+            <p class="card-summary">${escapeHtml(item.summary || "")}</p>
+            <div class="card-meta">
+              <span>${dateLabel} &bull; ${statusLabel}${refLabel}</span>
+              <a href="${safeUrl}" target="_blank" rel="noopener">Open Source &rarr;</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function exportCsv() {
+      const items = getFilteredItems();
+      const headers = ["tab", "id", "title", "agencies", "topics", "date", "status", "data_origin", "url"];
+      const escapeCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const lines = [headers.join(",")];
+      items.forEach(item => {
+        lines.push([
+          state.tab,
+          item.id || "",
+          item.title || item.committee_name || item.rule_code || "",
+          itemAgencies(item).join("; "),
+          (item.topics || []).join("; "),
+          item.date || "",
+          item.status || "",
+          item.data_origin || "",
+          item.url || ""
+        ].map(escapeCsv).join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `wi-tracker-${state.tab}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    async function init() {
+      try {
+        const resp = await fetch("./data/data.json", { cache: "no-store" });
+        if (resp.ok) {
+          state.data = await resp.json();
+        }
+      } catch (err) {
+        // File opened directly via file:// or JSON missing; keep clearly labeled FALLBACK_DATA.
+      }
+
+      document.querySelectorAll(".tab").forEach(tabBtn => {
+        tabBtn.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+          tabBtn.classList.add("active");
+          state.tab = tabBtn.dataset.tab;
+          renderGrid();
+        });
+      });
+      document.getElementById("search-input").addEventListener("input", e => {
+        state.search = e.target.value;
+        renderGrid();
+      });
+      document.getElementById("topic-select").addEventListener("change", e => {
+        state.topic = e.target.value;
+        renderGrid();
+      });
+      document.getElementById("reset-btn").addEventListener("click", () => {
+        state.agency = "ALL";
+        state.topic = "ALL";
+        state.search = "";
+        document.getElementById("search-input").value = "";
+        renderControls();
+        renderGrid();
+      });
+      document.getElementById("export-btn").addEventListener("click", exportCsv);
+
+      renderControls();
+      renderGrid();
+    }
+
+    init();
+  </script>
+</body>
+</html>

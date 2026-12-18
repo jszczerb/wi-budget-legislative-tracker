@@ -1,0 +1,316 @@
+{
+  "metadata": {
+    "project": "Wisconsin DOA Budget & Legislative Tracker",
+    "version": "1.0.0",
+    "biennium": "2027-29",
+    "legislative_session": "2025",
+    "generated_at_utc": "2026-12-18T18:08:32+00:00",
+    "run_mode": "seeded_only",
+    "contains_seeded_data": true,
+    "focus_agencies": [
+      "DOA/DET",
+      "DHS",
+      "DWD",
+      "DOT",
+      "ETF",
+      "DCF",
+      "UW System"
+    ],
+    "topic_categories": [
+      "IT Modernization",
+      "Cybersecurity & Risk",
+      "AI & Automation",
+      "Procurement & Contracting",
+      "Citizen & Digital Services"
+    ],
+    "counts": {
+      "budget_requests": 8,
+      "bills": 3,
+      "committees": 2,
+      "admin_rules": 1
+    },
+    "sources_status": [
+      {
+        "source": "All Sources",
+        "url": "https://doa.wi.gov/budget/SBO/",
+        "mode": "seeded_only",
+        "ok": true,
+        "count": 14,
+        "error": "Run with --seed-only; using clearly labeled seeded baseline data."
+      }
+    ]
+  },
+  "budget_requests": [
+    {
+      "id": "doa-505-2027-29",
+      "agency_code": "DOA/DET",
+      "agency_num": "505",
+      "agency_name": "Department of Administration / Division of Enterprise Technology",
+      "title": "2027-29 DOA Biennial Budget Request (incl. DET Enterprise Security & Baseline Endpoint Program)",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Submitted to SBO (Reviewed Nov 20, 2026)",
+      "appropriation_ref": "Wis. Stat. s. 20.505",
+      "summary": "Covers enterprise security program roadmap, agency compliance monitoring, centralized baseline security profile for state-owned endpoints, and DOA IT rate-setting. Policy guidance excludes speculative STAR project changes from base agency requests.",
+      "topics": [
+        "IT Modernization",
+        "Cybersecurity & Risk"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20505%20DOA%20Budget%20Request.pdf",
+      "data_origin": "seeded_sample"
+    },
+    {
+      "id": "doa-435-2027-29",
+      "agency_code": "DHS",
+      "agency_num": "435",
+      "agency_name": "Department of Health Services",
+      "title": "2027-29 DHS Biennial Budget Request (Medicaid, FoodShare & Care Programs)",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Submitted to SBO",
+      "appropriation_ref": "Wis. Stat. s. 20.435",
+      "summary": "Biennial request addressing Medicaid intensity/caseload adjustments, FoodShare Employment and Training (FSET), and state health center program operations. IT investments require ROI documentation and DET impact review.",
+      "topics": [
+        "Citizen & Digital Services",
+        "IT Modernization"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20435%20DHS%20Budget%20Request.pdf",
+      "data_origin": "seeded_sample"
+    },
+    {
+      "id": "doa-445-2027-29",
+      "agency_code": "DWD",
+      "agency_num": "445",
+      "agency_name": "Department of Workforce Development",
+      "title": "2027-29 DWD Biennial Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Submitted to SBO",
+      "appropriation_ref": "Wis. Stat. s. 20.445",
+      "summary": "Formal 2027-29 agency budget submittal for workforce programs and operations under DOA zero-growth / 5%-reduction scenario instructions. Monitor decision items for Unemployment Insurance (UI) modernization and contact center support.",
+      "topics": [
+        "IT Modernization",
+        "Citizen & Digital Services"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20445%20DWD%20Budget%20Request.pdf",
+      "data_origin": "seeded_sample"
+    },
+    {
+      "id": "doa-395-2027-29",
+      "agency_code": "DOT",
+      "agency_num": "395",
+      "agency_name": "Department of Transportation",
+      "title": "2027-29 WisDOT Biennial Budget Request (Part 2 Submission)",
+      "biennium": "2027-29",
+      "date": "2026-11-13",
+      "status": "Submitted to SBO",
+      "appropriation_ref": "Wis. Stat. s. 20.395",
+      "summary": "Second portion of WisDOT's 2027-29 biennial budget request transmitted to DOA State Budget Office. Track for DMV digital service delivery, SEG-funded operations, and systems modernization line items.",
+      "topics": [
+        "Citizen & Digital Services",
+        "Procurement & Contracting"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20395%20DOT%20Budget%20Request.pdf",
+      "data_origin": "seeded_sample"
+    },
+    {
+      "id": "doa-515-2027-29",
+      "agency_code": "ETF",
+      "agency_num": "515",
+      "agency_name": "Department of Employee Trust Funds",
+      "title": "2027-29 ETF Biennial Budget Request (Modernization & Performance Architecture)",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Submitted to SBO",
+      "appropriation_ref": "Wis. Stat. s. 20.515",
+      "summary": "Highlights outcomes-driven performance measurement and optimizing processes to leverage modernization initiatives, including Performance Architecture Phase 1 capabilities and insurance program sustainability.",
+      "topics": [
+        "IT Modernization",
+        "AI & Automation"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20515%20ETF%20Budget%20Request.pdf",
+      "data_origin": "seeded_sample"
+    },
+    {
+      "id": "doa-437-2027-29",
+      "agency_code": "DCF",
+      "agency_num": "437",
+      "agency_name": "Department of Children and Families",
+      "title": "2027-29 DCF Biennial Budget Request (Child Support & Early Care)",
+      "biennium": "2027-29",
+      "date": "2026-11-13",
+      "status": "Submitted to SBO",
+      "appropriation_ref": "Wis. Stat. s. 20.437",
+      "summary": "Biennial request targeting child support court order/payment performance, out-of-home care permanency outcomes, and early care & education access. Monitor case management and data-sharing platform investments.",
+      "topics": [
+        "Citizen & Digital Services",
+        "IT Modernization"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20437%20DCF%20Budget%20Request.pdf",
+      "data_origin": "seeded_sample"
+    },
+    {
+      "id": "doa-285-2027-29",
+      "agency_code": "UW System",
+      "agency_num": "285",
+      "agency_name": "Universities of Wisconsin (UW System)",
+      "title": "2027-29 Universities of Wisconsin Biennial Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Submitted to SBO",
+      "appropriation_ref": "Wis. Stat. s. 20.285",
+      "summary": "Tracks undergraduate degrees conferred, access, retention, and 6-year graduation rate performance measures alongside Chapter 20 fund summaries. Relevant for campus IT, student experience, and analytics modernization.",
+      "topics": [
+        "IT Modernization",
+        "Citizen & Digital Services"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20285%20UWS%20Budget%20Request.pdf",
+      "data_origin": "seeded_sample"
+    },
+    {
+      "id": "doa-policy-2027-29",
+      "agency_code": "DOA/DET",
+      "agency_num": "505",
+      "agency_name": "DOA State Budget Office (Statewide Policy)",
+      "title": "2027-29 Major Budget Policies & November 20 Summary Report",
+      "biennium": "2027-29",
+      "date": "2026-11-20",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 16.423 / s. 16.43",
+      "summary": "Statewide budget instructions requiring 0% growth and 5% reduction scenarios, standard ROI calculations for IT projects, mandatory DET operational impact review, and nearly $2.1B Budget Stabilization Fund balance note.",
+      "topics": [
+        "IT Modernization",
+        "Procurement & Contracting",
+        "Cybersecurity & Risk"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf",
+      "data_origin": "seeded_sample"
+    }
+  ],
+  "bills": [
+    {
+      "id": "bill-2025-sb45",
+      "bill_number": "2025 SB 45",
+      "title": "State Biennial Budget Act Reference (2025-27 Biennium Appropriations & IT Provisions)",
+      "agencies": [
+        "DOA/DET",
+        "DHS",
+        "DOT"
+      ],
+      "topics": [
+        "IT Modernization",
+        "Procurement & Contracting",
+        "Citizen & Digital Services"
+      ],
+      "date": "2025-06-30",
+      "status": "Reference / Enacted Session Context",
+      "summary": "Seeded reference bill link for tracking DOA contracting duties, DHS pilot grants, DOT appropriations, and statutory emergency rule sunset dates through July 1, 2027.",
+      "url": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/SB45,1645,22",
+      "data_origin": "seeded_sample"
+    },
+    {
+      "id": "bill-2025-ab860",
+      "bill_number": "2025 AB 860",
+      "title": "DOA Contracting for Written Resource Guides (s. 20.505(1)(a) Appropriation)",
+      "agencies": [
+        "DOA/DET"
+      ],
+      "topics": [
+        "Procurement & Contracting"
+      ],
+      "date": "2026-01-16",
+      "status": "Introduced (Sample Tracking Item)",
+      "summary": "Illustrative legislative item showing how DOA procurement and contracting authority ($200,000 FY25-26 increase under s. 20.505(1)(a)) is parsed and tagged for vendor monitoring.",
+      "url": "https://docs.legis.wisconsin.gov/document/proposaltext/2025/REG/AB860",
+      "data_origin": "seeded_sample"
+    },
+    {
+      "id": "bill-2025-ab1153",
+      "bill_number": "2025 AB 1153",
+      "title": "2025 Assembly Proposal Tracking Entry (Sample)",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [
+        "IT Modernization"
+      ],
+      "date": "2026-03-13",
+      "status": "Introduced (Sample Tracking Item)",
+      "summary": "Placeholder schema record pointing to live docs.legis.wisconsin.gov proposal structure; replaced automatically with keyword-matched proposals when live scraping runs in GitHub Actions.",
+      "url": "https://docs.legis.wisconsin.gov/2025/related/proposals/ab1153/_9",
+      "data_origin": "seeded_sample"
+    }
+  ],
+  "committees": [
+    {
+      "id": "comm-assembly-cal",
+      "committee_name": "Wisconsin State Assembly Floor & Rules Calendar",
+      "date": "2026-01-13",
+      "status": "Live Feed Endpoint Configured",
+      "agencies": [
+        "DOA/DET",
+        "DHS",
+        "DWD",
+        "DOT",
+        "ETF",
+        "DCF",
+        "UW System"
+      ],
+      "topics": [
+        "Procurement & Contracting",
+        "IT Modernization"
+      ],
+      "summary": "Representative link to the public Assembly calendar feed structure (/2025/related/calendars/assembly/). Automated workflow scans new calendar postings for focus-agency bills.",
+      "url": "https://docs.legis.wisconsin.gov/2025/related/calendars/assembly/assembly_calendar_26_01_13",
+      "data_origin": "seeded_sample"
+    },
+    {
+      "id": "comm-jfc-sample",
+      "committee_name": "Joint Committee on Finance (JFC) - 2027-29 Budget Cycle Watch",
+      "date": "2026-12-18",
+      "status": "Monitoring Configured",
+      "agencies": [
+        "DOA/DET",
+        "DHS",
+        "DWD",
+        "DOT",
+        "ETF",
+        "DCF",
+        "UW System"
+      ],
+      "topics": [
+        "IT Modernization",
+        "Cybersecurity & Risk",
+        "Procurement & Contracting"
+      ],
+      "summary": "Monitors Joint Committee on Finance notices, s. 13.10 requests, and executive budget deliberations following the DOA November 20 agency request summary.",
+      "url": "https://docs.legis.wisconsin.gov/2025/committees",
+      "data_origin": "seeded_sample"
+    }
+  ],
+  "admin_rules": [
+    {
+      "id": "rule-chr-watch",
+      "rule_code": "Clearinghouse Rules (CR) Watch",
+      "title": "Wisconsin Administrative Code & Clearinghouse Rules Index",
+      "agencies": [
+        "DOA/DET",
+        "DHS",
+        "DWD",
+        "DOT",
+        "ETF",
+        "DCF"
+      ],
+      "topics": [
+        "Citizen & Digital Services",
+        "Cybersecurity & Risk",
+        "AI & Automation"
+      ],
+      "date": "2026-12-18",
+      "status": "Live Feed Endpoint Configured",
+      "summary": "Monitors pending permanent and emergency administrative rules under Wis. Stat. ch. 227 for compliance, data reporting, digital licensing, or vendor requirements affecting focus agencies.",
+      "url": "https://docs.legis.wisconsin.gov/code/chr/all",
+      "data_origin": "seeded_sample"
+    }
+  ]
+}

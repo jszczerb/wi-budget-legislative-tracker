@@ -1,0 +1,92 @@
+{
+  "project": "Wisconsin DOA Budget & Legislative Tracker",
+  "version": "1.0.0",
+  "biennium": "2027-29",
+  "legislative_session": "2025",
+  "sources": {
+    "doa_sbo_base": "https://doa.wi.gov/budget/SBO/",
+    "doa_major_policies_pdf": "https://doa.wi.gov/budget/SBO/2027-29%20Major%20Budget%20Policies.pdf",
+    "doa_agency_requests_summary_pdf": "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf",
+    "legis_docs_base": "https://docs.legis.wisconsin.gov",
+    "legis_proposals_url": "https://docs.legis.wisconsin.gov/2025/proposals",
+    "legis_committees_url": "https://docs.legis.wisconsin.gov/2025/committees",
+    "legis_assembly_calendars_url": "https://docs.legis.wisconsin.gov/2025/related/calendars/assembly",
+    "legis_senate_calendars_url": "https://docs.legis.wisconsin.gov/2025/related/calendars/senate",
+    "legis_admin_rules_url": "https://docs.legis.wisconsin.gov/code/chr/all"
+  },
+  "agencies": [
+    {
+      "code": "DOA/DET",
+      "agency_num": "505",
+      "name": "Department of Administration / Division of Enterprise Technology",
+      "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20505%20DOA%20Budget%20Request.pdf",
+      "aliases": ["DOA", "DET", "Department of Administration", "Division of Enterprise Technology", "STAR", "20.505"]
+    },
+    {
+      "code": "DHS",
+      "agency_num": "435",
+      "name": "Department of Health Services",
+      "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20435%20DHS%20Budget%20Request.pdf",
+      "aliases": ["DHS", "Department of Health Services", "Medicaid", "FoodShare", "ForwardHealth", "20.435"]
+    },
+    {
+      "code": "DWD",
+      "agency_num": "445",
+      "name": "Department of Workforce Development",
+      "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20445%20DWD%20Budget%20Request.pdf",
+      "aliases": ["DWD", "Department of Workforce Development", "Unemployment Insurance", "UI", "20.445"]
+    },
+    {
+      "code": "DOT",
+      "agency_num": "395",
+      "name": "Department of Transportation",
+      "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20395%20DOT%20Budget%20Request.pdf",
+      "aliases": ["DOT", "WisDOT", "Department of Transportation", "DMV", "20.395"]
+    },
+    {
+      "code": "ETF",
+      "agency_num": "515",
+      "name": "Department of Employee Trust Funds",
+      "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20515%20ETF%20Budget%20Request.pdf",
+      "aliases": ["ETF", "Department of Employee Trust Funds", "WRS", "20.515"]
+    },
+    {
+      "code": "DCF",
+      "agency_num": "437",
+      "name": "Department of Children and Families",
+      "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20437%20DCF%20Budget%20Request.pdf",
+      "aliases": ["DCF", "Department of Children and Families", "Child Support", "20.437"]
+    },
+    {
+      "code": "UW System",
+      "agency_num": "285",
+      "name": "Universities of Wisconsin (UW System)",
+      "budget_pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20285%20UWS%20Budget%20Request.pdf",
+      "aliases": ["UW System", "Universities of Wisconsin", "UWS", "Board of Regents", "20.285"]
+    }
+  ],
+  "keywords": {
+    "IT Modernization": [
+      "modernization", "modernize", "legacy", "cloud", "migration", "architecture",
+      "enterprise", "ERP", "STAR", "CRM", "SaaS", "platform", "digital", "API",
+      "interoperability", "data integration", "mainframe"
+    ],
+    "Cybersecurity & Risk": [
+      "cybersecurity", "cyber", "security", "endpoint", "compliance", "zero trust",
+      "identity", "IAM", "MFA", "ransomware", "audit", "SOC", "SIEM", "NIST"
+    ],
+    "AI & Automation": [
+      "artificial intelligence", "AI", "machine learning", "automation", "chatbot",
+      "agent", "generative", "analytics", "predictive", "algorithm"
+    ],
+    "Procurement & Contracting": [
+      "RFP", "RFI", "RFB", "procurement", "contract", "vendor", "solicitation",
+      "bidding", "award", "state contract", "IT investment", "ROI"
+    ],
+    "Citizen & Digital Services": [
+      "portal", "self-service", "online", "mobile", "accessibility", "WCAG",
+      "constituent", "call center", "contact center", "unemployment insurance",
+      "Medicaid", "FoodShare", "child support", "licensing", "voter registration"
+    ]
+  }
+}

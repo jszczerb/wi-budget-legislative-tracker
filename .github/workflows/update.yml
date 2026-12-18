@@ -1,0 +1,52 @@
+name: Update Wisconsin Budget & Legislative Tracker Data
+
+on:
+  schedule:
+    # Run twice weekly (Tuesdays & Thursdays at 12:30 UTC / 6:30 AM CST / 7:30 AM CDT)
+    # aligned ahead of Tuesday/Thursday morning briefings.
+    - cron: "30 12 * * 2,4"
+  workflow_dispatch:
+    inputs:
+      use_seed_fallback:
+        description: "Allow seeded fallback if a live source is unreachable"
+        required: false
+        default: "true"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tracker scraper
+        env:
+          ALLOW_SEED_FALLBACK: ${{ github.event.inputs.use_seed_fallback || 'true' }}
+        run: |
+          python scraper.py --config config.json --output data/data.json
+
+      - name: Commit and push updated data.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git status --porcelain data/data.json | grep -q .; then
+            git add data/data.json
+            git commit -m "chore(data): refresh WI budget & legislative tracker [$(date -u +'%Y-%m-%d %H:%M UTC')]"
+            git push
+          else
+            echo "No changes to data/data.json; skipping commit."
+          fi
