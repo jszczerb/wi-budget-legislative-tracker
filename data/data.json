@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "7.4.2",
+    "version": "7.4.4",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-19T20:33:08+00:00",
+    "generated_at_utc": "2026-12-19T21:01:13+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "live",
     "contains_seeded_data": true,
@@ -64,7 +64,7 @@
         "mode": "live",
         "ok": true,
         "count": 8,
-        "checked_at_utc": "2026-12-19T20:25:26+00:00",
+        "checked_at_utc": "2026-12-19T20:56:43+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -78,7 +78,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-19T20:25:37+00:00",
+        "checked_at_utc": "2026-12-19T20:57:07+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -92,7 +92,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-19T20:27:40+00:00",
+        "checked_at_utc": "2026-12-19T20:57:39+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -106,7 +106,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-19T20:29:03+00:00",
+        "checked_at_utc": "2026-12-19T20:58:30+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -120,7 +120,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-19T20:30:04+00:00",
+        "checked_at_utc": "2026-12-19T20:59:11+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -134,7 +134,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-19T20:30:22+00:00",
+        "checked_at_utc": "2026-12-19T20:59:13+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -148,7 +148,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-19T20:30:25+00:00",
+        "checked_at_utc": "2026-12-19T20:59:15+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -162,7 +162,7 @@
         "mode": "live",
         "ok": true,
         "count": 27,
-        "checked_at_utc": "2026-12-19T20:30:52+00:00",
+        "checked_at_utc": "2026-12-19T21:00:27+00:00",
         "error": "",
         "principals_raw": 2700,
         "principals_parsed": 27,
@@ -172,15 +172,15 @@
       {
         "source": "WI Officials CRM (Legislators + Exec)",
         "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate",
-        "strategy": "legislator_dirs+cached_profiles_7d+budget_90s",
+        "strategy": "legislator_dirs+cached_profiles_reused",
         "http_status": 200,
         "raw_links_found": 132,
         "matched_count": 144,
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-19T20:31:29+00:00",
-        "error": "Profile enrichment stopped cleanly at 90s budget (0 refreshed)",
+        "checked_at_utc": "2026-12-19T21:01:11+00:00",
+        "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
         "legislator_count": 132
@@ -195,7 +195,7 @@
         "mode": "live",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-19T20:31:06+00:00",
+        "checked_at_utc": "2026-12-19T21:00:45+00:00",
         "error": ""
       },
       {
@@ -208,7 +208,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-19T20:31:14+00:00",
+        "checked_at_utc": "2026-12-19T21:00:55+00:00",
         "error": ""
       },
       {
@@ -221,7 +221,7 @@
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-19T20:31:22+00:00",
+        "checked_at_utc": "2026-12-19T21:01:04+00:00",
         "error": ""
       },
       {
@@ -234,7 +234,7 @@
         "mode": "live",
         "ok": true,
         "count": 57,
-        "checked_at_utc": "2026-12-19T20:31:27+00:00",
+        "checked_at_utc": "2026-12-19T21:01:09+00:00",
         "error": ""
       },
       {
@@ -247,7 +247,7 @@
         "mode": "live",
         "ok": true,
         "count": 27,
-        "checked_at_utc": "2026-12-19T20:31:00+00:00",
+        "checked_at_utc": "2026-12-19T21:00:36+00:00",
         "error": "",
         "lobbyists_raw": 2484,
         "lobbyists_parsed": 27,
@@ -256,12 +256,12 @@
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-19T20:33:08+00:00",
+    "generated_at_utc": "2026-12-19T21:01:13+00:00",
     "date_cst": "2026-12-19",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "12:52 PM CST",
-    "last_checked_cst": "2:33 PM CST",
+    "last_checked_cst": "3:01 PM CST",
     "author_mode": "deterministic_auggie",
     "cabinet_summary": {
       "total": 15,
@@ -272,9 +272,9 @@
     },
     "notice": {
       "type": "new_items",
-      "since_cst": "1:58 PM CST",
-      "message": "New since 1:58 PM CST: 57 new item(s) led by Privacy Policy",
-      "target_id": "update-2"
+      "since_cst": "2:33 PM CST",
+      "message": "New since 2:33 PM CST: 57 new item(s) led by linkedin.com/company/public-service-commission-of-wisconsin",
+      "target_id": "update-3"
     },
     "long_headline": "Madison Moves the Furniture: Skip to main content",
     "story_paragraphs": [
@@ -306,6 +306,17 @@
         "summary_1line": "57 new item(s) led by Privacy Policy",
         "item_count": 57,
         "id": "update-2"
+      },
+      {
+        "timestamp_cst": "3:01 PM CST",
+        "headline": "3:01 PM CST Update: linkedin.com/company/public-service-commission-of-wisconsin",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 3:01 PM CST: linkedin.com/company/public-service-commission-of-wisconsin; dhs.wisconsin.gov; Commutation Information (plus 54 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "57 new item(s) led by linkedin.com/company/public-service-commission-of-wisconsin",
+        "item_count": 57,
+        "id": "update-3"
       }
     ],
     "featured_special": {
@@ -742,27 +753,82 @@
       "category": "Cabinet & Transition",
       "subject": "Jenni Dye tapped as Wisconsin DOA Secretary",
       "headline": "Meet the Quiet Broker Behind Wisconsin's Biggest Checkbook",
-      "subhead": "Governor-elect David Crowley tapped Jenni Dye to run the Department of Administration, putting a familiar Capitol operator at the center of the budget, state IT, and agency execution.",
+      "subhead": "Governor-elect David Crowley tapped Jenni Dye to run the Department of Administration, handing a longtime Capitol insider and former watchdog attorney the desk where campaign promises meet budgets, contracts, and state IT.",
+      "sections": [
+        {
+          "heading": "Why the Quieter Office in Madison Holds the Loudest Ledger",
+          "paragraphs": [
+            "Every four years, Wisconsin throws a big winter party for the corner office, complete with marching bands, snowy press gaggles, and enough warm brandy Old Fashioneds to thaw half of Dane County. Then, quietly, while everyone is still debating the inaugurals and the Friday fish fry specials, somebody has to pick up the binder that actually makes state government open its doors on Monday morning. In Wisconsin, that binder sits on the desk of the Secretary of the Department of Administration.",
+            "On December 14 and 15, 2026, Governor-elect David Crowley announced one of his first four cabinet picks ahead of his January 4, 2027 swearing-in, tapping Jenni Dye to lead DOA (per WisPolitics, Wisconsin Examiner, the Wisconsin State Journal, the La Crosse Tribune, Urban Milwaukee, and Hamilton Consulting Group). In his announcement, Crowley said he is \"building a cabinet that reflects the values and diverse perspectives of Wisconsin.\" If you want to understand how a new administration intends to spend, hire, build, and govern, start by paying attention to who gets the keys to DOA."
+          ]
+        },
+        {
+          "heading": "From Janesville and Law School to the Watchdog Trenches",
+          "paragraphs": [
+            "Dye is a homegrown Badger State product with a resume that reads like a guided tour of modern Wisconsin politics. She grew up in Janesville, graduating from George S. Parker High School before heading north to earn a bachelor's degree from UW-Madison between 1999 and 2003 and a Juris Doctor from UW Law School between 2005 and 2008 (per LegiStorm and Madison365). That mix of legal training and local roots set the stage for a career spent mostly in the unglamorous, footnote-heavy corners where policy fights actually turn.",
+            "Her sharpest public profile took shape in the mid-2010s, when she served as Research Director and attorney at One Wisconsin Now (per the Milwaukee Journal Sentinel, Urban Milwaukee, and One Wisconsin Now releases). Those were bare-knuckle years in Madison. Dye openly sparred with Governor Scott Walker's administration over open-records denials involving so-called transitory records, challenged Senator Ron Johnson, and backed petitions urging the Wisconsin Supreme Court to adopt stricter judicial recusal rules. How voters read that chapter depends entirely on where they stand: critics and conservatives point to it as unmistakably partisan, liberal advocacy, while allies view the same stretch as rigorous accountability work and deep legal-research preparation for high-stakes governing."
+          ]
+        },
+        {
+          "heading": "Eight Years Inside the Capitol Switchboard",
+          "paragraphs": [
+            "Before joining the executive branch, Dye also held a local elected seat on the Dane County Board of Supervisors (per WisPolitics and Wisconsin Examiner), learning firsthand how county budgets, board votes, and constituent phones collide. Then came the leap across the Capitol Square. In January 2019, Governor Tony Evers appointed her Policy Director in the Governor's Office, a role she held through March 2023 alongside service as DOA Policy Director (per LegiStorm, Wisconsin Legislative Council, and DNR and UW Regents records). In April 2023, she moved up again to Deputy Chief of Staff to Governor Evers, coordinating state and federal policy across agencies (per WisPolitics).",
+            "Along the way, Dye picked up one of the trickiest extracurricular assignments in Wisconsin public life: chairing the Wisconsin Professional Baseball Park District Board (per Madison365 and Wisconsin Examiner). That seat dropped her squarely into the center of one of the state's most scrutinized public-private infrastructure agreements, overseeing the long-running civic finances behind American Family Field. Between agency policy memos and ballpark lease math, she spent nearly a decade practicing the art of keeping very expensive, very public commitments moving without letting the roof leak."
+          ]
+        },
+        {
+          "heading": "The Spark, the Follow-Through, and the Wisconsin Wallet",
+          "paragraphs": [
+            "The spark here is not merely a promotion inside one party's roster; it is the broader governing moment. Wisconsin Watch reports that Democrats are heading into unified control of Madison for the first time since 2010. When the governor's office and legislative majorities share a party label, the bottleneck shifts from whether a proposal can survive a partisan standoff to whether state agencies can actually draft, fund, staff, and execute what gets passed. DOA sits squarely at the center of that follow-through, overseeing the biennial budget process, enterprise technology, state procurement, facilities, and personnel rules.",
+            "For residents from Green Bay to Eau Claire to Milwaukee, the wallet impact of a DOA Secretary rarely arrives as a bumper sticker, yet it touches nearly every dollar routed through Madison. It shows up in how agency budget requests are assembled and defended, how state software and infrastructure contracts move from concept to signed vendor agreement, and how quickly new legislative programs translate into checks, grants, and services back home. When DOA coordinates cleanly across agencies, deadlines hold and surprises shrink; when it stumbles, municipalities and taxpayers feel the lag immediately."
+          ]
+        },
+        {
+          "heading": "Both Sides of the Glass: What Supporters and Skeptics Are Watching",
+          "paragraphs": [
+            "Supporters and transition watchers make a straightforward case for Crowley's choice: institutional fluency. Because Dye has spent nearly eight years working inside Evers' Capitol team and DOA itself, she arrives without the typical six-month fog of figuring out who signs what or which statutory deadline quietly lands in February. In a year when a new governor is inheriting unified control and preparing a major budget cycle, allies argue that day-one familiarity across agencies is an asset money cannot easily buy.",
+            "Skeptics and critics looking at the same biography raise two classic, fair questions. First, opponents remember her years as an aggressive partisan researcher at One Wisconsin Now and ask how she will balance driving a Democratic administration's priorities with serving as a steady, even-handed steward of statewide operations. Second, some political observers wonder whether elevating a senior Evers deputy signals smooth continuity rather than a clean break and fresh direction under Crowley. Neither question carries a built-in verdict yet, and both will play out in public view rather than in press releases."
+          ]
+        },
+        {
+          "heading": "What to Watch After January 4",
+          "paragraphs": [
+            "The calendar turns concrete right after Crowley takes the oath of office on January 4, 2027. Watch how quickly Dye assembles her deputy leadership team inside DOA, how she sequences budget instructions across cabinet agencies, and how the administration approaches major enterprise technology and contracting timelines before legislative committees open their next round of hearings. Pay close attention as well to how she navigates the transition away from her Capitol deputy role and her ongoing oversight work tied to public-private stadium commitments.",
+            "By late winter, Madison will have moved past the ceremonial snow globes and back into the real currency of governing: spreadsheets, hearing schedules, procurement notices, and signed contracts. Jenni Dye has spent most of her adult life standing just offstage while those documents were drafted and argued over. Now her name goes at the top of the memo."
+          ]
+        }
+      ],
       "paragraphs": [
-        "If the Capitol had a master switchboard hidden behind a marble staircase, it would have the Department of Administration nameplate on the door. On December 15, 2026, Governor-elect David Crowley tapped Jenni Dye to run that shop as Wisconsin's next DOA Secretary, ahead of the January 4, 2027 swearing-in.",
-        "Most voters can name their local sheriff before they can explain what DOA does on a Tuesday morning, which is precisely why this pick matters. The Secretary of Administration sits where campaign promises meet spreadsheets, state contracts, facilities, and enterprise technology. When a governor announces a big idea, DOA is the office that figures out how to budget it, staff it, buy the software, and keep the lights on across state agencies.",
-        "Dye is not stepping into an unfamiliar hallway. She comes from serving as Deputy Chief of Staff to Governor Tony Evers and previously worked as DOA Policy Director. That resume matters because budget writing and agency management in Wisconsin reward people who already know which levers stick, which deadlines sneak up early, and how state agencies talk to the Legislature when the fiscal debates turn frosty.",
-        "For cities and taxpayers from Green Bay to Eau Claire to Milwaukee, the ripple effects are rarely flashy, yet they show up everywhere: how cleanly state technology upgrades roll out, how smoothly procurement moves from wish list to signed contract, and how clearly the governor's biennial budget priorities are translated into bills lawmakers can actually vote on.",
-        "What to watch next starts right after January 4, 2027. Look closely at how quickly DOA organizes its budget instructions, fills senior division posts, and sets the pace on state technology modernization and contracting timelines before the next round of legislative hearings heats up."
+        "Every four years, Wisconsin throws a big winter party for the corner office, complete with marching bands, snowy press gaggles, and enough warm brandy Old Fashioneds to thaw half of Dane County. Then, quietly, while everyone is still debating the inaugurals and the Friday fish fry specials, somebody has to pick up the binder that actually makes state government open its doors on Monday morning. In Wisconsin, that binder sits on the desk of the Secretary of the Department of Administration.",
+        "On December 14 and 15, 2026, Governor-elect David Crowley announced one of his first four cabinet picks ahead of his January 4, 2027 swearing-in, tapping Jenni Dye to lead DOA (per WisPolitics, Wisconsin Examiner, the Wisconsin State Journal, the La Crosse Tribune, Urban Milwaukee, and Hamilton Consulting Group). In his announcement, Crowley said he is \"building a cabinet that reflects the values and diverse perspectives of Wisconsin.\" If you want to understand how a new administration intends to spend, hire, build, and govern, start by paying attention to who gets the keys to DOA.",
+        "Dye is a homegrown Badger State product with a resume that reads like a guided tour of modern Wisconsin politics. She grew up in Janesville, graduating from George S. Parker High School before heading north to earn a bachelor's degree from UW-Madison between 1999 and 2003 and a Juris Doctor from UW Law School between 2005 and 2008 (per LegiStorm and Madison365). That mix of legal training and local roots set the stage for a career spent mostly in the unglamorous, footnote-heavy corners where policy fights actually turn.",
+        "Her sharpest public profile took shape in the mid-2010s, when she served as Research Director and attorney at One Wisconsin Now (per the Milwaukee Journal Sentinel, Urban Milwaukee, and One Wisconsin Now releases). Those were bare-knuckle years in Madison. Dye openly sparred with Governor Scott Walker's administration over open-records denials involving so-called transitory records, challenged Senator Ron Johnson, and backed petitions urging the Wisconsin Supreme Court to adopt stricter judicial recusal rules. How voters read that chapter depends entirely on where they stand: critics and conservatives point to it as unmistakably partisan, liberal advocacy, while allies view the same stretch as rigorous accountability work and deep legal-research preparation for high-stakes governing.",
+        "Before joining the executive branch, Dye also held a local elected seat on the Dane County Board of Supervisors (per WisPolitics and Wisconsin Examiner), learning firsthand how county budgets, board votes, and constituent phones collide. Then came the leap across the Capitol Square. In January 2019, Governor Tony Evers appointed her Policy Director in the Governor's Office, a role she held through March 2023 alongside service as DOA Policy Director (per LegiStorm, Wisconsin Legislative Council, and DNR and UW Regents records). In April 2023, she moved up again to Deputy Chief of Staff to Governor Evers, coordinating state and federal policy across agencies (per WisPolitics).",
+        "Along the way, Dye picked up one of the trickiest extracurricular assignments in Wisconsin public life: chairing the Wisconsin Professional Baseball Park District Board (per Madison365 and Wisconsin Examiner). That seat dropped her squarely into the center of one of the state's most scrutinized public-private infrastructure agreements, overseeing the long-running civic finances behind American Family Field. Between agency policy memos and ballpark lease math, she spent nearly a decade practicing the art of keeping very expensive, very public commitments moving without letting the roof leak.",
+        "The spark here is not merely a promotion inside one party's roster; it is the broader governing moment. Wisconsin Watch reports that Democrats are heading into unified control of Madison for the first time since 2010. When the governor's office and legislative majorities share a party label, the bottleneck shifts from whether a proposal can survive a partisan standoff to whether state agencies can actually draft, fund, staff, and execute what gets passed. DOA sits squarely at the center of that follow-through, overseeing the biennial budget process, enterprise technology, state procurement, facilities, and personnel rules.",
+        "For residents from Green Bay to Eau Claire to Milwaukee, the wallet impact of a DOA Secretary rarely arrives as a bumper sticker, yet it touches nearly every dollar routed through Madison. It shows up in how agency budget requests are assembled and defended, how state software and infrastructure contracts move from concept to signed vendor agreement, and how quickly new legislative programs translate into checks, grants, and services back home. When DOA coordinates cleanly across agencies, deadlines hold and surprises shrink; when it stumbles, municipalities and taxpayers feel the lag immediately.",
+        "Supporters and transition watchers make a straightforward case for Crowley's choice: institutional fluency. Because Dye has spent nearly eight years working inside Evers' Capitol team and DOA itself, she arrives without the typical six-month fog of figuring out who signs what or which statutory deadline quietly lands in February. In a year when a new governor is inheriting unified control and preparing a major budget cycle, allies argue that day-one familiarity across agencies is an asset money cannot easily buy.",
+        "Skeptics and critics looking at the same biography raise two classic, fair questions. First, opponents remember her years as an aggressive partisan researcher at One Wisconsin Now and ask how she will balance driving a Democratic administration's priorities with serving as a steady, even-handed steward of statewide operations. Second, some political observers wonder whether elevating a senior Evers deputy signals smooth continuity rather than a clean break and fresh direction under Crowley. Neither question carries a built-in verdict yet, and both will play out in public view rather than in press releases.",
+        "The calendar turns concrete right after Crowley takes the oath of office on January 4, 2027. Watch how quickly Dye assembles her deputy leadership team inside DOA, how she sequences budget instructions across cabinet agencies, and how the administration approaches major enterprise technology and contracting timelines before legislative committees open their next round of hearings. Pay close attention as well to how she navigates the transition away from her Capitol deputy role and her ongoing oversight work tied to public-private stadium commitments.",
+        "By late winter, Madison will have moved past the ceremonial snow globes and back into the real currency of governing: spreadsheets, hearing schedules, procurement notices, and signed contracts. Jenni Dye has spent most of her adult life standing just offstage while those documents were drafted and argued over. Now her name goes at the top of the memo."
       ],
-      "bottom_line": "The headline belongs to the corner office, but the math, contracts, and day-to-day execution run straight through Jenni Dye's desk at DOA.",
+      "bottom_line": "The headline always belongs to the corner office, yet from Janesville roots to the Capitol ledger, the math, contracts, and day-to-day execution run straight through Jenni Dye's desk at DOA.",
       "source_urls": [
-        "https://doa.wi.gov/",
-        "https://docs.legis.wisconsin.gov/"
+        "https://www.wispolitics.com/2026/gov-elect-crowley-announces-key-cabinet-appointments/",
+        "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/",
+        "https://urbanmilwaukee.com/2026/12/17/crowley-taking-milwaukee-countys-top-attorney-to-madison/",
+        "https://madison365.com/crowley-names-four-to-cabinet-including-perez-reyes-at-children-and-families/",
+        "https://www.legistorm.com/person/bio/456703/Jenni_Dye.html",
+        "https://vernonreporter.com/gov-elect-david-crowley-names-first-four-cabinet-members-including-administration-secretary/"
       ],
-      "generated_by": "inaugural_verified"
+      "generated_by": "inaugural_verified_longform"
     }
   ],
   "digest_state": {
     "date_cst": "2026-12-19",
     "first_published_cst": "12:52 PM CST",
-    "last_checked_cst": "2:33 PM CST",
-    "seen_count": 360
+    "last_checked_cst": "3:01 PM CST",
+    "seen_count": 417
   },
   "budget_requests": [
     {
@@ -8341,7 +8407,7 @@
   ],
   "governor_updates": [
     {
-      "id": "gov-69217032",
+      "id": "gov-68182053",
       "title": "Skip to main content",
       "category": "Press Release",
       "agencies": [
@@ -8356,7 +8422,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-58517669",
+      "id": "gov-56762807",
       "title": "Agency Directory",
       "category": "Press Release",
       "agencies": [
@@ -8371,7 +8437,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-62005441",
+      "id": "gov-39657089",
       "title": "Online Services",
       "category": "Press Release",
       "agencies": [
@@ -8386,7 +8452,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-64896860",
+      "id": "gov-71850831",
       "title": "Facebook Page",
       "category": "Press Release",
       "agencies": [
@@ -8401,7 +8467,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-55984956",
+      "id": "gov-46343087",
       "title": "Instagram Page",
       "category": "Press Release",
       "agencies": [
@@ -8416,7 +8482,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-43980009",
+      "id": "gov-77165079",
       "title": "Right Sidebar",
       "category": "Press Release",
       "agencies": [
@@ -8431,7 +8497,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-31663940",
+      "id": "gov-9107979",
       "title": "Left Sidebar",
       "category": "Press Release",
       "agencies": [
@@ -8446,7 +8512,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-46773705",
+      "id": "gov-29713200",
       "title": "Agency Personnel",
       "category": "Press Release",
       "agencies": [
@@ -8461,7 +8527,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-1153621",
+      "id": "gov-74608944",
       "title": "Press Releases",
       "category": "Press Release",
       "agencies": [
@@ -8476,7 +8542,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-53523339",
+      "id": "gov-72079089",
       "title": "Sample Content",
       "category": "Press Release",
       "agencies": [
@@ -8491,7 +8557,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-76340058",
+      "id": "gov-5510001",
       "title": "Learn more aboutDavid & Sarah",
       "category": "Press Release",
       "agencies": [
@@ -8506,7 +8572,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-53382216",
+      "id": "gov-98030374",
       "title": "Apply for a job",
       "category": "Press Release",
       "agencies": [
@@ -8521,7 +8587,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-22602564",
+      "id": "gov-89709603",
       "title": "Connect with the administration",
       "category": "Press Release",
       "agencies": [
@@ -8536,7 +8602,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-8151180",
+      "id": "gov-91299471",
       "title": "Apply to serve",
       "category": "Boards & Commissions",
       "agencies": [
@@ -8551,7 +8617,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-70451908",
+      "id": "gov-78508835",
       "title": "Learn more a​bout committees​",
       "category": "Press Release",
       "agencies": [
@@ -8566,7 +8632,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-59553945",
+      "id": "gov-25163006",
       "title": "View frequ​ently asked quest​ions",
       "category": "Press Release",
       "agencies": [
@@ -8581,7 +8647,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-11681323",
+      "id": "gov-36886114",
       "title": "Wisconsin.Gov",
       "category": "Initiative / Policy",
       "agencies": [
@@ -8596,7 +8662,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-11441460",
+      "id": "gov-62666584",
       "title": "Privacy Policy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -8611,7 +8677,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-36574927",
+      "id": "gov-40091172",
       "title": "www.crowleyforwi.com/privacy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -8626,7 +8692,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-26794789",
+      "id": "gov-39175803",
       "title": "Skip to main content",
       "category": "Press Release",
       "agencies": [
@@ -8641,7 +8707,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-78829675",
+      "id": "gov-87851877",
       "title": "About the Governor",
       "category": "Press Release",
       "agencies": [
@@ -8656,7 +8722,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-88494068",
+      "id": "gov-87061581",
       "title": "About the Lieutenant Governor",
       "category": "Press Release",
       "agencies": [
@@ -8671,7 +8737,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-97250954",
+      "id": "gov-6011564",
       "title": "Social Media Policy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -8686,7 +8752,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-34168113",
+      "id": "gov-99640762",
       "title": "Press Releases",
       "category": "Press Release",
       "agencies": [
@@ -8701,7 +8767,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-21051483",
+      "id": "gov-41936924",
       "title": "Executive Orders",
       "category": "Executive Action",
       "agencies": [
@@ -8716,7 +8782,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-20465326",
+      "id": "gov-59657992",
       "title": "Proclamations",
       "category": "Press Release",
       "agencies": [
@@ -8731,7 +8797,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-7828498",
+      "id": "gov-29202871",
       "title": "Voice an Opinion",
       "category": "Press Release",
       "agencies": [
@@ -8746,7 +8812,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-21289872",
+      "id": "gov-86556967",
       "title": "Assistance Request",
       "category": "Press Release",
       "agencies": [
@@ -8761,7 +8827,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-9591213",
+      "id": "gov-32778919",
       "title": "Scheduling Request",
       "category": "Press Release",
       "agencies": [
@@ -8776,7 +8842,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-39108746",
+      "id": "gov-5692725",
       "title": "Document Request",
       "category": "Press Release",
       "agencies": [
@@ -8791,7 +8857,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-52211340",
+      "id": "gov-54739033",
       "title": "Student Inquiry",
       "category": "Press Release",
       "agencies": [
@@ -8806,7 +8872,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-69764094",
+      "id": "gov-91489077",
       "title": "Public Records Request",
       "category": "Press Release",
       "agencies": [
@@ -8821,7 +8887,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-14756255",
+      "id": "gov-39866635",
       "title": "Pardon Information",
       "category": "Press Release",
       "agencies": [
@@ -8836,7 +8902,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-64364810",
+      "id": "gov-14352525",
       "title": "Commutation Information",
       "category": "Press Release",
       "agencies": [
@@ -8851,7 +8917,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-69168310",
+      "id": "gov-65656591",
       "title": "DOC Contact Forms",
       "category": "Press Release",
       "agencies": [
@@ -8866,7 +8932,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-69243429",
+      "id": "gov-92420476",
       "title": "Apply To Serve",
       "category": "Boards & Commissions",
       "agencies": [
@@ -8881,7 +8947,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-35520695",
+      "id": "gov-58983113",
       "title": "Official Website for Wisconsin Governor Tony Evers",
       "category": "Cabinet Appointment",
       "agencies": [
@@ -8896,7 +8962,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-56199477",
+      "id": "gov-15020810",
       "title": "facebook.com/WisconsinDOA",
       "category": "Press Release",
       "agencies": [
@@ -8913,7 +8979,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-58047517",
+      "id": "gov-52695515",
       "title": "twitter.com/wisconsindoa",
       "category": "Press Release",
       "agencies": [
@@ -8930,7 +8996,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-81195720",
+      "id": "gov-39300666",
       "title": "facebook.com/WICorrections",
       "category": "Press Release",
       "agencies": [
@@ -8945,7 +9011,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-76600696",
+      "id": "gov-56860152",
       "title": "linkedin.com/company/wicorrections",
       "category": "Press Release",
       "agencies": [
@@ -8960,7 +9026,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-95660706",
+      "id": "gov-27153192",
       "title": "twitter.com/PSCWisconsin",
       "category": "Press Release",
       "agencies": [
@@ -8975,7 +9041,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-74337",
+      "id": "gov-15409708",
       "title": "facebook.com/PSCWisconsin",
       "category": "Press Release",
       "agencies": [
@@ -8990,7 +9056,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-17932677",
+      "id": "gov-1131364",
       "title": "linkedin.com/company/public-service-commission-of-wisconsin",
       "category": "Boards & Commissions",
       "agencies": [
@@ -9005,7 +9071,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-37886514",
+      "id": "gov-22632708",
       "title": "wisconsindot.gov",
       "category": "Press Release",
       "agencies": [
@@ -9020,7 +9086,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-18375433",
+      "id": "gov-90130762",
       "title": "twitter.com/WisconsinDOT",
       "category": "Press Release",
       "agencies": [
@@ -9037,7 +9103,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-38034117",
+      "id": "gov-97862994",
       "title": "youtube.com/user/wisdot",
       "category": "Press Release",
       "agencies": [
@@ -9054,7 +9120,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-68451325",
+      "id": "gov-74698957",
       "title": "facebook.com/WisDOT",
       "category": "Press Release",
       "agencies": [
@@ -9071,7 +9137,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-48712163",
+      "id": "gov-21258609",
       "title": "linkedin.com/company/wisconsin-department-of-transportation",
       "category": "Press Release",
       "agencies": [
@@ -9086,7 +9152,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-96001615",
+      "id": "gov-12052198",
       "title": "dhs.wisconsin.gov",
       "category": "Press Release",
       "agencies": [
@@ -9103,7 +9169,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-91882616",
+      "id": "gov-93378640",
       "title": "twitter.com/DHSWI",
       "category": "Press Release",
       "agencies": [
@@ -9120,7 +9186,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-18701232",
+      "id": "gov-2968752",
       "title": "youtube.com/user/dhswi",
       "category": "Press Release",
       "agencies": [
@@ -9137,7 +9203,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-70028907",
+      "id": "gov-42369065",
       "title": "facebook.com/DHSWI",
       "category": "Press Release",
       "agencies": [
@@ -9154,7 +9220,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-28887540",
+      "id": "gov-40227571",
       "title": "linkedin.com/company/wisconsin-department-of-health-services",
       "category": "Press Release",
       "agencies": [
@@ -9169,7 +9235,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-47238763",
+      "id": "gov-34495526",
       "title": "datcp.wi.gov",
       "category": "Press Release",
       "agencies": [
@@ -9184,7 +9250,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-35684665",
+      "id": "gov-48565218",
       "title": "twitter.com/widatcp",
       "category": "Press Release",
       "agencies": [
@@ -9199,7 +9265,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-69225937",
+      "id": "gov-21717679",
       "title": "youtube.com/user/widatcp",
       "category": "Press Release",
       "agencies": [
