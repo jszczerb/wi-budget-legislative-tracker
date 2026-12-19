@@ -1877,6 +1877,59 @@ def normalize_calendar_fields(data_sections: dict[str, list[dict[str, Any]]]) ->
             item["calendar_category"] = classify_calendar_category(section, item)
 
 
+
+
+VELVET_SCALPEL_PROMPT = """
+House Style: Velvet Scalpel (Wisconsin State Capitol Morning Column)
+- Voice: Lush, witty, weird, hyper-specific word choice colliding with everyday slang.
+- Forbidden metaphors: ZERO automotive, racing, or mechanical metaphors (no cars, engines, gears, chassis, dashboards, steering, brakes, throttles, tracks, or road tests).
+- Wit: Playful emotional swings and cheeky, PG-13 double entendres or evocative wit only when earned (never crude or explicit).
+- Dynamic Intensity Dial (strictly calibrated to real news weight):
+  - Dial 2-4 (Routine / Quiet): Crisp, dryly funny journalism with plain-spoken rhythm and at most one odd adjective or quiet wink per paragraph.
+  - Dial 5-7 (Notable / Interesting): Sharper verbs, playful metaphors, brief parenthetical asides.
+  - Dial 8-10 (Blockbuster / Major Development - major cabinet shakeup, huge budget motion, surprise veto, massive RFP, heated floor fight): Full Velvet Scalpel baroque fireworks colliding with slang and cheeky wit, then pull straight back down for routine sections.
+- Grounding & Hygiene: Strictly factual (zero invented bills, quotes, motives, or seeded_fallback placeholder items). No corporate filler ("leveraging", "key updates", "stakeholders"), no em-dashes, no markdown headers.
+- Beat Order: (1) Governor & Cabinet, (2) Budget / LFB, (3) Bills / Rules, (4) Lobbying / CRM, (5) VendorNet / RFIs, (6) Daybook.
+""".strip()
+
+
+def velvet_scalpel_dial(sections: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
+    """Compute a dynamic Velvet Scalpel intensity dial (2-10) from live news weight."""
+    def _live(key: str) -> list[dict[str, Any]]:
+        rows = sections.get(key) or []
+        return [r for r in rows if "seed" not in str(r.get("data_origin") or "").lower()]
+
+    cab_set = [c for c in (sections.get("cabinet_tracker") or []) if c.get("status") in ("Announced", "Carryover")]
+    gov_live = _live("governor_updates")
+    lfb_live = _live("lfb_motions")
+    bills_live = _live("bills")
+    exec_live = _live("executive_actions")
+    sol_live = _live("solicitations")
+    has_veto = any("veto" in str(e.get("title") or "").lower() for e in exec_live)
+
+    score = 2
+    if gov_live or cab_set:
+        score += 2 if len(cab_set) >= 6 else 1
+    if len(lfb_live) >= 15:
+        score += 1
+    if has_veto:
+        score += 2
+    if len(bills_live) >= 25:
+        score += 1
+    if len(sol_live) >= 3:
+        score += 1
+    if len(cab_set) >= 10:
+        score += 1
+    dial = max(2, min(10, score))
+    if dial <= 4:
+        tier = "Routine / Quiet"
+    elif dial <= 7:
+        tier = "Notable / Interesting"
+    else:
+        tier = "Blockbuster / Major Development"
+    return {"style": "Velvet Scalpel", "dial": dial, "tier": tier, "prompt_version": "7.0.0"}
+
+
 def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list[str]) -> dict[str, Any]:
     """Generate a focus-agency Daily Digest rollup from content sections."""
     candidates: list[dict[str, Any]] = []
