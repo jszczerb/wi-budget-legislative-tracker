@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "7.1.1",
+    "version": "7.2.0",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,9 +9,9 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-19T15:40:39+00:00",
-    "officials_refreshed_at_utc": "2026-12-19T15:40:39+00:00",
-    "run_mode": "hybrid",
+    "generated_at_utc": "2026-12-19T15:56:04+00:00",
+    "officials_refreshed_at_utc": "2026-12-19T15:56:04+00:00",
+    "run_mode": "live",
     "contains_seeded_data": true,
     "focus_agencies": [
       "DOA/DET",
@@ -39,11 +39,12 @@
       "executive_actions": 30,
       "lobbying": 27,
       "officials": 152,
-      "solicitations": 2,
+      "solicitations": 7,
       "public_notices": 10,
       "public_meetings": 9,
       "governor_updates": 57,
-      "cabinet_tracker": 15
+      "cabinet_tracker": 15,
+      "lobbyists": 27
     },
     "sources_status": [
       {
@@ -56,7 +57,7 @@
         "mode": "live",
         "ok": true,
         "count": 8,
-        "checked_at_utc": "2026-12-19T15:35:36+00:00",
+        "checked_at_utc": "2026-12-19T15:51:06+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -70,7 +71,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-19T15:35:46+00:00",
+        "checked_at_utc": "2026-12-19T15:51:17+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -84,7 +85,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-19T15:36:19+00:00",
+        "checked_at_utc": "2026-12-19T15:51:50+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -98,7 +99,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-19T15:37:10+00:00",
+        "checked_at_utc": "2026-12-19T15:52:19+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -112,7 +113,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-19T15:37:50+00:00",
+        "checked_at_utc": "2026-12-19T15:52:59+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -126,7 +127,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-19T15:37:52+00:00",
+        "checked_at_utc": "2026-12-19T15:53:02+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -140,21 +141,21 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-19T15:37:54+00:00",
+        "checked_at_utc": "2026-12-19T15:53:25+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
       {
         "source": "Eye on Lobbying (2025REG)",
         "url": "https://lobbying.wi.gov/Who/Principals/2025REG/SearchNames",
-        "strategy": "principals_search+bill_crosswalk",
+        "strategy": "principals_az(26p)+bill_crosswalk",
         "http_status": 200,
-        "raw_links_found": 100,
+        "raw_links_found": 2700,
         "matched_count": 27,
         "mode": "live",
         "ok": true,
         "count": 27,
-        "checked_at_utc": "2026-12-19T15:38:44+00:00",
+        "checked_at_utc": "2026-12-19T15:53:54+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -168,43 +169,21 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-19T15:39:04+00:00",
-        "error": "Profile enrichment stopped cleanly at 90s budget (8 refreshed)"
+        "checked_at_utc": "2026-12-19T15:54:27+00:00",
+        "error": "Profile enrichment stopped cleanly at 90s budget (28 refreshed)"
       },
       {
         "source": "VendorNet RFIs / RFPs / RFBs",
-        "url": "https://vendornet.wi.gov/",
-        "strategy": "vendornet_playwright+discover",
+        "url": "https://vendornet.wi.gov/Bids",
+        "strategy": "vendornet_blazor_playwright+discover",
         "http_status": 200,
-        "raw_links_found": 0,
-        "matched_count": 0,
-        "mode": "seeded_fallback",
+        "raw_links_found": 13,
+        "matched_count": 7,
+        "mode": "live",
         "ok": true,
-        "count": 0,
-        "checked_at_utc": "2026-12-19T15:38:44+00:00",
-        "error": "pw_0_matched (xhr=https://vendornet.wi.gov/_blazor/initializers,https://vendornet.wi.gov/_blazor/negotiate?negotiateVersion=1; scripts=https://vendornet.wi.gov/lib/popper/umd/popper.min.js,https://vendornet.wi.gov/lib/twitter-bootstrap/js/bootstrap.min.js); 0 matched on homepage (scripts=https://vendornet.wi.gov/lib/popper/umd/popper.min.js,https://vendornet.wi.gov/lib/twitter-bootstrap/js/bootstrap.min.js)",
-        "sample_unmatched_hrefs": [
-          {
-            "href": "https://vendornet.wi.gov/",
-            "text": "VendorNet"
-          },
-          {
-            "href": "https://vendornet.wi.gov/Bids",
-            "text": "Bids"
-          },
-          {
-            "href": "https://vendornet.wi.gov/Contracts",
-            "text": "Contracts"
-          },
-          {
-            "href": "https://vendornet.wi.gov/NIGPCodes",
-            "text": "NIGP Codes"
-          },
-          {
-            "href": "https://doa.wi.gov/Pages/SBOPForms.aspx",
-            "text": "Forms"
-          }
-        ]
+        "count": 7,
+        "checked_at_utc": "2026-12-19T15:54:04+00:00",
+        "error": ""
       },
       {
         "source": "Wisconsin Public Notices",
@@ -216,7 +195,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-19T15:38:50+00:00",
+        "checked_at_utc": "2026-12-19T15:54:13+00:00",
         "error": ""
       },
       {
@@ -229,7 +208,7 @@
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-19T15:38:58+00:00",
+        "checked_at_utc": "2026-12-19T15:54:21+00:00",
         "error": ""
       },
       {
@@ -242,14 +221,157 @@
         "mode": "live",
         "ok": true,
         "count": 57,
-        "checked_at_utc": "2026-12-19T15:39:03+00:00",
+        "checked_at_utc": "2026-12-19T15:54:26+00:00",
+        "error": ""
+      },
+      {
+        "source": "Eye on Lobbying - Lobbyists (2025REG)",
+        "url": "https://lobbying.wi.gov/Who/Lobbyists/2025REG/SearchNames",
+        "strategy": "lobbyists_search+az(26p)+cache_7d",
+        "http_status": 200,
+        "raw_links_found": 2484,
+        "matched_count": 27,
+        "mode": "live",
+        "ok": true,
+        "count": 27,
+        "checked_at_utc": "2026-12-19T15:53:59+00:00",
         "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-19T15:40:39+00:00",
+    "generated_at_utc": "2026-12-19T15:56:04+00:00",
+    "refreshed_label": "Refreshed Sat, Dec 19, 2026 at 9:56 AM CST · Dial 7/10",
+    "columnist": "Auggie Kowalski",
+    "writing_style": "Velvet Scalpel",
+    "dial": 7,
+    "dial_tier": "Notable / Interesting",
+    "long_headline": "Skip to main content",
+    "long_lead": "Good morning from Madison, where Auggie Kowalski counted 300 live official Wisconsin records for Sat, Dec 19, 2026 in the 2025-26 session (Dial 7/10: Notable / Interesting). Leading the pile: Skip to main content.",
+    "long_sublead": "Zero placeholder noise, zero stale sample items: 40 live bills, 8 2027-29 budget requests, 7 live VendorNet solicitations (0 IT or software), 10 public notices, 9 public meetings, 27 lobbying principals, and 27 licensed lobbyists.",
+    "long_sections": [
+      {
+        "key": "governor",
+        "heading": "1. Governor & Cabinet",
+        "jump_tab": "governor",
+        "jump_label": "Cabinet Tracker",
+        "paragraphs": [
+          "5 of 15 tracked cabinet seats are currently filled or named, with 57 live transition and executive updates on file.",
+          "Latest executive headlines: Skip to main content; Agency Directory; Online Services."
+        ]
+      },
+      {
+        "key": "budget",
+        "heading": "2. Budget & LFB",
+        "jump_tab": "budget_requests",
+        "jump_label": "DOA Budget",
+        "paragraphs": [
+          "DOA posted 8 live 2027-29 budget request(s). Top items: 505 - Administration, Department of​​ (2026-09-15); 435 - Health Services, Department of (2026-09-15); 445 - Workforce Development, Department of (2026-09-15).",
+          "Legislative Fiscal Bureau and JFC logged 30 live motion(s) and paper(s), led by Skip navigation (2026-12-19); Home Senate Assembly Committees Service Agencies Docs Options Help (2026-12-19)."
+        ]
+      },
+      {
+        "key": "bills",
+        "heading": "3. Bills & Rules",
+        "jump_tab": "bills",
+        "jump_label": "All Bills",
+        "paragraphs": [
+          "The Legislature feed holds 40 live proposal(s), led by 2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family specia (2026-12-19); 2025 Assembly Bill 40 A - Education Relating to: school safety grants and making an appropriation. (FE) (2026-12-19); 2025 Assembly Bill 47 A - Veterans and Military Affairs Relating to: tuition and fee remission for certain vet (2026-12-19).",
+          "Executive and floor actions logged 30 live item(s): 2025 Wisconsin Act 192 - 2026-05-28 (2026-05-28); 2025 Wisconsin Act 246 - 2026-04-10 (2026-04-10).",
+          "Administrative rules logged 30 live clearinghouse update(s): CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, remov (2026-12-19); CR 26-059 ( Text ) Department of Employee Trust Funds (ETF) Relating to technical and minor substantive change (2026-12-19)."
+        ]
+      },
+      {
+        "key": "lobbying",
+        "heading": "4. Lobbying & CRM",
+        "jump_tab": "lobbying",
+        "jump_label": "Lobbying Directory",
+        "paragraphs": [
+          "Eye on Lobbying tracks 27 live principal(s) and 27 licensed lobbyist(s)/firm(s), alongside 132 live officials in the CRM.",
+          "Featured principals: Generate Directory PDF (2026-12-19); Generate Directory Excel (2026-12-19); Wisconsin Agri-Business Association (2026-12-19)."
+        ]
+      },
+      {
+        "key": "procurement",
+        "heading": "5. VendorNet / RFIs & Public Notices",
+        "jump_tab": "solicitations",
+        "jump_label": "RFIs / RFPs",
+        "paragraphs": [
+          "VendorNet returned 7 live solicitation(s) (0 IT or software): Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories (2027-01-06); University of Wisconsin Madison (2027-01-08); Fleet Fuel Management System w/ Dispenser (2027-01-26).",
+          "Wisconsin Public Notices returned 10 live notice(s), including Procurement of Instructional Services in the field of AASHTO Management Institute (AMI) (2026-12-18); Textiles Cutting Machine Computer and Software (2026-12-18); Event Management Software for Wisconsin State Fair (2026-12-18)."
+        ]
+      },
+      {
+        "key": "schedule",
+        "heading": "6. Daybook & Public Meetings",
+        "jump_tab": "daybook",
+        "jump_label": "Open Calendar",
+        "paragraphs": [
+          "The Capitol Daybook lists 25 live scheduled item(s): Senate Home Senators Committees Session Chief Clerk Sergeant at Arms Civics Education Human Resources (2026-12-19); Senate Home Senators Committees Session Chief Clerk Sergeant at Arms Civics Education Human Resources (2026-12-19); Assembly Home Representatives Committees Session Chief Clerk Sergeant at Arms Human Resources (2026-12-19).",
+          "The WI Public Meetings Portal lists 9 live board and agency meeting(s): https://www.youtube.com/c/WisconsinArtsBoard (2027-12-10); https://teams.microsoft.com/meet/266698949936740?p=xA0HNLmUXpkWnAWpbP (2027-07-28); https://teams.microsoft.com/meet/243537241565631?p=LRKCMgjsBxpfAS1Vhe (2027-04-23)."
+        ]
+      }
+    ],
+    "long_paragraphs": [
+      "Good morning from Madison, where Auggie Kowalski counted 300 live official Wisconsin records for Sat, Dec 19, 2026 in the 2025-26 session (Dial 7/10: Notable / Interesting). Leading the pile: Skip to main content.",
+      "Zero placeholder noise, zero stale sample items: 40 live bills, 8 2027-29 budget requests, 7 live VendorNet solicitations (0 IT or software), 10 public notices, 9 public meetings, 27 lobbying principals, and 27 licensed lobbyists.",
+      "5 of 15 tracked cabinet seats are currently filled or named, with 57 live transition and executive updates on file.",
+      "Latest executive headlines: Skip to main content; Agency Directory; Online Services.",
+      "DOA posted 8 live 2027-29 budget request(s). Top items: 505 - Administration, Department of​​ (2026-09-15); 435 - Health Services, Department of (2026-09-15); 445 - Workforce Development, Department of (2026-09-15).",
+      "Legislative Fiscal Bureau and JFC logged 30 live motion(s) and paper(s), led by Skip navigation (2026-12-19); Home Senate Assembly Committees Service Agencies Docs Options Help (2026-12-19).",
+      "The Legislature feed holds 40 live proposal(s), led by 2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family specia (2026-12-19); 2025 Assembly Bill 40 A - Education Relating to: school safety grants and making an appropriation. (FE) (2026-12-19); 2025 Assembly Bill 47 A - Veterans and Military Affairs Relating to: tuition and fee remission for certain vet (2026-12-19).",
+      "Executive and floor actions logged 30 live item(s): 2025 Wisconsin Act 192 - 2026-05-28 (2026-05-28); 2025 Wisconsin Act 246 - 2026-04-10 (2026-04-10).",
+      "Administrative rules logged 30 live clearinghouse update(s): CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, remov (2026-12-19); CR 26-059 ( Text ) Department of Employee Trust Funds (ETF) Relating to technical and minor substantive change (2026-12-19).",
+      "Eye on Lobbying tracks 27 live principal(s) and 27 licensed lobbyist(s)/firm(s), alongside 132 live officials in the CRM.",
+      "Featured principals: Generate Directory PDF (2026-12-19); Generate Directory Excel (2026-12-19); Wisconsin Agri-Business Association (2026-12-19).",
+      "VendorNet returned 7 live solicitation(s) (0 IT or software): Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories (2027-01-06); University of Wisconsin Madison (2027-01-08); Fleet Fuel Management System w/ Dispenser (2027-01-26).",
+      "Wisconsin Public Notices returned 10 live notice(s), including Procurement of Instructional Services in the field of AASHTO Management Institute (AMI) (2026-12-18); Textiles Cutting Machine Computer and Software (2026-12-18); Event Management Software for Wisconsin State Fair (2026-12-18).",
+      "The Capitol Daybook lists 25 live scheduled item(s): Senate Home Senators Committees Session Chief Clerk Sergeant at Arms Civics Education Human Resources (2026-12-19); Senate Home Senators Committees Session Chief Clerk Sergeant at Arms Civics Education Human Resources (2026-12-19); Assembly Home Representatives Committees Session Chief Clerk Sergeant at Arms Human Resources (2026-12-19).",
+      "The WI Public Meetings Portal lists 9 live board and agency meeting(s): https://www.youtube.com/c/WisconsinArtsBoard (2027-12-10); https://teams.microsoft.com/meet/266698949936740?p=xA0HNLmUXpkWnAWpbP (2027-07-28); https://teams.microsoft.com/meet/243537241565631?p=LRKCMgjsBxpfAS1Vhe (2027-04-23)."
+    ],
     "highlights": [
+      {
+        "section": "solicitations",
+        "title": "RFI NASPO ValuePoint Office Furniture and Related Services",
+        "agencies": [
+          "DOA/DET"
+        ],
+        "topics": [
+          "Procurement & Contracting"
+        ],
+        "date": "2027-01-13",
+        "status": "Open",
+        "data_origin": "live",
+        "url": "https://vendornet.wi.gov/Bids"
+      },
+      {
+        "section": "solicitations",
+        "title": "University of Wisconsin Madison",
+        "agencies": [
+          "UW System"
+        ],
+        "topics": [
+          "Procurement & Contracting"
+        ],
+        "date": "2027-01-08",
+        "status": "Open",
+        "data_origin": "live",
+        "url": "https://vendornet.wi.gov/Bids"
+      },
+      {
+        "section": "solicitations",
+        "title": "Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories",
+        "agencies": [
+          "UW System"
+        ],
+        "topics": [
+          "Procurement & Contracting"
+        ],
+        "date": "2027-01-06",
+        "status": "Open",
+        "data_origin": "live",
+        "url": "https://vendornet.wi.gov/Bids"
+      },
       {
         "section": "bills",
         "title": "2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registration plates. (FE)",
@@ -460,55 +582,18 @@
         "status": "Pending / Posted Rule",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_060"
-      },
-      {
-        "section": "admin_rules",
-        "title": "CR 26-059 ( Text ) Department of Employee Trust Funds (ETF) Relating to technical and minor substantive changes to update ETF rules.",
-        "agencies": [
-          "ETF"
-        ],
-        "topics": [
-          "Citizen & Digital Services"
-        ],
-        "date": "2026-12-19",
-        "status": "Pending / Posted Rule",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_059"
-      },
-      {
-        "section": "admin_rules",
-        "title": "CR 26-057 ( Text ) Department of Health Services (DHS) Relating to trauma care.",
-        "agencies": [
-          "DHS"
-        ],
-        "topics": [
-          "Citizen & Digital Services"
-        ],
-        "date": "2026-12-19",
-        "status": "Pending / Posted Rule",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_057"
-      },
-      {
-        "section": "admin_rules",
-        "title": "CR 26-044 ( Text ) Department of Workforce Development (DWD) Department of Administration-Division of Hearings and Appeals (HA) Relating to worker's compensation hearings and adjudicatory functions.",
-        "agencies": [
-          "DOA/DET",
-          "DWD"
-        ],
-        "topics": [
-          "Citizen & Digital Services"
-        ],
-        "date": "2026-12-19",
-        "status": "Pending / Posted Rule",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_044"
       }
     ],
     "by_agency": {
       "DOA/DET": {
         "count": 10,
         "top_items": [
+          {
+            "section": "solicitations",
+            "title": "RFI NASPO ValuePoint Office Furniture and Related Services",
+            "url": "https://vendornet.wi.gov/Bids",
+            "date": "2027-01-13"
+          },
           {
             "section": "bills",
             "title": "2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registration plates. (FE)",
@@ -519,12 +604,6 @@
             "section": "bills",
             "title": "2025 Assembly Bill 232 A - Enacted into Law Relating to: transferring adjudicatory functions for worker’s compensation from the Division of Hearings and Appeals in the Department of Administration to ",
             "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab232",
-            "date": "2026-12-19"
-          },
-          {
-            "section": "admin_rules",
-            "title": "CR 26-044 ( Text ) Department of Workforce Development (DWD) Department of Administration-Division of Hearings and Appeals (HA) Relating to worker's compensation hearings and adjudicatory functions.",
-            "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_044",
             "date": "2026-12-19"
           }
         ]
@@ -553,7 +632,7 @@
         ]
       },
       "DWD": {
-        "count": 13,
+        "count": 12,
         "top_items": [
           {
             "section": "bills",
@@ -645,24 +724,24 @@
         ]
       },
       "UW System": {
-        "count": 10,
+        "count": 12,
         "top_items": [
+          {
+            "section": "solicitations",
+            "title": "University of Wisconsin Madison",
+            "url": "https://vendornet.wi.gov/Bids",
+            "date": "2027-01-08"
+          },
+          {
+            "section": "solicitations",
+            "title": "Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories",
+            "url": "https://vendornet.wi.gov/Bids",
+            "date": "2027-01-06"
+          },
           {
             "section": "bills",
             "title": "2025 Assembly Bill 47 A - Veterans and Military Affairs Relating to: tuition and fee remission for certain veterans and their dependents enrolled in the University of Wisconsin System or a technical c",
             "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab47",
-            "date": "2026-12-19"
-          },
-          {
-            "section": "bills",
-            "title": "2025 Assembly Bill 95 A - Enacted into Law Relating to: ratification of the agreement negotiated between the University of Wisconsin-Madison and the Wisconsin State Building Trades Negotiating Committ",
-            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab95",
-            "date": "2026-12-19"
-          },
-          {
-            "section": "bills",
-            "title": "2025 Assembly Bill 96 A - Enacted into Law Relating to: ratification of the agreement negotiated between the Board of Regents of the University of Wisconsin System and the Wisconsin State Building Tra",
-            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab96",
             "date": "2026-12-19"
           }
         ]
@@ -4422,23 +4501,23 @@
     },
     {
       "id": "leg-senate-9",
-      "name": "Senate Member #2811",
+      "name": "Dianne H. Hesselbein",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
-      "phone_district": "",
-      "office": "",
+      "email": "Sen.Hesselbein@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-6670",
+      "phone_district": "(608) 282-3567",
+      "office": "Room 220 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Middleton-Cross Plains Area Board of Education, 2005-08;",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232811+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Dianne+H.+Hesselbein+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2811",
       "data_origin": "live"
     },
@@ -4488,89 +4567,89 @@
     },
     {
       "id": "leg-senate-12",
-      "name": "Senate Member #2814",
+      "name": "John Jagler",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
+      "email": "Sen.Jagler@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-5660",
       "phone_district": "",
-      "office": "",
+      "office": "Room 127 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Assembly 2012-20",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232814+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=John+Jagler+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2814",
       "data_origin": "live"
     },
     {
       "id": "leg-senate-13",
-      "name": "Senate Member #2815",
+      "name": "Jesse L. James",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
+      "email": "Sen.James@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-7511",
       "phone_district": "",
-      "office": "",
+      "office": "Room 106 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Assembly 2018-20",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232815+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Jesse+L.+James+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2815",
       "data_origin": "live"
     },
     {
       "id": "leg-senate-14",
-      "name": "Senate Member #2816",
+      "name": "LaTonya Johnson",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
-      "phone_district": "",
-      "office": "",
+      "email": "Sen.Johnson@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-2500",
+      "phone_district": "(877) 474-2000",
+      "office": "Room 316 East State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Assembly 2012-2014",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232816+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=LaTonya+Johnson+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2816",
       "data_origin": "live"
     },
     {
       "id": "leg-senate-15",
-      "name": "Senate Member #2817",
+      "name": "Chris Kapenga",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
-      "phone_district": "",
-      "office": "",
+      "email": "Sen.Kapenga@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-9174",
+      "phone_district": "(800) 863-8883",
+      "office": "Room 3 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Assembly 2010–14",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232817+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Chris+Kapenga+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2817",
       "data_origin": "live"
     },
@@ -4642,111 +4721,111 @@
     },
     {
       "id": "leg-senate-19",
-      "name": "Senate Member #2821",
+      "name": "Howard L. Marklein",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
-      "phone_district": "",
-      "office": "",
+      "email": "Peter.Hienz@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-0703",
+      "phone_district": "(608) 282-3557",
+      "office": "Room 123 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Assembly 2010, 2012",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232821+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Howard+L.+Marklein+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2821",
       "data_origin": "live"
     },
     {
       "id": "leg-senate-20",
-      "name": "Senate Member #2822",
+      "name": "Steve Nass",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
-      "phone_district": "",
-      "office": "",
+      "email": "Sen.Nass@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-2635",
+      "phone_district": "(608) 282-3551",
+      "office": "Room 20 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Whitewater City Council, 1977—81; University of Wisconsi",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232822+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Steve+Nass+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2822",
       "data_origin": "live"
     },
     {
       "id": "leg-senate-21",
-      "name": "Senate Member #2823",
+      "name": "Brad Pfaff",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
+      "email": "Sen.Pfaff@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-5490",
       "phone_district": "",
-      "office": "",
+      "office": "Room 319 South State Capitol",
       "staff": [],
       "committees": [],
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232823+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Brad+Pfaff+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2823",
       "data_origin": "live"
     },
     {
       "id": "leg-senate-22",
-      "name": "Senate Member #2824",
+      "name": "Romaine Robert Quinn",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
-      "phone_district": "",
-      "office": "",
+      "email": "Sen.Quinn@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-3510",
+      "phone_district": "(800) 469-6562",
+      "office": "Room 106 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Assembly since 2014",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232824+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Romaine+Robert+Quinn+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2824",
       "data_origin": "live"
     },
     {
       "id": "leg-senate-23",
-      "name": "Senate Member #2837",
+      "name": "Melissa Ratcliff",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
+      "email": "Sen.Ratcliff@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-9170",
       "phone_district": "",
-      "office": "",
+      "office": "Room 409 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Assembly 2022",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232837+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Melissa+Ratcliff+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2837",
       "data_origin": "live"
     },
@@ -4796,111 +4875,111 @@
     },
     {
       "id": "leg-senate-26",
-      "name": "Senate Member #2827",
+      "name": "Mark Spreitzer",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
+      "email": "Sen.Spreitzer@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-2253",
       "phone_district": "",
-      "office": "",
+      "office": "Room 211 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected Official Award 2022; Wisconsin League of Conservation Voter",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232827+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Mark+Spreitzer+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2827",
       "data_origin": "live"
     },
     {
       "id": "leg-senate-27",
-      "name": "Senate Member #2828",
+      "name": "Rob Stafsholt",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
+      "email": "Sen.Stafsholt@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-7745",
       "phone_district": "",
-      "office": "",
+      "office": "Room 19 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Assembly 2016-18",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232828+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Rob+Stafsholt+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2828",
       "data_origin": "live"
     },
     {
       "id": "leg-senate-28",
-      "name": "Senate Member #2830",
+      "name": "Patrick Testin",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
-      "phone_district": "",
-      "office": "",
+      "email": "Sen.Testin@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-3123",
+      "phone_district": "(608) 282-3564",
+      "office": "Room 8 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Senate since 2016",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232830+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Patrick+Testin+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2830",
       "data_origin": "live"
     },
     {
       "id": "leg-senate-29",
-      "name": "Senate Member #2831",
+      "name": "Cory Tomczyk",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
+      "email": "Sen.Tomczyk@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-2502",
       "phone_district": "",
-      "office": "",
+      "office": "Room 108 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to the Mosinee School Board 2006–19 (president 2010–15)",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232831+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Cory+Tomczyk+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2831",
       "data_origin": "live"
     },
     {
       "id": "leg-senate-30",
-      "name": "Senate Member #2842",
+      "name": "Jamie Wall",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
+      "email": "Sen.Wall@legis.wisconsin.gov",
+      "phone_madison": "(608) 266-0484",
       "phone_district": "",
-      "office": "",
+      "office": "Room 323 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Senate 2024",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232842+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Jamie+Wall+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2842",
       "data_origin": "live"
     },
@@ -4950,111 +5029,111 @@
     },
     {
       "id": "leg-senate-33",
-      "name": "Senate Member #2834",
+      "name": "Robert W. Wirch",
       "official_type": "Legislator",
       "chamber": "Senate",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
-      "email": "",
-      "phone_madison": "",
-      "phone_district": "",
-      "office": "",
+      "email": "Sen.Wirch@legis.wisconsin.gov",
+      "phone_madison": "(608) 267-8979",
+      "phone_district": "(608) 282-3562",
+      "office": "Room 118 South State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Assembly 1992",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Senate+Member+%232834+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Robert+W.+Wirch+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2834",
       "data_origin": "live"
     },
     {
       "id": "leg-assembly-1",
-      "name": "Assembly Member #2872",
+      "name": "Scott Allen",
       "official_type": "Legislator",
       "chamber": "Assembly",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
-      "phone_district": "",
-      "office": "",
+      "email": "Rep.Allen@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9182",
+      "phone_district": "(888) 534-0082",
+      "office": "Room 105 West State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected City of Waukesha alder 1998–2001; Waukesha County Community",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232872+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Scott+Allen+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2872",
       "data_origin": "live"
     },
     {
       "id": "leg-assembly-2",
-      "name": "Assembly Member #2706",
+      "name": "Clinton M. Anderson",
       "official_type": "Legislator",
       "chamber": "Assembly",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
-      "phone_district": "",
-      "office": "",
+      "email": "Rep.CAnderson@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9145",
+      "phone_district": "(888) 534-0045",
+      "office": "Room 17 North State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected Officials Network",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232706+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Clinton+M.+Anderson+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2706",
       "data_origin": "live"
     },
     {
       "id": "leg-assembly-3",
-      "name": "Assembly Member #2708",
+      "name": "Deb Andraca",
       "official_type": "Legislator",
       "chamber": "Assembly",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
-      "phone_district": "",
-      "office": "",
+      "email": "Rep.Andraca@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9123",
+      "phone_district": "(888) 534-0023",
+      "office": "Room 109 North State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Assembly since 2020",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232708+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Deb+Andraca+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2708",
       "data_origin": "live"
     },
     {
       "id": "leg-assembly-4",
-      "name": "Assembly Member #2866",
+      "name": "David Armstrong",
       "official_type": "Legislator",
       "chamber": "Assembly",
       "party": "",
       "district": "",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
-      "phone_district": "",
-      "office": "",
+      "email": "Rep.Armstrong@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9167",
+      "phone_district": "(888) 534-0067",
+      "office": "Room 220 North State Capitol",
       "staff": [],
       "committees": [],
-      "term_info": "",
+      "term_info": "Elected to Assembly since 2020",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232866+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=David+Armstrong+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2866",
       "data_origin": "live"
     },
@@ -7649,56 +7728,171 @@
   ],
   "solicitations": [
     {
-      "id": "vn-28162-doa",
-      "bid_id": "28162-DOA",
-      "title": "Statewide Cloud Security & Endpoint Modernization Services (Seeded Reference)",
-      "type": "RFP",
-      "agency": "DOA/DET",
+      "id": "vn-uwmsn-01568-rfb",
+      "bid_id": "UWMSN-01568-RFB",
+      "title": "Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories",
+      "type": "RFB",
+      "agency": "University of Wisconsin Madison",
       "agencies": [
-        "DOA/DET"
+        "UW System"
       ],
       "focus_agencies": [
-        "DOA/DET"
+        "UW System"
       ],
       "status": "Open",
-      "posted_date": "2026-12-19",
-      "due_date": "2027-01-02",
-      "due_time": "2:00 PM",
-      "date": "2027-01-02",
-      "is_it_related": true,
+      "posted_date": "2026-12-18",
+      "due_date": "2027-01-06",
+      "due_time": "02:00 PM",
+      "date": "2027-01-06",
+      "is_it_related": false,
       "topics": [
-        "Procurement & Contracting",
-        "IT Modernization"
+        "Procurement & Contracting"
       ],
-      "url": "https://vendornet.wi.gov/",
+      "url": "https://vendornet.wi.gov/Bids",
       "esupplier_url": "https://esupplier.wi.gov/",
-      "data_origin": "seeded_sample"
+      "data_origin": "live"
     },
     {
-      "id": "vn-dwd-ui-rfi",
-      "bid_id": "DWD-2026-RFI",
-      "title": "Unemployment Insurance Contact Center & Case Management Modernization (Seeded Reference)",
-      "type": "RFI",
-      "agency": "DWD",
+      "id": "vn-uwmsn-01546-rfb",
+      "bid_id": "UWMSN-01546-RFB",
+      "title": "University of Wisconsin Madison",
+      "type": "RFB",
+      "agency": "University of Wisconsin Madison",
       "agencies": [
-        "DWD"
+        "UW System"
       ],
       "focus_agencies": [
-        "DWD"
+        "UW System"
       ],
       "status": "Open",
-      "posted_date": "2026-12-19",
-      "due_date": "2027-01-09",
-      "due_time": "2:00 PM",
-      "date": "2027-01-09",
-      "is_it_related": true,
+      "posted_date": "2026-12-18",
+      "due_date": "2027-01-08",
+      "due_time": "02:00 PM",
+      "date": "2027-01-08",
+      "is_it_related": false,
       "topics": [
-        "Procurement & Contracting",
-        "IT Modernization"
+        "Procurement & Contracting"
       ],
-      "url": "https://vendornet.wi.gov/",
+      "url": "https://vendornet.wi.gov/Bids",
       "esupplier_url": "https://esupplier.wi.gov/",
-      "data_origin": "seeded_sample"
+      "data_origin": "live"
+    },
+    {
+      "id": "vn-2026-21",
+      "bid_id": "2026-21",
+      "title": "Fleet Fuel Management System w/ Dispenser",
+      "type": "RFP",
+      "agency": "State of Wisconsin",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "focus_agencies": [],
+      "status": "Open",
+      "posted_date": "2026-12-18",
+      "due_date": "2027-01-26",
+      "due_time": "02:00 PM",
+      "date": "2027-01-26",
+      "is_it_related": false,
+      "topics": [
+        "Procurement & Contracting"
+      ],
+      "url": "https://vendornet.wi.gov/Bids",
+      "esupplier_url": "https://esupplier.wi.gov/",
+      "data_origin": "live"
+    },
+    {
+      "id": "vn-28487-jb",
+      "bid_id": "28487-JB",
+      "title": "RFI NASPO ValuePoint Office Furniture and Related Services",
+      "type": "RFI",
+      "agency": "Department of Administration",
+      "agencies": [
+        "DOA/DET"
+      ],
+      "focus_agencies": [
+        "DOA/DET"
+      ],
+      "status": "Open",
+      "posted_date": "2026-12-17",
+      "due_date": "2027-01-13",
+      "due_time": "12:00 PM",
+      "date": "2027-01-13",
+      "is_it_related": false,
+      "topics": [
+        "Procurement & Contracting"
+      ],
+      "url": "https://vendornet.wi.gov/Bids",
+      "esupplier_url": "https://esupplier.wi.gov/",
+      "data_origin": "live"
+    },
+    {
+      "id": "vn-bd01-27",
+      "bid_id": "BD01-27",
+      "title": "Cross Connection Inspection RFP 2026",
+      "type": "RFP",
+      "agency": "State of Wisconsin",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "focus_agencies": [],
+      "status": "Open",
+      "posted_date": "2026-12-17",
+      "due_date": "2027-01-12",
+      "due_time": "04:00 PM",
+      "date": "2027-01-12",
+      "is_it_related": false,
+      "topics": [
+        "Procurement & Contracting"
+      ],
+      "url": "https://vendornet.wi.gov/Bids",
+      "esupplier_url": "https://esupplier.wi.gov/",
+      "data_origin": "live"
+    },
+    {
+      "id": "vn-bg-2027",
+      "bid_id": "BG 2027",
+      "title": "2027 Reservoir Recoating and Maintenance",
+      "type": "RFB",
+      "agency": "State of Wisconsin",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "focus_agencies": [],
+      "status": "Open",
+      "posted_date": "2026-12-16",
+      "due_date": "2027-01-21",
+      "due_time": "02:00 PM",
+      "date": "2027-01-21",
+      "is_it_related": false,
+      "topics": [
+        "Procurement & Contracting"
+      ],
+      "url": "https://vendornet.wi.gov/Bids",
+      "esupplier_url": "https://esupplier.wi.gov/",
+      "data_origin": "live"
+    },
+    {
+      "id": "vn-510699",
+      "bid_id": "510699",
+      "title": "Hearing Protection Devices RFB",
+      "type": "RFB",
+      "agency": "State of Wisconsin",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "focus_agencies": [],
+      "status": "Open",
+      "posted_date": "2026-12-15",
+      "due_date": "2027-01-05",
+      "due_time": "02:00 PM",
+      "date": "2027-01-05",
+      "is_it_related": false,
+      "topics": [
+        "Procurement & Contracting"
+      ],
+      "url": "https://vendornet.wi.gov/Bids",
+      "esupplier_url": "https://esupplier.wi.gov/",
+      "data_origin": "live"
     }
   ],
   "public_notices": [
@@ -8104,7 +8298,7 @@
   ],
   "governor_updates": [
     {
-      "id": "gov-69354736",
+      "id": "gov-4539541",
       "title": "Skip to main content",
       "category": "Press Release",
       "agencies": [
@@ -8119,7 +8313,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-18434711",
+      "id": "gov-47287563",
       "title": "Agency Directory",
       "category": "Press Release",
       "agencies": [
@@ -8134,7 +8328,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-19859676",
+      "id": "gov-89576187",
       "title": "Online Services",
       "category": "Press Release",
       "agencies": [
@@ -8149,7 +8343,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-10065320",
+      "id": "gov-12248151",
       "title": "Facebook Page",
       "category": "Press Release",
       "agencies": [
@@ -8164,7 +8358,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-48078643",
+      "id": "gov-58981011",
       "title": "Instagram Page",
       "category": "Press Release",
       "agencies": [
@@ -8179,7 +8373,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-15401926",
+      "id": "gov-68001330",
       "title": "Right Sidebar",
       "category": "Press Release",
       "agencies": [
@@ -8194,7 +8388,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-6487324",
+      "id": "gov-11450592",
       "title": "Left Sidebar",
       "category": "Press Release",
       "agencies": [
@@ -8209,7 +8403,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-92542492",
+      "id": "gov-98954901",
       "title": "Agency Personnel",
       "category": "Press Release",
       "agencies": [
@@ -8224,7 +8418,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-97183739",
+      "id": "gov-86714002",
       "title": "Press Releases",
       "category": "Press Release",
       "agencies": [
@@ -8239,7 +8433,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-60448243",
+      "id": "gov-78535947",
       "title": "Sample Content",
       "category": "Press Release",
       "agencies": [
@@ -8254,7 +8448,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-27422099",
+      "id": "gov-35148343",
       "title": "Learn more aboutDavid & Sarah",
       "category": "Press Release",
       "agencies": [
@@ -8269,7 +8463,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-39536794",
+      "id": "gov-95383204",
       "title": "Apply for a job",
       "category": "Press Release",
       "agencies": [
@@ -8284,7 +8478,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-67339538",
+      "id": "gov-80109320",
       "title": "Connect with the administration",
       "category": "Press Release",
       "agencies": [
@@ -8299,7 +8493,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-3412550",
+      "id": "gov-54307525",
       "title": "Apply to serve",
       "category": "Boards & Commissions",
       "agencies": [
@@ -8314,7 +8508,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-5818761",
+      "id": "gov-22511194",
       "title": "Learn more a​bout committees​",
       "category": "Press Release",
       "agencies": [
@@ -8329,7 +8523,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-51561928",
+      "id": "gov-79602576",
       "title": "View frequ​ently asked quest​ions",
       "category": "Press Release",
       "agencies": [
@@ -8344,7 +8538,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-48000100",
+      "id": "gov-80916901",
       "title": "Wisconsin.Gov",
       "category": "Initiative / Policy",
       "agencies": [
@@ -8359,7 +8553,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-97082079",
+      "id": "gov-47235238",
       "title": "Privacy Policy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -8374,7 +8568,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-54860695",
+      "id": "gov-98871680",
       "title": "www.crowleyforwi.com/privacy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -8389,7 +8583,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-10592675",
+      "id": "gov-94228397",
       "title": "Skip to main content",
       "category": "Press Release",
       "agencies": [
@@ -8404,7 +8598,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-53371894",
+      "id": "gov-65931732",
       "title": "About the Governor",
       "category": "Press Release",
       "agencies": [
@@ -8419,7 +8613,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-59652760",
+      "id": "gov-49031869",
       "title": "About the Lieutenant Governor",
       "category": "Press Release",
       "agencies": [
@@ -8434,7 +8628,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-20312922",
+      "id": "gov-95885850",
       "title": "Social Media Policy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -8449,7 +8643,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-6758667",
+      "id": "gov-81540439",
       "title": "Press Releases",
       "category": "Press Release",
       "agencies": [
@@ -8464,7 +8658,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-77015822",
+      "id": "gov-24945920",
       "title": "Executive Orders",
       "category": "Executive Action",
       "agencies": [
@@ -8479,7 +8673,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-16005963",
+      "id": "gov-20692937",
       "title": "Proclamations",
       "category": "Press Release",
       "agencies": [
@@ -8494,7 +8688,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-64968026",
+      "id": "gov-41406706",
       "title": "Voice an Opinion",
       "category": "Press Release",
       "agencies": [
@@ -8509,7 +8703,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-93145378",
+      "id": "gov-90940939",
       "title": "Assistance Request",
       "category": "Press Release",
       "agencies": [
@@ -8524,7 +8718,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-9992079",
+      "id": "gov-51032325",
       "title": "Scheduling Request",
       "category": "Press Release",
       "agencies": [
@@ -8539,7 +8733,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-14522145",
+      "id": "gov-64897744",
       "title": "Document Request",
       "category": "Press Release",
       "agencies": [
@@ -8554,7 +8748,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-36538531",
+      "id": "gov-62549081",
       "title": "Student Inquiry",
       "category": "Press Release",
       "agencies": [
@@ -8569,7 +8763,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-36931396",
+      "id": "gov-94322091",
       "title": "Public Records Request",
       "category": "Press Release",
       "agencies": [
@@ -8584,7 +8778,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-4104800",
+      "id": "gov-41783418",
       "title": "Pardon Information",
       "category": "Press Release",
       "agencies": [
@@ -8599,7 +8793,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-45499945",
+      "id": "gov-92412357",
       "title": "Commutation Information",
       "category": "Press Release",
       "agencies": [
@@ -8614,7 +8808,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-25190138",
+      "id": "gov-71033562",
       "title": "DOC Contact Forms",
       "category": "Press Release",
       "agencies": [
@@ -8629,7 +8823,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-53627022",
+      "id": "gov-76889639",
       "title": "Apply To Serve",
       "category": "Boards & Commissions",
       "agencies": [
@@ -8644,7 +8838,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-95164574",
+      "id": "gov-67997907",
       "title": "Official Website for Wisconsin Governor Tony Evers",
       "category": "Cabinet Appointment",
       "agencies": [
@@ -8659,7 +8853,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-92085554",
+      "id": "gov-60520703",
       "title": "facebook.com/WisconsinDOA",
       "category": "Press Release",
       "agencies": [
@@ -8676,7 +8870,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-77492724",
+      "id": "gov-15072044",
       "title": "twitter.com/wisconsindoa",
       "category": "Press Release",
       "agencies": [
@@ -8693,7 +8887,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-92156459",
+      "id": "gov-45344276",
       "title": "facebook.com/WICorrections",
       "category": "Press Release",
       "agencies": [
@@ -8708,7 +8902,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-86545022",
+      "id": "gov-42736094",
       "title": "linkedin.com/company/wicorrections",
       "category": "Press Release",
       "agencies": [
@@ -8723,7 +8917,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-18883720",
+      "id": "gov-86094189",
       "title": "twitter.com/PSCWisconsin",
       "category": "Press Release",
       "agencies": [
@@ -8738,7 +8932,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-78806680",
+      "id": "gov-35246930",
       "title": "facebook.com/PSCWisconsin",
       "category": "Press Release",
       "agencies": [
@@ -8753,7 +8947,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-27994039",
+      "id": "gov-43900001",
       "title": "linkedin.com/company/public-service-commission-of-wisconsin",
       "category": "Boards & Commissions",
       "agencies": [
@@ -8768,7 +8962,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-93194155",
+      "id": "gov-62348983",
       "title": "wisconsindot.gov",
       "category": "Press Release",
       "agencies": [
@@ -8783,7 +8977,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-98406243",
+      "id": "gov-46478373",
       "title": "twitter.com/WisconsinDOT",
       "category": "Press Release",
       "agencies": [
@@ -8800,7 +8994,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-61890175",
+      "id": "gov-82583524",
       "title": "youtube.com/user/wisdot",
       "category": "Press Release",
       "agencies": [
@@ -8817,7 +9011,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-98629425",
+      "id": "gov-82277944",
       "title": "facebook.com/WisDOT",
       "category": "Press Release",
       "agencies": [
@@ -8834,7 +9028,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-67004504",
+      "id": "gov-1238502",
       "title": "linkedin.com/company/wisconsin-department-of-transportation",
       "category": "Press Release",
       "agencies": [
@@ -8849,7 +9043,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-87052200",
+      "id": "gov-46799283",
       "title": "dhs.wisconsin.gov",
       "category": "Press Release",
       "agencies": [
@@ -8866,7 +9060,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-49371429",
+      "id": "gov-50694424",
       "title": "twitter.com/DHSWI",
       "category": "Press Release",
       "agencies": [
@@ -8883,7 +9077,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-59304524",
+      "id": "gov-43363132",
       "title": "youtube.com/user/dhswi",
       "category": "Press Release",
       "agencies": [
@@ -8900,7 +9094,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-33012194",
+      "id": "gov-58885685",
       "title": "facebook.com/DHSWI",
       "category": "Press Release",
       "agencies": [
@@ -8917,7 +9111,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-86461490",
+      "id": "gov-97574749",
       "title": "linkedin.com/company/wisconsin-department-of-health-services",
       "category": "Press Release",
       "agencies": [
@@ -8932,7 +9126,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-16483448",
+      "id": "gov-3804126",
       "title": "datcp.wi.gov",
       "category": "Press Release",
       "agencies": [
@@ -8947,7 +9141,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-5567008",
+      "id": "gov-84085865",
       "title": "twitter.com/widatcp",
       "category": "Press Release",
       "agencies": [
@@ -8962,7 +9156,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-87312884",
+      "id": "gov-45871311",
       "title": "youtube.com/user/widatcp",
       "category": "Press Release",
       "agencies": [
@@ -9142,6 +9336,467 @@
       "announced_date": "",
       "source_url": "https://evers.wi.gov/Pages/about/cabinet.aspx",
       "data_origin": "seeded_sample"
+    }
+  ],
+  "lobbyists": [
+    {
+      "id": "lobby-person-1",
+      "record_type": "lobbyist",
+      "name": "Generate Directory PDF",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Generate Directory PDF Generate Directory Excel",
+      "url": "https://lobbying.wi.gov/Who/Lobbyists/2025REG/ReportExport?outRpt=PDF&flag=true",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-2",
+      "record_type": "lobbyist",
+      "name": "Generate Directory Excel",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Generate Directory PDF Generate Directory Excel",
+      "url": "https://lobbying.wi.gov/Who/Lobbyists/2025REG/ReportExport?outRpt=Excel",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-3",
+      "record_type": "lobbyist",
+      "name": "Abrahamian, Robert",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Abrahamian, Robert Single Dane County",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/14000?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-4",
+      "record_type": "lobbyist",
+      "name": "Abrams, William R",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Abrams, William R Single Wisconsin Health Care Association/Wisconsin Center for Assisted Living",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11213?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-5",
+      "record_type": "lobbyist",
+      "name": "Adamczewski, Megan",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Adamczewski, Megan Single Nurse-Family Partnership",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/12683?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-6",
+      "record_type": "lobbyist",
+      "name": "Aguayo, David A",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Aguayo, David A Single Greater Madison Chamber of Commerce",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11569?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-7",
+      "record_type": "lobbyist",
+      "name": "Aguirre, Tana",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Aguirre, Tana Single Oneida Nation",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/12767?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-8",
+      "record_type": "lobbyist",
+      "name": "Alanis, Jessica D.",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Alanis, Jessica D. Single The Travelers Companies, Inc. and Subsidiaries",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11431?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-9",
+      "record_type": "lobbyist",
+      "name": "Alfonsetti, Alexandra",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Alfonsetti, Alexandra Single National Marine Manufacturers Association",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/13963?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-10",
+      "record_type": "lobbyist",
+      "name": "Alig, Joanne",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Alig, Joanne Single Wisconsin Hospital Association",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11477?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-11",
+      "record_type": "lobbyist",
+      "name": "Allen, Jonathan",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Allen, Jonathan Single Superior Water, Light & Power",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11561?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-12",
+      "record_type": "lobbyist",
+      "name": "Alston, Garth",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Alston, Garth Single Altria Client Services LLC",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11185?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-13",
+      "record_type": "lobbyist",
+      "name": "Altenburg, Rana H.",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Altenburg, Rana H. Single Marquette University",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11380?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-14",
+      "record_type": "lobbyist",
+      "name": "Amanuel, Hanna",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Amanuel, Hanna Single Vivent Health",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/12822?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-15",
+      "record_type": "lobbyist",
+      "name": "Anclam, Courtney",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Anclam, Courtney Single AARP",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/13850?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-16",
+      "record_type": "lobbyist",
+      "name": "Anderas, Charles Ryan",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Anderas, Charles Ryan Single Michael Fields Agricultural Institute",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/12709?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-17",
+      "record_type": "lobbyist",
+      "name": "Andersen, Sydney",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Andersen, Sydney Single Planned Parenthood Advocates of Wisconsin",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11632?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-18",
+      "record_type": "lobbyist",
+      "name": "Anderson, Gail",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Anderson, Gail Single Wisconsin Council for Administrators of Special Services",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11074?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-19",
+      "record_type": "lobbyist",
+      "name": "Anderson, Christopher D",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Anderson, Christopher D Multiple Bell Ambulance, Inc.",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11425?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-20",
+      "record_type": "lobbyist",
+      "name": "Anderson, Arin",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Anderson, Arin Single Free Press Action Fund",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/13862?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-21",
+      "record_type": "lobbyist",
+      "name": "Andrae, Richelle",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Andrae, Richelle Single Wisconsin Primary Health Care Association",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11612?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-22",
+      "record_type": "lobbyist",
+      "name": "Arzbecker, Joseph",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Arzbecker, Joseph Single Lutheran Social Services of Wisconsin & Upper Michigan Inc",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11394?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-23",
+      "record_type": "lobbyist",
+      "name": "Ashenhurst, Karla",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Ashenhurst, Karla Single United HealthCare Services Inc.",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11121?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-24",
+      "record_type": "lobbyist",
+      "name": "Austinson, Mark",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Austinson, Mark Multiple SJL Government Affairs and Communications",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11413?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-25",
+      "record_type": "lobbyist",
+      "name": "Avalos, Amanda",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Avalos, Amanda Single Leaders Igniting Transformation Action Fund, Inc.",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11233?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-26",
+      "record_type": "lobbyist",
+      "name": "Ayala, Alexander",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Ayala, Alexander Single Milwaukee Police Association",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/11354?tab=Profile",
+      "data_origin": "live"
+    },
+    {
+      "id": "lobby-person-27",
+      "record_type": "lobbyist",
+      "name": "Bacher, Luke",
+      "firm": "",
+      "session": "2025REG",
+      "principals": [],
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [],
+      "date": "2026-12-19",
+      "status": "Licensed Lobbyist (2025REG)",
+      "summary": "Bacher, Luke Single National Federation of Independent Business",
+      "url": "https://lobbying.wi.gov/Who/LobbyistInformation/2025REG/Information/12793?tab=Profile",
+      "data_origin": "live"
     }
   ]
 }
