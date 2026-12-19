@@ -1,6 +1,6 @@
 {
   "project": "Wisconsin DOA Budget & Legislative Tracker",
-  "version": "6.1.0",
+  "version": "6.3.0",
   "biennium": "2027-29",
   "legislative_sessions": [
     "2027",
@@ -67,7 +67,17 @@
     "legislators_senate_url_template": "https://docs.legis.wisconsin.gov/{session}/legislators/senate",
     "legislators_assembly_url_template": "https://docs.legis.wisconsin.gov/{session}/legislators/assembly",
     "doa_contact_url": "https://doa.wi.gov/Pages/AboutDOA/ContactUs.aspx",
-    "det_leadership_url": "https://det.wi.gov/Pages/Senior-Leadership.aspx"
+    "det_leadership_url": "https://det.wi.gov/Pages/Senior-Leadership.aspx",
+    "vendornet_url": "https://vendornet.wi.gov/",
+    "vendornet_bids_url": "https://vendornet.wi.gov/Bids.aspx",
+    "esupplier_url": "https://esupplier.wi.gov/",
+    "public_notices_url": "https://publicnotices.wisconsin.gov/Search",
+    "crowley_home_url": "https://crowley.wi.gov/Pages/Home.aspx",
+    "crowley_policy_url": "https://crowley.wi.gov/Pages/PolicyCommittees.aspx",
+    "crowley_campaign_url": "https://www.crowleyforwi.com/",
+    "evers_cabinet_url": "https://evers.wi.gov/Pages/about/cabinet.aspx",
+    "wispolitics_press_url": "https://www.wispolitics.com/category/pressreleases/",
+    "public_meetings_url": "https://publicmeetings.wi.gov/"
   },
   "agencies": [
     {

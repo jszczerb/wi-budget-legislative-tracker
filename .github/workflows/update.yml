@@ -3,7 +3,7 @@ name: Update Wisconsin Budget & Legislative Tracker Data
 on:
   schedule:
     # Runs daily at 12:15 UTC (6:15 AM CST / 7:15 AM CDT)
-    - cron: "15 12 * * *"
+    - cron: "0 11,18,23 * * *"  # 5 AM, 12 PM, 5 PM CST (6 AM, 1 PM, 6 PM CDT)
   workflow_dispatch:
     inputs:
       parse_pdfs:

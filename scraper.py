@@ -1667,6 +1667,542 @@ def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list
     return {"generated_at_utc": utc_now_iso(), "highlights": highlights, "by_agency": by_agency}
 
 
+
+_IT_PROCUREMENT_RE = re.compile(
+    r"\b(software|saas|cloud|azure|aws|salesforce|crm|cyber(?:security)?|network|"
+    r"erp|data(?:base)?|analytics|artificial\s+intelligence|\bai\b|information\s+technology|"
+    r"\bit\b|moderniz|enterprise|consulting|endpoint|identity|security\s+operations|"
+    r"portal|application\s+development|managed\s+services|telecom|mainframe|gis)\b",
+    re.IGNORECASE,
+)
+
+
+def _is_it_procurement_text(text: str) -> bool:
+    return bool(_IT_PROCUREMENT_RE.search(str(text or "")))
+
+
+def _detect_focus_agencies(text: str) -> list[str]:
+    t = str(text or "").lower()
+    hits: list[str] = []
+    checks = [
+        ("DOA/DET", ("doa", "department of administration", "enterprise technology", "division of enterprise", "det ")),
+        ("DHS", ("dhs", "health services", "medicaid", "foodshare")),
+        ("DWD", ("dwd", "workforce development", "unemployment insurance", "job service")),
+        ("DOT", ("wisdot", "dot ", "department of transportation", "dmv", "highway")),
+        ("ETF", ("etf", "employee trust funds", "wrs", "retirement")),
+        ("DCF", ("dcf", "children and families", "child support", "wisconsin shares")),
+        ("UW System", ("uw system", "university of wisconsin", "universities of wisconsin", "uw-madison", "uw ")),
+    ]
+    for code, kws in checks:
+        if any(k in t for k in kws):
+            hits.append(code)
+    return hits
+
+
+def _detect_solicitation_type(text: str) -> str:
+    t = str(text or "")
+    if re.search(r"\bRFI\b|Request\s+for\s+Information", t, re.IGNORECASE):
+        return "RFI"
+    if re.search(r"\bRFP\b|Request\s+for\s+Proposal", t, re.IGNORECASE):
+        return "RFP"
+    if re.search(r"\bRFB\b|Request\s+for\s+Bid", t, re.IGNORECASE):
+        return "RFB"
+    if re.search(r"Simplified\s+Bid|\bSB\b", t, re.IGNORECASE):
+        return "Simplified Bid"
+    return "Other"
+
+
+def _detect_notice_category(text: str) -> str:
+    t = str(text or "").lower()
+    if any(w in t for w in ("rfp", "rfb", "rfi", "bid", "solicitation", "procurement", "proposal")):
+        return "Bid/RFP"
+    if any(w in t for w in ("public hearing", "hearing notice")):
+        return "Public Hearing"
+    if any(w in t for w in ("rulemaking", "administrative rule", "clearinghouse rule", "scope statement", "ch. 227")):
+        return "Rulemaking"
+    if any(w in t for w in ("meeting", "agenda", "board", "commission", "committee")):
+        return "Meeting"
+    return "Legal/Notice"
+
+
+def _extract_iso_date_str(text: str) -> str:
+    iso, _ = extract_date_time(str(text or ""))
+    return iso
+
+
+def parse_vendornet_html(
+    html_bytes: bytes,
+    base_url: str = "https://vendornet.wi.gov/",
+    esupplier_url: str = "https://esupplier.wi.gov/",
+) -> list[dict[str, Any]]:
+    """Parse public VendorNet HTML bid tables or card listings."""
+    results: list[dict[str, Any]] = []
+    if BeautifulSoup is None:
+        return results
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    seen_keys: set[str] = set()
+
+    for tr in soup.find_all("tr"):
+        cells = tr.find_all("td")
+        if len(cells) < 2:
+            continue
+        row_text = re.sub(r"\s+", " ", tr.get_text(" ", strip=True))
+        if len(row_text) < 12:
+            continue
+        if not re.search(r"\b(RFP|RFB|RFI|Bid|Simplified|Solicitation|Award|Open|Closed)\b", row_text, re.IGNORECASE):
+            continue
+        a = tr.find("a", href=True)
+        href = urljoin(base_url, a["href"]) if a else base_url
+        col_texts = [re.sub(r"\s+", " ", c.get_text(" ", strip=True)) for c in cells]
+
+        # Heuristic field extraction from table columns
+        bid_id_m = re.search(r"\b([A-Z]{2,5}[-\s]?(?:RFP|RFB|RFI|SB)?[-\s]?\d{2,}[A-Z0-9-]*)\b", row_text)
+        bid_id = bid_id_m.group(1).strip() if bid_id_m else (col_texts[0][:32] if col_texts else f"VN-{len(results)+1}")
+        title = ""
+        if a and len(a.get_text(" ", strip=True)) >= 6:
+            title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        else:
+            title = max(col_texts, key=len)
+        title = title[:200]
+
+        key = f"{bid_id}|{href}"
+        if key in seen_keys:
+            continue
+        seen_keys.add(key)
+
+        sol_type = _detect_solicitation_type(row_text)
+        status_m = re.search(r"\b(Open|Awarded|Closed|Canceled|Cancelled|Pending|Intent to Award)\b", row_text, re.IGNORECASE)
+        sol_status = status_m.group(1).title() if status_m else "Open"
+
+        dates_found: list[str] = []
+        for ct in col_texts:
+            d = _extract_iso_date_str(ct)
+            if d:
+                dates_found.append(d)
+        if not dates_found:
+            d_all = _ISO_DATE_RE.findall(row_text)
+            dates_found = ["-".join(x) for x in d_all]
+        posted_date = dates_found[0] if len(dates_found) >= 1 else ""
+        due_date = dates_found[-1] if len(dates_found) >= 2 else (dates_found[0] if len(dates_found) == 1 and "due" in row_text.lower() else "")
+        _, due_time = extract_date_time(row_text)
+
+        agency = ""
+        for ct in col_texts:
+            if _detect_focus_agencies(ct) or any(w in ct.lower() for w in ("department", "university", "division", "office of", "board", "authority")):
+                agency = ct[:90]
+                break
+        focus_ags = _detect_focus_agencies(f"{agency} {title} {row_text}")
+        is_it = _is_it_procurement_text(f"{title} {row_text}")
+        topics = ["Procurement & Contracting"]
+        if is_it:
+            topics.append("IT Modernization")
+
+        results.append({
+            "id": f"vn-{re.sub(r'[^a-z0-9]+', '-', bid_id.lower()).strip('-') or len(results)+1}",
+            "bid_id": bid_id,
+            "title": title,
+            "type": sol_type,
+            "agency": agency or (focus_ags[0] if focus_ags else "State of Wisconsin"),
+            "agencies": focus_ags or ["Cross-Agency"],
+            "focus_agencies": focus_ags,
+            "status": sol_status,
+            "posted_date": posted_date,
+            "due_date": due_date,
+            "due_time": due_time,
+            "date": due_date or posted_date,
+            "is_it_related": is_it,
+            "topics": topics,
+            "url": href,
+            "esupplier_url": esupplier_url,
+            "data_origin": "live",
+        })
+    return results
+
+
+def scrape_vendornet_bids(config: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Fetch public Wisconsin VendorNet RFIs/RFPs/RFBs (no login required)."""
+    sources = config.get("sources", {})
+    url = sources.get("vendornet_bids_url") or sources.get("vendornet_url") or "https://vendornet.wi.gov/"
+    home_url = sources.get("vendornet_url") or "https://vendornet.wi.gov/"
+    esup_url = sources.get("esupplier_url") or "https://esupplier.wi.gov/"
+    kw = _net_kwargs(config, timeout_override=20)
+    status = make_status("VendorNet RFIs / RFPs / RFBs", url, "vendornet_public_html")
+    items: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    for candidate in dict.fromkeys([url, home_url]):
+        ok, code, raw, err = fetch_url(candidate, **kw)
+        status["http_status"] = code or status["http_status"]
+        if ok:
+            status["ok"] = True
+            parsed = parse_vendornet_html(raw, candidate, esupplier_url=esup_url)
+            status["raw_links_found"] += len(parsed)
+            if parsed:
+                items = parsed
+                break
+        elif err:
+            errors.append(f"{candidate}: {err}")
+
+    status["matched_count"] = status["count"] = len(items)
+    status["error"] = "; ".join(errors[:2])
+    return items, status
+
+
+def parse_public_notices_html(
+    html_bytes: bytes,
+    base_url: str = "https://publicnotices.wisconsin.gov/Search",
+) -> list[dict[str, Any]]:
+    """Parse Wisconsin Public Notices Search HTML results."""
+    results: list[dict[str, Any]] = []
+    if BeautifulSoup is None:
+        return results
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    seen_urls: set[str] = set()
+
+    # Check table rows and result cards/articles
+    nodes = list(soup.find_all("tr")) + list(soup.select(".notice-item, .search-result, .result-item, article"))
+    for node in nodes:
+        text = re.sub(r"\s+", " ", node.get_text(" ", strip=True))
+        if len(text) < 25:
+            continue
+        a = node.find("a", href=True)
+        if not a:
+            continue
+        href = urljoin(base_url, a["href"])
+        if href in seen_urls or href.rstrip("/") == base_url.rstrip("/"):
+            continue
+        if any(skip in href.lower() for skip in ("javascript:", "#", "/login", "/register", "/about", "/help")):
+            continue
+        title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if len(title) < 6:
+            continue
+        seen_urls.add(href)
+
+        nid_m = re.search(r"(?:id|notice)[=/]([A-Za-z0-9-]+)", href, re.IGNORECASE)
+        notice_id = nid_m.group(1) if nid_m else f"PN-{len(results)+1}"
+        category = _detect_notice_category(text)
+        focus_ags = _detect_focus_agencies(text)
+        is_it = _is_it_procurement_text(text)
+
+        county_m = re.search(r"\b((?:Fond du Lac|Eau Claire|La Crosse|Green Lake|St\.?\s+Croix|County)|(?:Adams|Ashland|Barron|Bayfield|Brown|Buffalo|Burnett|Calumet|Chippewa|Clark|Columbia|Crawford|Dane|Dodge|Door|Douglas|Dunn|Florence|Forest|Grant|Green|Iowa|Iron|Jackson|Jefferson|Juneau|Kenosha|Kewaunee|Lafayette|Langlade|Lincoln|Manitowoc|Marathon|Marinette|Marquette|Menominee|Milwaukee|Monroe|Oconto|Oneida|Outagamie|Ozaukee|Pepin|Pierce|Polk|Portage|Price|Racine|Richland|Rock|Rusk|Sauk|Sawyer|Shawano|Sheboygan|Taylor|Trempealeau|Vernon|Vilas|Walworth|Washburn|Washington|Waukesha|Waupaca|Waushara|Winnebago|Wood))\s+County\b", text)
+        county = f"{county_m.group(1)} County" if county_m else "Statewide"
+
+        pub_m = re.search(r"published\s*[:\-]?\s*([A-Za-z0-9,/\s-]{6,22})", text, re.IGNORECASE)
+        pub_date = _extract_iso_date_str(pub_m.group(1)) if pub_m else _extract_iso_date_str(text)
+        deadline_date = ""
+        dl_m = re.search(r"(?:deadline|due|comment\s+deadline)\s*(?:date|on|by|:)?\s*([A-Za-z0-9,/\s-]{6,24})", text, re.IGNORECASE) or re.search(r"(?:hearing|meeting)\s*(?:date|on|:)\s*([A-Za-z0-9,/\s-]{6,24})", text, re.IGNORECASE)
+        if dl_m:
+            deadline_date = _extract_iso_date_str(dl_m.group(1))
+
+        entity = focus_ags[0] if focus_ags else (county if county != "Statewide" else "State / Local Notice")
+        topics: list[str] = []
+        if is_it:
+            topics.append("IT Modernization")
+        if category == "Bid/RFP":
+            topics.append("Procurement & Contracting")
+
+        results.append({
+            "id": f"pn-{re.sub(r'[^a-z0-9]+', '-', notice_id.lower()).strip('-') or len(results)+1}",
+            "notice_id": notice_id,
+            "title": title[:200],
+            "entity": entity,
+            "agencies": focus_ags or ["Cross-Agency"],
+            "focus_agencies": focus_ags,
+            "category": category,
+            "county": county,
+            "published_date": pub_date,
+            "deadline_date": deadline_date,
+            "date": deadline_date or pub_date,
+            "is_it_related": is_it,
+            "topics": topics,
+            "snippet": text[:280],
+            "url": href,
+            "data_origin": "live",
+        })
+    return results
+
+
+def scrape_public_notices(config: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Fetch official Wisconsin Public Notices search page."""
+    sources = config.get("sources", {})
+    url = sources.get("public_notices_url") or "https://publicnotices.wisconsin.gov/Search"
+    kw = _net_kwargs(config, timeout_override=20)
+    status = make_status("Wisconsin Public Notices", url, "public_notices_html")
+    items: list[dict[str, Any]] = []
+    err_msg = ""
+
+    ok, code, raw, err = fetch_url(url, **kw)
+    status["http_status"] = code or status["http_status"]
+    if ok:
+        status["ok"] = True
+        items = parse_public_notices_html(raw, url)
+        status["raw_links_found"] = len(items)
+    elif err:
+        err_msg = err
+
+    status["matched_count"] = status["count"] = len(items)
+    status["error"] = err_msg
+    return items, status
+
+
+
+_GOV_FILTER_RE = re.compile(
+    r"\b(crowley|godlewski|governor|cabinet|secretary|appointment|appoints|transition|"
+    r"policy\s+advisory|boards?\s+and\s+commissions?|executive\s+order|inauguration)\b",
+    re.IGNORECASE,
+)
+
+
+def _classify_governor_update(text: str) -> str:
+    t = str(text or "").lower()
+    if any(k in t for k in ("appoint", "cabinet", "secretary", "commissioner", "department of")):
+        return "Cabinet Appointment"
+    if "policy advisory" not in t and re.search(r"\b(chief of staff|director|senior staff|senior advisor|press secretary|legal counsel)\b", t):
+        return "Senior Staff"
+    if any(k in t for k in ("board", "commission", "apply to serve")):
+        return "Boards & Commissions"
+    if any(k in t for k in ("executive order", "veto", "enacted", "signs")):
+        return "Executive Action"
+    if any(k in t for k in ("policy", "initiative", "priority", "plan", "lower costs", "affordable housing", "workforce")):
+        return "Initiative / Policy"
+    return "Press Release"
+
+
+def parse_governor_transition_html(
+    html_bytes: bytes,
+    base_url: str,
+    filter_keywords: bool = False,
+) -> list[dict[str, Any]]:
+    """Parse official Crowley transition pages, campaign initiatives, or WisPolitics press releases."""
+    items: list[dict[str, Any]] = []
+    if BeautifulSoup is None:
+        return items
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    seen: set[str] = set()
+    for a in soup.find_all("a", href=True):
+        title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if len(title) < 12 or len(title) > 220:
+            continue
+        href = urljoin(base_url, a["href"]).split("#")[0]
+        if href in seen or any(skip in href.lower() for skip in ("javascript:", "mailto:", "tel:", "/login", "/apply")):
+            continue
+        ctx = extract_row_context(a)
+        if filter_keywords and not _GOV_FILTER_RE.search(f"{title} {ctx}"):
+            continue
+        seen.add(href)
+        cat = _classify_governor_update(f"{title} {ctx}")
+        focus_ags = _detect_focus_agencies(f"{title} {ctx}")
+        date_str = _extract_iso_date_str(ctx)
+        items.append({
+            "id": f"gov-{abs(hash(href)) % 10**8}",
+            "title": title,
+            "category": cat,
+            "agencies": focus_ags or ["Executive"],
+            "focus_agencies": focus_ags,
+            "date": date_str,
+            "status": cat,
+            "summary": ctx[:240],
+            "url": href,
+            "source_host": base_url.split("/")[2] if "//" in base_url else base_url,
+            "data_origin": "live",
+        })
+    return items[:40]
+
+
+def build_seeded_governor_data(config: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Verified Dec 2026 Governor-elect David Crowley transition baseline (clearly marked seeded_sample)."""
+    sources = config.get("sources", {})
+    crowley_home = sources.get("crowley_home_url", "https://crowley.wi.gov/Pages/Home.aspx")
+    policy_url = sources.get("crowley_policy_url", "https://crowley.wi.gov/Pages/PolicyCommittees.aspx")
+    r1_url = "https://www.wispolitics.com/2026/gov-elect-crowley-announces-key-cabinet-appointments/"
+    r2_url = "https://www.wispolitics.com/2026/gov-elect-crowley-announces-second-round-of-key-cabinet-appointments/"
+    evers_cab = sources.get("evers_cabinet_url", "https://evers.wi.gov/Pages/about/cabinet.aspx")
+
+    cabinet = [
+        {"agency": "Department of Administration (DOA)", "agency_code": "DOA/DET", "focus": True, "incoming_name": "Jenni Dye", "status": "Announced", "outgoing_name": "Kathy Blumenfeld", "announced_date": "2026-12-14", "source_url": r1_url, "data_origin": "seeded_sample"},
+        {"agency": "Department of Children & Families (DCF)", "agency_code": "DCF", "focus": True, "incoming_name": "Nadya Pérez-Reyes", "status": "Carryover", "outgoing_name": "Nadya Pérez-Reyes (Acting)", "announced_date": "2026-12-14", "source_url": r1_url, "data_origin": "seeded_sample"},
+        {"agency": "Department of Workforce Development (DWD)", "agency_code": "DWD", "focus": True, "incoming_name": "Corey Gall", "status": "Announced", "outgoing_name": "Amy Pechacek", "announced_date": "2026-12-14", "source_url": r1_url, "data_origin": "seeded_sample"},
+        {"agency": "WHEDA (Housing & Economic Dev. Authority)", "agency_code": "WHEDA", "focus": False, "incoming_name": "Teig Whaley-Smith", "status": "Announced", "outgoing_name": "Elmer Moore Jr.", "announced_date": "2026-12-14", "source_url": r1_url, "data_origin": "seeded_sample"},
+        {"agency": "Department of Revenue (DOR)", "agency_code": "DOR", "focus": False, "incoming_name": "Scott F. Brown", "status": "Announced", "outgoing_name": "David Casey", "announced_date": "2026-12-17", "source_url": r2_url, "data_origin": "seeded_sample"},
+        {"agency": "Department of Veterans Affairs (DVA)", "agency_code": "DVA", "focus": False, "incoming_name": "Deborah McGrath", "status": "Announced", "outgoing_name": "James Bond", "announced_date": "2026-12-17", "source_url": r2_url, "data_origin": "seeded_sample"},
+        {"agency": "Department of Corrections (DOC)", "agency_code": "DOC", "focus": False, "incoming_name": "Jared Hoy", "status": "Carryover", "outgoing_name": "Jared Hoy", "announced_date": "2026-12-17", "source_url": r2_url, "data_origin": "seeded_sample"},
+        {"agency": "Department of Natural Resources (DNR)", "agency_code": "DNR", "focus": False, "incoming_name": "Secretary Hyun", "status": "Carryover", "outgoing_name": "Secretary Hyun", "announced_date": "2026-12-16", "source_url": r2_url, "data_origin": "seeded_sample"},
+        {"agency": "Department of Health Services (DHS)", "agency_code": "DHS", "focus": True, "incoming_name": "", "status": "Pending", "outgoing_name": "Kirsten Johnson", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
+        {"agency": "Department of Transportation (DOT)", "agency_code": "DOT", "focus": True, "incoming_name": "", "status": "Pending", "outgoing_name": "Kristina Boardman", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
+        {"agency": "Department of Employee Trust Funds (ETF)", "agency_code": "ETF", "focus": True, "incoming_name": "", "status": "Pending", "outgoing_name": "John Voelker", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
+        {"agency": "Dept. of Safety & Professional Services (DSPS)", "agency_code": "DSPS", "focus": False, "incoming_name": "", "status": "Pending", "outgoing_name": "Dan Hereth", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
+        {"agency": "Office of the Commissioner of Insurance (OCI)", "agency_code": "OCI", "focus": False, "incoming_name": "", "status": "Pending", "outgoing_name": "Nathan Houdek", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
+        {"agency": "Department of Tourism", "agency_code": "Tourism", "focus": False, "incoming_name": "", "status": "Pending", "outgoing_name": "Anne Sayers", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
+        {"agency": "WEDC (Economic Development Corp.)", "agency_code": "WEDC", "focus": False, "incoming_name": "", "status": "Pending", "outgoing_name": "Missy Hughes", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
+    ]
+
+    updates = [
+        {"id": "gov-cab-r2", "title": "Gov.-elect Crowley Announces Second Round of Cabinet Appointments (DOR, DVA, DOC, DNR)", "category": "Cabinet Appointment", "agencies": ["DOR", "DVA", "DOC", "DNR"], "focus_agencies": [], "date": "2026-12-17", "status": "Announced", "summary": "Named Scott F. Brown (Revenue), Deborah McGrath (Veterans Affairs), Jared Hoy (Corrections carryover), and DNR leadership.", "url": r2_url, "source_host": "wispolitics.com", "data_origin": "seeded_sample"},
+        {"id": "gov-cab-r1", "title": "Gov.-elect Crowley Announces First Round of Cabinet Appointments (DOA, DCF, DWD, WHEDA)", "category": "Cabinet Appointment", "agencies": ["DOA/DET", "DCF", "DWD"], "focus_agencies": ["DOA/DET", "DCF", "DWD"], "date": "2026-12-14", "status": "Announced", "summary": "Named Jenni Dye (DOA), Nadya Pérez-Reyes (DCF), Corey Gall (DWD), and Teig Whaley-Smith (WHEDA) ahead of Jan. 4, 2027 inauguration.", "url": r1_url, "source_host": "wispolitics.com", "data_origin": "seeded_sample"},
+        {"id": "gov-staff-core", "title": "Crowley Transition Senior Leadership Team", "category": "Senior Staff", "agencies": ["Executive", "DOA/DET"], "focus_agencies": ["DOA/DET"], "date": "2026-12-01", "status": "Senior Staff", "summary": "Key senior transition team includes Jeff Pertl (Chief of Staff), Thad Nation (Transition Director), Priya Bhatia (Policy Director), and Brandon Weathersby (Communications Director).", "url": crowley_home, "source_host": "crowley.wi.gov", "data_origin": "seeded_sample"},
+        {"id": "gov-policy-committees", "title": "Policy Advisory Committees & Co-Chairs (Agriculture/Energy, Local Gov, & More)", "category": "Initiative / Policy", "agencies": ["DOA/DET", "DOT", "DWD", "DHS"], "focus_agencies": ["DOA/DET", "DOT", "DWD", "DHS"], "date": "2026-12-10", "status": "Transition Portal", "summary": "Policy advisory committees shaping incoming Crowley administration priorities; co-chairs include Tia Nelson, Will Hsu, Emily Pritzkow, Melissa Agard, and Mark Chambers.", "url": policy_url, "source_host": "crowley.wi.gov", "data_origin": "seeded_sample"},
+        {"id": "gov-boards-portal", "title": "Apply to Serve on State Boards, Commissions & Agency Roles", "category": "Boards & Commissions", "agencies": ["Executive"], "focus_agencies": [], "date": "2026-12-01", "status": "Open Rolling", "summary": "Official transition portal for Wisconsinites applying to serve on state boards, commissions, and administration leadership roles.", "url": crowley_home, "source_host": "crowley.wi.gov", "data_origin": "seeded_sample"},
+    ]
+    return updates, cabinet
+
+
+def scrape_governor_transition(config: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """Scrape official Crowley transition, campaign, Evers cabinet baseline, and WisPolitics press releases."""
+    sources = config.get("sources", {})
+    urls = [
+        ("crowley.wi.gov", sources.get("crowley_home_url", "https://crowley.wi.gov/Pages/Home.aspx"), False),
+        ("crowley.wi.gov/policy", sources.get("crowley_policy_url", "https://crowley.wi.gov/Pages/PolicyCommittees.aspx"), False),
+        ("crowleyforwi.com", sources.get("crowley_campaign_url", "https://www.crowleyforwi.com/"), True),
+        ("evers.wi.gov/cabinet", sources.get("evers_cabinet_url", "https://evers.wi.gov/Pages/about/cabinet.aspx"), False),
+        ("wispolitics.com", sources.get("wispolitics_press_url", "https://www.wispolitics.com/category/pressreleases/"), True),
+    ]
+    kw = _net_kwargs(config, timeout_override=15)
+    kw["max_retries"] = 1
+    kw["legis_delay_sec"] = 1.0
+    status = make_status("Governor Transition & Cabinet", urls[0][1], "crowley_transition+evers_baseline+wispolitics")
+    updates: list[dict[str, Any]] = []
+    errors: list[str] = []
+    t0 = time.monotonic()
+
+    for label, u, filt in urls:
+        if (time.monotonic() - t0) >= 45.0:
+            errors.append("Hit 45s transition time budget")
+            break
+        ok, code, raw, err = fetch_url(u, **kw)
+        status["http_status"] = code or status["http_status"]
+        if ok:
+            status["ok"] = True
+            parsed = parse_governor_transition_html(raw, u, filter_keywords=filt)
+            status["raw_links_found"] += len(parsed)
+            updates.extend(parsed)
+        elif err:
+            errors.append(f"{label}: {err}")
+
+    # Deduplicate by URL
+    deduped: list[dict[str, Any]] = []
+    seen_u: set[str] = set()
+    for it in updates:
+        if it["url"] in seen_u:
+            continue
+        seen_u.add(it["url"])
+        deduped.append(it)
+
+    _, seeded_cabinet = build_seeded_governor_data(config)
+    status["matched_count"] = status["count"] = len(deduped)
+    status["error"] = "; ".join(errors[:3])
+    return deduped, seeded_cabinet, status
+
+
+def crosslink_cabinet_to_officials(officials: list[dict[str, Any]], cabinet: list[dict[str, Any]]) -> None:
+    """Ensure announced/carryover incoming cabinet secretaries appear in the Officials CRM list."""
+    existing_names = {str(o.get("name") or "").strip().lower() for o in officials}
+    for row in cabinet:
+        nm = str(row.get("incoming_name") or "").strip()
+        if not nm or nm.lower() in existing_names or row.get("status") == "Pending":
+            continue
+        ag = row.get("agency_code") or "Executive"
+        officials.append({
+            "id": f"cab-{re.sub(r'[^a-z0-9]+', '-', ag.lower()).strip('-')}",
+            "name": nm,
+            "official_type": "Incoming Cabinet",
+            "chamber": "Executive",
+            "party": "D",
+            "district": "",
+            "agency": ag,
+            "title": f"Secretary (Incoming — {row.get('status', 'Announced')}), {row.get('agency', ag)}",
+            "email": "",
+            "phone_madison": "",
+            "phone_district": "",
+            "office": "Madison, WI",
+            "staff": [],
+            "committees": [],
+            "term_info": f"Announced {row.get('announced_date', '')}".strip(),
+            "focus_tags": [ag] if row.get("focus") else ["Cabinet", "Transition"],
+            "related_items": [],
+            "linkedin_search_url": _linkedin_search_url(nm, f"Wisconsin {ag}"),
+            "url": row.get("source_url") or "https://crowley.wi.gov/Pages/Home.aspx",
+            "data_origin": row.get("data_origin", "seeded_sample"),
+        })
+        existing_names.add(nm.lower())
+
+
+
+def parse_public_meetings_html(
+    html_bytes: bytes,
+    base_url: str = "https://publicmeetings.wi.gov/",
+) -> list[dict[str, Any]]:
+    """Parse Wisconsin Executive Branch Public Meetings portal HTML."""
+    results: list[dict[str, Any]] = []
+    if BeautifulSoup is None:
+        return results
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    seen: set[str] = set()
+    nodes = list(soup.find_all("tr")) + list(soup.select(".meeting, .meeting-item, .event, article, li"))
+    for node in nodes:
+        text = re.sub(r"\s+", " ", node.get_text(" ", strip=True))
+        if len(text) < 20:
+            continue
+        a = node.find("a", href=True)
+        if not a:
+            continue
+        href = urljoin(base_url, a["href"]).split("#")[0]
+        if href in seen or any(s in href.lower() for s in ("javascript:", "mailto:", "tel:", "/login", "/help")):
+            continue
+        title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if len(title) < 5:
+            continue
+        iso_date, time_str = extract_date_time(text)
+        if not iso_date and not re.search(r"\b(meeting|board|commission|council|hearing|agenda)\b", text, re.IGNORECASE):
+            continue
+        seen.add(href)
+        focus_ags = _detect_focus_agencies(text)
+        loc_m = re.search(r"\b(Virtual|Hybrid|Teams|Zoom|Webex|Room\s+\d+[A-Z]?|State Capitol|[0-9]+\s+[A-Z][A-Za-z.\s]+(?:St|Ave|Blvd|Rd|Dr))", text, re.IGNORECASE)
+        location = loc_m.group(0).strip()[:80] if loc_m else "See Official Notice"
+        mid_m = re.search(r"(?:id|meeting)[=/]([A-Za-z0-9-]+)", href, re.IGNORECASE)
+        meeting_id = mid_m.group(1) if mid_m else f"PM-{len(results)+1}"
+        agency = focus_ags[0] if focus_ags else "Executive Branch"
+        results.append({
+            "id": f"pm-{re.sub(r'[^a-z0-9]+', '-', meeting_id.lower()).strip('-') or len(results)+1}",
+            "meeting_id": meeting_id,
+            "title": title[:200],
+            "agency": agency,
+            "agencies": focus_ags or ["Executive"],
+            "focus_agencies": focus_ags,
+            "date": iso_date,
+            "time": time_str,
+            "location": location,
+            "calendar_category": "Public Meeting",
+            "status": "Scheduled",
+            "topics": ["Citizen & Digital Services"] if focus_ags else [],
+            "snippet": text[:240],
+            "url": href,
+            "data_origin": "live",
+        })
+    return results[:60]
+
+
+def scrape_public_meetings(config: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Fetch official Wisconsin Public Meetings portal (https://publicmeetings.wi.gov/)."""
+    url = config.get("sources", {}).get("public_meetings_url") or "https://publicmeetings.wi.gov/"
+    kw = _net_kwargs(config, timeout_override=15)
+    kw["max_retries"] = 1
+    status = make_status("WI Public Meetings Portal", url, "publicmeetings_html_budget_30s")
+    items: list[dict[str, Any]] = []
+    err_msg = ""
+    t0 = time.monotonic()
+    ok, code, raw, err = fetch_url(url, **kw)
+    status["http_status"] = code or status["http_status"]
+    if ok and (time.monotonic() - t0) < 30.0:
+        status["ok"] = True
+        items = parse_public_meetings_html(raw, url)
+        status["raw_links_found"] = len(items)
+    elif err:
+        err_msg = err
+    status["matched_count"] = status["count"] = len(items)
+    status["error"] = err_msg
+    return items, status
+
+
 def build_seeded_dataset(config: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
     sources = config["sources"]
     ag = config["agencies"]
@@ -1755,6 +2291,19 @@ def build_seeded_dataset(config: dict[str, Any]) -> dict[str, list[dict[str, Any
             {"id": "lobby-ethics-principals", "record_type": "portal_link", "principal_name": f"Eye on Lobbying — Registered Principals ({lob_sess})", "title": f"Eye on Lobbying — Registered Principals ({lob_sess})", "session": lob_sess, "lobbyists": [], "bills": ["AB 150"], "budget_subjects": [], "topics": ["Procurement & Contracting", "IT Modernization"], "admin_rules": [], "positions": {}, "agencies": ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"], "date": "2026-12-18", "status": f"Public Ethics Lookup ({lob_sess})", "summary": "Search registered principals, lobbyists, lobbying efforts by bill, and spending disclosures.", "url": f"https://lobbying.wi.gov/Who/Principals/{lob_sess}/SearchNames", "data_origin": "seeded_sample"},
         ],
         "officials": seeded_legs + build_seeded_executive_officials(config),
+        "solicitations": [
+            {"id": "vn-28162-doa", "bid_id": "28162-DOA", "title": "Statewide Cloud Security & Endpoint Modernization Services (Seeded Reference)", "type": "RFP", "agency": "DOA/DET", "agencies": ["DOA/DET"], "focus_agencies": ["DOA/DET"], "status": "Open", "posted_date": dt.date.today().isoformat(), "due_date": (dt.date.today() + dt.timedelta(days=14)).isoformat(), "due_time": "2:00 PM", "date": (dt.date.today() + dt.timedelta(days=14)).isoformat(), "is_it_related": True, "topics": ["Procurement & Contracting", "IT Modernization"], "url": "https://vendornet.wi.gov/", "esupplier_url": "https://esupplier.wi.gov/", "data_origin": "seeded_sample"},
+            {"id": "vn-dwd-ui-rfi", "bid_id": "DWD-2026-RFI", "title": "Unemployment Insurance Contact Center & Case Management Modernization (Seeded Reference)", "type": "RFI", "agency": "DWD", "agencies": ["DWD"], "focus_agencies": ["DWD"], "status": "Open", "posted_date": dt.date.today().isoformat(), "due_date": (dt.date.today() + dt.timedelta(days=21)).isoformat(), "due_time": "2:00 PM", "date": (dt.date.today() + dt.timedelta(days=21)).isoformat(), "is_it_related": True, "topics": ["Procurement & Contracting", "IT Modernization"], "url": "https://vendornet.wi.gov/", "esupplier_url": "https://esupplier.wi.gov/", "data_origin": "seeded_sample"},
+        ],
+        "governor_updates": build_seeded_governor_data(config)[0],
+        "cabinet_tracker": build_seeded_governor_data(config)[1],
+        "public_meetings": [
+            {"id": "pm-doa-it-council", "meeting_id": "PM-DOA-01", "title": "DOA/DET Enterprise IT & Cybersecurity Advisory Council (Seeded Reference)", "agency": "DOA/DET", "agencies": ["DOA/DET"], "focus_agencies": ["DOA/DET"], "date": (dt.date.today() + dt.timedelta(days=4)).isoformat(), "time": "10:00 AM", "location": "Hybrid / 101 E. Wilson St., Madison", "calendar_category": "Public Meeting", "status": "Scheduled", "topics": ["IT Modernization", "Cybersecurity & Risk"], "snippet": "Executive branch public meeting covering state IT security & enterprise modernization.", "url": "https://publicmeetings.wi.gov/", "data_origin": "seeded_sample"},
+            {"id": "pm-dhs-medicaid", "meeting_id": "PM-DHS-02", "title": "DHS Medicaid & Human Services Stakeholder Meeting (Seeded Reference)", "agency": "DHS", "agencies": ["DHS"], "focus_agencies": ["DHS"], "date": (dt.date.today() + dt.timedelta(days=6)).isoformat(), "time": "1:30 PM", "location": "Virtual / Zoom", "calendar_category": "Public Meeting", "status": "Scheduled", "topics": ["Citizen & Digital Services"], "snippet": "Executive branch public meeting posted on publicmeetings.wi.gov.", "url": "https://publicmeetings.wi.gov/", "data_origin": "seeded_sample"},
+        ],
+        "public_notices": [
+            {"id": "pn-wi-portal-ref", "notice_id": "WI-PN-001", "title": "Wisconsin Public Notices — Official Statewide Search Portal (Seeded Reference)", "entity": "DOA/DET", "agencies": ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"], "focus_agencies": ["DOA/DET"], "category": "Legal/Notice", "county": "Statewide", "published_date": dt.date.today().isoformat(), "deadline_date": "", "date": dt.date.today().isoformat(), "is_it_related": False, "topics": ["Procurement & Contracting"], "snippet": "Official Wisconsin statewide public notice archive covering hearings, bids, rulemaking, and government meetings.", "url": "https://publicnotices.wisconsin.gov/Search", "data_origin": "seeded_sample"},
+        ],
     }
 
 
@@ -1798,10 +2347,11 @@ def run_tracker(
 
     if seed_only:
         data_sections = seeded
+        crosslink_cabinet_to_officials(data_sections["officials"], data_sections["cabinet_tracker"])
         crosswalk_bills_and_lobbying(data_sections["bills"], data_sections["lobbying"], lob_session)
         source_statuses = [
             {
-                **make_status("All Sources (9 official feeds)", config["sources"]["doa_current_budget_page"], "seed_only"),
+                **make_status("All Sources (13 official feeds)", config["sources"]["doa_current_budget_page"], "seed_only"),
                 "mode": "seeded_only",
                 "ok": True,
                 "count": sum(len(v) for v in seeded.values()),
@@ -1827,6 +2377,10 @@ def run_tracker(
         lfb_res = _timed("JFC & LFB Motions", lambda: scrape_lfb_motions(config))
         exec_res = _timed("Executive & Floor Actions", lambda: scrape_executive_actions(config))
         lob_rows, lob_st = _timed("Eye on Lobbying (60s budget)", lambda: scrape_lobbying(config, bills=bills_rows, cache_data=cache_data))
+        vn_res = _timed("VendorNet RFIs / RFPs / RFBs", lambda: scrape_vendornet_bids(config))
+        pn_res = _timed("Wisconsin Public Notices", lambda: scrape_public_notices(config))
+        pm_res = _timed("WI Public Meetings Portal (30s budget)", lambda: scrape_public_meetings(config))
+        gov_upd, gov_cab, gov_st = _timed("Governor Transition & Cabinet (45s budget)", lambda: scrape_governor_transition(config))
         off_rows, off_st = _timed(
             "Officials CRM (90s budget, 7d cache)",
             lambda: scrape_officials(
@@ -1848,6 +2402,10 @@ def run_tracker(
             ("executive_actions", exec_res),
             ("lobbying", (lob_rows, lob_st)),
             ("officials", (off_rows, off_st)),
+            ("solicitations", vn_res),
+            ("public_notices", pn_res),
+            ("public_meetings", pm_res),
+            ("governor_updates", (gov_upd, gov_st)),
         ]
         data_sections = {}
         source_statuses = []
@@ -1856,6 +2414,8 @@ def run_tracker(
             data_sections[key] = final_rows
             source_statuses.append(st)
 
+        data_sections["cabinet_tracker"] = gov_cab
+        crosslink_cabinet_to_officials(data_sections["officials"], data_sections["cabinet_tracker"])
         crosswalk_bills_and_lobbying(data_sections["bills"], data_sections["lobbying"], lob_session)
 
         any_live = any(s["mode"] == "live" and s["ok"] and s["count"] > 0 for s in source_statuses)
