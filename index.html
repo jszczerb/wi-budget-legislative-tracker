@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wisconsin DOA Budget &amp; Legislative Tracker (v5.4.0)</title>
+  <title>Wisconsin DOA Budget &amp; Legislative Tracker (v6.0.0)</title>
   <style>
     :root {
       --navy: #0f2a4a;
@@ -230,7 +230,7 @@
       .item-grid, .agency-grid, .crm-form-row { grid-template-columns: 1fr; }
     }
 
-    /* Visual Calendar (v5.4.0) */
+    /* Visual Calendar (v6.0.0) */
     .cal-toolbar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -387,7 +387,7 @@
       .cal-month-label { min-width: 120px; font-size: 0.95rem; }
     }
 
-    /* Salesforce-style CRM List View (v5.4.0) */
+    /* Salesforce-style CRM List View (v6.0.0) */
     .crm-table-wrap {
       background: var(--card);
       border: 1px solid var(--border);
@@ -452,7 +452,7 @@
       .crm-drawer-grid { grid-template-columns: 1fr; }
     }
 
-    /* Home Menu & Editorial Newsletter (v5.4.0) */
+    /* Home Menu & Editorial Newsletter (v6.0.0) */
     .home-menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -585,6 +585,29 @@
       .newsletter { padding: 1rem 1.05rem; }
       .nl-masthead h2 { font-size: 1.3rem; }
     }
+
+    /* OpenBook Spending (v6.0.0) */
+    .ob-progress-card { background: var(--surface, #fff); border: 1px solid var(--border, #d8e1ec); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+    .ob-progress-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .ob-progress-title { font-weight: 700; font-size: 0.98rem; color: var(--text, #162436); }
+    .ob-progress-bar { width: 100%; height: 9px; background: #e6edf5; border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+    .ob-progress-fill { height: 100%; background: linear-gradient(90deg, #1b4f8a, #2f80ed); border-radius: 999px; transition: width 0.25s ease; }
+    .ob-meta-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--muted, #4b5c70); }
+    .ob-agency-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .ob-agency-card { background: var(--surface, #fff); border: 1px solid var(--border, #d8e1ec); border-radius: 9px; padding: 10px 12px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; text-align: left; }
+    .ob-agency-card:hover { border-color: #1b4f8a; box-shadow: 0 2px 8px rgba(27,79,138,0.08); }
+    .ob-agency-card.focus { border-left: 3px solid #1b4f8a; }
+    .ob-agency-name { font-weight: 700; font-size: 0.86rem; color: var(--text, #162436); }
+    .ob-agency-amt { font-size: 1.02rem; font-weight: 700; color: #1b4f8a; margin-top: 2px; }
+    .ob-agency-sub { font-size: 0.76rem; color: var(--muted, #5c6c80); }
+    .ob-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .ob-chip { border: 1px solid var(--border, #cdd8e6); background: #fff; color: #24364b; border-radius: 999px; padding: 5px 11px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .ob-chip.active { background: #1b4f8a; border-color: #1b4f8a; color: #fff; }
+    .ob-it-badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: 700; background: #e8f1fb; color: #164b8a; border: 1px solid #c5dbf5; }
+    .ob-lob-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; background: #fff4e5; color: #8a4b00; border: 1px solid #f4d2a1; text-decoration: none; cursor: pointer; }
+    .ob-lob-badge:hover { background: #ffe8c8; }
+    .ob-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ob-banner-note { font-size: 0.8rem; color: #6c4a00; background: #fff8e6; border: 1px solid #f0d799; border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; }
   </style>
 </head>
 <body>
@@ -595,7 +618,7 @@
         <p class="subtitle">Official public Wisconsin government sources only &mdash; 2027&ndash;29 Budget, Legislature, Daybook, LFB/JFC, Executive Actions, Eye on Lobbying &amp; Officials CRM</p>
       </div>
       <div class="meta-badges">
-        <span class="badge badge-version" id="badgeVersion">v5.4.0</span>
+        <span class="badge badge-version" id="badgeVersion">v6.0.0</span>
         <span class="badge badge-neutral" id="badgeLobSession">2025REG</span>
         <span class="badge badge-neutral" id="badgeRunMode">loading...</span>
         <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
@@ -660,7 +683,7 @@
     const FALLBACK_DATA = {
       metadata: {
         project: "Wisconsin DOA Budget & Legislative Tracker",
-        version: "5.4.0",
+        version: "6.0.0",
         biennium: "2027-29",
         lobbying_session: "2025REG",
         generated_at_utc: "2026-12-18T21:55:00+00:00",
@@ -696,17 +719,23 @@
       { key: "lfb_motions", label: "JFC/LFB Motions" },
       { key: "executive_actions", label: "Executive & Floor" },
       { key: "lobbying", label: "Lobbying" },
-      { key: "officials", label: "Officials CRM" }
+      { key: "officials", label: "Officials CRM" },
+      { key: "spending", label: "Spending (OpenBook)" }
     ];
 
     const SECTION_LABELS = {
       budget_requests: "DOA Budget", bills: "Bill", committees: "Committee",
       admin_rules: "Admin Rule", daybook: "Daybook", lfb_motions: "JFC/LFB",
-      executive_actions: "Exec/Floor", lobbying: "Lobbying", officials: "Official"
+      executive_actions: "Exec/Floor", lobbying: "Lobbying", officials: "Official", spending: "Spending"
     };
 
     const state = {
       data: null,
+      openbook: null,
+      spendSortKey: "total_amount",
+      spendSortDir: "desc",
+      spendItOnly: false,
+      spendLobbyOnly: false,
       activeTab: "home",
       nlFocusOnly: false,
       lobView: "list",
@@ -829,7 +858,21 @@
       });
     }
 
+    function getFilteredSpendingVendors() {
+      const ob = state.openbook;
+      let rows = ob && Array.isArray(ob.top_vendors) ? [...ob.top_vendors] : [];
+      if (state.agency !== "ALL") rows = rows.filter(v => String(v.agency_code || "") === state.agency);
+      if (state.spendItOnly) rows = rows.filter(v => !!v.is_it);
+      if (state.spendLobbyOnly) rows = rows.filter(v => !!v.lobbying_principal);
+      if (state.query) {
+        const q = state.query.toLowerCase();
+        rows = rows.filter(v => [v.vendor, v.agency_code, v.category, v.lobbying_principal && v.lobbying_principal.principal_name].some(s => String(s || "").toLowerCase().includes(q)));
+      }
+      return rows;
+    }
+
     function getFilteredList(key) {
+      if (key === "spending") return getFilteredSpendingVendors();
       if (key === "home") {
         const c = (state.data.metadata && state.data.metadata.counts) || {};
         return new Array(Object.values(c).reduce((a, b) => a + (Number(b) || 0), 0));
@@ -1221,7 +1264,7 @@
 
       const bk = document.getElementById("crmBackupBtn");
       if (bk) bk.addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify({ version: "5.4.0", exported_at_utc: new Date().toISOString(), crm: state.crm }, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify({ version: "6.0.0", exported_at_utc: new Date().toISOString(), crm: state.crm }, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url; a.download = "wi-tracker-crm-backup.json";
@@ -1595,6 +1638,7 @@
         { tab: "admin_rules", title: "Admin Rules", sub: `${(d.admin_rules || []).length} clearinghouse rules` },
         { tab: "lobbying", title: "Lobbying", sub: `${(d.lobbying || []).length} principals` },
         { tab: "officials", title: "Officials CRM", sub: `${offAll.length} people` },
+        { tab: "spending", title: "Spending (OpenBook)", sub: `${state.openbook && state.openbook.totals ? state.openbook.totals.rows : 0} rows archived` },
         { tab: "diag", title: "Diagnostics", sub: `${liveFeeds}/${statuses.length} live feeds` }
       ];
 
@@ -1689,6 +1733,7 @@
           <section class="nl-section">
             <h3><span>Budget &amp; JFC/LFB Moves</span><button type="button" class="nl-jump" data-jump-tab="budget_requests">View Budget &rarr;</button></h3>
             <p>${budgetP}</p>
+            ${state.openbook && state.openbook.totals && state.openbook.totals.rows > 0 ? `<p>On actual state outlays via <button type="button" class="nl-person-link" data-jump-tab="spending">OpenBook Wisconsin</button>, ${Number(state.openbook.totals.rows).toLocaleString()} archived row(s) currently total $${Math.round(Number(state.openbook.totals.spend || 0)).toLocaleString()} (FY${esc((state.openbook.crawl_state && state.openbook.crawl_state.current_year) || 2026)}${state.openbook.data_origin === "seeded_sample" ? ", seeded sample structure" : ""}).</p>` : ""}
           </section>
 
           <section class="nl-section">
@@ -1861,13 +1906,168 @@
       });
     }
 
+
+    function fmtCurrency(n) {
+      const val = Number(n || 0);
+      return "$" + val.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    }
+
+    function spendSortArrow(key) {
+      if (state.spendSortKey !== key) return "";
+      return state.spendSortDir === "asc" ? " ▲" : " ▼";
+    }
+
+    function renderSpendingTab() {
+      const ob = state.openbook;
+      if (!ob || !ob.crawl_state) {
+        return `<div class="empty-state">
+          <h3>OpenBook Wisconsin Spending Archive Not Loaded</h3>
+          <p><code>data/openbook_summary.json</code> was not found. Run the <code>openbook-crawl.yml</code> GitHub Actions workflow (or <code>python3 openbook_crawler.py --seed-only</code>) to populate spending summaries and vendor crosswalks.</p>
+          <p><a href="https://openbook.wi.gov/ExpenditureDetailReport.aspx" target="_blank" rel="noopener">Open official OpenBook Wisconsin portal &rarr;</a></p>
+        </div>`;
+      }
+      const cs = ob.crawl_state || {};
+      const totals = ob.totals || {};
+      const yearOrder = Array.isArray(cs.year_order) && cs.year_order.length ? cs.year_order : [2026, 2025, 2024, 2023, 2022];
+      const completed = Array.isArray(cs.completed_years) ? cs.completed_years : [];
+      const pct = Math.min(100, Math.round((completed.length / yearOrder.length) * 100) || (totals.rows > 0 ? 12 : 0));
+      const isSeeded = ob.data_origin === "seeded_sample";
+      const lastRun = cs.last_run_utc ? new Date(cs.last_run_utc).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "Never";
+
+      const sampleBanner = isSeeded
+        ? `<div class="ob-banner-note"><strong>Seeded Sample Structure:</strong> Showing sample FY${esc(cs.current_year || 2026)} OpenBook rows until live GitHub Actions workflow <code>openbook-crawl.yml</code> archives real transactions from <code>openbook.wi.gov</code> into the <code>openbook-data</code> Release.</div>`
+        : "";
+
+      const fyPills = (ob.by_fiscal_year || []).map(y =>
+        `<span class="badge badge-neutral">FY${esc(y.fiscal_year)}: ${fmtCurrency(y.total_amount)} (${Number(y.rows || 0).toLocaleString()} rows)</span>`
+      ).join(" ");
+
+      const progressHtml = `<div class="ob-progress-card">
+        <div class="ob-progress-head">
+          <div class="ob-progress-title">OpenBook Wisconsin Slow-Crawl Archive &mdash; Active: FY${esc(cs.current_year || 2026)}</div>
+          <span class="badge ${isSeeded ? "badge-tag" : "badge-neutral"}">${esc(cs.status || "idle")}</span>
+        </div>
+        <div class="ob-progress-bar"><div class="ob-progress-fill" style="width:${pct}%"></div></div>
+        <div class="ob-meta-row">
+          <span><strong>Rows Archived:</strong> ${Number(totals.rows || 0).toLocaleString()}</span>
+          <span><strong>Total Spend:</strong> ${fmtCurrency(totals.spend || 0)}</span>
+          <span><strong>Completed Years:</strong> ${completed.length ? completed.map(y => "FY" + y).join(", ") : "None yet (0 / " + yearOrder.length + ")"}</span>
+          <span><strong>Lobbying Vendor Matches:</strong> ${Number(totals.lobbying_vendor_matches || 0)}</span>
+          <span><strong>Last Run:</strong> ${esc(lastRun)}</span>
+          <a href="${safeUrl(ob.endpoint || "https://openbook.wi.gov/ExpenditureDetailReport.aspx")}" target="_blank" rel="noopener">Official Source &rarr;</a>
+        </div>
+        ${fyPills ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">${fyPills}</div>` : ""}
+      </div>`;
+
+      const agencyCards = (ob.by_agency || []).map(a =>
+        `<button type="button" class="ob-agency-card ${a.is_focus ? "focus" : ""}" data-ob-agency="${esc(a.agency_code)}">
+          <div class="ob-agency-name">${esc(a.agency_code)}${a.is_focus ? " ★" : ""}</div>
+          <div class="ob-agency-amt">${fmtCurrency(a.total_amount)}</div>
+          <div class="ob-agency-sub">${Number(a.rows || 0).toLocaleString()} row(s)</div>
+        </button>`
+      ).join("");
+
+      const vendors = getFilteredSpendingVendors();
+      const k = state.spendSortKey;
+      const mult = state.spendSortDir === "asc" ? 1 : -1;
+      vendors.sort((a, b) => {
+        if (k === "total_amount" || k === "tx_count") return ((Number(a[k]) || 0) - (Number(b[k]) || 0)) * mult;
+        if (k === "is_it") return ((a.is_it ? 1 : 0) - (b.is_it ? 1 : 0)) * mult;
+        if (k === "lobbying") {
+          const al = a.lobbying_principal ? a.lobbying_principal.principal_name : "";
+          const bl = b.lobbying_principal ? b.lobbying_principal.principal_name : "";
+          return al.localeCompare(bl) * mult;
+        }
+        return String(a[k] || "").localeCompare(String(b[k] || "")) * mult;
+      });
+
+      const rowsHtml = vendors.length ? vendors.map(v => {
+        const lp = v.lobbying_principal;
+        const lobCell = lp
+          ? `<button type="button" class="ob-lob-badge" data-jump-lob="${esc(lp.principal_name)}" title="Jump to Lobbying tab">🏛 ${esc(lp.principal_name)}</button>`
+          : `<span style="color:#94a3b8;font-size:0.78rem;">&mdash;</span>`;
+        return `<tr class="crm-row">
+          <td><strong>${esc(v.vendor)}</strong></td>
+          <td><span class="badge badge-neutral">${esc(v.agency_code || "")}</span></td>
+          <td>${esc(v.category || "")}</td>
+          <td>${v.is_it ? `<span class="ob-it-badge">IT / Tech</span>` : `<span style="color:#94a3b8;font-size:0.78rem;">Other</span>`}</td>
+          <td class="ob-num">${Number(v.tx_count || 0).toLocaleString()}</td>
+          <td class="ob-num"><strong>${fmtCurrency(v.total_amount)}</strong></td>
+          <td>${lobCell}</td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="7" style="text-align:center;padding:20px;color:#64748b;">No vendors match the current filters.</td></tr>`;
+
+      return `
+        ${sampleBanner}
+        ${progressHtml}
+        <h3 style="margin:6px 0 8px;font-size:0.95rem;">Spend by Agency <span style="font-weight:400;font-size:0.8rem;color:#64748b;">(click an agency to filter; ★ = focus agency)</span></h3>
+        <div class="ob-agency-grid">${agencyCards}</div>
+        <div class="ob-toolbar">
+          <button type="button" class="ob-chip ${state.spendItOnly ? "active" : ""}" id="obItOnlyBtn">IT / Software / Consulting Only</button>
+          <button type="button" class="ob-chip ${state.spendLobbyOnly ? "active" : ""}" id="obLobbyOnlyBtn">Lobbies Madison Only</button>
+          ${state.agency !== "ALL" ? `<button type="button" class="ob-chip active" id="obClearAgencyBtn">Agency: ${esc(state.agency)} &times;</button>` : ""}
+        </div>
+        <div class="crm-table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th class="crm-sort" data-spend-sort="vendor">Vendor${spendSortArrow("vendor")}</th>
+                <th class="crm-sort" data-spend-sort="agency_code">Agency${spendSortArrow("agency_code")}</th>
+                <th class="crm-sort" data-spend-sort="category">Category${spendSortArrow("category")}</th>
+                <th class="crm-sort" data-spend-sort="is_it">Type${spendSortArrow("is_it")}</th>
+                <th class="crm-sort ob-num" data-spend-sort="tx_count">Txns${spendSortArrow("tx_count")}</th>
+                <th class="crm-sort ob-num" data-spend-sort="total_amount">Total Spend${spendSortArrow("total_amount")}</th>
+                <th class="crm-sort" data-spend-sort="lobbying">Lobbying Crosswalk${spendSortArrow("lobbying")}</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function bindSpendingEvents() {
+      const itBtn = document.getElementById("obItOnlyBtn");
+      if (itBtn) itBtn.addEventListener("click", () => { state.spendItOnly = !state.spendItOnly; renderTabs(); renderView(); });
+      const lobBtn = document.getElementById("obLobbyOnlyBtn");
+      if (lobBtn) lobBtn.addEventListener("click", () => { state.spendLobbyOnly = !state.spendLobbyOnly; renderTabs(); renderView(); });
+      const clrAg = document.getElementById("obClearAgencyBtn");
+      if (clrAg) clrAg.addEventListener("click", () => { state.agency = "ALL"; renderFilterControls(); renderTabs(); renderView(); });
+      document.querySelectorAll("[data-ob-agency]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ag = btn.dataset.obAgency;
+          state.agency = state.agency === ag ? "ALL" : ag;
+          renderFilterControls(); renderTabs(); renderView();
+        });
+      });
+      document.querySelectorAll("th.crm-sort[data-spend-sort]").forEach(th => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.spendSort;
+          if (state.spendSortKey === k) state.spendSortDir = state.spendSortDir === "asc" ? "desc" : "asc";
+          else { state.spendSortKey = k; state.spendSortDir = (k === "total_amount" || k === "tx_count") ? "desc" : "asc"; }
+          renderView();
+        });
+      });
+      document.querySelectorAll("[data-jump-lob]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          jumpToTab("lobbying", { query: btn.dataset.jumpLob });
+        });
+      });
+    }
+
     function renderView() {
       const container = document.getElementById("viewContainer");
       if (state.activeTab === "home") { container.innerHTML = renderHomeNewsletter(); bindHomeEvents(); return; }
       if (state.activeTab === "lobbying") { container.innerHTML = renderLobbyingListView(); bindLobbyingEvents(); return; }
       if (state.activeTab === "digest") { container.innerHTML = renderDigest(); return; }
-      if (state.activeTab === "officials") { container.innerHTML = renderOfficialsCrm(); bindCrmEvents(); return; }
+      if (state.activeTab === "spending") {
+        lines.push(["vendor", "agency_code", "category", "is_it", "tx_count", "total_amount", "lobbying_principal", "lobbying_url"].join(","));
+        rows.forEach(v => {
+          const lp = v.lobbying_principal || {};
+          lines.push([v.vendor, v.agency_code, v.category, v.is_it ? "true" : "false", v.tx_count, v.total_amount, lp.principal_name || "", lp.url || ""].map(csvEscape).join(","));
+        });
+      } else if (state.activeTab === "officials") { container.innerHTML = renderOfficialsCrm(); bindCrmEvents(); return; }
       if (state.activeTab === "daybook") { container.innerHTML = renderDaybookCalendar(); bindCalendarEvents(); return; }
+      if (state.activeTab === "spending") { container.innerHTML = renderSpendingTab(); bindSpendingEvents(); return; }
       const items = getFilteredList(state.activeTab);
       if (!items.length) {
         container.innerHTML = `<div class="empty-state">No items in <strong>${esc(TABS.find(t => t.key === state.activeTab)?.label || state.activeTab)}</strong> match your current filters.</div>`;
@@ -1907,6 +2107,13 @@
       } catch (err) {
         console.warn("Using embedded fallback data:", err);
         state.data = FALLBACK_DATA;
+      }
+      try {
+        const obRes = await fetch("./data/openbook_summary.json", { cache: "no-store" });
+        if (obRes.ok) state.openbook = await obRes.json();
+      } catch (err) {
+        console.warn("OpenBook summary not loaded:", err);
+        state.openbook = null;
       }
       renderHeaderAndHealth();
       renderFilterControls();

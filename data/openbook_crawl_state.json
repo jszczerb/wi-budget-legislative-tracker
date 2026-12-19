@@ -1,0 +1,19 @@
+{
+  "version": "6.0.0",
+  "current_year": 2026,
+  "year_order": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022
+  ],
+  "agency_cursor": 0,
+  "page_cursor": 1,
+  "completed_years": [],
+  "last_run_utc": "2026-12-19T01:50:09+00:00",
+  "total_rows": 8,
+  "status": "seeded_only",
+  "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
+  "last_note": "Seeded FY2026 sample structure (8 rows). Run live GitHub Actions workflow openbook-crawl.yml to archive OpenBook data."
+}

@@ -1,0 +1,86 @@
+name: Crawl OpenBook Wisconsin (Slow Archive)
+
+on:
+  schedule:
+    # Conservative off-peak schedule: twice daily (03:40 & 15:40 UTC)
+    - cron: "40 3,15 * * *"
+  workflow_dispatch:
+    inputs:
+      fiscal_year:
+        description: "Optional fiscal year override (e.g. 2026, 2025, 2024)"
+        required: false
+        default: ""
+      max_minutes:
+        description: "Hard wall-clock runtime budget in minutes"
+        required: false
+        default: "8"
+
+permissions:
+  contents: write
+
+jobs:
+  openbook-crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Ensure openbook-data GitHub Release exists and download archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data/openbook
+          FY="${{ github.event.inputs.fiscal_year }}"
+          if [ -z "$FY" ]; then
+            FY="$(python -c 'import json, os; p="data/openbook_crawl_state.json"; print(json.load(open(p)).get("current_year", 2026) if os.path.exists(p) else 2026)')"
+          fi
+          echo "ACTIVE_FY=$FY" >> "$GITHUB_ENV"
+          if ! gh release view openbook-data >/dev/null 2>&1; then
+            echo "Creating pinned GitHub Release tag: openbook-data"
+            gh release create openbook-data --title "OpenBook Wisconsin SQLite Archives" --notes "Per-fiscal-year compressed SQLite archives (openbook-fy{year}.sqlite.gz) managed automatically by openbook-crawl.yml." --latest=false
+          fi
+          if gh release download openbook-data -p "openbook-fy${FY}.sqlite.gz" -D data/openbook >/dev/null 2>&1; then
+            echo "Downloaded existing openbook-fy${FY}.sqlite.gz"
+          else
+            echo "No existing archive for FY${FY}; starting fresh."
+          fi
+
+      - name: Run OpenBook slow crawler chunk
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          ARGS="--fiscal-year $ACTIVE_FY --max-minutes ${{ github.event.inputs.max_minutes || '8' }}"
+          python -u openbook_crawler.py $ARGS
+
+      - name: Upload updated SQLite archive to openbook-data Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ARCHIVE="data/openbook/openbook-fy${ACTIVE_FY}.sqlite.gz"
+          if [ -f "$ARCHIVE" ]; then
+            gh release upload openbook-data "$ARCHIVE" --clobber
+            echo "Uploaded $ARCHIVE to release openbook-data"
+          fi
+
+      - name: Commit compact summary & checkpoint JSON only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git status --porcelain data/openbook_summary.json data/openbook_crawl_state.json | grep -q .; then
+            git add data/openbook_summary.json data/openbook_crawl_state.json
+            git commit -m "chore(openbook): update FY${ACTIVE_FY} summary & crawl checkpoint [$(date -u +'%Y-%m-%d %H:%M UTC')]"
+            git push
+          else
+            echo "No changes to OpenBook summary/state; skipping commit."
+          fi
