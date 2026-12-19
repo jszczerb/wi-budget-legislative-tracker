@@ -264,11 +264,58 @@ def _sub_net_kwargs(config: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+_INVALID_OFFICIAL_NAMES = {
+    "details", "more", "view", "view details", "profile", "view profile",
+    "bio", "biography", "contact", "contact info", "info", "information",
+    "learn more", "read more", "click here", "website", "email", "office",
+    "home", "member", "legislator", "senator", "representative", "back",
+    "map", "district", "district map", "news", "staff", "committees",
+}
+
+
+def is_valid_official_name(name: str) -> bool:
+    """Return True only if name looks like a real person/office name, not boilerplate link text."""
+    s = re.sub(r"\s+", " ", str(name or "")).strip()
+    if len(s) < 3:
+        return False
+    low = s.lower().strip(" :;-|•▸►→↗")
+    if low in _INVALID_OFFICIAL_NAMES:
+        return False
+    if low.startswith("details ") or low.startswith("view ") or low.startswith("click "):
+        return False
+    if not re.search(r"[a-zA-Z]{2,}", s):
+        return False
+    if "@" in s or "http://" in low or "https://" in low:
+        return False
+    return True
+
+
+def normalize_party(text: str) -> str:
+    """Normalize Wisconsin party labels to 'R', 'D', or 'I' (without broken \b around parens)."""
+    s = str(text or "")
+    if re.search(r"\(\s*R\s*\)|\bRepublican\b|\bRep\.\s*[-–]|\bR\s*[-–]\s*[A-Za-z]|\bGOP\b", s, re.IGNORECASE):
+        return "R"
+    if re.search(r"\(\s*D\s*\)|\bDemocrat(?:ic)?\b|\bDem\.\s*[-–]|\bD\s*[-–]\s*[A-Za-z]", s, re.IGNORECASE):
+        return "D"
+    if re.search(r"\(\s*I\s*\)|\bIndependent\b|\bInd\.\s*[-–]|\bI\s*[-–]\s*[A-Za-z]", s, re.IGNORECASE):
+        return "I"
+    return ""
+
+
 def is_officials_cache_fresh(cache_data: dict[str, Any], max_age_days: int = 7) -> bool:
-    """Return True if cached officials exist and were refreshed within max_age_days."""
+    """Return True if cached officials exist, are <max_age_days old, AND contain valid names & parties."""
     rows = cache_data.get("officials") or []
     if len(rows) < 10:
         return False
+    leg_rows = [r for r in rows if str(r.get("official_type") or "").lower() == "legislator" or str(r.get("chamber") or "") in ("Senate", "Assembly")]
+    if leg_rows:
+        # Auto-invalidate if ANY legislator row has boilerplate name like "Details"
+        if any(not is_valid_official_name(r.get("name", "")) for r in leg_rows):
+            return False
+        # Auto-invalidate if >40% of legislators are missing party
+        missing_party = sum(1 for r in leg_rows if not str(r.get("party") or "").strip())
+        if (missing_party / len(leg_rows)) > 0.40:
+            return False
     meta = cache_data.get("metadata") or {}
     ts = meta.get("officials_refreshed_at_utc") or meta.get("generated_at_utc")
     if not ts:
@@ -1156,54 +1203,169 @@ def crosswalk_bills_and_lobbying(bills: list[dict[str, Any]], lobbying: list[dic
             b["lobbying_url"] = f"https://lobbying.wi.gov/What/BillInformation/{session}/BillKey/REG{bkey}"
 
 
+_FOCUS_AGENCY_KEYWORDS: dict[str, list[str]] = {
+    "DOA/DET": ["administration", "information policy", "technology", "cyber", "broadband", "government operations", "procurement", "state building"],
+    "DHS": ["health", "medicaid", "human services", "aging", "mental health", "long-term care", "children and families"],
+    "DWD": ["workforce", "labor", "unemployment", "economic development", "jobs", "regulatory licensing"],
+    "DOT": ["transportation", "highway", "motor vehicle", "dmv", "infrastructure", "rail"],
+    "ETF": ["retirement", "employee trust", "pensions", "state employees"],
+    "DCF": ["children", "families", "child care", "adoption", "youth"],
+    "UW System": ["universit", "higher education", "uw ", "college", "education", "student"],
+}
+
+
 def _tag_official_committees(committees: list[dict[str, str]], tag_map: dict[str, list[str]]) -> list[str]:
     joined = " ".join(c.get("name", "") for c in committees).lower()
-    tags = [tag for tag, terms in tag_map.items() if any(t in joined for t in terms)]
+    tags = [tag for tag, terms in tag_map.items() if any(t.lower() in joined for t in terms)]
+    for ag, kws in _FOCUS_AGENCY_KEYWORDS.items():
+        if any(kw in joined for kw in kws):
+            tags.append(ag)
     return sorted(set(tags))
 
 
-def _parse_legislator_directory(html_bytes: bytes, base_url: str, chamber: str) -> list[dict[str, Any]]:
-    """Parse docs.legis.wisconsin.gov/{session}/legislators/(senate|assembly) listing page."""
+def _clean_legislator_name(raw_name: str) -> str:
+    """Strip trailing party/district/title noise from an extracted legislator name."""
+    s = re.sub(r"\s+", " ", str(raw_name or "")).strip()
+    s = re.sub(r"^(?:Senator|State Senator|Sen\.|Representative|State Representative|Rep\.)\s+", "", s, flags=re.IGNORECASE)
+    # Strip trailing parenthetical like "(R - New Berlin)" or "(D - 20)"
+    s = re.sub(r"\s*\([^)]{1,45}\)\s*$", "", s).strip()
+    s = re.sub(r"\s*[-–|]\s*(?:Wisconsin|WI|Senate|Assembly|District|Dist\.?)\b.*$", "", s, flags=re.IGNORECASE).strip()
+    s = re.sub(r"\s*[-–|]\s*(?:Republican|Democrat(?:ic)?|Independent|R|D|I)\s*$", "", s, flags=re.IGNORECASE).strip()
+    return s.strip(" ,;-|•▸►")
+
+
+def _fallback_name_from_email(email: str) -> str:
+    """Last-resort name fallback strictly for Sen.Last@ / Rep.Last@ office addresses (never staff emails)."""
+    m = re.match(r"^(?:Sen|Rep)\.([A-Za-z][A-Za-z'-]{1,30})@legis\.wisconsin\.gov$", str(email or "").strip(), re.IGNORECASE)
+    if m:
+        last = m.group(1)
+        if last.lower() not in _INVALID_OFFICIAL_NAMES:
+            return last.title()
+    return ""
+
+
+def _extract_card_container(anchor: Any) -> Any:
+    """Walk up to the enclosing legislator card/row container without climbing to the whole page."""
+    cur = anchor
+    for _ in range(4):
+        parent = getattr(cur, "parent", None)
+        if not parent or getattr(parent, "name", "") in ("body", "html", "[document]", "main"):
+            break
+        if parent.name in ("li", "tr", "article", "section"):
+            return parent
+        cls = " ".join(parent.get("class") or []).lower()
+        if any(k in cls for k in ("card", "member", "legislator", "person", "row", "item", "profile", "listing", "col-")):
+            return parent
+        cur = parent
+    return getattr(anchor, "parent", anchor)
+
+
+def _extract_name_from_card(card: Any, anchors: list[Any]) -> str:
+    """Prefer heading/.name/strong elements and non-boilerplate anchor text over 'Details' buttons."""
+    # 1. Dedicated name/heading elements inside card
+    for sel in ("h2", "h3", "h4", "h5", ".name", ".legislator-name", ".member-name", ".memberName", "strong", "b"):
+        for el in card.select(sel):
+            cand = _clean_legislator_name(el.get_text(" ", strip=True))
+            if is_valid_official_name(cand):
+                return cand
+    # 2. Any anchor pointing to this legislator whose text is NOT boilerplate
+    for a in anchors:
+        cand = _clean_legislator_name(a.get_text(" ", strip=True))
+        if is_valid_official_name(cand):
+            return cand
+        for attr in ("title", "aria-label"):
+            acand = _clean_legislator_name(a.get(attr, ""))
+            if is_valid_official_name(acand):
+                return acand
+    return ""
+
+
+def _extract_committees_from_soup(node: Any, tag_map: dict[str, list[str]]) -> list[dict[str, str]]:
+    comms: list[dict[str, str]] = []
+    seen_c: set[str] = set()
+    for a in node.find_all("a", href=True):
+        href_l = a["href"].lower()
+        if "/committees/" not in href_l:
+            continue
+        cname = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if not cname or len(cname) < 4 or cname.lower() in ("committees", "joint", "senate", "assembly"):
+            continue
+        if cname.lower() in seen_c:
+            continue
+        seen_c.add(cname.lower())
+        ctx = extract_row_context(a)
+        ctx_l = ctx.lower()
+        if "co-chair" in ctx_l or "cochair" in ctx_l:
+            role = "Co-Chair"
+        elif "vice chair" in ctx_l or "vice-chair" in ctx_l:
+            role = "Vice Chair"
+        elif "chair" in ctx_l:
+            role = "Chair"
+        else:
+            role = "Member"
+        comms.append({"name": cname[:120], "role": role})
+    return comms
+
+
+def _parse_legislator_directory(html_bytes: bytes, base_url: str, chamber: str, tag_map: dict[str, list[str]] | None = None) -> list[dict[str, Any]]:
+    """Parse docs.legis.wisconsin.gov/{session}/legislators/(senate|assembly) listing page accurately."""
     results: list[dict[str, Any]] = []
     if BeautifulSoup is None:
         return results
+    tag_map = tag_map or {}
     soup = BeautifulSoup(html_bytes, "html.parser")
-    seen: set[str] = set()
-    id_re = re.compile(rf"/legislators/{chamber.lower()}/\d+", re.IGNORECASE)
+    id_re = re.compile(rf"/legislators/{chamber.lower()}/(\d+)", re.IGNORECASE)
+
+    # Group ALL anchors referencing each legislator URL (so a leading "Details" link never shadows the real name!)
+    grouped: dict[str, list[Any]] = {}
     for a in soup.find_all("a", href=True):
-        href = urljoin(base_url, a["href"])
-        if not id_re.search(href) or href in seen:
+        href = urljoin(base_url, a["href"]).split("#")[0]
+        if not id_re.search(href):
             continue
-        name = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-        if not name or len(name) < 3:
-            continue
-        seen.add(href)
-        ctx = extract_row_context(a)
-        party_m = re.search(r"\b(Republican|Democrat|Democratic|Independent|\(R\)|\(D\)|\(I\))\b", ctx, re.IGNORECASE)
-        party_raw = party_m.group(1) if party_m else ""
-        party = "Republican" if party_raw.lower().startswith("r") else ("Democrat" if party_raw.lower().startswith("d") else ("Independent" if party_raw.lower().startswith("i") else ""))
-        dist_m = re.search(r"(?:District|Dist\.?)[\s#:]*(\d{1,3})", ctx, re.IGNORECASE)
+        grouped.setdefault(href, []).append(a)
+
+    for href, anchors in grouped.items():
+        card = _extract_card_container(anchors[0])
+        ctx = re.sub(r"\s+", " ", card.get_text(" ", strip=True))
+        card_classes = " ".join(card.get("class") or [])
+
+        name = _extract_name_from_card(card, anchors)
         email_m = re.search(r"[\w.+-]+@legis\.wisconsin\.gov", ctx, re.IGNORECASE)
+        email = email_m.group(0) if email_m else ""
+        if not is_valid_official_name(name):
+            name = _fallback_name_from_email(email)
+        if not is_valid_official_name(name):
+            # Last resort: label with chamber + ID, never "Details"
+            id_m = id_re.search(href)
+            name = f"{chamber} Member #{id_m.group(1)}" if id_m else f"{chamber} Legislator"
+
+        party = normalize_party(ctx) or normalize_party(card_classes)
+        dist_m = re.search(r"(?:District|Dist\.?)[\s#:]*(\d{1,3})", ctx, re.IGNORECASE)
         phone_m = re.search(r"\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}", ctx)
+        comms = _extract_committees_from_soup(card, tag_map)
+        focus_tags = _tag_official_committees(comms, tag_map) if comms else []
+        dist_val = dist_m.group(1) if dist_m else ""
+        li_query = name if is_valid_official_name(name) and not name.endswith("Member") else f"{chamber} District {dist_val}"
+
         results.append({
-            "id": f"leg-{chamber.lower()}-{dist_m.group(1) if dist_m else len(results)+1}",
+            "id": f"leg-{chamber.lower()}-{dist_val if dist_val else len(results)+1}",
             "name": name,
             "official_type": "Legislator",
             "chamber": chamber,
             "party": party,
-            "district": dist_m.group(1) if dist_m else "",
+            "district": dist_val,
             "agency": "Wisconsin Legislature",
-            "title": f"State Senator" if chamber == "Senate" else "State Representative",
-            "email": email_m.group(0) if email_m else "",
+            "title": "State Senator" if chamber == "Senate" else "State Representative",
+            "email": email,
             "phone_madison": phone_m.group(0) if phone_m else "",
             "phone_district": "",
             "office": "",
             "staff": [],
-            "committees": [],
+            "committees": comms[:12],
             "term_info": "",
-            "focus_tags": [],
+            "focus_tags": focus_tags,
             "related_items": [],
-            "linkedin_search_url": _linkedin_search_url(name, f"Wisconsin {chamber}"),
+            "linkedin_search_url": _linkedin_search_url(li_query, f"Wisconsin {chamber}"),
             "url": href,
             "data_origin": "live",
         })
@@ -1215,14 +1377,39 @@ def _enrich_legislator_profile(leg: dict[str, Any], html_bytes: bytes, tag_map: 
         return
     soup = BeautifulSoup(html_bytes, "html.parser")
     text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
-    if not leg["email"]:
+
+    # Upgrade name if missing/invalid or generic placeholder
+    cur_name = leg.get("name", "")
+    if not is_valid_official_name(cur_name) or "Member #" in cur_name or "Legislator" == cur_name.split()[-1]:
+        cand = ""
+        for sel in ("h1", "h2", ".legislator-name", ".member-name"):
+            el = soup.select_one(sel)
+            if el:
+                c = _clean_legislator_name(el.get_text(" ", strip=True))
+                if is_valid_official_name(c):
+                    cand = c
+                    break
+        if not cand and soup.title:
+            c = _clean_legislator_name(soup.title.get_text(" ", strip=True))
+            if is_valid_official_name(c):
+                cand = c
+        if cand:
+            leg["name"] = cand
+            leg["linkedin_search_url"] = _linkedin_search_url(cand, f"Wisconsin {leg.get('chamber', '')}")
+
+    # Upgrade party if missing
+    if not leg.get("party"):
+        p_text = (soup.title.get_text(" ", strip=True) if soup.title else "") + " " + text[:1200]
+        leg["party"] = normalize_party(p_text)
+
+    if not leg.get("email"):
         em = re.search(r"[\w.+-]+@legis\.wisconsin\.gov", text, re.IGNORECASE)
         if em:
             leg["email"] = em.group(0)
     phones = re.findall(r"\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}", text)
-    if phones and not leg["phone_madison"]:
+    if phones and not leg.get("phone_madison"):
         leg["phone_madison"] = phones[0]
-    if len(phones) > 1 and not leg["phone_district"]:
+    if len(phones) > 1 and not leg.get("phone_district"):
         leg["phone_district"] = phones[1]
     room_m = re.search(r"(Room\s+\d+[A-Z]?\s+(?:North|South|East|West)?\s*(?:State Capitol)?)", text, re.IGNORECASE)
     if room_m:
@@ -1230,16 +1417,8 @@ def _enrich_legislator_profile(leg: dict[str, Any], html_bytes: bytes, tag_map: 
     term_m = re.search(r"(Elected|First elected|Serving since|Term start)[^.]{0,60}", text, re.IGNORECASE)
     if term_m:
         leg["term_info"] = term_m.group(0).strip()
-    comms: list[dict[str, str]] = []
-    seen_c: set[str] = set()
-    for a in soup.find_all("a", href=True):
-        if "/committees/" in a["href"].lower():
-            cname = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-            if cname and cname.lower() not in seen_c:
-                seen_c.add(cname.lower())
-                ctx = extract_row_context(a)
-                role = "Chair" if "chair" in ctx.lower() and "vice" not in ctx.lower() else ("Vice Chair" if "vice" in ctx.lower() else "Member")
-                comms.append({"name": cname[:120], "role": role})
+
+    comms = _extract_committees_from_soup(soup, tag_map)
     if comms:
         leg["committees"] = comms[:12]
         leg["focus_tags"] = _tag_official_committees(comms, tag_map)
@@ -1320,7 +1499,7 @@ def scrape_officials(
         status["http_status"] = code or status["http_status"]
         if ok:
             status["ok"] = True
-            legs = _parse_legislator_directory(raw, url, chamber)
+            legs = _parse_legislator_directory(raw, url, chamber, tag_map=tag_map)
             status["raw_links_found"] += len(legs)
             officials.extend(legs)
         elif err:
@@ -1331,7 +1510,7 @@ def scrape_officials(
         for leg in officials:
             c = cached_by_url.get(leg["url"])
             if c:
-                for field in ("email", "phone_madison", "phone_district", "office", "staff", "committees", "term_info", "focus_tags"):
+                for field in ("party", "email", "phone_madison", "phone_district", "office", "staff", "committees", "term_info", "focus_tags"):
                     if c.get(field) and not leg.get(field):
                         leg[field] = c[field]
         status["strategy"] = "legislator_dirs+cached_profiles_reused"
@@ -1347,7 +1526,7 @@ def scrape_officials(
                 for rem in officials[idx - 1:]:
                     c = cached_by_url.get(rem["url"])
                     if c:
-                        for field in ("email", "phone_madison", "phone_district", "office", "staff", "committees", "term_info", "focus_tags"):
+                        for field in ("party", "email", "phone_madison", "phone_district", "office", "staff", "committees", "term_info", "focus_tags"):
                             if c.get(field) and not rem.get(field):
                                 rem[field] = c[field]
                 break
