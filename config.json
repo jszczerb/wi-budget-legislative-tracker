@@ -1,6 +1,6 @@
 {
   "project": "Wisconsin DOA Budget & Legislative Tracker",
-  "version": "7.1.1",
+  "version": "7.2.0",
   "biennium": "2027-29",
   "legislative_sessions": [
     "2027",
@@ -73,6 +73,7 @@
     "doa_contact_url": "https://doa.wi.gov/Pages/AboutDOA/ContactUs.aspx",
     "det_leadership_url": "https://det.wi.gov/Pages/Senior-Leadership.aspx",
     "vendornet_url": "https://vendornet.wi.gov/",
+    "vendornet_bids_url": "https://vendornet.wi.gov/Bids",
     "esupplier_url": "https://esupplier.wi.gov/",
     "public_notices_url": "https://publicnotices.wisconsin.gov/Search",
     "crowley_home_url": "https://crowley.wi.gov/Pages/Home.aspx",

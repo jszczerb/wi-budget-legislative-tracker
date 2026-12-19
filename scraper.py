@@ -354,6 +354,7 @@ def _fetch_rendered_html(
     wait_ms: int = 4000,
     timeout_ms: int = 20000,
     click_search: bool = False,
+    wait_selector: str | None = None,
 ) -> tuple[bool, int | None, bytes, list[str], str]:
     """Render a JS/SPA page via headless Playwright Chromium and capture XHR/JSON URLs.
 
@@ -388,6 +389,11 @@ def _fetch_rendered_html(
             resp = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
             if resp is not None:
                 status_code = resp.status
+            if wait_selector:
+                try:
+                    page.wait_for_selector(wait_selector, timeout=min(10000, timeout_ms))
+                except Exception:
+                    pass
             page.wait_for_timeout(wait_ms)
             if click_search:
                 for sel in ("button:has-text('Search')", "input[type='submit'][value*='Search' i]", "button[type='submit']"):
@@ -1218,6 +1224,29 @@ def is_lobbyists_cache_fresh(cache_data: dict[str, Any], max_age_days: int = 7) 
         return False
 
 
+def _discover_lobbying_pages(html_bytes: bytes, base_url: str, kind: str = "Principals") -> list[str]:
+    """Discover pagination or A-Z directory links on lobbying.wi.gov SearchNames pages."""
+    if BeautifulSoup is None or not html_bytes:
+        return []
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    found: list[str] = []
+    seen: set[str] = {base_url}
+    kind_low = kind.lower()
+    for a in soup.find_all("a", href=True):
+        href = urljoin(base_url, a["href"])
+        low = href.lower()
+        txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if kind_low not in low or href in seen:
+            continue
+        if any(tok in low for tok in ("page=", "letter=", "startwith", "startswith", "searchnames/", "search?")):
+            seen.add(href)
+            found.append(href)
+        elif re.fullmatch(r"[A-Z]|Next|>", txt, re.IGNORECASE):
+            seen.add(href)
+            found.append(href)
+    return found[:30]
+
+
 def scrape_lobbyists(
     config: dict[str, Any],
     cache_data: dict[str, Any] | None = None,
@@ -1253,9 +1282,33 @@ def scrape_lobbyists(
     items, raw_cnt, samples = _parse_lobbying_lobbyists_html(
         raw, url, session, config.get("agencies", []), config.get("topic_keywords", {}), limit=max_items
     )
+    seen_urls = {r["url"] for r in items if r.get("url")}
+    budget_sec = float(net.get("lobbying_lobbyists_budget_sec", 40))
+    t0 = time.monotonic()
+    extra_pages = _discover_lobbying_pages(raw, url, kind="Lobbyists")
+    if not extra_pages and len(items) >= 20:
+        extra_pages = [f"{url}?letter={ch}" for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
+    pages_checked = 0
+    for purl in extra_pages:
+        if len(items) >= max_items or (time.monotonic() - t0) >= budget_sec:
+            break
+        p_ok, _p_code, p_raw, _p_err = fetch_url(purl, **kw)
+        pages_checked += 1
+        if not p_ok or not p_raw:
+            continue
+        more, m_raw, _ = _parse_lobbying_lobbyists_html(
+            p_raw, purl, session, config.get("agencies", []), config.get("topic_keywords", {}), limit=max_items - len(items)
+        )
+        raw_cnt += m_raw
+        for r in more:
+            if r.get("url") not in seen_urls and len(items) < max_items:
+                seen_urls.add(r["url"])
+                items.append(r)
     status["ok"] = True
     status["raw_links_found"] = raw_cnt
     status["matched_count"] = status["count"] = len(items)
+    if pages_checked:
+        status["strategy"] = f"lobbyists_search+az({pages_checked}p)+cache_7d"
     if not items:
         status["sample_unmatched_hrefs"] = samples[:5]
     return items, status
@@ -1299,8 +1352,36 @@ def scrape_lobbying(
         status["raw_links_found"] += raw_cnt
         samples.extend(smp)
         for rec in parsed:
-            items.append(rec)
-            prin_by_name[rec["principal_name"].lower()] = rec
+            key = rec["principal_name"].lower()
+            if key not in prin_by_name:
+                items.append(rec)
+                prin_by_name[key] = rec
+        # Crawl A-Z / pagination links within a polite 40s budget so we don't stop at the first 100 anchors
+        az_budget = float(net.get("lobbying_principals_budget_sec", 40))
+        az_t0 = time.monotonic()
+        az_pages = _discover_lobbying_pages(raw, prin_url, kind="Principals")
+        if not az_pages and raw_cnt >= 80:
+            az_pages = [f"{prin_url}?letter={ch}" for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
+        sub_dir_kw = _sub_net_kwargs(config)
+        az_checked = 0
+        for purl in az_pages:
+            if len(items) >= limit or (time.monotonic() - az_t0) >= az_budget:
+                break
+            p_ok, _p_code, p_raw, _p_err = fetch_url(purl, **sub_dir_kw)
+            az_checked += 1
+            if not p_ok or not p_raw:
+                continue
+            more, m_raw, _ = _parse_lobbying_principals_html(
+                p_raw, purl, session, agencies, keywords, limit=limit - len(items)
+            )
+            status["raw_links_found"] += m_raw
+            for rec in more:
+                key = rec["principal_name"].lower()
+                if key not in prin_by_name and len(items) < limit:
+                    items.append(rec)
+                    prin_by_name[key] = rec
+        if az_checked:
+            status["strategy"] = f"principals_az({az_checked}p)+bill_crosswalk"
     elif err:
         errors.append(f"Principals: {err}")
 
@@ -1880,7 +1961,7 @@ def normalize_calendar_fields(data_sections: dict[str, list[dict[str, Any]]]) ->
 
 
 VELVET_SCALPEL_PROMPT = """
-House Style: Velvet Scalpel (Wisconsin State Capitol Morning Column)
+House Style: Velvet Scalpel (Columnist: Auggie Kowalski, Wisconsin State Capitol Morning Column)
 - Voice: Lush, witty, weird, hyper-specific word choice colliding with everyday slang.
 - Forbidden metaphors: ZERO automotive, racing, or mechanical metaphors (no cars, engines, gears, chassis, dashboards, steering, brakes, throttles, tracks, or road tests).
 - Wit: Playful emotional swings and cheeky, PG-13 double entendres or evocative wit only when earned (never crude or explicit).
@@ -1950,7 +2031,7 @@ def velvet_scalpel_dial(sections: dict[str, list[dict[str, Any]]]) -> dict[str, 
         tier = "Notable / Interesting"
     else:
         tier = "Blockbuster / Major Development"
-    return {"style": "Velvet Scalpel", "dial": dial, "tier": tier, "prompt_version": "7.1.1"}
+    return {"style": "Velvet Scalpel", "columnist": "Auggie Kowalski", "dial": dial, "tier": tier, "prompt_version": "7.2.0"}
 
 
 def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list[str]) -> dict[str, Any]:
@@ -1988,7 +2069,164 @@ def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list
                 for r in ag_rows[:3]
             ],
         }
-    return {"generated_at_utc": utc_now_iso(), "highlights": highlights, "by_agency": by_agency}
+    # v7.2.0: Dynamic Auggie Kowalski / Velvet Scalpel Long column built strictly from live items
+    def _live_rows(key: str) -> list[dict[str, Any]]:
+        return [r for r in (sections.get(key) or []) if "seed" not in str(r.get("data_origin") or "").lower()]
+
+    def _clean(s: Any) -> str:
+        txt = re.sub(r"\s+", " ", str(s or "")).strip()
+        txt = txt.replace("\u2014", ", ").replace("\u2013", "-")
+        return re.sub(r",\s*,", ",", txt).strip(" ,")
+
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    cst_tz = dt.timezone(dt.timedelta(hours=-6))
+    now_cst = now_utc.astimezone(cst_tz)
+    date_nice = now_cst.strftime("%a, %b %d, %Y")
+    time_nice = now_cst.strftime("%I:%M %p").lstrip("0")
+    sctx = compute_wi_session_context(now_utc)
+    vs = velvet_scalpel_dial(sections)
+    dial = int(vs["dial"])
+    tier = str(vs["tier"])
+    refreshed_label = f"Refreshed {date_nice} at {time_nice} CST · Dial {dial}/10"
+
+    gov_live = _live_rows("governor_updates")
+    cab_all = sections.get("cabinet_tracker") or []
+    cab_set = [c for c in cab_all if str(c.get("status") or "").lower() in ("named", "confirmed", "appointed", "announced", "acting")]
+    bud_live = _live_rows("budget_requests")
+    lfb_live = _live_rows("lfb_motions")
+    bills_live = _live_rows("bills")
+    exec_live = _live_rows("executive_actions")
+    rules_live = _live_rows("admin_rules")
+    lob_live = _live_rows("lobbying")
+    lby_live = _live_rows("lobbyists")
+    off_live = _live_rows("officials")
+    sol_live = _live_rows("solicitations")
+    it_sols = [s for s in sol_live if s.get("is_it_related")]
+    pn_live = _live_rows("public_notices")
+    db_live = _live_rows("daybook")
+    pm_live = _live_rows("public_meetings")
+
+    top_gov = _clean((gov_live[0] if gov_live else {}).get("title") or "")
+    top_bill = _clean((bills_live[0] if bills_live else {}).get("title") or "")
+    top_bud = _clean((bud_live[0] if bud_live else {}).get("title") or "")
+    top_pn = _clean((pn_live[0] if pn_live else {}).get("title") or "")
+
+    if top_gov:
+        long_headline = f"{top_gov[:96]}"
+    elif top_bill:
+        long_headline = f"Capitol Dispatch: {top_bill[:88]}"
+    else:
+        long_headline = f"Madison Morning Dispatch for the {sctx['session_label']} Session"
+
+    total_live = sum(len(_live_rows(k)) for k in (
+        "governor_updates", "budget_requests", "lfb_motions", "bills",
+        "executive_actions", "admin_rules", "lobbying", "lobbyists",
+        "solicitations", "public_notices", "daybook", "public_meetings"
+    ))
+    lead_open = (
+        f"Good morning from Madison, where Auggie Kowalski counted {total_live:,} live official Wisconsin records "
+        f"for {date_nice} in the {sctx['session_label']} session (Dial {dial}/10: {tier})."
+    )
+    if top_gov:
+        lead_open += f" Leading the pile: {top_gov}."
+    long_lead = (
+        f"Zero placeholder noise, zero stale sample items: {len(bills_live)} live bills, "
+        f"{len(bud_live)} {sctx['budget_biennium']} budget requests, {len(sol_live)} live VendorNet solicitations "
+        f"({len(it_sols)} IT or software), {len(pn_live)} public notices, {len(pm_live)} public meetings, "
+        f"{len(lob_live)} lobbying principals, and {len(lby_live)} licensed lobbyists."
+    )
+
+    def _top_list(rows: list[dict[str, Any]], n: int = 3) -> str:
+        bits = []
+        for r in rows[:n]:
+            t = _clean(r.get("title") or r.get("principal_name") or r.get("name") or "")
+            d_str = _clean(r.get("date") or "")
+            if t:
+                bits.append(f"{t[:110]} ({d_str})" if d_str else t[:110])
+        return "; ".join(bits)
+
+    long_sections = [
+        {
+            "key": "governor",
+            "heading": "1. Governor & Cabinet",
+            "jump_tab": "governor",
+            "jump_label": "Cabinet Tracker",
+            "paragraphs": [
+                f"{len(cab_set)} of {len(cab_all)} tracked cabinet seats are currently filled or named, with {len(gov_live)} live transition and executive updates on file.",
+                (f"Latest executive headlines: {_top_list(gov_live, 3)}." if gov_live else "No live governor transition updates were returned on this run."),
+            ],
+        },
+        {
+            "key": "budget",
+            "heading": "2. Budget & LFB",
+            "jump_tab": "budget_requests",
+            "jump_label": "DOA Budget",
+            "paragraphs": [
+                (f"DOA posted {len(bud_live)} live {sctx['budget_biennium']} budget request(s). Top items: {_top_list(bud_live, 3)}." if bud_live else f"No live DOA {sctx['budget_biennium']} budget requests were returned on this run."),
+                (f"Legislative Fiscal Bureau and JFC logged {len(lfb_live)} live motion(s) and paper(s), led by {_top_list(lfb_live, 2)}." if lfb_live else "No live JFC/LFB motions were returned on this run."),
+            ],
+        },
+        {
+            "key": "bills",
+            "heading": "3. Bills & Rules",
+            "jump_tab": "bills",
+            "jump_label": "All Bills",
+            "paragraphs": [
+                (f"The Legislature feed holds {len(bills_live)} live proposal(s), led by {_top_list(bills_live, 3)}." if bills_live else "No live legislative bills were returned on this run."),
+                (f"Executive and floor actions logged {len(exec_live)} live item(s): {_top_list(exec_live, 2)}." if exec_live else "No live executive or floor actions were returned on this run."),
+                (f"Administrative rules logged {len(rules_live)} live clearinghouse update(s): {_top_list(rules_live, 2)}." if rules_live else "No live administrative rules were returned on this run."),
+            ],
+        },
+        {
+            "key": "lobbying",
+            "heading": "4. Lobbying & CRM",
+            "jump_tab": "lobbying",
+            "jump_label": "Lobbying Directory",
+            "paragraphs": [
+                f"Eye on Lobbying tracks {len(lob_live)} live principal(s) and {len(lby_live)} licensed lobbyist(s)/firm(s), alongside {len(off_live)} live officials in the CRM.",
+                (f"Featured principals: {_top_list(lob_live, 3)}." if lob_live else "No live lobbying principals were returned on this run."),
+            ],
+        },
+        {
+            "key": "procurement",
+            "heading": "5. VendorNet / RFIs & Public Notices",
+            "jump_tab": "solicitations",
+            "jump_label": "RFIs / RFPs",
+            "paragraphs": [
+                (f"VendorNet returned {len(sol_live)} live solicitation(s) ({len(it_sols)} IT or software): {_top_list(sol_live, 3)}." if sol_live else "No live VendorNet solicitations were returned on this run."),
+                (f"Wisconsin Public Notices returned {len(pn_live)} live notice(s), including {_top_list(pn_live, 3)}." if pn_live else "No live Wisconsin Public Notices were returned on this run."),
+            ],
+        },
+        {
+            "key": "schedule",
+            "heading": "6. Daybook & Public Meetings",
+            "jump_tab": "daybook",
+            "jump_label": "Open Calendar",
+            "paragraphs": [
+                (f"The Capitol Daybook lists {len(db_live)} live scheduled item(s): {_top_list(db_live, 3)}." if db_live else "No live Capitol Daybook items were returned on this run."),
+                (f"The WI Public Meetings Portal lists {len(pm_live)} live board and agency meeting(s): {_top_list(pm_live, 3)}." if pm_live else "No live public meetings were returned on this run."),
+            ],
+        },
+    ]
+    long_paragraphs = [lead_open, long_lead]
+    for sec in long_sections:
+        long_paragraphs.extend(sec["paragraphs"])
+
+    return {
+        "generated_at_utc": now_utc.isoformat(timespec="seconds"),
+        "refreshed_label": refreshed_label,
+        "columnist": "Auggie Kowalski",
+        "writing_style": "Velvet Scalpel",
+        "dial": dial,
+        "dial_tier": tier,
+        "long_headline": long_headline,
+        "long_lead": lead_open,
+        "long_sublead": long_lead,
+        "long_sections": long_sections,
+        "long_paragraphs": long_paragraphs,
+        "highlights": highlights,
+        "by_agency": by_agency,
+    }
 
 
 
@@ -2147,18 +2385,24 @@ def scrape_vendornet_bids(config: dict[str, Any]) -> tuple[list[dict[str, Any]],
     """Fetch public Wisconsin VendorNet RFIs/RFPs/RFBs via homepage link discovery (no dead /Bids.aspx)."""
     sources = config.get("sources", {})
     home_url = sources.get("vendornet_url") or "https://vendornet.wi.gov/"
+    bids_url = sources.get("vendornet_bids_url") or "https://vendornet.wi.gov/Bids"
     esup_url = sources.get("esupplier_url") or "https://esupplier.wi.gov/"
     kw = _net_kwargs(config, timeout_override=20)
-    status = make_status("VendorNet RFIs / RFPs / RFBs", home_url, "vendornet_playwright+discover")
+    status = make_status("VendorNet RFIs / RFPs / RFBs", bids_url, "vendornet_blazor_playwright+discover")
     items: list[dict[str, Any]] = []
     errors: list[str] = []
-    pw_ok, pw_code, pw_raw, pw_xhrs, pw_err = _fetch_rendered_html(home_url, wait_ms=4000, timeout_ms=18000)
+    pw_ok, pw_code, pw_raw, pw_xhrs, pw_err = _fetch_rendered_html(
+        bids_url,
+        wait_ms=6500,
+        timeout_ms=25000,
+        wait_selector="table tbody tr, a[href*='Bid'], a[href*='bid'], .mud-table-row",
+    )
     if pw_ok and pw_raw:
         status["http_status"] = pw_code or 200
         status["ok"] = True
-        p_cnt, p_samples, p_hint = _collect_html_diagnostics(pw_raw, home_url)
+        p_cnt, p_samples, p_hint = _collect_html_diagnostics(pw_raw, bids_url)
         status["raw_links_found"] = p_cnt
-        parsed = parse_vendornet_html(pw_raw, home_url, esupplier_url=esup_url)
+        parsed = parse_vendornet_html(pw_raw, bids_url, esupplier_url=esup_url)
         if parsed:
             status["matched_count"] = status["count"] = len(parsed)
             return parsed, status
@@ -2850,20 +3094,7 @@ def run_tracker(
         data_sections = seeded
         crosslink_cabinet_to_officials(data_sections["officials"], data_sections["cabinet_tracker"])
         crosswalk_bills_and_lobbying(data_sections["bills"], data_sections["lobbying"], lob_session)
-        lby_rows, lby_status = scrape_lobbyists(config, cache_data=cache_data, refresh=getattr(args, "refresh_officials", False))
-        if lby_rows:
-            data_sections["lobbyists"] = lby_rows
-            if lby_status["mode"] != "cached":
-                lby_status["mode"] = "live"
-            sources_status.append(lby_status)
-        elif cache_data and cache_data.get("lobbyists"):
-            data_sections["lobbyists"] = list(cache_data["lobbyists"])
-            lby_status["mode"] = "cached"
-            lby_status["matched_count"] = lby_status["count"] = len(data_sections["lobbyists"])
-            sources_status.append(lby_status)
-        else:
-            data_sections.setdefault("lobbyists", [])
-            sources_status.append(lby_status)
+        data_sections.setdefault("lobbyists", [])
 
         source_statuses = [
             {
@@ -2892,7 +3123,8 @@ def run_tracker(
         daybook_res = _timed("Capitol Daybook", lambda: scrape_daybook(config))
         lfb_res = _timed("JFC & LFB Motions", lambda: scrape_lfb_motions(config))
         exec_res = _timed("Executive & Floor Actions", lambda: scrape_executive_actions(config))
-        lob_rows, lob_st = _timed("Eye on Lobbying (60s budget)", lambda: scrape_lobbying(config, bills=bills_rows, cache_data=cache_data))
+        lob_rows, lob_st = _timed("Eye on Lobbying Principals (60s budget)", lambda: scrape_lobbying(config, bills=bills_rows, cache_data=cache_data))
+        lby_rows, lby_st = _timed("Eye on Lobbying Lobbyists & Firms (7d cache)", lambda: scrape_lobbyists(config, cache_data=cache_data, refresh=refresh_officials))
         vn_res = _timed("VendorNet RFIs / RFPs / RFBs", lambda: scrape_vendornet_bids(config))
         pn_res = _timed("Wisconsin Public Notices", lambda: scrape_public_notices(config))
         pm_res = _timed("WI Public Meetings Portal (30s budget)", lambda: scrape_public_meetings(config))
@@ -2931,6 +3163,17 @@ def run_tracker(
             source_statuses.append(st)
 
         data_sections["cabinet_tracker"] = gov_cab
+        if lby_rows:
+            data_sections["lobbyists"] = lby_rows
+            if lby_st["mode"] != "cached":
+                lby_st["mode"] = "live"
+        elif cache_data and cache_data.get("lobbyists"):
+            data_sections["lobbyists"] = list(cache_data["lobbyists"])
+            lby_st["mode"] = "cached"
+            lby_st["matched_count"] = lby_st["count"] = len(data_sections["lobbyists"])
+        else:
+            data_sections["lobbyists"] = []
+        source_statuses.append(lby_st)
         crosslink_cabinet_to_officials(data_sections["officials"], data_sections["cabinet_tracker"])
         crosswalk_bills_and_lobbying(data_sections["bills"], data_sections["lobbying"], lob_session)
 
