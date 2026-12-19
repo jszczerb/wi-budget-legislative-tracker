@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "6.3.0",
+    "version": "6.4.0",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -143,7 +143,7 @@
       },
       {
         "section": "daybook",
-        "title": "Wisconsin Legislature Today — Floor & Committee Schedule",
+        "title": "Wisconsin Legislature Today \u2014 Floor & Committee Schedule",
         "agencies": [
           "DOA/DET",
           "DHS",
@@ -163,7 +163,7 @@
       },
       {
         "section": "public_notices",
-        "title": "Wisconsin Public Notices — Official Statewide Search Portal (Seeded Reference)",
+        "title": "Wisconsin Public Notices \u2014 Official Statewide Search Portal (Seeded Reference)",
         "agencies": [
           "DOA/DET",
           "DHS",
@@ -224,7 +224,7 @@
       },
       {
         "section": "lfb_motions",
-        "title": "Legislative Fiscal Bureau — JFC Budget Motions Archive",
+        "title": "Legislative Fiscal Bureau \u2014 JFC Budget Motions Archive",
         "agencies": [
           "DOA/DET",
           "DHS",
@@ -265,7 +265,7 @@
       },
       {
         "section": "lobbying",
-        "title": "Eye on Lobbying — Registered Principals (2025REG)",
+        "title": "Eye on Lobbying \u2014 Registered Principals (2025REG)",
         "agencies": [
           "DOA/DET",
           "DHS",
@@ -396,7 +396,7 @@
           },
           {
             "section": "daybook",
-            "title": "Wisconsin Legislature Today — Floor & Committee Schedule",
+            "title": "Wisconsin Legislature Today \u2014 Floor & Committee Schedule",
             "url": "https://legis.wisconsin.gov/today",
             "date": "2026-12-19"
           }
@@ -413,13 +413,13 @@
           },
           {
             "section": "daybook",
-            "title": "Wisconsin Legislature Today — Floor & Committee Schedule",
+            "title": "Wisconsin Legislature Today \u2014 Floor & Committee Schedule",
             "url": "https://legis.wisconsin.gov/today",
             "date": "2026-12-19"
           },
           {
             "section": "public_notices",
-            "title": "Wisconsin Public Notices — Official Statewide Search Portal (Seeded Reference)",
+            "title": "Wisconsin Public Notices \u2014 Official Statewide Search Portal (Seeded Reference)",
             "url": "https://publicnotices.wisconsin.gov/Search",
             "date": "2026-12-19"
           }
@@ -442,7 +442,7 @@
           },
           {
             "section": "daybook",
-            "title": "Wisconsin Legislature Today — Floor & Committee Schedule",
+            "title": "Wisconsin Legislature Today \u2014 Floor & Committee Schedule",
             "url": "https://legis.wisconsin.gov/today",
             "date": "2026-12-19"
           }
@@ -453,13 +453,13 @@
         "top_items": [
           {
             "section": "daybook",
-            "title": "Wisconsin Legislature Today — Floor & Committee Schedule",
+            "title": "Wisconsin Legislature Today \u2014 Floor & Committee Schedule",
             "url": "https://legis.wisconsin.gov/today",
             "date": "2026-12-19"
           },
           {
             "section": "public_notices",
-            "title": "Wisconsin Public Notices — Official Statewide Search Portal (Seeded Reference)",
+            "title": "Wisconsin Public Notices \u2014 Official Statewide Search Portal (Seeded Reference)",
             "url": "https://publicnotices.wisconsin.gov/Search",
             "date": "2026-12-19"
           },
@@ -482,13 +482,13 @@
           },
           {
             "section": "daybook",
-            "title": "Wisconsin Legislature Today — Floor & Committee Schedule",
+            "title": "Wisconsin Legislature Today \u2014 Floor & Committee Schedule",
             "url": "https://legis.wisconsin.gov/today",
             "date": "2026-12-19"
           },
           {
             "section": "public_notices",
-            "title": "Wisconsin Public Notices — Official Statewide Search Portal (Seeded Reference)",
+            "title": "Wisconsin Public Notices \u2014 Official Statewide Search Portal (Seeded Reference)",
             "url": "https://publicnotices.wisconsin.gov/Search",
             "date": "2026-12-19"
           }
@@ -505,13 +505,13 @@
           },
           {
             "section": "daybook",
-            "title": "Wisconsin Legislature Today — Floor & Committee Schedule",
+            "title": "Wisconsin Legislature Today \u2014 Floor & Committee Schedule",
             "url": "https://legis.wisconsin.gov/today",
             "date": "2026-12-19"
           },
           {
             "section": "public_notices",
-            "title": "Wisconsin Public Notices — Official Statewide Search Portal (Seeded Reference)",
+            "title": "Wisconsin Public Notices \u2014 Official Statewide Search Portal (Seeded Reference)",
             "url": "https://publicnotices.wisconsin.gov/Search",
             "date": "2026-12-19"
           }
@@ -522,13 +522,13 @@
         "top_items": [
           {
             "section": "daybook",
-            "title": "Wisconsin Legislature Today — Floor & Committee Schedule",
+            "title": "Wisconsin Legislature Today \u2014 Floor & Committee Schedule",
             "url": "https://legis.wisconsin.gov/today",
             "date": "2026-12-19"
           },
           {
             "section": "public_notices",
-            "title": "Wisconsin Public Notices — Official Statewide Search Portal (Seeded Reference)",
+            "title": "Wisconsin Public Notices \u2014 Official Statewide Search Portal (Seeded Reference)",
             "url": "https://publicnotices.wisconsin.gov/Search",
             "date": "2026-12-19"
           },
@@ -706,7 +706,7 @@
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab150",
       "lobbying_principals": [
         {
-          "name": "Eye on Lobbying — Registered Principals (2025REG)",
+          "name": "Eye on Lobbying \u2014 Registered Principals (2025REG)",
           "position": "Undisclosed",
           "url": "https://lobbying.wi.gov/Who/Principals/2025REG/SearchNames"
         }
@@ -769,7 +769,7 @@
   "daybook": [
     {
       "id": "daybook-today",
-      "title": "Wisconsin Legislature Today — Floor & Committee Schedule",
+      "title": "Wisconsin Legislature Today \u2014 Floor & Committee Schedule",
       "agencies": [
         "DOA/DET",
         "DHS",
@@ -886,7 +886,7 @@
   "lfb_motions": [
     {
       "id": "lfb-jfc-motions",
-      "title": "Legislative Fiscal Bureau — JFC Budget Motions Archive",
+      "title": "Legislative Fiscal Bureau \u2014 JFC Budget Motions Archive",
       "agencies": [
         "DOA/DET",
         "DHS",
@@ -938,8 +938,8 @@
     {
       "id": "lobby-ethics-principals",
       "record_type": "portal_link",
-      "principal_name": "Eye on Lobbying — Registered Principals (2025REG)",
-      "title": "Eye on Lobbying — Registered Principals (2025REG)",
+      "principal_name": "Eye on Lobbying \u2014 Registered Principals (2025REG)",
+      "title": "Eye on Lobbying \u2014 Registered Principals (2025REG)",
       "session": "2025REG",
       "lobbyists": [],
       "bills": [
@@ -1331,7 +1331,7 @@
       "party": "D",
       "district": "",
       "agency": "DOA/DET",
-      "title": "Secretary (Incoming — Announced), Department of Administration (DOA)",
+      "title": "Secretary (Incoming \u2014 Announced), Department of Administration (DOA)",
       "email": "",
       "phone_madison": "",
       "phone_district": "",
@@ -1349,13 +1349,13 @@
     },
     {
       "id": "cab-dcf",
-      "name": "Nadya Pérez-Reyes",
+      "name": "Nadya P\u00e9rez-Reyes",
       "official_type": "Incoming Cabinet",
       "chamber": "Executive",
       "party": "D",
       "district": "",
       "agency": "DCF",
-      "title": "Secretary (Incoming — Carryover), Department of Children & Families (DCF)",
+      "title": "Secretary (Incoming \u2014 Carryover), Department of Children & Families (DCF)",
       "email": "",
       "phone_madison": "",
       "phone_district": "",
@@ -1379,7 +1379,7 @@
       "party": "D",
       "district": "",
       "agency": "DWD",
-      "title": "Secretary (Incoming — Announced), Department of Workforce Development (DWD)",
+      "title": "Secretary (Incoming \u2014 Announced), Department of Workforce Development (DWD)",
       "email": "",
       "phone_madison": "",
       "phone_district": "",
@@ -1403,7 +1403,7 @@
       "party": "D",
       "district": "",
       "agency": "WHEDA",
-      "title": "Secretary (Incoming — Announced), WHEDA (Housing & Economic Dev. Authority)",
+      "title": "Secretary (Incoming \u2014 Announced), WHEDA (Housing & Economic Dev. Authority)",
       "email": "",
       "phone_madison": "",
       "phone_district": "",
@@ -1428,7 +1428,7 @@
       "party": "D",
       "district": "",
       "agency": "DOR",
-      "title": "Secretary (Incoming — Announced), Department of Revenue (DOR)",
+      "title": "Secretary (Incoming \u2014 Announced), Department of Revenue (DOR)",
       "email": "",
       "phone_madison": "",
       "phone_district": "",
@@ -1453,7 +1453,7 @@
       "party": "D",
       "district": "",
       "agency": "DVA",
-      "title": "Secretary (Incoming — Announced), Department of Veterans Affairs (DVA)",
+      "title": "Secretary (Incoming \u2014 Announced), Department of Veterans Affairs (DVA)",
       "email": "",
       "phone_madison": "",
       "phone_district": "",
@@ -1478,7 +1478,7 @@
       "party": "D",
       "district": "",
       "agency": "DOC",
-      "title": "Secretary (Incoming — Carryover), Department of Corrections (DOC)",
+      "title": "Secretary (Incoming \u2014 Carryover), Department of Corrections (DOC)",
       "email": "",
       "phone_madison": "",
       "phone_district": "",
@@ -1503,7 +1503,7 @@
       "party": "D",
       "district": "",
       "agency": "DNR",
-      "title": "Secretary (Incoming — Carryover), Department of Natural Resources (DNR)",
+      "title": "Secretary (Incoming \u2014 Carryover), Department of Natural Resources (DNR)",
       "email": "",
       "phone_madison": "",
       "phone_district": "",
@@ -1610,7 +1610,7 @@
       ],
       "date": "2026-12-14",
       "status": "Announced",
-      "summary": "Named Jenni Dye (DOA), Nadya Pérez-Reyes (DCF), Corey Gall (DWD), and Teig Whaley-Smith (WHEDA) ahead of Jan. 4, 2027 inauguration.",
+      "summary": "Named Jenni Dye (DOA), Nadya P\u00e9rez-Reyes (DCF), Corey Gall (DWD), and Teig Whaley-Smith (WHEDA) ahead of Jan. 4, 2027 inauguration.",
       "url": "https://www.wispolitics.com/2026/gov-elect-crowley-announces-key-cabinet-appointments/",
       "source_host": "wispolitics.com",
       "data_origin": "seeded_sample"
@@ -1688,9 +1688,9 @@
       "agency": "Department of Children & Families (DCF)",
       "agency_code": "DCF",
       "focus": true,
-      "incoming_name": "Nadya Pérez-Reyes",
+      "incoming_name": "Nadya P\u00e9rez-Reyes",
       "status": "Carryover",
-      "outgoing_name": "Nadya Pérez-Reyes (Acting)",
+      "outgoing_name": "Nadya P\u00e9rez-Reyes (Acting)",
       "announced_date": "2026-12-14",
       "source_url": "https://www.wispolitics.com/2026/gov-elect-crowley-announces-key-cabinet-appointments/",
       "data_origin": "seeded_sample"
@@ -1892,7 +1892,7 @@
     {
       "id": "pn-wi-portal-ref",
       "notice_id": "WI-PN-001",
-      "title": "Wisconsin Public Notices — Official Statewide Search Portal (Seeded Reference)",
+      "title": "Wisconsin Public Notices \u2014 Official Statewide Search Portal (Seeded Reference)",
       "entity": "DOA/DET",
       "agencies": [
         "DOA/DET",

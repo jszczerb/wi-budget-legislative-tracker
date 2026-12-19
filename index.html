@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wisconsin DOA Budget &amp; Legislative Tracker (v6.3.0)</title>
+  <title>Wisconsin DOA Budget &amp; Legislative Tracker (v6.4.0)</title>
   <style>
     :root {
       --navy: #0f2a4a;
@@ -230,7 +230,7 @@
       .item-grid, .agency-grid, .crm-form-row { grid-template-columns: 1fr; }
     }
 
-    /* Visual Calendar (v6.3.0) */
+    /* Visual Calendar (v6.4.0) */
     .cal-toolbar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -387,7 +387,7 @@
       .cal-month-label { min-width: 120px; font-size: 0.95rem; }
     }
 
-    /* Salesforce-style CRM List View (v6.3.0) */
+    /* Salesforce-style CRM List View (v6.4.0) */
     .crm-table-wrap {
       background: var(--card);
       border: 1px solid var(--border);
@@ -452,7 +452,7 @@
       .crm-drawer-grid { grid-template-columns: 1fr; }
     }
 
-    /* Home Menu & Editorial Newsletter (v6.3.0) */
+    /* Home Menu & Editorial Newsletter (v6.4.0) */
     .home-menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
@@ -586,7 +586,7 @@
       .nl-masthead h2 { font-size: 1.3rem; }
     }
 
-    /* OpenBook Spending (v6.3.0) */
+    /* OpenBook Spending (v6.4.0) */
     .ob-progress-card { background: var(--surface, #fff); border: 1px solid var(--border, #d8e1ec); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
     .ob-progress-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .ob-progress-title { font-weight: 700; font-size: 0.98rem; color: var(--text, #162436); }
@@ -609,7 +609,7 @@
     .ob-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .ob-banner-note { font-size: 0.8rem; color: #6c4a00; background: #fff8e6; border: 1px solid #f0d799; border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; }
 
-    /* VendorNet RFIs/RFPs & Public Notices (v6.3.0) */
+    /* VendorNet RFIs/RFPs & Public Notices (v6.4.0) */
     .ev-rfp { background: #e6f6f4; color: #0f5c55; border-left: 3px solid #0f766e; }
     .vn-type-rfp { background: #e6f6f4; color: #0f5c55; border: 1px solid #99d8d1; }
     .vn-type-rfi { background: #fff4e5; color: #8a4b00; border: 1px solid #f4d2a1; }
@@ -618,12 +618,30 @@
     .vn-ext-link { font-weight: 600; color: #1b4f8a; text-decoration: none; }
     .vn-ext-link:hover { text-decoration: underline; }
 
-    /* Governor & Cabinet Transition (v6.3.0) */
+    /* Governor & Cabinet Transition (v6.4.0) */
     .gov-st-announced { background: #e6f6ed; color: #166534; border: 1px solid #9ad9b3; }
     .gov-st-carryover { background: #eef6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
     .gov-st-pending { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .nl-gov-lead { border-left: 4px solid #1b4f8a; background: #f4f8fd; padding: 12px 14px; border-radius: 6px; margin-bottom: 14px; }
     .ev-pubmtg { background: #eef2ff; color: #3730a3; border-left: 3px solid #4f46e5; }
+
+    /* v6.4.0: 3-Way Digest Formats (List | Short Thread | Long Newsletter) */
+    .nl-email-wrap { max-width: 760px; margin: 0 auto; font-size: 0.96rem; line-height: 1.65; }
+    .nl-email-opener { background: #f8fafc; border-left: 3px solid #1b4f8a; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; color: #1e293b; }
+    .nl-list-ul { margin: 6px 0 0 18px; padding: 0; font-size: 0.9rem; line-height: 1.5; }
+    .nl-list-ul li { margin-bottom: 4px; }
+    .nl-thread { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+    .nl-tweet { position: relative; display: flex; gap: 12px; padding: 14px 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 10px; }
+    .nl-tweet:not(:last-child)::after { content: ""; position: absolute; left: 32px; top: 52px; bottom: -12px; width: 2px; background: #cbd5e1; }
+    .nl-tweet-avatar { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%; background: #1b4f8a; color: #fff; font-weight: 700; font-size: 0.72rem; display: flex; align-items: center; justify-content: center; letter-spacing: 0.02em; }
+    .nl-tweet-avatar.gov { background: #1e3a8a; }
+    .nl-tweet-avatar.rfp { background: #0f766e; }
+    .nl-tweet-avatar.lob { background: #b45309; }
+    .nl-tweet-avatar.bud { background: #4338ca; }
+    .nl-tweet-avatar.mtg { background: #475569; }
+    .nl-tweet-body { flex: 1; min-width: 0; }
+    .nl-tweet-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; font-size: 0.84rem; }
+    .nl-tweet-text { margin: 0; font-size: 0.93rem; line-height: 1.48; color: #0f172a; }
   </style>
 </head>
 <body>
@@ -634,7 +652,7 @@
         <p class="subtitle">Official public Wisconsin government sources only &mdash; 2027&ndash;29 Budget, Legislature, Daybook, LFB/JFC, Executive Actions, Eye on Lobbying &amp; Officials CRM</p>
       </div>
       <div class="meta-badges">
-        <span class="badge badge-version" id="badgeVersion">v6.3.0</span>
+        <span class="badge badge-version" id="badgeVersion">v6.4.0</span>
         <span class="badge badge-neutral" id="badgeSchedule">Updates 5 AM · 12 PM · 5 PM CST</span>
         <span class="badge badge-neutral" id="badgeLobSession">2025REG</span>
         <span class="badge badge-neutral" id="badgeRunMode">loading...</span>
@@ -700,7 +718,7 @@
     const FALLBACK_DATA = {
       metadata: {
         project: "Wisconsin DOA Budget & Legislative Tracker",
-        version: "6.3.0",
+        version: "6.4.0",
         biennium: "2027-29",
         lobbying_session: "2025REG",
         generated_at_utc: "2026-12-18T21:55:00+00:00",
@@ -773,7 +791,7 @@
       pmSortKey: "date",
       pmSortDir: "asc",
       pmExpandedId: null,
-      digestFormat: (function() { try { return localStorage.getItem("wi_tracker_digest_format_v6") || "long"; } catch { return "long"; } })(),
+      digestFormat: (function() { try { const v = localStorage.getItem("wi_tracker_digest_format_v6"); return ["list", "short", "long"].includes(v) ? v : "long"; } catch { return "long"; } })(),
       activeTab: "home",
       nlFocusOnly: false,
       lobView: "list",
@@ -1306,7 +1324,7 @@
 
       const bk = document.getElementById("crmBackupBtn");
       if (bk) bk.addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify({ version: "6.3.0", exported_at_utc: new Date().toISOString(), crm: state.crm }, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify({ version: "6.4.0", exported_at_utc: new Date().toISOString(), crm: state.crm }, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url; a.download = "wi-tracker-crm-backup.json";
@@ -1683,6 +1701,15 @@
       return safe;
     }
 
+    function renderDigestFormatPills() {
+      const f = ["list", "short", "long"].includes(state.digestFormat) ? state.digestFormat : "long";
+      return `<div class="cal-view-toggle" aria-label="Digest format">
+        <button type="button" class="cal-view-btn ${f === "list" ? "active" : ""}" data-digest-fmt="list">List</button>
+        <button type="button" class="cal-view-btn ${f === "short" ? "active" : ""}" data-digest-fmt="short">Short</button>
+        <button type="button" class="cal-view-btn ${f === "long" ? "active" : ""}" data-digest-fmt="long">Long</button>
+      </div>`;
+    }
+
     function renderHomeNewsletter() {
       const d = state.data || {};
       const meta = d.metadata || {};
@@ -1691,7 +1718,12 @@
       const totalItems = Object.values(meta.counts || {}).reduce((a, b) => a + (Number(b) || 0), 0);
       const focusAgencies = meta.focus_agencies || ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"];
       const focusSet = new Set(focusAgencies);
+      const fmt = ["list", "short", "long"].includes(state.digestFormat) ? state.digestFormat : "long";
 
+      const cabAll = Array.isArray(d.cabinet_tracker) ? d.cabinet_tracker : [];
+      const cabSet = cabAll.filter(c => c.status === "Announced" || c.status === "Carryover");
+      const cabPending = cabAll.filter(c => c.status === "Pending");
+      const govUpds = nlFilterRows(d.governor_updates);
       const daybookAll = nlFilterRows(d.daybook);
       const billsAll = nlFilterRows(d.bills);
       const execAll = nlFilterRows(d.executive_actions);
@@ -1699,16 +1731,20 @@
       const lfbAll = nlFilterRows(d.lfb_motions);
       const rulesAll = nlFilterRows(d.admin_rules);
       const lobAll = nlFilterRows(d.lobbying);
+      const solAll = nlFilterRows(d.solicitations);
+      const pnAll = nlFilterRows(d.public_notices);
+      const pmAll = (Array.isArray(d.public_meetings) ? d.public_meetings : []).filter(m => !state.nlFocusOnly || (m.focus_agencies || []).length > 0);
       const offAll = Array.isArray(d.officials) ? d.officials : [];
+      const topLob = [...lobAll].sort((a, b) => ((b.bills || []).length) - ((a.bills || []).length));
+      const itSols = solAll.filter(s => s.is_it_related);
 
       const focusHighlights = (d.digest && Array.isArray(d.digest.highlights) ? d.digest.highlights : [])
         .filter(h => (h.agencies || []).some(a => focusSet.has(a))).length;
-
       const todayIso = new Date().toISOString().slice(0, 10);
       const upcomingHearings = (Array.isArray(d.daybook) ? d.daybook : []).filter(e => getIsoDate(e.date) >= todayIso).length;
 
       const menuItems = [
-        { tab: "governor", title: "Governor & Cabinet", sub: `${(d.cabinet_tracker || []).filter(c => c.status !== "Pending").length} / ${(d.cabinet_tracker || []).length} seats set` },
+        { tab: "governor", title: "Governor & Cabinet", sub: `${cabSet.length} / ${cabAll.length} seats set` },
         { tab: "daybook", title: "Daybook Calendar", sub: `${(d.daybook || []).length} scheduled items` },
         { tab: "bills", title: "Bills", sub: `${(d.bills || []).length} tracked proposals` },
         { tab: "lfb_motions", title: "JFC / LFB Motions", sub: `${(d.lfb_motions || []).length} motions & papers` },
@@ -1738,152 +1774,178 @@
       </div>`;
 
       const dateLabel = new Date(meta.generated_at_utc || Date.now()).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+      const controlsHtml = `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        ${renderDigestFormatPills()}
+        <div class="cal-view-toggle" aria-label="Newsletter scope">
+          <button type="button" class="cal-view-btn ${!state.nlFocusOnly ? "active" : ""}" data-nl-scope="all">All State News</button>
+          <button type="button" class="cal-view-btn ${state.nlFocusOnly ? "active" : ""}" data-nl-scope="focus">Focus Agencies Only</button>
+        </div>
+      </div>`;
 
-      // Build readable prose paragraphs for each section
+      // ---------------- LIST MODE (compact scannable bullets per beat) ----------------
+      if (fmt === "list") {
+        const li = (arr, fn) => arr.length ? arr.map(x => `<li>${fn(x)}</li>`).join("") : `<li style="color:#64748b;">No items in current filter scope.</li>`;
+        return `${menuHtml}${snapHtml}
+        <article class="newsletter">
+          <div class="nl-masthead">
+            <div>
+              <div class="nl-kicker">Quick Scan &bull; List View</div>
+              <h2>Wisconsin State Brief</h2>
+              <div class="nl-dateline">${esc(dateLabel)} &bull; Updates 5 AM · 12 PM · 5 PM CST</div>
+            </div>
+            ${controlsHtml}
+          </div>
+          <section class="nl-section nl-gov-lead"><h3><span>Governor &amp; Transition</span><button type="button" class="nl-jump" data-jump-tab="governor">Cabinet (${cabSet.length}/${cabAll.length}) &rarr;</button></h3><ul class="nl-list-ul">${li(cabSet.slice(0, 6), c => `<a href="${safeUrl(c.source_url)}" target="_blank" rel="noopener"><strong>${esc(c.incoming_name)}</strong></a> &mdash; ${esc(c.agency_code)} (${esc(c.status)})`)}</ul></section>
+          <section class="nl-section"><h3><span>Capitol Schedule &amp; Daybook</span><button type="button" class="nl-jump" data-jump-tab="daybook">Calendar &rarr;</button></h3><ul class="nl-list-ul">${li(daybookAll.slice(0, 5), it => `<a href="${safeUrl(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>${it.date ? ` (${esc(it.date)})` : ""}`)}</ul></section>
+          <section class="nl-section"><h3><span>Bills &amp; Floor Activity</span><button type="button" class="nl-jump" data-jump-tab="bills">Bills &rarr;</button></h3><ul class="nl-list-ul">${li(billsAll.slice(0, 4), b => `<a href="${safeUrl(b.url)}" target="_blank" rel="noopener">${esc(b.bill_number ? b.bill_number + ": " + (b.title || "") : (b.title || "Bill"))}</a>`)}${execAll.slice(0, 2).map(e => `<li><a href="${safeUrl(e.url)}" target="_blank" rel="noopener">${esc(e.title || "Executive Action")}</a></li>`).join("")}</ul></section>
+          <section class="nl-section"><h3><span>Budget &amp; JFC/LFB</span><button type="button" class="nl-jump" data-jump-tab="budget_requests">Budget &rarr;</button></h3><ul class="nl-list-ul">${li(budgetAll.slice(0, 4), r => `<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.agency_code || "")}: ${esc(r.title || "")}</a>`)}${lfbAll.slice(0, 2).map(m => `<li><a href="${safeUrl(m.url)}" target="_blank" rel="noopener">${esc(m.title || "LFB")}</a></li>`).join("")}</ul></section>
+          <section class="nl-section"><h3><span>RFIs / RFPs &amp; Public Notices</span><button type="button" class="nl-jump" data-jump-tab="solicitations">RFIs / RFPs &rarr;</button></h3><ul class="nl-list-ul">${li(solAll.slice(0, 3), s => `<a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(s.type || "RFP")}: ${esc(s.title || s.bid_id)}</a>${s.due_date ? ` (due ${esc(s.due_date)})` : ""}`)}${pnAll.slice(0, 2).map(n => `<li><a href="${safeUrl(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a> (${esc(n.county || "Statewide")})</li>`).join("")}</ul></section>
+          <section class="nl-section"><h3><span>Admin Rules &amp; Agency Focus</span><button type="button" class="nl-jump" data-jump-tab="admin_rules">Rules &rarr;</button></h3><ul class="nl-list-ul">${li(rulesAll.slice(0, 3), r => `<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.rule_code ? r.rule_code + " — " : "")}${esc(r.title || "Rule")}</a>`)}</ul></section>
+          <section class="nl-section"><h3><span>Who&rsquo;s Lobbying What</span><button type="button" class="nl-jump" data-jump-tab="lobbying">Lobbying &rarr;</button></h3><ul class="nl-list-ul">${li(topLob.slice(0, 4), p => `<a href="${safeUrl(p.url)}" target="_blank" rel="noopener">${esc(p.principal_name || p.title || "Principal")}</a>${(p.bills || []).length ? ` (${esc(p.bills.slice(0, 3).join(", "))})` : ""}`)}</ul></section>
+          <section class="nl-section"><h3><span>Focus Agency Meetings</span><button type="button" class="nl-jump" data-jump-tab="public_meetings">Meetings &rarr;</button></h3><ul class="nl-list-ul">${li(pmAll.slice(0, 3), m => `<a href="${safeUrl(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a>${m.date ? ` (${esc(m.date)})` : ""}`)}</ul></section>
+        </article>`;
+      }
+
+      // ---------------- SHORT MODE (Twitter / X-style micro-thread) ----------------
+      if (fmt === "short") {
+        const tweet = (tag, av, avCls, bodyHtml, tabJump, jumpLbl) => `
+          <div class="nl-tweet">
+            <div class="nl-tweet-avatar ${avCls}">${av}</div>
+            <div class="nl-tweet-body">
+              <div class="nl-tweet-head"><strong>${esc(tag)}</strong><span style="color:#64748b;">&middot; ${esc(dateLabel.split(",")[0])}</span><button type="button" class="nl-jump" style="margin-left:auto;" data-jump-tab="${tabJump}">${esc(jumpLbl)} &rarr;</button></div>
+              <p class="nl-tweet-text">${bodyHtml}</p>
+            </div>
+          </div>`;
+        const govNames = cabSet.slice(0, 4).map(c => `<a href="${safeUrl(c.source_url)}" target="_blank" rel="noopener"><strong>${esc(c.incoming_name)}</strong> (${esc(c.agency_code)})</a>`).join(", ");
+        const firstBill = billsAll[0];
+        const firstSol = solAll[0];
+        const firstLob = topLob[0];
+        const firstPm = pmAll[0];
+        const thread = [
+          tweet("1/7 Governor & Transition", "GOV", "gov", `${cabSet.length}/${cabAll.length} cabinet seats set ahead of Jan. 4 (${cabPending.length} pending). Latest: ${govNames || `<a href="https://crowley.wi.gov/Pages/Home.aspx" target="_blank" rel="noopener">crowley.wi.gov</a>`}.`, "governor", "Cabinet"),
+          tweet("2/7 Capitol Schedule", "CAL", "mtg", daybookAll.length ? `Watching <a href="${safeUrl(daybookAll[0].url)}" target="_blank" rel="noopener">${esc(daybookAll[0].title)}</a>${daybookAll[0].date ? ` (${esc(daybookAll[0].date)})` : ""} + ${Math.max(0, daybookAll.length - 1)} more item(s).` : "Quiet floor calendar in current filter scope.", "daybook", "Calendar"),
+          tweet("3/7 Bills & Floor", "LEG", "", firstBill ? `Tracked: <a href="${safeUrl(firstBill.url)}" target="_blank" rel="noopener">${esc(firstBill.bill_number || firstBill.title)}</a>${(firstBill.lobbying_count || 0) > 0 ? ` (${firstBill.lobbying_count} lobbying principals)` : ""}. ${billsAll.length} bill(s) & ${execAll.length} executive/floor item(s) live.` : "No tracked bills in current filter scope.", "bills", "Bills"),
+          tweet("4/7 Budget & OpenBook", "BUD", "bud", `${budgetAll.length} DOA 2027&ndash;29 requests &amp; ${lfbAll.length} JFC/LFB docs tracked.${state.openbook && state.openbook.totals ? ` OpenBook: <strong>${Number(state.openbook.totals.rows).toLocaleString()}</strong> rows archived ($${Math.round(Number(state.openbook.totals.spend || 0)).toLocaleString()}).` : ""}`, "budget_requests", "Budget"),
+          tweet("5/7 RFIs / RFPs & Notices", "RFP", "rfp", `${solAll.length} VendorNet bid(s) (${itSols.length} IT/software)${firstSol ? ` — top: <a href="${safeUrl(firstSol.url)}" target="_blank" rel="noopener">${esc(firstSol.type)} ${esc((firstSol.title || "").slice(0, 68))}</a>${firstSol.due_date ? ` (due ${esc(firstSol.due_date)})` : ""}` : ""}. ${pnAll.length} Public Notice(s).`, "solicitations", "RFPs"),
+          tweet("6/7 Who's Lobbying What", "LOB", "lob", firstLob ? `Top active principal: <a href="${safeUrl(firstLob.url)}" target="_blank" rel="noopener"><strong>${esc(firstLob.principal_name || firstLob.title)}</strong></a>${(firstLob.bills || []).length ? ` on ${esc(firstLob.bills.slice(0, 3).join(", "))}` : ""}. ${lobAll.length} total tracked.` : "No lobbying principals in current scope.", "lobbying", "Lobbying"),
+          tweet("7/7 Rules & Agency Meetings", "MTG", "mtg", `${rulesAll.length} Admin Rule(s) tracked.${firstPm ? ` Next focus meeting: <a href="${safeUrl(firstPm.url)}" target="_blank" rel="noopener">${esc(firstPm.title)}</a> (${esc(firstPm.date || "TBD")}).` : " Check Public Meetings for upcoming agency agendas."}`, "public_meetings", "Meetings")
+        ].join("");
+        return `${menuHtml}${snapHtml}
+        <article class="newsletter">
+          <div class="nl-masthead">
+            <div>
+              <div class="nl-kicker">Micro-Thread &bull; Short View</div>
+              <h2>Wisconsin State Daily Brief</h2>
+              <div class="nl-dateline">${esc(dateLabel)} &bull; Updates 5 AM · 12 PM · 5 PM CST</div>
+            </div>
+            ${controlsHtml}
+          </div>
+          <div class="nl-thread">${thread}</div>
+        </article>`;
+      }
+
+      // ---------------- LONG MODE (Full Morning Email Newsletter prose) ----------------
       const daybookLinks = daybookAll.slice(0, 5).map(it =>
         `<a href="${safeUrl(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>${it.date ? ` (${esc(it.date)}${it.time ? ", " + esc(it.time) : ""})` : ""}`
       );
-      const pmList = (Array.isArray(d.public_meetings) ? d.public_meetings : []).filter(m => !state.nlFocusOnly || (m.focus_agencies || []).length > 0).slice(0, 3);
-      const pmNote = pmList.length ? ` Executive branch boards also scheduled ${pmList.map(m => `<a href="${safeUrl(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a>${m.date ? ` (${esc(m.date)})` : ""}`).join("; ")}.` : "";
+      const pmNote = pmAll.length
+        ? ` On the executive branch side, <button type="button" class="nl-person-link" data-jump-tab="public_meetings">publicmeetings.wi.gov</button> lists ${pmAll.slice(0, 3).map(m => `<a href="${safeUrl(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a>${m.date ? ` (${esc(m.date)})` : ""}`).join("; ")}. These remain off the main Daybook grid by default — flip the <em>Show Agency Meetings</em> toggle on the Calendar whenever you want them overlaid.`
+        : "";
       const daybookP = daybookLinks.length
-        ? `On the Capitol schedule right now, watch ${daybookLinks.join("; ")}.${pmNote} Open the full Month/Week calendar to scan upcoming committee hearings, agency meetings, floor sessions, and RFP deadlines.`
-        : `No scheduled Daybook items match the current scope. Check the full calendar for upcoming floor agendas and undated references.`;
+        ? `On the Capitol schedule right now, keep an eye on ${daybookLinks.join("; ")}. Committee hearings, floor sessions, and filing deadlines shift quickly during transition weeks, so jump into the Month/Week Daybook Calendar to filter by agency or watch teal RFP due-date markers alongside legislative hearings.${pmNote}`
+        : `No scheduled Daybook items match your current filter scope.${pmNote} Check the full calendar for undated floor agendas and upcoming sessions.`;
 
-      const billLinks = billsAll.slice(0, 4).map(b => {
+      const billLinks = billsAll.slice(0, 5).map(b => {
         const lbl = b.bill_number ? `${b.bill_number}: ${b.title || ""}` : (b.title || "Proposal");
-        const lobNote = (b.lobbying_count || 0) > 0 ? ` (${b.lobbying_count} lobbying principal${b.lobbying_count > 1 ? "s" : ""})` : "";
+        const lobNote = (b.lobbying_count || 0) > 0 ? ` (${b.lobbying_count} active lobbying principal${b.lobbying_count > 1 ? "s" : ""})` : "";
         return `<a href="${safeUrl(b.url)}" target="_blank" rel="noopener">${esc(lbl.slice(0, 120))}</a>${lobNote}`;
       });
       const execLinks = execAll.slice(0, 3).map(e => `<a href="${safeUrl(e.url)}" target="_blank" rel="noopener">${esc((e.title || "Executive Action").slice(0, 110))}</a>`);
-      const billsP1 = billLinks.length
-        ? `In the Legislature, active tracked proposals include ${billLinks.join("; ")}.`
-        : `No legislative bills match your current filter scope.`;
-      const billsP2 = execLinks.length
-        ? `On the executive and floor front, monitor ${execLinks.join("; ")}.`
-        : "";
       const keyPeople = offAll.slice(0, 4).map(o => `<button type="button" class="nl-person-link" data-jump-official="${esc(o.id)}">${esc(o.name)}</button>${o.title ? ` (${esc(o.title.slice(0, 36))})` : ""}`);
+      const billsP = `${billLinks.length ? `Across the Legislature, active proposals in your scope include ${billLinks.join("; ")}. Tracking bill language alongside registered Eye on Lobbying interest helps separate routine filings from measures drawing serious Madison attention.` : "No legislative bills match your current filter scope."}${execLinks.length ? ` On the executive and floor calendar, monitor ${execLinks.join("; ")}.` : ""}`;
       const peopleP = keyPeople.length
-        ? `Key contacts linked to today's slate include ${keyPeople.join(", ")}. Click any name to jump directly into their CRM record and outreach notes.`
+        ? `Key contacts linked to today&rsquo;s legislative and executive slate include ${keyPeople.join(", ")}. Clicking any name jumps straight into their CRM record, committee roles, and outreach notes.`
         : "";
 
       const budLinks = budgetAll.slice(0, 5).map(r => `<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.agency_code || "")}: ${esc((r.title || "").slice(0, 95))}</a>`);
       const lfbLinks = lfbAll.slice(0, 3).map(m => `<a href="${safeUrl(m.url)}" target="_blank" rel="noopener">${esc((m.title || "LFB Paper").slice(0, 100))}</a>`);
+      const obNote = state.openbook && state.openbook.totals && state.openbook.totals.rows > 0
+        ? ` Pair those biennial requests with actual state outlays in <button type="button" class="nl-person-link" data-jump-tab="spending">OpenBook Wisconsin</button>, where ${Number(state.openbook.totals.rows).toLocaleString()} archived transaction row(s) currently total $${Math.round(Number(state.openbook.totals.spend || 0)).toLocaleString()} (FY${esc((state.openbook.crawl_state && state.openbook.crawl_state.current_year) || 2026)}${state.openbook.data_origin === "seeded_sample" ? ", seeded sample structure" : ""}).`
+        : "";
       const budgetP = budLinks.length
-        ? `Across the 2027&ndash;29 DOA biennial budget cycle, key agency filings cover ${budLinks.join("; ")}.${lfbLinks.length ? ` Pair those requests with Legislative Fiscal Bureau and JFC activity including ${lfbLinks.join("; ")}.` : ""}`
-        : `No budget requests match the current filter scope.`;
+        ? `Looking ahead to the 2027&ndash;29 DOA biennial budget cycle, key agency submissions cover ${budLinks.join("; ")}.${lfbLinks.length ? ` Cross-reference those requests with Legislative Fiscal Bureau and JFC activity including ${lfbLinks.join("; ")}.` : ""}${obNote}`
+        : `No budget requests match your current filter scope.${obNote}`;
+
+      const solLinks = solAll.slice(0, 4).map(s => `<a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(s.type || "RFP")}: ${esc((s.title || s.bid_id || "").slice(0, 95))}</a>${s.due_date ? ` (due ${esc(s.due_date)})` : ""}`);
+      const pnLinks = pnAll.slice(0, 3).map(n => `<a href="${safeUrl(n.url)}" target="_blank" rel="noopener">${esc((n.title || "").slice(0, 95))}</a> (${esc(n.county || "Statewide")})`);
+      const procP = `${solLinks.length ? `On the procurement desk, public <a href="https://vendornet.wi.gov/" target="_blank" rel="noopener">VendorNet</a> postings show ${solAll.length} tracked solicitation(s) — including <strong>${itSols.length}</strong> IT/software opportunity/ies: ${solLinks.join("; ")}. All due dates are mirrored onto the Daybook Calendar in teal so nothing sneaks up.` : "No VendorNet solicitations match your current filter scope."}${pnLinks.length ? ` Statewide filings on <button type="button" class="nl-person-link" data-jump-tab="public_notices">Wisconsin Public Notices</button> include ${pnLinks.join("; ")}.` : ""}`;
 
       const ruleLinks = rulesAll.slice(0, 4).map(r => `<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.rule_code ? r.rule_code + " — " : "")}${esc((r.title || "Rule").slice(0, 100))}</a>`);
       const rulesP = ruleLinks.length
-        ? `State rulemaking and agency compliance signals highlight ${ruleLinks.join("; ")}. These updates affect digital delivery, modernization, and oversight across ${focusAgencies.join(", ")}.`
-        : `No administrative rule updates match the current filter scope.`;
+        ? `Regulatory and compliance signals across Wisconsin&rsquo;s Administrative Code highlight ${ruleLinks.join("; ")}. Clearinghouse rule changes frequently drive downstream IT system updates, digital service requirements, and procurement timelines across ${focusAgencies.join(", ")}.`
+        : `No administrative rule updates match your current filter scope.`;
 
-      const topLob = [...lobAll].sort((a, b) => ((b.bills || []).length) - ((a.bills || []).length)).slice(0, 4);
-      const lobLinks = topLob.map(p => {
+      const lobLinks = topLob.slice(0, 4).map(p => {
         const nm = p.principal_name || p.title || "Principal";
         const bList = Array.isArray(p.bills) && p.bills.length ? ` on ${p.bills.slice(0, 3).join(", ")}` : "";
         return `<a href="${safeUrl(p.url)}" target="_blank" rel="noopener">${esc(nm)}</a>${esc(bList)}`;
       });
       const lobP = lobLinks.length
-        ? `Through Wisconsin's Eye on Lobbying (${esc(meta.lobbying_session || "2025REG")}), the most active registered principals currently include ${lobLinks.join("; ")}. Open the sortable Lobbying list to inspect full bill crosswalks, stated positions, and budget subjects.`
-        : `No Eye on Lobbying records match the current filter scope.`;
+        ? `Finally, through Wisconsin&rsquo;s Eye on Lobbying (${esc(meta.lobbying_session || "2025REG")}), the most active registered principals in your view include ${lobLinks.join("; ")}. Open the sortable Lobbying table to inspect full bill crosswalks, stated positions, and budget subjects linked back to the proposals above.`
+        : `No Eye on Lobbying records match your current filter scope.`;
 
-      if (state.digestFormat === "short") {
-        const cabAll = Array.isArray(d.cabinet_tracker) ? d.cabinet_tracker : [];
-        const cabSet = cabAll.filter(c => c.status === "Announced" || c.status === "Carryover");
-        const govBullets = cabSet.slice(0, 2).map(c => `<li><a href="${safeUrl(c.source_url)}" target="_blank" rel="noopener"><strong>${esc(c.incoming_name)}</strong> (${esc(c.agency_code)}${c.status === "Carryover" ? ", carryover" : ""})</a> &mdash; ${esc(c.status)}</li>`).join("");
-        const billBullets = billsAll.slice(0, 2).map(b => `<li><a href="${safeUrl(b.url)}" target="_blank" rel="noopener">${esc(b.bill_number || b.title || "Proposal")}</a></li>`).join("");
-        const budBullets = budgetAll.slice(0, 2).map(r => `<li><a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.agency_code || "")}: ${esc((r.title || "").slice(0, 80))}</a></li>`).join("");
-        const solList = Array.isArray(d.solicitations) ? d.solicitations : [];
-        const solBullets = solList.slice(0, 2).map(s => `<li><a href="${safeUrl(s.url)}" target="_blank" rel="noopener">${esc(s.type || "RFP")}: ${esc((s.title || s.bid_id || "").slice(0, 80))}</a>${s.due_date ? ` (due ${esc(s.due_date)})` : ""}</li>`).join("");
-        const lobBullets = topLob.slice(0, 2).map(p => `<li><a href="${safeUrl(p.url)}" target="_blank" rel="noopener">${esc(p.principal_name || p.title || "Principal")}</a></li>`).join("");
-        const pmShort = (Array.isArray(d.public_meetings) ? d.public_meetings : []).filter(m => (m.focus_agencies || []).length > 0).slice(0, 2).map(m => `<li><a href="${safeUrl(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a>${m.date ? ` (${esc(m.date)})` : ""}</li>`).join("");
-        return `
-          ${menuHtml}
-          ${snapHtml}
-          <article class="newsletter">
-            <div class="nl-masthead">
-              <div>
-                <div class="nl-kicker">Executive Brief (Short)</div>
-                <h2>Wisconsin State Daily Brief</h2>
-                <div class="nl-dateline">${esc(dateLabel)} &bull; Updates 5 AM · 12 PM · 5 PM CST</div>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                <div class="cal-view-toggle" aria-label="Digest format">
-                  <button type="button" class="cal-view-btn active" data-digest-fmt="short">Short</button>
-                  <button type="button" class="cal-view-btn" data-digest-fmt="long">Long</button>
-                </div>
-                <div class="cal-view-toggle" aria-label="Newsletter scope">
-                  <button type="button" class="cal-view-btn ${!state.nlFocusOnly ? "active" : ""}" data-nl-scope="all">All State News</button>
-                  <button type="button" class="cal-view-btn ${state.nlFocusOnly ? "active" : ""}" data-nl-scope="focus">Focus Agencies Only</button>
-                </div>
-              </div>
-            </div>
-            <section class="nl-section nl-gov-lead"><h3><span>Governor &amp; Transition</span><button type="button" class="nl-jump" data-jump-tab="governor">Cabinet (${cabSet.length}/${cabAll.length}) &rarr;</button></h3><ul style="margin:4px 0 0 18px;">${govBullets || "<li>No new cabinet announcements in current scope.</li>"}</ul></section>
-            <section class="nl-section"><h3><span>Bills &amp; Budget</span><button type="button" class="nl-jump" data-jump-tab="bills">View Bills &rarr;</button></h3><ul style="margin:4px 0 0 18px;">${billBullets}${budBullets}</ul></section>
-            <section class="nl-section"><h3><span>RFIs / RFPs &amp; Meetings</span><button type="button" class="nl-jump" data-jump-tab="solicitations">View RFPs &rarr;</button></h3><ul style="margin:4px 0 0 18px;">${solBullets}${pmShort}</ul></section>
-            <section class="nl-section"><h3><span>Lobbying</span><button type="button" class="nl-jump" data-jump-tab="lobbying">View Lobbying &rarr;</button></h3><ul style="margin:4px 0 0 18px;">${lobBullets || "<li>No active principals in scope.</li>"}</ul></section>
-          </article>`;
-      }
+      const opener = `Good morning from Madison — here is your full state brief for <strong>${esc(dateLabel)}</strong>. Across <strong>${liveFeeds}/${statuses.length}</strong> live official feeds (${totalItems} matched records), Governor-elect David Crowley&rsquo;s transition has filled <strong>${cabSet.length} of ${cabAll.length}</strong> tracked cabinet seats ahead of the Jan. 4, 2027 inauguration, while the Legislature and agencies advance <strong>${billsAll.length}</strong> tracked proposal(s), <strong>${solAll.length}</strong> VendorNet solicitation(s) (${itSols.length} IT/software), and <strong>${upcomingHearings}</strong> upcoming Daybook item(s).`;
 
-      return `
-        ${menuHtml}
-        ${snapHtml}
+      return `${menuHtml}${snapHtml}
         <article class="newsletter">
           <div class="nl-masthead">
             <div>
-              <div class="nl-kicker">Wisconsin State Daily Brief</div>
-              <h2>Capitol &amp; Agency Digest</h2>
-              <div class="nl-dateline">${esc(dateLabel)} &bull; Official public Wisconsin government sources only</div>
+              <div class="nl-kicker">Morning Email Newsletter &bull; Long View</div>
+              <h2>Wisconsin Capitol &amp; Agency Digest</h2>
+              <div class="nl-dateline">${esc(dateLabel)} &bull; Updates 5 AM · 12 PM · 5 PM CST &bull; Official public Wisconsin sources</div>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <div class="cal-view-toggle" aria-label="Digest format">
-                <button type="button" class="cal-view-btn ${state.digestFormat === "short" ? "active" : ""}" data-digest-fmt="short">Short</button>
-                <button type="button" class="cal-view-btn ${state.digestFormat !== "short" ? "active" : ""}" data-digest-fmt="long">Long</button>
-              </div>
-              <div class="cal-view-toggle" aria-label="Newsletter scope">
-                <button type="button" class="cal-view-btn ${!state.nlFocusOnly ? "active" : ""}" data-nl-scope="all">All State News</button>
-                <button type="button" class="cal-view-btn ${state.nlFocusOnly ? "active" : ""}" data-nl-scope="focus">Focus Agencies Only</button>
-              </div>
-            </div>
+            ${controlsHtml}
           </div>
+          <div class="nl-email-wrap">
+            <div class="nl-email-opener"><strong>In Today&rsquo;s Brief:</strong> ${opener}</div>
 
-          <section class="nl-section nl-gov-lead">
-            <h3><span>Governor &amp; Transition &mdash; New Administration Watch</span><button type="button" class="nl-jump" data-jump-tab="governor">Open Governor &amp; Cabinet &rarr;</button></h3>
-            <p>${buildGovernorLeadProse()}</p>
-          </section>
+            <section class="nl-section nl-gov-lead">
+              <h3><span>Governor &amp; Transition &mdash; New Administration Watch</span><button type="button" class="nl-jump" data-jump-tab="governor">Open Governor &amp; Cabinet &rarr;</button></h3>
+              <p>${buildGovernorLeadProse()}</p>
+            </section>
 
-          <section class="nl-section">
-            <h3><span>Capitol Schedule &amp; Daybook</span><button type="button" class="nl-jump" data-jump-tab="daybook">Open Calendar &rarr;</button></h3>
-            <p>${daybookP}</p>
-          </section>
+            <section class="nl-section">
+              <h3><span>Capitol Schedule &amp; Daybook</span><button type="button" class="nl-jump" data-jump-tab="daybook">Open Calendar &rarr;</button></h3>
+              <p>${daybookP}</p>
+            </section>
 
-          <section class="nl-section">
-            <h3><span>Bills &amp; Legislative Action</span><button type="button" class="nl-jump" data-jump-tab="bills">View Bills &rarr;</button></h3>
-            <p>${billsP1}${billsP2 ? " " + billsP2 : ""}</p>
-            ${peopleP ? `<p>${peopleP}</p>` : ""}
-          </section>
+            <section class="nl-section">
+              <h3><span>Bills &amp; Legislative Action</span><button type="button" class="nl-jump" data-jump-tab="bills">View Bills &rarr;</button></h3>
+              <p>${billsP}</p>
+              ${peopleP ? `<p>${peopleP}</p>` : ""}
+            </section>
 
-          <section class="nl-section">
-            <h3><span>Budget &amp; JFC/LFB Moves</span><button type="button" class="nl-jump" data-jump-tab="budget_requests">View Budget &rarr;</button></h3>
-            <p>${budgetP}</p>
-            ${state.openbook && state.openbook.totals && state.openbook.totals.rows > 0 ? `<p>On actual state outlays via <button type="button" class="nl-person-link" data-jump-tab="spending">OpenBook Wisconsin</button>, ${Number(state.openbook.totals.rows).toLocaleString()} archived row(s) currently total $${Math.round(Number(state.openbook.totals.spend || 0)).toLocaleString()} (FY${esc((state.openbook.crawl_state && state.openbook.crawl_state.current_year) || 2026)}${state.openbook.data_origin === "seeded_sample" ? ", seeded sample structure" : ""}).</p>` : ""}
-          </section>
+            <section class="nl-section">
+              <h3><span>Budget, JFC/LFB &amp; OpenBook Spending</span><button type="button" class="nl-jump" data-jump-tab="budget_requests">View Budget &rarr;</button></h3>
+              <p>${budgetP}</p>
+            </section>
 
-          <section class="nl-section">
-            <h3><span>Admin Rules &amp; Agency Focus</span><button type="button" class="nl-jump" data-jump-tab="admin_rules">View Rules &rarr;</button></h3>
-            <p>${rulesP}</p>
-          </section>
+            <section class="nl-section">
+              <h3><span>RFIs / RFPs &amp; Public Notices</span><button type="button" class="nl-jump" data-jump-tab="solicitations">View RFIs / RFPs &rarr;</button></h3>
+              <p>${procP}</p>
+            </section>
 
-          <section class="nl-section">
-            <h3><span>Who's Lobbying What</span><button type="button" class="nl-jump" data-jump-tab="lobbying">Open Lobbying List &rarr;</button></h3>
-            <p>${lobP}</p>
-          </section>
-          ${(Array.isArray(d.solicitations) && d.solicitations.length) ? `<section class="nl-section">
-            <h3><span>Open RFIs / RFPs &amp; Public Notices</span><button type="button" class="nl-jump" data-jump-tab="solicitations">View RFIs / RFPs &rarr;</button></h3>
-            <p>Tracking ${d.solicitations.length} solicitation(s) via <a href="https://vendornet.wi.gov/" target="_blank" rel="noopener">VendorNet</a> (including ${d.solicitations.filter(s => s.is_it_related).length} IT/software opportunity/ies)${(Array.isArray(d.public_notices) && d.public_notices.length) ? ` and ${d.public_notices.length} notice(s) from <button type="button" class="nl-person-link" data-jump-tab="public_notices">Wisconsin Public Notices</button>` : ""}.</p>
-          </section>` : ""}
-        </article>
-      `;
+            <section class="nl-section">
+              <h3><span>Admin Rules &amp; Agency Focus</span><button type="button" class="nl-jump" data-jump-tab="admin_rules">View Rules &rarr;</button></h3>
+              <p>${rulesP}</p>
+            </section>
+
+            <section class="nl-section">
+              <h3><span>Who&rsquo;s Lobbying What</span><button type="button" class="nl-jump" data-jump-tab="lobbying">Open Lobbying List &rarr;</button></h3>
+              <p>${lobP}</p>
+            </section>
+          </div>
+        </article>`;
     }
 
     function bindDigestFormatToggle() {
@@ -2571,32 +2633,31 @@
       if (state.activeTab === "home") { container.innerHTML = renderHomeNewsletter(); bindHomeEvents(); return; }
       if (state.activeTab === "lobbying") { container.innerHTML = renderLobbyingListView(); bindLobbyingEvents(); return; }
       if (state.activeTab === "digest") {
-        const fmtBar = `<div style="display:flex;justify-content:flex-end;margin-bottom:10px;"><div class="cal-view-toggle" aria-label="Digest format">
-          <button type="button" class="cal-view-btn ${state.digestFormat === "short" ? "active" : ""}" data-digest-fmt="short">Short</button>
-          <button type="button" class="cal-view-btn ${state.digestFormat !== "short" ? "active" : ""}" data-digest-fmt="long">Long</button>
-        </div></div>`;
-        container.innerHTML = fmtBar + (state.digestFormat === "short"
-          ? `<div class="item-grid">${((state.data.digest && state.data.digest.highlights) || []).slice(0, 8).map(h => `<div class="item-card"><div class="item-meta"><span class="badge badge-neutral">${esc(h.section)}</span>${(h.agencies || []).map(a => `<span class="badge badge-tag">${esc(a)}</span>`).join("")}</div><h4><a href="${safeUrl(h.url)}" target="_blank" rel="noopener">${esc(h.title)} ↗</a></h4></div>`).join("")}</div>`
-          : renderDigest());
+        const hl = (state.data.digest && Array.isArray(state.data.digest.highlights)) ? state.data.digest.highlights : [];
+        const fmtBar = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <strong style="font-size:0.95rem;">Daily Digest (${hl.length} highlights)</strong>
+          ${renderDigestFormatPills()}
+        </div>`;
+        if (state.digestFormat === "list") {
+          container.innerHTML = fmtBar + `<div class="newsletter"><ul class="nl-list-ul">${hl.map(h =>
+            `<li><span class="badge badge-neutral">${esc(h.section)}</span> <a href="${safeUrl(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a>${h.date ? ` <span style="color:#64748b;">(${esc(h.date)})</span>` : ""}</li>`
+          ).join("")}</ul></div>`;
+        } else if (state.digestFormat === "short") {
+          container.innerHTML = fmtBar + `<div class="nl-thread">${hl.slice(0, 10).map((h, i) =>
+            `<div class="nl-tweet">
+              <div class="nl-tweet-avatar">${i + 1}</div>
+              <div class="nl-tweet-body">
+                <div class="nl-tweet-head"><strong>${esc(h.section)}</strong>${(h.agencies || []).map(a => `<span class="badge badge-tag">${esc(a)}</span>`).join("")}${h.date ? `<span style="color:#64748b;">${esc(h.date)}</span>` : ""}</div>
+                <p class="nl-tweet-text"><a href="${safeUrl(h.url)}" target="_blank" rel="noopener">${esc(h.title)} ↗</a></p>
+              </div>
+            </div>`).join("")}</div>`;
+        } else {
+          container.innerHTML = fmtBar + renderDigest();
+        }
         bindDigestFormatToggle();
         return;
       }
-      if (state.activeTab === "governor") {
-        lines.push(["agency", "agency_code", "focus", "incoming_name", "status", "outgoing_name", "announced_date", "source_url"].join(","));
-        (state.data.cabinet_tracker || []).forEach(c => lines.push([c.agency, c.agency_code, c.focus ? "true" : "false", c.incoming_name, c.status, c.outgoing_name, c.announced_date, c.source_url].map(csvEscape).join(",")));
-      } else       if (state.activeTab === "solicitations") {
-        lines.push(["bid_id", "type", "title", "agency", "status", "posted_date", "due_date", "due_time", "is_it_related", "focus_agencies", "url", "esupplier_url"].join(","));
-        rows.forEach(r => lines.push([r.bid_id, r.type, r.title, r.agency, r.status, r.posted_date, r.due_date, r.due_time, r.is_it_related ? "true" : "false", (r.focus_agencies || []).join("; "), r.url, r.esupplier_url].map(csvEscape).join(",")));
-      } else if (state.activeTab === "public_notices") {
-        lines.push(["notice_id", "title", "entity", "category", "county", "published_date", "deadline_date", "is_it_related", "focus_agencies", "url"].join(","));
-        rows.forEach(r => lines.push([r.notice_id, r.title, r.entity, r.category, r.county, r.published_date, r.deadline_date, r.is_it_related ? "true" : "false", (r.focus_agencies || []).join("; "), r.url].map(csvEscape).join(",")));
-      } else       if (state.activeTab === "spending") {
-        lines.push(["vendor", "agency_code", "category", "is_it", "tx_count", "total_amount", "lobbying_principal", "lobbying_url"].join(","));
-        rows.forEach(v => {
-          const lp = v.lobbying_principal || {};
-          lines.push([v.vendor, v.agency_code, v.category, v.is_it ? "true" : "false", v.tx_count, v.total_amount, lp.principal_name || "", lp.url || ""].map(csvEscape).join(","));
-        });
-      } else if (state.activeTab === "officials") { container.innerHTML = renderOfficialsCrm(); bindCrmEvents(); return; }
+      if (state.activeTab === "officials") { container.innerHTML = renderOfficialsCrm(); bindCrmEvents(); return; }
       if (state.activeTab === "daybook") { container.innerHTML = renderDaybookCalendar(); bindCalendarEvents(); return; }
       if (state.activeTab === "spending") { container.innerHTML = renderSpendingTab(); bindSpendingEvents(); return; }
       if (state.activeTab === "solicitations") { container.innerHTML = renderSolicitationsTab(); bindSolicitationsEvents(); return; }
