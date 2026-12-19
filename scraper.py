@@ -1950,7 +1950,7 @@ def velvet_scalpel_dial(sections: dict[str, list[dict[str, Any]]]) -> dict[str, 
         tier = "Notable / Interesting"
     else:
         tier = "Blockbuster / Major Development"
-    return {"style": "Velvet Scalpel", "dial": dial, "tier": tier, "prompt_version": "7.0.0"}
+    return {"style": "Velvet Scalpel", "dial": dial, "tier": tier, "prompt_version": "7.1.0"}
 
 
 def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list[str]) -> dict[str, Any]:
