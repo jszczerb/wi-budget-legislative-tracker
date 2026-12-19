@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "7.4.1",
+    "version": "7.4.2",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,8 +9,8 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-19T19:58:02+00:00",
-    "officials_refreshed_at_utc": "2026-12-19T19:58:02+00:00",
+    "generated_at_utc": "2026-12-19T20:33:08+00:00",
+    "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "live",
     "contains_seeded_data": true,
     "focus_agencies": [
@@ -64,7 +64,7 @@
         "mode": "live",
         "ok": true,
         "count": 8,
-        "checked_at_utc": "2026-12-19T19:54:41+00:00",
+        "checked_at_utc": "2026-12-19T20:25:26+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -78,7 +78,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-19T19:55:04+00:00",
+        "checked_at_utc": "2026-12-19T20:25:37+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -92,7 +92,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-19T19:55:22+00:00",
+        "checked_at_utc": "2026-12-19T20:27:40+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -106,7 +106,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-19T19:55:29+00:00",
+        "checked_at_utc": "2026-12-19T20:29:03+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -120,7 +120,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-19T19:55:32+00:00",
+        "checked_at_utc": "2026-12-19T20:30:04+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -134,7 +134,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-19T19:55:34+00:00",
+        "checked_at_utc": "2026-12-19T20:30:22+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -148,7 +148,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-19T19:55:36+00:00",
+        "checked_at_utc": "2026-12-19T20:30:25+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -162,7 +162,7 @@
         "mode": "live",
         "ok": true,
         "count": 27,
-        "checked_at_utc": "2026-12-19T19:55:43+00:00",
+        "checked_at_utc": "2026-12-19T20:30:52+00:00",
         "error": "",
         "principals_raw": 2700,
         "principals_parsed": 27,
@@ -179,8 +179,11 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-19T19:56:30+00:00",
-        "error": "Profile enrichment stopped cleanly at 90s budget (117 refreshed)"
+        "checked_at_utc": "2026-12-19T20:31:29+00:00",
+        "error": "Profile enrichment stopped cleanly at 90s budget (0 refreshed)",
+        "valid_name": 132,
+        "valid_name_count": 132,
+        "legislator_count": 132
       },
       {
         "source": "VendorNet RFIs / RFPs / RFBs",
@@ -192,7 +195,7 @@
         "mode": "live",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-19T19:56:03+00:00",
+        "checked_at_utc": "2026-12-19T20:31:06+00:00",
         "error": ""
       },
       {
@@ -205,7 +208,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-19T19:56:13+00:00",
+        "checked_at_utc": "2026-12-19T20:31:14+00:00",
         "error": ""
       },
       {
@@ -218,7 +221,7 @@
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-19T19:56:23+00:00",
+        "checked_at_utc": "2026-12-19T20:31:22+00:00",
         "error": ""
       },
       {
@@ -231,7 +234,7 @@
         "mode": "live",
         "ok": true,
         "count": 57,
-        "checked_at_utc": "2026-12-19T19:56:28+00:00",
+        "checked_at_utc": "2026-12-19T20:31:27+00:00",
         "error": ""
       },
       {
@@ -244,7 +247,7 @@
         "mode": "live",
         "ok": true,
         "count": 27,
-        "checked_at_utc": "2026-12-19T19:55:54+00:00",
+        "checked_at_utc": "2026-12-19T20:31:00+00:00",
         "error": "",
         "lobbyists_raw": 2484,
         "lobbyists_parsed": 27,
@@ -253,12 +256,12 @@
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-19T19:58:02+00:00",
+    "generated_at_utc": "2026-12-19T20:33:08+00:00",
     "date_cst": "2026-12-19",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "12:52 PM CST",
-    "last_checked_cst": "1:58 PM CST",
+    "last_checked_cst": "2:33 PM CST",
     "author_mode": "deterministic_auggie",
     "cabinet_summary": {
       "total": 15,
@@ -269,9 +272,9 @@
     },
     "notice": {
       "type": "new_items",
-      "since_cst": "12:52 PM CST",
-      "message": "New since 12:52 PM CST: 57 new item(s) led by Assistance Request",
-      "target_id": "update-1"
+      "since_cst": "1:58 PM CST",
+      "message": "New since 1:58 PM CST: 57 new item(s) led by Privacy Policy",
+      "target_id": "update-2"
     },
     "long_headline": "Madison Moves the Furniture: Skip to main content",
     "story_paragraphs": [
@@ -292,6 +295,17 @@
         "summary_1line": "57 new item(s) led by Assistance Request",
         "item_count": 57,
         "id": "update-1"
+      },
+      {
+        "timestamp_cst": "2:33 PM CST",
+        "headline": "2:33 PM CST Update: Privacy Policy",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 2:33 PM CST: Privacy Policy; Press Releases; Wisconsin.Gov (plus 54 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "57 new item(s) led by Privacy Policy",
+        "item_count": 57,
+        "id": "update-2"
       }
     ],
     "featured_special": {
@@ -747,8 +761,8 @@
   "digest_state": {
     "date_cst": "2026-12-19",
     "first_published_cst": "12:52 PM CST",
-    "last_checked_cst": "1:58 PM CST",
-    "seen_count": 303
+    "last_checked_cst": "2:33 PM CST",
+    "seen_count": 360
   },
   "budget_requests": [
     {
@@ -4353,21 +4367,21 @@
   ],
   "officials": [
     {
-      "id": "leg-senate-1",
+      "id": "leg-senate-28",
       "name": "Julian Bradley",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "28",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Bradley@legis.wisconsin.gov",
       "phone_madison": "(608) 266-5400",
       "phone_district": "",
-      "office": "Room 206 South State Capitol",
+      "office": "",
       "staff": [],
       "committees": [],
-      "term_info": "Elected to Senate since 2020",
+      "term_info": "",
       "focus_tags": [],
       "related_items": [],
       "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Julian+Bradley+Wisconsin+Senate",
@@ -4375,21 +4389,21 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-2",
+      "id": "leg-senate-19",
       "name": "Rachael Cabral-Guevara",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "19",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Cabral-Guevara@legis.wisconsin.gov",
       "phone_madison": "(608) 266-0718",
       "phone_district": "",
-      "office": "Room 7 South State Capitol",
+      "office": "",
       "staff": [],
       "committees": [],
-      "term_info": "Elected to Assembly 2020",
+      "term_info": "",
       "focus_tags": [],
       "related_items": [],
       "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Rachael+Cabral-Guevara+Wisconsin+Senate",
@@ -4401,17 +4415,17 @@
       "name": "Tim Carpenter",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "3",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Carpenter@legis.wisconsin.gov",
       "phone_madison": "(608) 266-8535",
-      "phone_district": "(608) 282-3543",
-      "office": "Room 121 South State Capitol",
+      "phone_district": "",
+      "office": "",
       "staff": [],
       "committees": [],
-      "term_info": "Elected to Assembly 1984–2000",
+      "term_info": "",
       "focus_tags": [],
       "related_items": [],
       "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Tim+Carpenter+Wisconsin+Senate",
@@ -4419,21 +4433,21 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-4",
+      "id": "leg-senate-18",
       "name": "Kristin Dassler-Alfheim",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "18",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Dassler-Alfheim@legis.wisconsin.gov",
       "phone_madison": "(608) 266-7513",
       "phone_district": "",
-      "office": "Room 310 South State Capitol",
+      "office": "",
       "staff": [],
       "committees": [],
-      "term_info": "Elected to Appleton Common Council 2021, 2023",
+      "term_info": "",
       "focus_tags": [],
       "related_items": [],
       "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Kristin+Dassler-Alfheim+Wisconsin+Senate",
@@ -4441,43 +4455,43 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-5",
-      "name": "Dora E. Drake",
+      "id": "leg-senate-4",
+      "name": "Dora Drake",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "4",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Drake@legis.wisconsin.gov",
       "phone_madison": "(608) 266-5810",
       "phone_district": "",
-      "office": "Room 15 South State Capitol",
+      "office": "",
       "staff": [],
       "committees": [],
-      "term_info": "Elected to Assembly 2020-22",
+      "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Dora+E.+Drake+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Dora+Drake+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2836",
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-6",
+      "id": "leg-senate-12",
       "name": "Mary Felzkowski",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "12",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Felzkowski@legis.wisconsin.gov",
       "phone_madison": "(608) 266-2509",
       "phone_district": "",
-      "office": "Room 131 South State Capitol",
+      "office": "",
       "staff": [],
       "committees": [],
-      "term_info": "Elected to Assembly 2012-18",
+      "term_info": "",
       "focus_tags": [],
       "related_items": [],
       "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Mary+Felzkowski+Wisconsin+Senate",
@@ -4485,21 +4499,21 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-7",
+      "id": "leg-senate-20",
       "name": "Dan Feyen",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "20",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Tim.Lakin@legis.wisconsin.gov",
       "phone_madison": "(608) 266-5300",
-      "phone_district": "(608) 282-3558",
-      "office": "Room 18 South State Capitol",
+      "phone_district": "",
+      "office": "",
       "staff": [],
       "committees": [],
-      "term_info": "Elected to Senate since 2016",
+      "term_info": "",
       "focus_tags": [],
       "related_items": [],
       "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Dan+Feyen+Wisconsin+Senate",
@@ -4511,17 +4525,17 @@
       "name": "Jodi Habush Sinykin",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "8",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.HabushSinykin@legis.wisconsin.gov",
       "phone_madison": "(608) 266-5830",
       "phone_district": "",
-      "office": "Room 104 South State Capitol",
+      "office": "",
       "staff": [],
       "committees": [],
-      "term_info": "Elected to Senate 2024",
+      "term_info": "",
       "focus_tags": [],
       "related_items": [],
       "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Jodi+Habush+Sinykin+Wisconsin+Senate",
@@ -4529,43 +4543,43 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-9",
-      "name": "Dianne H. Hesselbein",
+      "id": "leg-senate-27",
+      "name": "Dianne Hesselbein",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "27",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Hesselbein@legis.wisconsin.gov",
       "phone_madison": "(608) 266-6670",
-      "phone_district": "(608) 282-3567",
-      "office": "Room 220 South State Capitol",
+      "phone_district": "",
+      "office": "",
       "staff": [],
       "committees": [],
-      "term_info": "Elected to Middleton-Cross Plains Area Board of Education, 2005-08;",
+      "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Dianne+H.+Hesselbein+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Dianne+Hesselbein+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2811",
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-10",
+      "id": "leg-senate-5",
       "name": "Rob Hutton",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "5",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Hutton@legis.wisconsin.gov",
       "phone_madison": "(608) 266-2512",
       "phone_district": "",
-      "office": "Room 130 South State Capitol",
+      "office": "",
       "staff": [],
       "committees": [],
-      "term_info": "Elected to Waukesha County Board of Supervisors, 2005–12; Assembly",
+      "term_info": "",
       "focus_tags": [],
       "related_items": [],
       "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Rob+Hutton+Wisconsin+Senate",
@@ -4573,43 +4587,43 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-11",
-      "name": "André Jacque",
+      "id": "leg-senate-1",
+      "name": "Jacque, André",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "1",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Jacque@legis.wisconsin.gov",
       "phone_madison": "(608) 266-3512",
-      "phone_district": "(608) 282-3541",
-      "office": "Room 5 South State Capitol",
+      "phone_district": "",
+      "office": "",
       "staff": [],
       "committees": [],
-      "term_info": "Elected to Assembly 2010–2016",
+      "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Andr%C3%A9+Jacque+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Jacque%2C+Andr%C3%A9+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2813",
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-12",
+      "id": "leg-senate-13",
       "name": "John Jagler",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "13",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Jagler@legis.wisconsin.gov",
       "phone_madison": "(608) 266-5660",
       "phone_district": "",
-      "office": "Room 127 South State Capitol",
+      "office": "",
       "staff": [],
       "committees": [],
-      "term_info": "Elected to Assembly 2012-20",
+      "term_info": "",
       "focus_tags": [],
       "related_items": [],
       "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=John+Jagler+Wisconsin+Senate",
@@ -4617,12 +4631,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-13",
-      "name": "Jesse L. James",
+      "id": "leg-senate-23",
+      "name": "Jesse James",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "23",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.James@legis.wisconsin.gov",
@@ -4634,17 +4648,17 @@
       "term_info": "Elected to Assembly 2018-20",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Jesse+L.+James+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Jesse+James+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2815",
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-14",
+      "id": "leg-senate-6",
       "name": "LaTonya Johnson",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "6",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Johnson@legis.wisconsin.gov",
@@ -4661,12 +4675,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-15",
+      "id": "leg-senate-33",
       "name": "Chris Kapenga",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "33",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Kapenga@legis.wisconsin.gov",
@@ -4683,12 +4697,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-16",
+      "id": "leg-senate-14",
       "name": "Sarah Keyeski",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "14",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Keyeski@legis.wisconsin.gov",
@@ -4705,12 +4719,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-17",
+      "id": "leg-senate-7",
       "name": "Chris Larson",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "7",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Larson@legis.wisconsin.gov",
@@ -4727,12 +4741,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-18",
+      "id": "leg-senate-9",
       "name": "Devin LeMahieu",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "9",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.LeMahieu@legis.wisconsin.gov",
@@ -4749,12 +4763,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-19",
-      "name": "Howard L. Marklein",
+      "id": "leg-senate-17",
+      "name": "Howard Marklein",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "17",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Peter.Hienz@legis.wisconsin.gov",
@@ -4766,17 +4780,17 @@
       "term_info": "Elected to Assembly 2010, 2012",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Howard+L.+Marklein+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Howard+Marklein+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2821",
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-20",
+      "id": "leg-senate-11",
       "name": "Steve Nass",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "11",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Nass@legis.wisconsin.gov",
@@ -4793,12 +4807,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-21",
+      "id": "leg-senate-32",
       "name": "Brad Pfaff",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "32",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Pfaff@legis.wisconsin.gov",
@@ -4815,12 +4829,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-22",
-      "name": "Romaine Robert Quinn",
+      "id": "leg-senate-25",
+      "name": "Romaine Quinn",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "25",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Quinn@legis.wisconsin.gov",
@@ -4832,17 +4846,17 @@
       "term_info": "Elected to Assembly since 2014",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Romaine+Robert+Quinn+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Romaine+Quinn+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2824",
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-23",
+      "id": "leg-senate-16",
       "name": "Melissa Ratcliff",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "16",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Ratcliff@legis.wisconsin.gov",
@@ -4859,12 +4873,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-24",
+      "id": "leg-senate-26",
       "name": "Kelda Roys",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "26",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Roys@legis.wisconsin.gov",
@@ -4881,12 +4895,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-25",
+      "id": "leg-senate-31",
       "name": "Jeff Smith",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "31",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Smith@legis.wisconsin.gov",
@@ -4903,12 +4917,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-26",
+      "id": "leg-senate-15",
       "name": "Mark Spreitzer",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "15",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Spreitzer@legis.wisconsin.gov",
@@ -4925,12 +4939,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-27",
+      "id": "leg-senate-10",
       "name": "Rob Stafsholt",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "10",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Stafsholt@legis.wisconsin.gov",
@@ -4947,12 +4961,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-28",
+      "id": "leg-senate-24",
       "name": "Patrick Testin",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "24",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Testin@legis.wisconsin.gov",
@@ -4973,8 +4987,8 @@
       "name": "Cory Tomczyk",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "29",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Tomczyk@legis.wisconsin.gov",
@@ -4995,8 +5009,8 @@
       "name": "Jamie Wall",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "30",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Wall@legis.wisconsin.gov",
@@ -5013,12 +5027,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-31",
-      "name": "Van H. Wanggaard",
+      "id": "leg-senate-21",
+      "name": "Van Wanggaard",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "21",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Wanggaard@legis.wisconsin.gov",
@@ -5030,17 +5044,17 @@
       "term_info": "Elected to Senate 2010",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Van+H.+Wanggaard+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Van+Wanggaard+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2832",
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-32",
+      "id": "leg-senate-2",
       "name": "Eric Wimberger",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "2",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Wimberger@legis.wisconsin.gov",
@@ -5057,12 +5071,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-senate-33",
-      "name": "Robert W. Wirch",
+      "id": "leg-senate-22",
+      "name": "Robert Wirch",
       "official_type": "Legislator",
       "chamber": "Senate",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "22",
       "agency": "Wisconsin Legislature",
       "title": "State Senator",
       "email": "Sen.Wirch@legis.wisconsin.gov",
@@ -5074,17 +5088,17 @@
       "term_info": "Elected to Assembly 1992",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Robert+W.+Wirch+Wisconsin+Senate",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Robert+Wirch+Wisconsin+Senate",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate/2834",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-1",
+      "id": "leg-assembly-82",
       "name": "Scott Allen",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "82",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Allen@legis.wisconsin.gov",
@@ -5101,12 +5115,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-2",
-      "name": "Clinton M. Anderson",
+      "id": "leg-assembly-45",
+      "name": "Clinton Anderson",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "45",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.CAnderson@legis.wisconsin.gov",
@@ -5118,17 +5132,17 @@
       "term_info": "Elected Officials Network",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Clinton+M.+Anderson+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Clinton+Anderson+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2706",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-3",
+      "id": "leg-assembly-23",
       "name": "Deb Andraca",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "23",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Andraca@legis.wisconsin.gov",
@@ -5145,12 +5159,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-4",
+      "id": "leg-assembly-67",
       "name": "David Armstrong",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "67",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Armstrong@legis.wisconsin.gov",
@@ -5167,12 +5181,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-5",
+      "id": "leg-assembly-18",
       "name": "Margaret Arney",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "18",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Arney@legis.wisconsin.gov",
@@ -5189,12 +5203,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-6",
+      "id": "leg-assembly-31",
       "name": "Tyler August",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "31",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.August@legis.wisconsin.gov",
@@ -5211,12 +5225,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-7",
+      "id": "leg-assembly-80",
       "name": "Mike Bare",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "80",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Bare@legis.wisconsin.gov",
@@ -5233,12 +5247,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-8",
-      "name": "Elijah R. Behnke",
+      "id": "leg-assembly-6",
+      "name": "Elijah Behnke",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "6",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Behnke@legis.wisconsin.gov",
@@ -5250,17 +5264,17 @@
       "term_info": "Elected to Assembly in April 2021 special election",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Elijah+R.+Behnke+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Elijah+Behnke+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2845",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-9",
+      "id": "leg-assembly-95",
       "name": "Jill Billings",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "95",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Billings@legis.wisconsin.gov",
@@ -5277,12 +5291,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-10",
+      "id": "leg-assembly-37",
       "name": "Mark Born",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "37",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Born@legis.wisconsin.gov",
@@ -5299,12 +5313,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-11",
-      "name": "Lindee Rae Brill",
+      "id": "leg-assembly-27",
+      "name": "Lindee Brill",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "27",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Brill@legis.wisconsin.gov",
@@ -5316,17 +5330,17 @@
       "term_info": "Elected to Assembly 2024",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Lindee+Rae+Brill+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Lindee+Brill+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2884",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-12",
+      "id": "leg-assembly-59",
       "name": "Robert Brooks",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "59",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Rob.Brooks@legis.wisconsin.gov",
@@ -5343,12 +5357,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-13",
+      "id": "leg-assembly-43",
       "name": "Brienne Brown",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "43",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Brown@legis.wisconsin.gov",
@@ -5365,12 +5379,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-14",
-      "name": "Calvin T. Callahan",
+      "id": "leg-assembly-35",
+      "name": "Calvin Callahan",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "35",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Callahan@legis.wisconsin.gov",
@@ -5382,17 +5396,17 @@
       "term_info": "Elected to Lincoln County Board (supervisor) 2018–2023; Town of Wil",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Calvin+T.+Callahan+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Calvin+Callahan+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2720",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-15",
-      "name": "Ryan M. Clancy",
+      "id": "leg-assembly-19",
+      "name": "Ryan Clancy",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "19",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Clancy@legis.wisconsin.gov",
@@ -5404,17 +5418,17 @@
       "term_info": "Elected to Milwaukee County Board of Supervisors, District 4, 2020–",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Ryan+M.+Clancy+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Ryan+Clancy+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2721",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-16",
-      "name": "Angelina M. Cruz",
+      "id": "leg-assembly-62",
+      "name": "Angelina Cruz",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "62",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Cruz@legis.wisconsin.gov",
@@ -5426,17 +5440,17 @@
       "term_info": "Elected to Assembly 2024",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Angelina+M.+Cruz+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Angelina+Cruz+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2893",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-17",
-      "name": "Alex A. Dallman",
+      "id": "leg-assembly-39",
+      "name": "Alex Dallman",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "39",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Dallman@legis.wisconsin.gov",
@@ -5448,17 +5462,17 @@
       "term_info": "Elected to Assembly since 2020",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Alex+A.+Dallman+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Alex+Dallman+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2857",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-18",
+      "id": "leg-assembly-40",
       "name": "Karen DeSanto",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "40",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.DeSanto@legis.wisconsin.gov",
@@ -5475,12 +5489,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-19",
+      "id": "leg-assembly-65",
       "name": "Ben DeSmidt",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "65",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.DeSmidt@legis.wisconsin.gov",
@@ -5497,12 +5511,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-20",
+      "id": "leg-assembly-99",
       "name": "Barbara Dittrich",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "99",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Dittrich@legis.wisconsin.gov",
@@ -5519,12 +5533,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-21",
-      "name": "Bob G. Donovan",
+      "id": "leg-assembly-61",
+      "name": "Bob Donovan",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "61",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Donovan@legis.wisconsin.gov",
@@ -5536,17 +5550,17 @@
       "term_info": "Elected to City of Milwaukee Common Council 2000–20",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Bob+G.+Donovan+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Bob+Donovan+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2864",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-22",
+      "id": "leg-assembly-94",
       "name": "Steve Doyle",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "94",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Doyle@legis.wisconsin.gov",
@@ -5563,12 +5577,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-23",
+      "id": "leg-assembly-97",
       "name": "Cindi Duchow",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "97",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Duchow@legis.wisconsin.gov",
@@ -5585,12 +5599,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-24",
+      "id": "leg-assembly-91",
       "name": "Jodi Emerson",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "91",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Emerson@legis.wisconsin.gov",
@@ -5607,12 +5621,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-25",
+      "id": "leg-assembly-46",
       "name": "Joan Fitzgerald",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "46",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Fitzgerald@legis.wisconsin.gov",
@@ -5629,12 +5643,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-26",
+      "id": "leg-assembly-88",
       "name": "Benjamin Franklin",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "88",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Franklin@legis.wisconsin.gov",
@@ -5651,12 +5665,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-27",
-      "name": "Joy L. Goeben",
+      "id": "leg-assembly-5",
+      "name": "Joy Goeben",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "5",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Goeben@legis.wisconsin.gov",
@@ -5668,17 +5682,17 @@
       "term_info": "Elected to Assembly since 2022",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Joy+L.+Goeben+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Joy+Goeben+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2732",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-28",
+      "id": "leg-assembly-12",
       "name": "Russell Goodwin",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "12",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Goodwin@legis.wisconsin.gov",
@@ -5695,12 +5709,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-29",
-      "name": "Chanz J. Green",
+      "id": "leg-assembly-74",
+      "name": "Chanz Green",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "74",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Green@legis.wisconsin.gov",
@@ -5712,17 +5726,17 @@
       "term_info": "Elected to Assembly since 2022",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Chanz+J.+Green+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Chanz+Green+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2734",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-30",
+      "id": "leg-assembly-58",
       "name": "Rick Gundrum",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "58",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Gundrum@legis.wisconsin.gov",
@@ -5739,12 +5753,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-31",
-      "name": "Nate L. Gustafson",
+      "id": "leg-assembly-55",
+      "name": "Nate Gustafson",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "55",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Gustafson@legis.wisconsin.gov",
@@ -5756,17 +5770,17 @@
       "term_info": "Elected Winnebago County Board supervisor 2022",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Nate+L.+Gustafson+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Nate+Gustafson+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2736",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-32",
+      "id": "leg-assembly-16",
       "name": "Kalan Haywood",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "16",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Haywood@legis.wisconsin.gov",
@@ -5783,12 +5797,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-33",
+      "id": "leg-assembly-76",
       "name": "Francesca Hong",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "76",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Hong@legis.wisconsin.gov",
@@ -5805,12 +5819,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-34",
-      "name": "Karen R. Hurd",
+      "id": "leg-assembly-69",
+      "name": "Karen Hurd",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "69",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Hurd@legis.wisconsin.gov",
@@ -5822,17 +5836,17 @@
       "term_info": "Elected Fall Creek Village Trustee, 2021–24",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Karen+R.+Hurd+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Karen+Hurd+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2868",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-35",
+      "id": "leg-assembly-48",
       "name": "Andrew Hysell",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "48",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Hysell@legis.wisconsin.gov",
@@ -5849,12 +5863,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-36",
+      "id": "leg-assembly-87",
       "name": "Brent Jacobson",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "87",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Brent.Jacobson@legis.wisconsin.gov",
@@ -5871,12 +5885,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-37",
+      "id": "leg-assembly-50",
       "name": "Jenna Jacobson",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "50",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Jacobson@legis.wisconsin.gov",
@@ -5893,12 +5907,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-38",
-      "name": "Alex R. Joers",
+      "id": "leg-assembly-81",
+      "name": "Alex Joers",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "81",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Joers@legis.wisconsin.gov",
@@ -5910,17 +5924,17 @@
       "term_info": "Elected Officials Network",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Alex+R.+Joers+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Alex+Joers+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2871",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-39",
+      "id": "leg-assembly-96",
       "name": "Tara Johnson",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "96",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Johnson@legis.wisconsin.gov",
@@ -5937,12 +5951,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-40",
+      "id": "leg-assembly-53",
       "name": "Dean Kaufert",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "53",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Kaufert@legis.wisconsin.gov",
@@ -5960,7 +5974,7 @@
     },
     {
       "id": "leg-assembly-7",
-      "name": "Kirsch, Karen",
+      "name": "Karen Kirsch",
       "official_type": "Legislator",
       "chamber": "Assembly",
       "party": "D",
@@ -5976,17 +5990,17 @@
       "term_info": "Elected to Assembly 2024",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Kirsch%2C+Karen+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Karen+Kirsch+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2878",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-42",
+      "id": "leg-assembly-1",
       "name": "Joel Kitchens",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "1",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Kitchens@legis.wisconsin.gov",
@@ -6003,12 +6017,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-43",
+      "id": "leg-assembly-24",
       "name": "Daniel Knodl",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "24",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Knodl@legis.wisconsin.gov",
@@ -6025,12 +6039,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-44",
+      "id": "leg-assembly-28",
       "name": "Rob Kreibich",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "28",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Kreibich@legis.wisconsin.gov",
@@ -6047,12 +6061,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-45",
+      "id": "leg-assembly-72",
       "name": "Scott Krug",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "72",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Krug@legis.wisconsin.gov",
@@ -6069,12 +6083,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-46",
+      "id": "leg-assembly-41",
       "name": "Tony Kurtz",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "41",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Kurtz@legis.wisconsin.gov",
@@ -6091,12 +6105,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-47",
-      "name": "Darrin B. Madison",
+      "id": "leg-assembly-10",
+      "name": "Darrin Madison",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "10",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Madison@legis.wisconsin.gov",
@@ -6108,17 +6122,17 @@
       "term_info": "Elected to Assembly since 2022",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Darrin+B.+Madison+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Darrin+Madison+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2748",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-48",
+      "id": "leg-assembly-83",
       "name": "Dave Maxey",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "83",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Maxey@legis.wisconsin.gov",
@@ -6135,12 +6149,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-49",
+      "id": "leg-assembly-77",
       "name": "Renuka Mayadev",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "77",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Mayadev@legis.wisconsin.gov",
@@ -6157,12 +6171,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-50",
+      "id": "leg-assembly-42",
       "name": "Maureen McCarville",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "42",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.McCarville@legis.wisconsin.gov",
@@ -6179,12 +6193,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-51",
+      "id": "leg-assembly-64",
       "name": "Tip McGuire",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "64",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.McGuire@legis.wisconsin.gov",
@@ -6201,12 +6215,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-52",
+      "id": "leg-assembly-22",
       "name": "Paul Melotik",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "22",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Melotik@legis.wisconsin.gov",
@@ -6223,12 +6237,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-53",
+      "id": "leg-assembly-71",
       "name": "Vincent Miresse",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "71",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Miresse@legis.wisconsin.gov",
@@ -6245,12 +6259,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-54",
+      "id": "leg-assembly-17",
       "name": "Supreme Moore Omokunde",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "17",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.MooreOmokunde@legis.wisconsin.gov",
@@ -6267,12 +6281,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-55",
-      "name": "Clint P. Moses",
+      "id": "leg-assembly-92",
+      "name": "Clint Moses",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "92",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Moses@legis.wisconsin.gov",
@@ -6284,7 +6298,7 @@
       "term_info": "Elected to the Assembly since 2020",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Clint+P.+Moses+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Clint+Moses+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2875",
       "data_origin": "live"
     },
@@ -6293,8 +6307,8 @@
       "name": "David Murphy",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "56",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Murphy@legis.wisconsin.gov",
@@ -6311,12 +6325,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-57",
+      "id": "leg-assembly-36",
       "name": "Jeffrey Mursau",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "36",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Mursau@legis.wisconsin.gov",
@@ -6333,12 +6347,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-58",
-      "name": "Amanda M. Nedweski",
+      "id": "leg-assembly-32",
+      "name": "Amanda Nedweski",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "32",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Nedweski@legis.wisconsin.gov",
@@ -6350,17 +6364,17 @@
       "term_info": "Elected to Kenosha County Board of Supervisors, District 16, 2022-2",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Amanda+M.+Nedweski+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Amanda+Nedweski+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2854",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-59",
+      "id": "leg-assembly-66",
       "name": "Greta Neubauer",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "66",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Neubauer@legis.wisconsin.gov",
@@ -6377,12 +6391,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-60",
+      "id": "leg-assembly-15",
       "name": "Adam Neylon",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "15",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Neylon@legis.wisconsin.gov",
@@ -6399,12 +6413,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-61",
+      "id": "leg-assembly-51",
       "name": "Todd Novak",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "51",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Novak@legis.wisconsin.gov",
@@ -6421,15 +6435,15 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-62",
-      "name": "Jerry L. O'Connor",
+      "id": "leg-assembly-60",
+      "name": "Jerry O'Connor",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "60",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "Connor@legis.wisconsin.gov",
+      "email": "Rep.O'Connor@legis.wisconsin.gov",
       "phone_madison": "(608) 237-9160",
       "phone_district": "(888) 534-0060",
       "office": "Room 109 West State Capitol",
@@ -6438,17 +6452,17 @@
       "term_info": "Elected to Assembly since 2022",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Jerry+L.+O%27Connor+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Jerry+O%27Connor+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2863",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-63",
+      "id": "leg-assembly-8",
       "name": "Sylvia Ortiz-Velez",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "8",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Ortiz-Velez@legis.wisconsin.gov",
@@ -6465,12 +6479,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-64",
-      "name": "Lori A. Palmeri",
+      "id": "leg-assembly-54",
+      "name": "Lori Palmeri",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "54",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Palmeri@legis.wisconsin.gov",
@@ -6482,17 +6496,17 @@
       "term_info": "Elected Mayor of Oshkosh 2019–23; Deputy Mayor of Oshkosh 2018; Osh",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Lori+A.+Palmeri+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Lori+Palmeri+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2767",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-65",
+      "id": "leg-assembly-38",
       "name": "William Penterman",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "38",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Penterman@legis.wisconsin.gov",
@@ -6509,12 +6523,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-66",
+      "id": "leg-assembly-57",
       "name": "Kevin Petersen",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "57",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Petersen@legis.wisconsin.gov",
@@ -6531,12 +6545,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-67",
+      "id": "leg-assembly-93",
       "name": "Christian Phelps",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "93",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Phelps@legis.wisconsin.gov",
@@ -6553,12 +6567,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-68",
+      "id": "leg-assembly-98",
       "name": "Jim Piwowarczyk",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "98",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Piwowarczyk@legis.wisconsin.gov",
@@ -6575,12 +6589,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-69",
-      "name": "Priscilla A. Prado",
+      "id": "leg-assembly-9",
+      "name": "Priscilla Prado",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "9",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Prado@legis.wisconsin.gov",
@@ -6592,17 +6606,17 @@
       "term_info": "Elected to Assembly 2024",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Priscilla+A.+Prado+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Priscilla+Prado+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2879",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-70",
-      "name": "Treig E. Pronschinske",
+      "id": "leg-assembly-29",
+      "name": "Treig Pronschinske",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "29",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Pronschinske@legis.wisconsin.gov",
@@ -6614,13 +6628,13 @@
       "term_info": "Elected mayor of Mondovi, 2014–18",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Treig+E.+Pronschinske+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Treig+Pronschinske+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2851",
       "data_origin": "live"
     },
     {
       "id": "leg-assembly-90",
-      "name": "Rivera-Wagner, Amaad",
+      "name": "Amaad Rivera-Wagner",
       "official_type": "Legislator",
       "chamber": "Assembly",
       "party": "D",
@@ -6636,17 +6650,17 @@
       "term_info": "Elected to Assembly 2024",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Rivera-Wagner%2C+Amaad+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Amaad+Rivera-Wagner+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2902",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-72",
+      "id": "leg-assembly-21",
       "name": "Jessie Rodriguez",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "21",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Rodriguez@legis.wisconsin.gov",
@@ -6663,12 +6677,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-73",
+      "id": "leg-assembly-44",
       "name": "Ann Roe",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "44",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Roe@legis.wisconsin.gov",
@@ -6685,12 +6699,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-74",
+      "id": "leg-assembly-26",
       "name": "Joe Sheehan",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "26",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Sheehan@legis.wisconsin.gov",
@@ -6707,12 +6721,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-75",
+      "id": "leg-assembly-20",
       "name": "Christine Sinicki",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "20",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Sinicki@legis.wisconsin.gov",
@@ -6729,12 +6743,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-76",
+      "id": "leg-assembly-52",
       "name": "Lee Snodgrass",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "52",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Snodgrass@legis.wisconsin.gov",
@@ -6751,12 +6765,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-77",
+      "id": "leg-assembly-85",
       "name": "Patrick Snyder",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "85",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Snyder@legis.wisconsin.gov",
@@ -6773,12 +6787,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-78",
-      "name": "Shae A. Sortwell",
+      "id": "leg-assembly-2",
+      "name": "Shae Sortwell",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "2",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Sortwell@legis.wisconsin.gov",
@@ -6790,17 +6804,17 @@
       "term_info": "Elected to Gibson Town Board (supervisor); Green Bay City Council",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Shae+A.+Sortwell+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Shae+Sortwell+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2787",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-79",
+      "id": "leg-assembly-89",
       "name": "Ryan Spaude",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "89",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Spaude@legis.wisconsin.gov",
@@ -6817,12 +6831,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-80",
+      "id": "leg-assembly-86",
       "name": "John Spiros",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "86",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Spiros@legis.wisconsin.gov",
@@ -6839,12 +6853,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-81",
+      "id": "leg-assembly-4",
       "name": "David Steffen",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "4",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Steffen@legis.wisconsin.gov",
@@ -6861,12 +6875,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-82",
+      "id": "leg-assembly-73",
       "name": "Angela Stroud",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "73",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Stroud@legis.wisconsin.gov",
@@ -6883,12 +6897,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-83",
+      "id": "leg-assembly-78",
       "name": "Shelia Stubbs",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "78",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Stubbs@legis.wisconsin.gov",
@@ -6905,12 +6919,12 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-84",
+      "id": "leg-assembly-79",
       "name": "Lisa Subeck",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "79",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
       "email": "Rep.Subeck@legis.wisconsin.gov",
@@ -6927,16 +6941,16 @@
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-85",
-      "name": "Assembly Member #2867",
+      "id": "leg-assembly-68",
+      "name": "Rob Summerfield",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "68",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Summerfield@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9168",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -6944,21 +6958,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232867+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Rob+Summerfield+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2867",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-86",
-      "name": "Assembly Member #2793",
+      "id": "leg-assembly-34",
+      "name": "Rob Swearingen",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "34",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Swearingen@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9134",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -6966,13 +6980,13 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232793+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Rob+Swearingen+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2793",
       "data_origin": "live"
     },
     {
       "id": "leg-assembly-11",
-      "name": "Taylor, Sequanna",
+      "name": "Sequanna Taylor",
       "official_type": "Legislator",
       "chamber": "Assembly",
       "party": "D",
@@ -6988,21 +7002,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Taylor%2C+Sequanna+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Sequanna+Taylor+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2880",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-88",
-      "name": "Assembly Member #2881",
+      "id": "leg-assembly-14",
+      "name": "Angelito Tenorio",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "14",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Tenorio@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9114",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -7010,21 +7024,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232881+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Angelito+Tenorio+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2881",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-89",
-      "name": "Assembly Member #2794",
+      "id": "leg-assembly-25",
+      "name": "Paul Tittl",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "25",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Tittl@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9125",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -7032,21 +7046,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232794+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Paul+Tittl+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2794",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-90",
-      "name": "Assembly Member #2795",
+      "id": "leg-assembly-49",
+      "name": "Travis Tranel",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "49",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Tranel@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9149",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -7054,21 +7068,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232795+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Travis+Tranel+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2795",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-91",
-      "name": "Assembly Member #2897",
+      "id": "leg-assembly-75",
+      "name": "Duke Tucker",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "75",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Tucker@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9175",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -7076,21 +7090,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232897+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Duke+Tucker+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2897",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-92",
-      "name": "Assembly Member #2796",
+      "id": "leg-assembly-3",
+      "name": "Ron Tusler",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "3",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Tusler@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9103",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -7098,21 +7112,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232796+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Ron+Tusler+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2796",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-93",
-      "name": "Assembly Member #2891",
+      "id": "leg-assembly-47",
+      "name": "Randy Udell",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "47",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Udell@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9147",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -7120,21 +7134,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232891+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Randy+Udell+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2891",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-94",
-      "name": "Assembly Member #2797",
+      "id": "leg-assembly-70",
+      "name": "Nancy VanderMeer",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "70",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.VanderMeer@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9170",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -7142,21 +7156,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232797+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Nancy+VanderMeer+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2797",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-95",
-      "name": "Assembly Member #2846",
+      "id": "leg-assembly-13",
+      "name": "Robyn Vining",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "D",
+      "district": "13",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Vining@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9113",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -7164,21 +7178,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232846+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Robyn+Vining+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2846",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-96",
-      "name": "Assembly Member #2844",
+      "id": "leg-assembly-33",
+      "name": "Robin Vos",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "33",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Vos@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9133",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -7186,21 +7200,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232844+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Robin+Vos+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2844",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-97",
-      "name": "Assembly Member #2874",
+      "id": "leg-assembly-84",
+      "name": "Chuck Wichgers",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "84",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Wichgers@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9184",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -7208,21 +7222,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232874+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Chuck+Wichgers+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2874",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-98",
-      "name": "Assembly Member #2865",
+      "id": "leg-assembly-63",
+      "name": "Robert Wittke",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "63",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Wittke@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9163",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -7230,21 +7244,21 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232865+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Robert+Wittke+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2865",
       "data_origin": "live"
     },
     {
-      "id": "leg-assembly-99",
-      "name": "Assembly Member #2802",
+      "id": "leg-assembly-30",
+      "name": "Shannon Zimmerman",
       "official_type": "Legislator",
       "chamber": "Assembly",
-      "party": "",
-      "district": "",
+      "party": "R",
+      "district": "30",
       "agency": "Wisconsin Legislature",
       "title": "State Representative",
-      "email": "",
-      "phone_madison": "",
+      "email": "Rep.Zimmerman@legis.wisconsin.gov",
+      "phone_madison": "(608) 237-9130",
       "phone_district": "",
       "office": "",
       "staff": [],
@@ -7252,7 +7266,7 @@
       "term_info": "",
       "focus_tags": [],
       "related_items": [],
-      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Assembly+Member+%232802+Wisconsin+Assembly",
+      "linkedin_search_url": "https://www.linkedin.com/search/results/people/?keywords=Shannon+Zimmerman+Wisconsin+Assembly",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/assembly/2802",
       "data_origin": "live"
     },
@@ -8327,7 +8341,7 @@
   ],
   "governor_updates": [
     {
-      "id": "gov-25005165",
+      "id": "gov-69217032",
       "title": "Skip to main content",
       "category": "Press Release",
       "agencies": [
@@ -8342,7 +8356,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-43132804",
+      "id": "gov-58517669",
       "title": "Agency Directory",
       "category": "Press Release",
       "agencies": [
@@ -8357,7 +8371,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-38312609",
+      "id": "gov-62005441",
       "title": "Online Services",
       "category": "Press Release",
       "agencies": [
@@ -8372,7 +8386,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-17447385",
+      "id": "gov-64896860",
       "title": "Facebook Page",
       "category": "Press Release",
       "agencies": [
@@ -8387,7 +8401,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-80281757",
+      "id": "gov-55984956",
       "title": "Instagram Page",
       "category": "Press Release",
       "agencies": [
@@ -8402,7 +8416,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-7649613",
+      "id": "gov-43980009",
       "title": "Right Sidebar",
       "category": "Press Release",
       "agencies": [
@@ -8417,7 +8431,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-72885660",
+      "id": "gov-31663940",
       "title": "Left Sidebar",
       "category": "Press Release",
       "agencies": [
@@ -8432,7 +8446,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-55654875",
+      "id": "gov-46773705",
       "title": "Agency Personnel",
       "category": "Press Release",
       "agencies": [
@@ -8447,7 +8461,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-68209314",
+      "id": "gov-1153621",
       "title": "Press Releases",
       "category": "Press Release",
       "agencies": [
@@ -8462,7 +8476,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-99718999",
+      "id": "gov-53523339",
       "title": "Sample Content",
       "category": "Press Release",
       "agencies": [
@@ -8477,7 +8491,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-99400043",
+      "id": "gov-76340058",
       "title": "Learn more aboutDavid & Sarah",
       "category": "Press Release",
       "agencies": [
@@ -8492,7 +8506,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-41648198",
+      "id": "gov-53382216",
       "title": "Apply for a job",
       "category": "Press Release",
       "agencies": [
@@ -8507,7 +8521,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-78935997",
+      "id": "gov-22602564",
       "title": "Connect with the administration",
       "category": "Press Release",
       "agencies": [
@@ -8522,7 +8536,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-98858764",
+      "id": "gov-8151180",
       "title": "Apply to serve",
       "category": "Boards & Commissions",
       "agencies": [
@@ -8537,7 +8551,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-59041983",
+      "id": "gov-70451908",
       "title": "Learn more a​bout committees​",
       "category": "Press Release",
       "agencies": [
@@ -8552,7 +8566,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-28153086",
+      "id": "gov-59553945",
       "title": "View frequ​ently asked quest​ions",
       "category": "Press Release",
       "agencies": [
@@ -8567,7 +8581,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-58210903",
+      "id": "gov-11681323",
       "title": "Wisconsin.Gov",
       "category": "Initiative / Policy",
       "agencies": [
@@ -8582,7 +8596,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-27918561",
+      "id": "gov-11441460",
       "title": "Privacy Policy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -8597,7 +8611,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-68487303",
+      "id": "gov-36574927",
       "title": "www.crowleyforwi.com/privacy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -8612,7 +8626,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-96076871",
+      "id": "gov-26794789",
       "title": "Skip to main content",
       "category": "Press Release",
       "agencies": [
@@ -8627,7 +8641,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-82603765",
+      "id": "gov-78829675",
       "title": "About the Governor",
       "category": "Press Release",
       "agencies": [
@@ -8642,7 +8656,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-93213786",
+      "id": "gov-88494068",
       "title": "About the Lieutenant Governor",
       "category": "Press Release",
       "agencies": [
@@ -8657,7 +8671,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-49778361",
+      "id": "gov-97250954",
       "title": "Social Media Policy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -8672,7 +8686,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-56398204",
+      "id": "gov-34168113",
       "title": "Press Releases",
       "category": "Press Release",
       "agencies": [
@@ -8687,7 +8701,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-73766340",
+      "id": "gov-21051483",
       "title": "Executive Orders",
       "category": "Executive Action",
       "agencies": [
@@ -8702,7 +8716,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-51949434",
+      "id": "gov-20465326",
       "title": "Proclamations",
       "category": "Press Release",
       "agencies": [
@@ -8717,7 +8731,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-76207648",
+      "id": "gov-7828498",
       "title": "Voice an Opinion",
       "category": "Press Release",
       "agencies": [
@@ -8732,7 +8746,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-13485324",
+      "id": "gov-21289872",
       "title": "Assistance Request",
       "category": "Press Release",
       "agencies": [
@@ -8747,7 +8761,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-94496166",
+      "id": "gov-9591213",
       "title": "Scheduling Request",
       "category": "Press Release",
       "agencies": [
@@ -8762,7 +8776,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-92152212",
+      "id": "gov-39108746",
       "title": "Document Request",
       "category": "Press Release",
       "agencies": [
@@ -8777,7 +8791,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-54800122",
+      "id": "gov-52211340",
       "title": "Student Inquiry",
       "category": "Press Release",
       "agencies": [
@@ -8792,7 +8806,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-86454379",
+      "id": "gov-69764094",
       "title": "Public Records Request",
       "category": "Press Release",
       "agencies": [
@@ -8807,7 +8821,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-62772304",
+      "id": "gov-14756255",
       "title": "Pardon Information",
       "category": "Press Release",
       "agencies": [
@@ -8822,7 +8836,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-36113360",
+      "id": "gov-64364810",
       "title": "Commutation Information",
       "category": "Press Release",
       "agencies": [
@@ -8837,7 +8851,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-21935698",
+      "id": "gov-69168310",
       "title": "DOC Contact Forms",
       "category": "Press Release",
       "agencies": [
@@ -8852,7 +8866,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-33904770",
+      "id": "gov-69243429",
       "title": "Apply To Serve",
       "category": "Boards & Commissions",
       "agencies": [
@@ -8867,7 +8881,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-77916679",
+      "id": "gov-35520695",
       "title": "Official Website for Wisconsin Governor Tony Evers",
       "category": "Cabinet Appointment",
       "agencies": [
@@ -8882,7 +8896,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-18953069",
+      "id": "gov-56199477",
       "title": "facebook.com/WisconsinDOA",
       "category": "Press Release",
       "agencies": [
@@ -8899,7 +8913,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-9543061",
+      "id": "gov-58047517",
       "title": "twitter.com/wisconsindoa",
       "category": "Press Release",
       "agencies": [
@@ -8916,7 +8930,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-34830393",
+      "id": "gov-81195720",
       "title": "facebook.com/WICorrections",
       "category": "Press Release",
       "agencies": [
@@ -8931,7 +8945,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-14416696",
+      "id": "gov-76600696",
       "title": "linkedin.com/company/wicorrections",
       "category": "Press Release",
       "agencies": [
@@ -8946,7 +8960,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-70391274",
+      "id": "gov-95660706",
       "title": "twitter.com/PSCWisconsin",
       "category": "Press Release",
       "agencies": [
@@ -8961,7 +8975,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-26391643",
+      "id": "gov-74337",
       "title": "facebook.com/PSCWisconsin",
       "category": "Press Release",
       "agencies": [
@@ -8976,7 +8990,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-32607984",
+      "id": "gov-17932677",
       "title": "linkedin.com/company/public-service-commission-of-wisconsin",
       "category": "Boards & Commissions",
       "agencies": [
@@ -8991,7 +9005,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-98294676",
+      "id": "gov-37886514",
       "title": "wisconsindot.gov",
       "category": "Press Release",
       "agencies": [
@@ -9006,7 +9020,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-93517677",
+      "id": "gov-18375433",
       "title": "twitter.com/WisconsinDOT",
       "category": "Press Release",
       "agencies": [
@@ -9023,7 +9037,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-17161354",
+      "id": "gov-38034117",
       "title": "youtube.com/user/wisdot",
       "category": "Press Release",
       "agencies": [
@@ -9040,7 +9054,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-53380811",
+      "id": "gov-68451325",
       "title": "facebook.com/WisDOT",
       "category": "Press Release",
       "agencies": [
@@ -9057,7 +9071,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-54735680",
+      "id": "gov-48712163",
       "title": "linkedin.com/company/wisconsin-department-of-transportation",
       "category": "Press Release",
       "agencies": [
@@ -9072,7 +9086,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-54854463",
+      "id": "gov-96001615",
       "title": "dhs.wisconsin.gov",
       "category": "Press Release",
       "agencies": [
@@ -9089,7 +9103,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-78217064",
+      "id": "gov-91882616",
       "title": "twitter.com/DHSWI",
       "category": "Press Release",
       "agencies": [
@@ -9106,7 +9120,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-86475212",
+      "id": "gov-18701232",
       "title": "youtube.com/user/dhswi",
       "category": "Press Release",
       "agencies": [
@@ -9123,7 +9137,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-27175246",
+      "id": "gov-70028907",
       "title": "facebook.com/DHSWI",
       "category": "Press Release",
       "agencies": [
@@ -9140,7 +9154,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-73461401",
+      "id": "gov-28887540",
       "title": "linkedin.com/company/wisconsin-department-of-health-services",
       "category": "Press Release",
       "agencies": [
@@ -9155,7 +9169,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-80130628",
+      "id": "gov-47238763",
       "title": "datcp.wi.gov",
       "category": "Press Release",
       "agencies": [
@@ -9170,7 +9184,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-95934603",
+      "id": "gov-35684665",
       "title": "twitter.com/widatcp",
       "category": "Press Release",
       "agencies": [
@@ -9185,7 +9199,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-98431775",
+      "id": "gov-69225937",
       "title": "youtube.com/user/widatcp",
       "category": "Press Release",
       "agencies": [
