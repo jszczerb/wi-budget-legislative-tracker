@@ -2,7 +2,7 @@ name: Update Wisconsin Budget & Legislative Tracker Data
 
 on:
   schedule:
-    - cron: "0 11,18,23 * * *"  # 5 AM, 12 PM, 5 PM CST (6 AM, 1 PM, 6 PM CDT)
+    - cron: "17 11,18,23 * * *"  # 5:17 AM, 12:17 PM, 5:17 PM CST (6:17 AM, 1:17 PM, 6:17 PM CDT)
   workflow_dispatch:
     inputs:
       parse_pdfs:
@@ -44,7 +44,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Cache Playwright Chromium
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
           key: ms-playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
@@ -52,7 +52,7 @@ jobs:
       - name: Install Playwright Chromium (for JS-rendered portals)
         run: python -m playwright install chromium --with-deps
 
-      - name: Run tracker scraper (v6.8)
+      - name: Run tracker scraper (v7.1.1)
         env:
           ALLOW_SEED_FALLBACK: "true"
           PYTHONUNBUFFERED: "1"
@@ -69,7 +69,7 @@ jobs:
           fi
           python -u scraper.py $ARGS
 
-      - name: Print source diagnostics summary (v6.8)
+      - name: Print source diagnostics summary (v7.1.1)
         run: |
           python - << 'PY'
           import json

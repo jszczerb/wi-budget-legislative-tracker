@@ -1950,7 +1950,7 @@ def velvet_scalpel_dial(sections: dict[str, list[dict[str, Any]]]) -> dict[str, 
         tier = "Notable / Interesting"
     else:
         tier = "Blockbuster / Major Development"
-    return {"style": "Velvet Scalpel", "dial": dial, "tier": tier, "prompt_version": "7.1.0"}
+    return {"style": "Velvet Scalpel", "dial": dial, "tier": tier, "prompt_version": "7.1.1"}
 
 
 def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list[str]) -> dict[str, Any]:
@@ -2150,6 +2150,8 @@ def scrape_vendornet_bids(config: dict[str, Any]) -> tuple[list[dict[str, Any]],
     esup_url = sources.get("esupplier_url") or "https://esupplier.wi.gov/"
     kw = _net_kwargs(config, timeout_override=20)
     status = make_status("VendorNet RFIs / RFPs / RFBs", home_url, "vendornet_playwright+discover")
+    items: list[dict[str, Any]] = []
+    errors: list[str] = []
     pw_ok, pw_code, pw_raw, pw_xhrs, pw_err = _fetch_rendered_html(home_url, wait_ms=4000, timeout_ms=18000)
     if pw_ok and pw_raw:
         status["http_status"] = pw_code or 200
@@ -2167,8 +2169,6 @@ def scrape_vendornet_bids(config: dict[str, Any]) -> tuple[list[dict[str, Any]],
             errors.append(f"pw_0_matched ({'; '.join(x for x in (extra, p_hint) if x)})")
     elif pw_err and pw_err != "playwright_not_installed":
         errors.append(pw_err)
-    items: list[dict[str, Any]] = []
-    errors: list[str] = []
     last_raw = b""
     last_url = home_url
 
@@ -2304,6 +2304,8 @@ def scrape_public_notices(config: dict[str, Any]) -> tuple[list[dict[str, Any]],
     url = sources.get("public_notices_url") or "https://publicnotices.wisconsin.gov/Search"
     kw = _net_kwargs(config, timeout_override=20)
     status = make_status("Wisconsin Public Notices", url, "public_notices_playwright+html")
+    items: list[dict[str, Any]] = []
+    err_msg = ""
     pw_ok, pw_code, pw_raw, pw_xhrs, pw_err = _fetch_rendered_html(url, wait_ms=4000, timeout_ms=18000, click_search=True)
     if pw_ok and pw_raw:
         status["http_status"] = pw_code or 200
@@ -2323,8 +2325,6 @@ def scrape_public_notices(config: dict[str, Any]) -> tuple[list[dict[str, Any]],
         return [], status
     elif pw_err and pw_err != "playwright_not_installed":
         err_msg = pw_err
-    items: list[dict[str, Any]] = []
-    err_msg = ""
 
     ok, code, raw, err = fetch_url(url, **kw)
     status["http_status"] = code or status["http_status"]
@@ -2358,9 +2358,10 @@ def scrape_public_notices(config: dict[str, Any]) -> tuple[list[dict[str, Any]],
                     })
         if not items:
             status["sample_unmatched_hrefs"] = samples[:5]
-            err_msg = f"0 matched from {raw_cnt} anchors" + (f" ({hint})" if hint else "")
+            fb_msg = f"0 matched from {raw_cnt} anchors" + (f" ({hint})" if hint else "")
+            err_msg = f"{err_msg}; {fb_msg}" if err_msg else fb_msg
     elif err:
-        err_msg = err
+        err_msg = f"{err_msg}; {err}" if err_msg else err
 
     status["matched_count"] = status["count"] = len(items)
     status["error"] = err_msg
@@ -2637,6 +2638,8 @@ def scrape_public_meetings(config: dict[str, Any]) -> tuple[list[dict[str, Any]]
     kw = _net_kwargs(config, timeout_override=15)
     kw["max_retries"] = 1
     status = make_status("WI Public Meetings Portal", url, "publicmeetings_playwright+html")
+    items: list[dict[str, Any]] = []
+    err_msg = ""
     pw_ok, pw_code, pw_raw, pw_xhrs, pw_err = _fetch_rendered_html(url, wait_ms=4000, timeout_ms=18000)
     if pw_ok and pw_raw:
         status["http_status"] = pw_code or 200
@@ -2656,8 +2659,6 @@ def scrape_public_meetings(config: dict[str, Any]) -> tuple[list[dict[str, Any]]
         return [], status
     elif pw_err and pw_err != "playwright_not_installed":
         err_msg = pw_err
-    items: list[dict[str, Any]] = []
-    err_msg = ""
     t0 = time.monotonic()
     ok, code, raw, err = fetch_url(url, **kw)
     status["http_status"] = code or status["http_status"]
@@ -2694,9 +2695,10 @@ def scrape_public_meetings(config: dict[str, Any]) -> tuple[list[dict[str, Any]]
                     })
         if not items:
             status["sample_unmatched_hrefs"] = samples[:5]
-            err_msg = f"0 matched from {raw_cnt} anchors" + (f" ({hint})" if hint else "")
+            fb_msg = f"0 matched from {raw_cnt} anchors" + (f" ({hint})" if hint else "")
+            err_msg = f"{err_msg}; {fb_msg}" if err_msg else fb_msg
     elif err:
-        err_msg = err
+        err_msg = f"{err_msg}; {err}" if err_msg else err
     status["matched_count"] = status["count"] = len(items)
     status["error"] = err_msg
     return items, status
