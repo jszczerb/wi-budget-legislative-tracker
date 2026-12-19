@@ -1,9 +1,14 @@
-# Wisconsin DOA Budget & Legislative Tracker (v5.3.0)
+# Wisconsin DOA Budget & Legislative Tracker (v5.4.0)
 
 Static, GitHub Pages-ready tracker aggregating **only official public Wisconsin government sources** (no The Wheeler Report, no paid/third-party news services, and no LinkedIn scraping).
 
-## What's New in v5.3.0
-- **Salesforce-Style CRM List View (Default):** Replaces the stacked business card layout in **Officials CRM** with a dense, sortable contact table (`Name`, `Role / District`, `Party`, `Contact`, `Committees & Focus Tags`, inline `Status` dropdown saved immediately to `localStorage`, `Last Outreach`, and compact `LinkedIn` link/search icon).
-- **Expandable Inline Row Drawer:** Click any row to expand full committee roles, Capitol room/address, staff/aides, term info, official profile link, custom tags, manual LinkedIn URL override, and personal notes.
-- **View Toggle & Full Compatibility:** Keeps a lightweight `List` (default) / `Cards` toggle in the CRM toolbar, exact same `wi_tracker_crm_v5` `localStorage` key, CSV export, JSON Backup/Import, and 100% unchanged `data/data.json` schema.
-- Preserves all v5.2.0 runtime guards (60s/90s budgets, 10s/1-retry sub-requests, 7-day profile cache, `timeout-minutes: 10`), Visual Month/Week/List Daybook Calendar, Admin Rules HTML-first speedup, and Eye on Lobbying two-way bill crosswalk.
+## What's New in v5.4.0
+- **Home Page = Navigation Menu + Daily State Newsletter Narrative (Default Tab):** Opens to a clean 9-item quick-jump menu, compact snapshot strip, and a readable editorial newsletter generated dynamically from `data/data.json` covering:
+  - Capitol Schedule & Daybook
+  - Bills & Legislative Action (cross-linking matched officials straight to the CRM tab!)
+  - Budget & JFC/LFB Moves
+  - Admin Rules & Agency Focus
+  - Who's Lobbying What
+  - Includes an **All State News / Focus Agencies Only** toggle.
+- **Lobbying CRM-Style List View (Default on `Lobbying` Tab):** Dense, sortable contact-style table mirroring Officials CRM (`Principal`, `Lobbyists`, `Bills`, `Topics / Focus Agencies`, `Budget Subjects / Rules`, `Positions`) with expandable inline row drawers, `List` / `Cards` toggle, mobile horizontal scroll, and CSV export.
+- **100% Compatible with v5.2/v5.3 Backend & Data:** Existing `data/data.json` renders out of the box with zero re-scrape required; `wi_tracker_crm_v5` localStorage notes are untouched.

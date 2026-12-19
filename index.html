@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wisconsin DOA Budget &amp; Legislative Tracker (v5.3.0)</title>
+  <title>Wisconsin DOA Budget &amp; Legislative Tracker (v5.4.0)</title>
   <style>
     :root {
       --navy: #0f2a4a;
@@ -230,7 +230,7 @@
       .item-grid, .agency-grid, .crm-form-row { grid-template-columns: 1fr; }
     }
 
-    /* Visual Calendar (v5.3.0) */
+    /* Visual Calendar (v5.4.0) */
     .cal-toolbar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -387,7 +387,7 @@
       .cal-month-label { min-width: 120px; font-size: 0.95rem; }
     }
 
-    /* Salesforce-style CRM List View (v5.3.0) */
+    /* Salesforce-style CRM List View (v5.4.0) */
     .crm-table-wrap {
       background: var(--card);
       border: 1px solid var(--border);
@@ -451,6 +451,140 @@
     @media (max-width: 780px) {
       .crm-drawer-grid { grid-template-columns: 1fr; }
     }
+
+    /* Home Menu & Editorial Newsletter (v5.4.0) */
+    .home-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .menu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      border-radius: 10px;
+      padding: 0.72rem 0.85rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: transform 0.1s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      font-family: inherit;
+    }
+    .menu-card:hover {
+      border-top-color: var(--gold);
+      box-shadow: 0 3px 10px rgba(15,42,74,0.08);
+      transform: translateY(-1px);
+    }
+    .menu-card-title { font-size: 0.84rem; font-weight: 700; color: var(--navy); }
+    .menu-card-sub { font-size: 0.72rem; color: var(--muted); }
+    .snapshot-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .snap-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+    }
+    .snap-num { font-size: 1.35rem; font-weight: 800; color: var(--navy); line-height: 1.15; }
+    .snap-lbl { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.15rem; }
+    .newsletter {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem 1.6rem;
+      max-width: 980px;
+      margin: 0 auto;
+      box-shadow: 0 1px 4px rgba(15,42,74,0.05);
+    }
+    .nl-masthead {
+      border-bottom: 3px solid var(--gold);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.75rem;
+    }
+    .nl-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .nl-masthead h2 {
+      margin: 0.15rem 0 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .nl-dateline { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+    .nl-section {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid #e6ecf2;
+    }
+    .nl-section:last-child { border-bottom: none; padding-bottom: 0.2rem; }
+    .nl-section h3 {
+      margin: 0 0 0.45rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .nl-section p {
+      margin: 0 0 0.55rem;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #253342;
+    }
+    .nl-section p:last-child { margin-bottom: 0; }
+    .nl-section a {
+      color: var(--steel);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(29,111,184,0.45);
+    }
+    .nl-section a:hover { border-bottom-style: solid; }
+    .nl-jump {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--steel);
+      background: #eef4fb;
+      border: 1px solid #cfe0f5;
+      border-radius: 999px;
+      padding: 0.16rem 0.58rem;
+      cursor: pointer;
+    }
+    .nl-jump:hover { background: #dcebfb; }
+    .nl-person-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 600;
+      color: #6b21a8;
+      border-bottom: 1px dotted #9333ea;
+      cursor: pointer;
+    }
+    .nl-person-link:hover { color: #4c1d95; border-bottom-style: solid; }
+    @media (max-width: 640px) {
+      .newsletter { padding: 1rem 1.05rem; }
+      .nl-masthead h2 { font-size: 1.3rem; }
+    }
   </style>
 </head>
 <body>
@@ -461,7 +595,7 @@
         <p class="subtitle">Official public Wisconsin government sources only &mdash; 2027&ndash;29 Budget, Legislature, Daybook, LFB/JFC, Executive Actions, Eye on Lobbying &amp; Officials CRM</p>
       </div>
       <div class="meta-badges">
-        <span class="badge badge-version" id="badgeVersion">v5.3.0</span>
+        <span class="badge badge-version" id="badgeVersion">v5.4.0</span>
         <span class="badge badge-neutral" id="badgeLobSession">2025REG</span>
         <span class="badge badge-neutral" id="badgeRunMode">loading...</span>
         <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
@@ -526,7 +660,7 @@
     const FALLBACK_DATA = {
       metadata: {
         project: "Wisconsin DOA Budget & Legislative Tracker",
-        version: "5.3.0",
+        version: "5.4.0",
         biennium: "2027-29",
         lobbying_session: "2025REG",
         generated_at_utc: "2026-12-18T21:55:00+00:00",
@@ -552,6 +686,7 @@
     };
 
     const TABS = [
+      { key: "home", label: "Home" },
       { key: "digest", label: "Daily Digest" },
       { key: "budget_requests", label: "DOA Budget" },
       { key: "bills", label: "Bills" },
@@ -572,7 +707,12 @@
 
     const state = {
       data: null,
-      activeTab: "digest",
+      activeTab: "home",
+      nlFocusOnly: false,
+      lobView: "list",
+      lobSortKey: "principal",
+      lobSortDir: "asc",
+      lobExpandedId: null,
       agency: "ALL",
       topic: "ALL",
       query: "",
@@ -690,6 +830,10 @@
     }
 
     function getFilteredList(key) {
+      if (key === "home") {
+        const c = (state.data.metadata && state.data.metadata.counts) || {};
+        return new Array(Object.values(c).reduce((a, b) => a + (Number(b) || 0), 0));
+      }
       if (key === "officials") return getFilteredOfficials();
       if (key === "digest") {
         const hl = (state.data.digest && Array.isArray(state.data.digest.highlights)) ? state.data.digest.highlights : [];
@@ -1077,7 +1221,7 @@
 
       const bk = document.getElementById("crmBackupBtn");
       if (bk) bk.addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify({ version: "5.3.0", exported_at_utc: new Date().toISOString(), crm: state.crm }, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify({ version: "5.4.0", exported_at_utc: new Date().toISOString(), crm: state.crm }, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url; a.download = "wi-tracker-crm-backup.json";
@@ -1367,8 +1511,360 @@
       });
     }
 
+
+    function jumpToTab(tab, opts = {}) {
+      if (opts.query !== undefined) {
+        state.query = opts.query;
+        const si = document.getElementById("searchInput");
+        if (si) si.value = opts.query;
+      }
+      if (opts.openDiagnostics) {
+        const det = document.querySelector("details.diag-box");
+        if (det) {
+          det.open = true;
+          det.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+      if (opts.crmExpandedId) {
+        state.crmExpandedId = opts.crmExpandedId;
+        state.crmView = "list";
+      }
+      if (opts.lobExpandedId) {
+        state.lobExpandedId = opts.lobExpandedId;
+        state.lobView = "list";
+      }
+      state.activeTab = tab;
+      renderTabs();
+      renderView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function nlFilterRows(rows) {
+      const focus = new Set((state.data.metadata && state.data.metadata.focus_agencies) || ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"]);
+      return (Array.isArray(rows) ? rows : []).filter(r => {
+        if (!state.nlFocusOnly) return true;
+        return itemAgencies(r).some(a => focus.has(a));
+      });
+    }
+
+    function linkMatchedOfficialsInText(text) {
+      const officials = Array.isArray(state.data.officials) ? state.data.officials : [];
+      let safe = esc(text || "");
+      officials.slice(0, 145).forEach(o => {
+        const name = String(o.name || "").trim();
+        if (name.length < 6 || name.includes("(")) return;
+        const escName = esc(name);
+        if (safe.includes(escName)) {
+          safe = safe.replace(escName, `<button type="button" class="nl-person-link" data-jump-official="${esc(o.id)}">${escName}</button>`);
+        }
+      });
+      return safe;
+    }
+
+    function renderHomeNewsletter() {
+      const d = state.data || {};
+      const meta = d.metadata || {};
+      const statuses = Array.isArray(meta.sources_status) ? meta.sources_status : [];
+      const liveFeeds = statuses.filter(s => s.mode === "live").length;
+      const totalItems = Object.values(meta.counts || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+      const focusAgencies = meta.focus_agencies || ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"];
+      const focusSet = new Set(focusAgencies);
+
+      const daybookAll = nlFilterRows(d.daybook);
+      const billsAll = nlFilterRows(d.bills);
+      const execAll = nlFilterRows(d.executive_actions);
+      const budgetAll = nlFilterRows(d.budget_requests);
+      const lfbAll = nlFilterRows(d.lfb_motions);
+      const rulesAll = nlFilterRows(d.admin_rules);
+      const lobAll = nlFilterRows(d.lobbying);
+      const offAll = Array.isArray(d.officials) ? d.officials : [];
+
+      const focusHighlights = (d.digest && Array.isArray(d.digest.highlights) ? d.digest.highlights : [])
+        .filter(h => (h.agencies || []).some(a => focusSet.has(a))).length;
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const upcomingHearings = (Array.isArray(d.daybook) ? d.daybook : []).filter(e => getIsoDate(e.date) >= todayIso).length;
+
+      const menuItems = [
+        { tab: "daybook", title: "Daybook Calendar", sub: `${(d.daybook || []).length} scheduled items` },
+        { tab: "bills", title: "Bills", sub: `${(d.bills || []).length} tracked proposals` },
+        { tab: "lfb_motions", title: "JFC / LFB Motions", sub: `${(d.lfb_motions || []).length} motions & papers` },
+        { tab: "budget_requests", title: "DOA Budget", sub: `${(d.budget_requests || []).length} 2027-29 requests` },
+        { tab: "executive_actions", title: "Executive Actions", sub: `${(d.executive_actions || []).length} acts & vetoes` },
+        { tab: "admin_rules", title: "Admin Rules", sub: `${(d.admin_rules || []).length} clearinghouse rules` },
+        { tab: "lobbying", title: "Lobbying", sub: `${(d.lobbying || []).length} principals` },
+        { tab: "officials", title: "Officials CRM", sub: `${offAll.length} people` },
+        { tab: "diag", title: "Diagnostics", sub: `${liveFeeds}/${statuses.length} live feeds` }
+      ];
+
+      const menuHtml = `<div class="home-menu-grid">${menuItems.map(m =>
+        `<button type="button" class="menu-card" data-menu-tab="${m.tab}">
+          <span class="menu-card-title">${esc(m.title)}</span>
+          <span class="menu-card-sub">${esc(m.sub)}</span>
+        </button>`).join("")}</div>`;
+
+      const snapHtml = `<div class="snapshot-strip">
+        <div class="snap-box"><div class="snap-num">${liveFeeds} / ${statuses.length}</div><div class="snap-lbl">Live Feeds</div></div>
+        <div class="snap-box"><div class="snap-num">${totalItems}</div><div class="snap-lbl">Matched Records</div></div>
+        <div class="snap-box"><div class="snap-num">${focusHighlights}</div><div class="snap-lbl">Focus-Agency Highlights</div></div>
+        <div class="snap-box"><div class="snap-num">${upcomingHearings}</div><div class="snap-lbl">Upcoming / Today Events</div></div>
+      </div>`;
+
+      const dateLabel = new Date(meta.generated_at_utc || Date.now()).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+
+      // Build readable prose paragraphs for each section
+      const daybookLinks = daybookAll.slice(0, 5).map(it =>
+        `<a href="${safeUrl(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>${it.date ? ` (${esc(it.date)}${it.time ? ", " + esc(it.time) : ""})` : ""}`
+      );
+      const daybookP = daybookLinks.length
+        ? `On the Capitol schedule right now, watch ${daybookLinks.join("; ")}. Open the full Month/Week calendar to scan upcoming committee hearings, floor sessions, and filing deadlines by agency.`
+        : `No scheduled Daybook items match the current scope. Check the full calendar for upcoming floor agendas and undated references.`;
+
+      const billLinks = billsAll.slice(0, 4).map(b => {
+        const lbl = b.bill_number ? `${b.bill_number}: ${b.title || ""}` : (b.title || "Proposal");
+        const lobNote = (b.lobbying_count || 0) > 0 ? ` (${b.lobbying_count} lobbying principal${b.lobbying_count > 1 ? "s" : ""})` : "";
+        return `<a href="${safeUrl(b.url)}" target="_blank" rel="noopener">${esc(lbl.slice(0, 120))}</a>${lobNote}`;
+      });
+      const execLinks = execAll.slice(0, 3).map(e => `<a href="${safeUrl(e.url)}" target="_blank" rel="noopener">${esc((e.title || "Executive Action").slice(0, 110))}</a>`);
+      const billsP1 = billLinks.length
+        ? `In the Legislature, active tracked proposals include ${billLinks.join("; ")}.`
+        : `No legislative bills match your current filter scope.`;
+      const billsP2 = execLinks.length
+        ? `On the executive and floor front, monitor ${execLinks.join("; ")}.`
+        : "";
+      const keyPeople = offAll.slice(0, 4).map(o => `<button type="button" class="nl-person-link" data-jump-official="${esc(o.id)}">${esc(o.name)}</button>${o.title ? ` (${esc(o.title.slice(0, 36))})` : ""}`);
+      const peopleP = keyPeople.length
+        ? `Key contacts linked to today's slate include ${keyPeople.join(", ")}. Click any name to jump directly into their CRM record and outreach notes.`
+        : "";
+
+      const budLinks = budgetAll.slice(0, 5).map(r => `<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.agency_code || "")}: ${esc((r.title || "").slice(0, 95))}</a>`);
+      const lfbLinks = lfbAll.slice(0, 3).map(m => `<a href="${safeUrl(m.url)}" target="_blank" rel="noopener">${esc((m.title || "LFB Paper").slice(0, 100))}</a>`);
+      const budgetP = budLinks.length
+        ? `Across the 2027&ndash;29 DOA biennial budget cycle, key agency filings cover ${budLinks.join("; ")}.${lfbLinks.length ? ` Pair those requests with Legislative Fiscal Bureau and JFC activity including ${lfbLinks.join("; ")}.` : ""}`
+        : `No budget requests match the current filter scope.`;
+
+      const ruleLinks = rulesAll.slice(0, 4).map(r => `<a href="${safeUrl(r.url)}" target="_blank" rel="noopener">${esc(r.rule_code ? r.rule_code + " — " : "")}${esc((r.title || "Rule").slice(0, 100))}</a>`);
+      const rulesP = ruleLinks.length
+        ? `State rulemaking and agency compliance signals highlight ${ruleLinks.join("; ")}. These updates affect digital delivery, modernization, and oversight across ${focusAgencies.join(", ")}.`
+        : `No administrative rule updates match the current filter scope.`;
+
+      const topLob = [...lobAll].sort((a, b) => ((b.bills || []).length) - ((a.bills || []).length)).slice(0, 4);
+      const lobLinks = topLob.map(p => {
+        const nm = p.principal_name || p.title || "Principal";
+        const bList = Array.isArray(p.bills) && p.bills.length ? ` on ${p.bills.slice(0, 3).join(", ")}` : "";
+        return `<a href="${safeUrl(p.url)}" target="_blank" rel="noopener">${esc(nm)}</a>${esc(bList)}`;
+      });
+      const lobP = lobLinks.length
+        ? `Through Wisconsin's Eye on Lobbying (${esc(meta.lobbying_session || "2025REG")}), the most active registered principals currently include ${lobLinks.join("; ")}. Open the sortable Lobbying list to inspect full bill crosswalks, stated positions, and budget subjects.`
+        : `No Eye on Lobbying records match the current filter scope.`;
+
+      return `
+        ${menuHtml}
+        ${snapHtml}
+        <article class="newsletter">
+          <div class="nl-masthead">
+            <div>
+              <div class="nl-kicker">Wisconsin State Daily Brief</div>
+              <h2>Capitol &amp; Agency Digest</h2>
+              <div class="nl-dateline">${esc(dateLabel)} &bull; Official public Wisconsin government sources only</div>
+            </div>
+            <div class="cal-view-toggle" aria-label="Newsletter scope">
+              <button type="button" class="cal-view-btn ${!state.nlFocusOnly ? "active" : ""}" data-nl-scope="all">All State News</button>
+              <button type="button" class="cal-view-btn ${state.nlFocusOnly ? "active" : ""}" data-nl-scope="focus">Focus Agencies Only</button>
+            </div>
+          </div>
+
+          <section class="nl-section">
+            <h3><span>Capitol Schedule &amp; Daybook</span><button type="button" class="nl-jump" data-jump-tab="daybook">Open Calendar &rarr;</button></h3>
+            <p>${daybookP}</p>
+          </section>
+
+          <section class="nl-section">
+            <h3><span>Bills &amp; Legislative Action</span><button type="button" class="nl-jump" data-jump-tab="bills">View Bills &rarr;</button></h3>
+            <p>${billsP1}${billsP2 ? " " + billsP2 : ""}</p>
+            ${peopleP ? `<p>${peopleP}</p>` : ""}
+          </section>
+
+          <section class="nl-section">
+            <h3><span>Budget &amp; JFC/LFB Moves</span><button type="button" class="nl-jump" data-jump-tab="budget_requests">View Budget &rarr;</button></h3>
+            <p>${budgetP}</p>
+          </section>
+
+          <section class="nl-section">
+            <h3><span>Admin Rules &amp; Agency Focus</span><button type="button" class="nl-jump" data-jump-tab="admin_rules">View Rules &rarr;</button></h3>
+            <p>${rulesP}</p>
+          </section>
+
+          <section class="nl-section">
+            <h3><span>Who's Lobbying What</span><button type="button" class="nl-jump" data-jump-tab="lobbying">Open Lobbying List &rarr;</button></h3>
+            <p>${lobP}</p>
+          </section>
+        </article>
+      `;
+    }
+
+    function bindHomeEvents() {
+      document.querySelectorAll("[data-menu-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const t = btn.dataset.menuTab;
+          if (t === "diag") jumpToTab("home", { openDiagnostics: true });
+          else jumpToTab(t);
+        });
+      });
+      document.querySelectorAll("[data-jump-tab]").forEach(btn => {
+        btn.addEventListener("click", () => jumpToTab(btn.dataset.jumpTab));
+      });
+      document.querySelectorAll("[data-jump-official]").forEach(btn => {
+        btn.addEventListener("click", () => jumpToTab("officials", { crmExpandedId: btn.dataset.jumpOfficial }));
+      });
+      document.querySelectorAll("[data-nl-scope]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.nlFocusOnly = btn.dataset.nlScope === "focus";
+          renderView();
+        });
+      });
+    }
+
+    function sortLobbying(list) {
+      const dir = state.lobSortDir === "desc" ? -1 : 1;
+      const key = state.lobSortKey;
+      return [...list].sort((a, b) => {
+        if (key === "lobbyists") return (((a.lobbyists || []).length) - ((b.lobbyists || []).length)) * dir;
+        if (key === "bills") return (((a.bills || []).length) - ((b.bills || []).length)) * dir;
+        if (key === "topics") return (String((a.topics || []).join(" ")).localeCompare(String((b.topics || []).join(" ")))) * dir;
+        if (key === "positions") {
+          const pa = Object.values(a.positions || {}).join(" ");
+          const pb = Object.values(b.positions || {}).join(" ");
+          return pa.localeCompare(pb) * dir;
+        }
+        return String(a.principal_name || a.title || "").localeCompare(String(b.principal_name || b.title || ""), undefined, { sensitivity: "base" }) * dir;
+      });
+    }
+
+    function lobSortArrow(key) {
+      if (state.lobSortKey !== key) return ' <span style="opacity:0.35;">&#8597;</span>';
+      return state.lobSortDir === "asc" ? ' <span>&#9650;</span>' : ' <span>&#9660;</span>';
+    }
+
+    function renderLobbyingListView() {
+      const filtered = sortLobbying(getFilteredList("lobbying"));
+      const toolbar = `
+        <div class="crm-toolbar">
+          <div class="crm-filters">
+            <span style="font-size:0.8rem;font-weight:700;color:var(--navy);">Eye on Lobbying (${esc((state.data.metadata && state.data.metadata.lobbying_session) || "2025REG")})</span>
+            <div class="cal-view-toggle" aria-label="Lobbying view mode">
+              <button type="button" class="cal-view-btn ${state.lobView === "list" ? "active" : ""}" data-lob-view="list">List</button>
+              <button type="button" class="cal-view-btn ${state.lobView === "cards" ? "active" : ""}" data-lob-view="cards">Cards</button>
+            </div>
+          </div>
+          <div class="crm-actions">
+            <span style="font-size:0.74rem;color:var(--muted);">${filtered.length} principals shown</span>
+          </div>
+        </div>`;
+
+      if (!filtered.length) {
+        return toolbar + `<div class="empty-state">No lobbying records match your current filters.</div>`;
+      }
+
+      if (state.lobView === "cards") {
+        return toolbar + `<div class="item-grid">${filtered.map(renderItemCard).join("")}</div>`;
+      }
+
+      const rowsHtml = filtered.map(item => {
+        const id = item.id || item.principal_name || item.title;
+        const expanded = state.lobExpandedId === id;
+        const name = item.principal_name || item.title || "Principal";
+        const lobbyists = Array.isArray(item.lobbyists) ? item.lobbyists : [];
+        const bills = Array.isArray(item.bills) ? item.bills : [];
+        const topics = Array.isArray(item.topics) ? item.topics : [];
+        const agencies = itemAgencies(item);
+        const subjects = Array.isArray(item.budget_subjects) ? item.budget_subjects : [];
+        const rules = Array.isArray(item.admin_rules) ? item.admin_rules : [];
+        const posVals = Object.entries(item.positions || {});
+        const posSummary = posVals.length
+          ? posVals.slice(0, 3).map(([b, p]) => {
+              const cls = String(p).toLowerCase().includes("favor") ? "live" : String(p).toLowerCase().includes("against") ? "error" : "neutral";
+              return `<span class="badge badge-${cls}">${esc(p)}</span>`;
+            }).join(" ")
+          : `<span class="badge badge-neutral">Undisclosed</span>`;
+
+        const mainRow = `<tr class="crm-row ${expanded ? "is-expanded" : ""}" data-lob-row="${esc(id)}">
+          <td>
+            <button type="button" class="crm-name-btn" data-lob-toggle="${esc(id)}">${expanded ? "▾ " : "▸ "}${esc(name)}</button>
+            <span class="crm-sub">${esc(item.session || "2025REG")} &bull; <a href="${safeUrl(item.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation();">lobbying.wi.gov &nearr;</a></span>
+          </td>
+          <td>${lobbyists.length ? `<strong>${lobbyists.length}</strong><span class="crm-sub">${esc(lobbyists.slice(0, 2).join(", "))}</span>` : "&mdash;"}</td>
+          <td>${bills.length ? `<strong>${bills.length}</strong> ${bills.slice(0, 3).map(b => `<span class="badge badge-lobby">${esc(b)}</span>`).join(" ")}` : "&mdash;"}</td>
+          <td>${topics.slice(0, 2).map(t => `<span class="badge badge-tag">${esc(t)}</span>`).join(" ")}${agencies.slice(0, 2).map(a => `<span class="badge badge-neutral">${esc(a)}</span>`).join(" ")}</td>
+          <td>${subjects.length || rules.length ? [...subjects.slice(0, 2), ...rules.slice(0, 2)].map(s => `<span class="badge badge-neutral">${esc(s)}</span>`).join(" ") : "&mdash;"}</td>
+          <td>${posSummary}</td>
+        </tr>`;
+
+        if (!expanded) return mainRow;
+
+        const drawer = `<tr class="crm-drawer-row"><td colspan="6">
+          <div style="font-size:0.8rem;display:grid;gap:0.42rem;">
+            <div><strong>Official Record:</strong> <a href="${safeUrl(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></div>
+            <div><strong>Summary:</strong> ${esc(item.summary || "—")}</div>
+            <div><strong>All Linked Bills (${bills.length}):</strong> ${bills.length ? bills.map(b => `<button type="button" class="nl-jump" data-jump-bill="${esc(b)}">${esc(b)}</button>`).join(" ") : "None listed"}</div>
+            <div><strong>Full Lobbyist Roster (${lobbyists.length}):</strong> ${lobbyists.length ? esc(lobbyists.join(", ")) : "Not populated on summary page"}</div>
+            <div><strong>Budget Subjects:</strong> ${subjects.length ? esc(subjects.join(", ")) : "—"} &nbsp;|&nbsp; <strong>Admin Rules:</strong> ${rules.length ? esc(rules.join(", ")) : "—"}</div>
+            <div><strong>Stated Positions:</strong> ${posVals.length ? posVals.map(([b, p]) => `<span class="badge badge-neutral">${esc(b)}: ${esc(p)}</span>`).join(" ") : "Undisclosed"}</div>
+          </div>
+        </td></tr>`;
+        return mainRow + drawer;
+      }).join("");
+
+      return toolbar + `
+        <div class="crm-table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th class="crm-sort" data-lob-sort="principal">Principal${lobSortArrow("principal")}</th>
+                <th class="crm-sort" data-lob-sort="lobbyists">Lobbyists${lobSortArrow("lobbyists")}</th>
+                <th class="crm-sort" data-lob-sort="bills">Bills${lobSortArrow("bills")}</th>
+                <th class="crm-sort" data-lob-sort="topics">Topics / Focus Agencies${lobSortArrow("topics")}</th>
+                <th>Budget Subjects / Rules</th>
+                <th class="crm-sort" data-lob-sort="positions">Positions${lobSortArrow("positions")}</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function bindLobbyingEvents() {
+      document.querySelectorAll("[data-lob-view]").forEach(btn => {
+        btn.addEventListener("click", () => { state.lobView = btn.dataset.lobView; renderView(); });
+      });
+      document.querySelectorAll("th.crm-sort[data-lob-sort]").forEach(th => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.lobSort;
+          if (state.lobSortKey === k) state.lobSortDir = state.lobSortDir === "asc" ? "desc" : "asc";
+          else { state.lobSortKey = k; state.lobSortDir = "asc"; }
+          renderView();
+        });
+      });
+      document.querySelectorAll("tr.crm-row[data-lob-row]").forEach(tr => {
+        tr.addEventListener("click", () => {
+          const id = tr.dataset.lobRow;
+          state.lobExpandedId = state.lobExpandedId === id ? null : id;
+          renderView();
+        });
+      });
+      document.querySelectorAll("[data-jump-bill]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          jumpToTab("bills", { query: btn.dataset.jumpBill });
+        });
+      });
+    }
+
     function renderView() {
       const container = document.getElementById("viewContainer");
+      if (state.activeTab === "home") { container.innerHTML = renderHomeNewsletter(); bindHomeEvents(); return; }
+      if (state.activeTab === "lobbying") { container.innerHTML = renderLobbyingListView(); bindLobbyingEvents(); return; }
       if (state.activeTab === "digest") { container.innerHTML = renderDigest(); return; }
       if (state.activeTab === "officials") { container.innerHTML = renderOfficialsCrm(); bindCrmEvents(); return; }
       if (state.activeTab === "daybook") { container.innerHTML = renderDaybookCalendar(); bindCalendarEvents(); return; }
