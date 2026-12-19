@@ -1,6 +1,6 @@
 {
   "version": "6.0.0",
-  "generated_at_utc": "2026-12-19T01:50:09+00:00",
+  "generated_at_utc": "2026-12-19T09:37:36+00:00",
   "data_origin": "seeded_sample",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
   "crawl_state": {
@@ -13,156 +13,18 @@
       2022
     ],
     "completed_years": [],
-    "total_rows": 8,
-    "status": "seeded_only",
-    "last_run_utc": "2026-12-19T01:50:09+00:00",
-    "last_note": "Seeded FY2026 sample structure (8 rows). Run live GitHub Actions workflow openbook-crawl.yml to archive OpenBook data."
+    "total_rows": 0,
+    "status": "awaiting_postback_config",
+    "last_run_utc": "2026-12-19T09:37:36+00:00",
+    "last_note": "Connected HTTP 200 (2 ASP.NET hidden fields detected); no tabular rows on initial GET \u2014 configure agency/export POSTBACK selector once verified against live form HTML."
   },
   "totals": {
-    "rows": 8,
-    "spend": 32740000.0,
+    "rows": 0,
+    "spend": 0.0,
     "lobbying_vendor_matches": 0
   },
-  "by_fiscal_year": [
-    {
-      "fiscal_year": 2026,
-      "rows": 8,
-      "total_amount": 32740000.0
-    }
-  ],
-  "by_agency": [
-    {
-      "agency_code": "DHS",
-      "rows": 1,
-      "total_amount": 12400000.0,
-      "is_focus": true
-    },
-    {
-      "agency_code": "DOA/DET",
-      "rows": 2,
-      "total_amount": 6740000.0,
-      "is_focus": true
-    },
-    {
-      "agency_code": "DOT",
-      "rows": 1,
-      "total_amount": 3920000.0,
-      "is_focus": true
-    },
-    {
-      "agency_code": "UW System",
-      "rows": 1,
-      "total_amount": 3110000.0,
-      "is_focus": true
-    },
-    {
-      "agency_code": "DCF",
-      "rows": 1,
-      "total_amount": 2780000.0,
-      "is_focus": true
-    },
-    {
-      "agency_code": "DWD",
-      "rows": 1,
-      "total_amount": 2150000.0,
-      "is_focus": true
-    },
-    {
-      "agency_code": "ETF",
-      "rows": 1,
-      "total_amount": 1640000.0,
-      "is_focus": true
-    }
-  ],
-  "by_category": [
-    {
-      "category": "IT Consulting & Managed Services",
-      "rows": 3,
-      "total_amount": 19100000.0
-    },
-    {
-      "category": "Software & Cloud Subscriptions",
-      "rows": 3,
-      "total_amount": 8640000.0
-    },
-    {
-      "category": "Hardware & Infrastructure",
-      "rows": 2,
-      "total_amount": 5000000.0
-    }
-  ],
-  "top_vendors": [
-    {
-      "vendor": "Gainwell Technologies LLC",
-      "agency_code": "DHS",
-      "category": "IT Consulting & Managed Services",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 12400000.0,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Microsoft Corporation",
-      "agency_code": "DOA/DET",
-      "category": "Software & Cloud Subscriptions",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 4850000.0,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Deloitte Consulting LLP",
-      "agency_code": "DOT",
-      "category": "IT Consulting & Managed Services",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 3920000.0,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "CDW Government LLC",
-      "agency_code": "UW System",
-      "category": "Hardware & Infrastructure",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 3110000.0,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Accenture LLP",
-      "agency_code": "DCF",
-      "category": "IT Consulting & Managed Services",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 2780000.0,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Salesforce Inc.",
-      "agency_code": "DWD",
-      "category": "Software & Cloud Subscriptions",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 2150000.0,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Cisco Systems Inc.",
-      "agency_code": "DOA/DET",
-      "category": "Hardware & Infrastructure",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 1890000.0,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Carahsoft Technology Corp",
-      "agency_code": "ETF",
-      "category": "Software & Cloud Subscriptions",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 1640000.0,
-      "lobbying_principal": null
-    }
-  ]
+  "by_fiscal_year": [],
+  "by_agency": [],
+  "by_category": [],
+  "top_vendors": []
 }
