@@ -1303,7 +1303,7 @@ def scrape_lobbyists(
     extra_pages = _discover_lobbying_pages(raw, url, kind="Lobbyists")
     if len(items) <= 20:
         pw_ok, _pw_code, pw_raw, pw_xhrs, pw_err = _fetch_rendered_html(
-            url, wait_ms=2500, timeout_ms=25000, capture_xhr_keywords=("lobby", "search", "api")
+            url, wait_ms=2500, timeout_ms=25000
         )
         if pw_ok and pw_raw:
             pw_more, pw_raw_cnt, _ = _parse_lobbying_lobbyists_html(
@@ -1398,7 +1398,7 @@ def scrape_lobbying(
         az_pages = _discover_lobbying_pages(raw, prin_url, kind="Principals")
         if len(items) <= 40:
             pw_ok, _pw_code, pw_raw, pw_xhrs, pw_err = _fetch_rendered_html(
-                prin_url, wait_ms=2500, timeout_ms=25000, capture_xhr_keywords=("principal", "lobby", "search", "api")
+                prin_url, wait_ms=2500, timeout_ms=25000
             )
             if pw_ok and pw_raw:
                 pw_more, pw_raw_cnt, _ = _parse_lobbying_principals_html(
