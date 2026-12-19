@@ -1893,6 +1893,29 @@ House Style: Velvet Scalpel (Wisconsin State Capitol Morning Column)
 """.strip()
 
 
+
+
+def compute_wi_session_context(ts_iso: str | None = None) -> dict[str, Any]:
+    """Derive current year, Wisconsin odd-year legislative biennium, and next budget biennium dynamically."""
+    if ts_iso:
+        try:
+            year = dt.datetime.fromisoformat(str(ts_iso).replace("Z", "+00:00")).year
+        except Exception:
+            year = dt.datetime.now(dt.timezone.utc).year
+    else:
+        year = dt.datetime.now(dt.timezone.utc).year
+    if year % 2 == 1:
+        cur_start, next_start = year, year + 2
+    else:
+        cur_start, next_start = year - 1, year + 1
+    return {
+        "current_year": year,
+        "session_label": f"{cur_start}-{str(cur_start + 1)[-2:]}",
+        "next_session_label": f"{next_start}-{str(next_start + 1)[-2:]}",
+        "budget_biennium": f"{next_start}-{str(next_start + 2)[-2:]}",
+    }
+
+
 def velvet_scalpel_dial(sections: dict[str, list[dict[str, Any]]]) -> dict[str, Any]:
     """Compute a dynamic Velvet Scalpel intensity dial (2-10) from live news weight."""
     def _live(key: str) -> list[dict[str, Any]]:
