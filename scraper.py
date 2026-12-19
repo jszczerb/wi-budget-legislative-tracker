@@ -1301,7 +1301,24 @@ def scrape_lobbyists(
     budget_sec = float(net.get("lobbying_lobbyists_budget_sec", 40))
     t0 = time.monotonic()
     extra_pages = _discover_lobbying_pages(raw, url, kind="Lobbyists")
-    if not extra_pages and len(items) >= 20:
+    if len(items) <= 20:
+        pw_ok, _pw_code, pw_raw, pw_xhrs, pw_err = _fetch_rendered_html(
+            url, wait_ms=2500, timeout_ms=25000, capture_xhr_keywords=("lobby", "search", "api")
+        )
+        if pw_ok and pw_raw:
+            pw_more, pw_raw_cnt, _ = _parse_lobbying_lobbyists_html(
+                pw_raw, url, session, config.get("agencies", []), config.get("topic_keywords", {}), limit=max_items - len(items)
+            )
+            raw_cnt += pw_raw_cnt
+            for r in pw_more:
+                if r.get("url") not in seen_urls and len(items) < max_items:
+                    seen_urls.add(r["url"])
+                    items.append(r)
+            if not extra_pages:
+                extra_pages = _discover_lobbying_pages(pw_raw, url, kind="Lobbyists")
+            status["strategy"] = "lobbyists_playwright+az+cache_7d"
+            _log(f"  [lobbyists] playwright fallback yielded +{len(pw_more)} rows (xhrs={len(pw_xhrs)}, err={pw_err or 'none'})")
+    if not extra_pages:
         extra_pages = [f"{url}?letter={ch}" for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
     pages_checked = 0
     for purl in extra_pages:
@@ -1379,7 +1396,25 @@ def scrape_lobbying(
         az_budget = float(net.get("lobbying_principals_budget_sec", 40))
         az_t0 = time.monotonic()
         az_pages = _discover_lobbying_pages(raw, prin_url, kind="Principals")
-        if not az_pages and raw_cnt >= 80:
+        if len(items) <= 40:
+            pw_ok, _pw_code, pw_raw, pw_xhrs, pw_err = _fetch_rendered_html(
+                prin_url, wait_ms=2500, timeout_ms=25000, capture_xhr_keywords=("principal", "lobby", "search", "api")
+            )
+            if pw_ok and pw_raw:
+                pw_more, pw_raw_cnt, _ = _parse_lobbying_principals_html(
+                    pw_raw, prin_url, session, agencies, keywords, limit=limit - len(items)
+                )
+                status["raw_links_found"] += pw_raw_cnt
+                for rec in pw_more:
+                    key = rec["principal_name"].lower()
+                    if key not in prin_by_name and len(items) < limit:
+                        items.append(rec)
+                        prin_by_name[key] = rec
+                if not az_pages:
+                    az_pages = _discover_lobbying_pages(pw_raw, prin_url, kind="Principals")
+                status["strategy"] = "principals_playwright+az+bill_crosswalk"
+                _log(f"  [lobbying] playwright fallback yielded +{len(pw_more)} rows (xhrs={len(pw_xhrs)}, err={pw_err or 'none'})")
+        if not az_pages:
             az_pages = [f"{prin_url}?letter={ch}" for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
         sub_dir_kw = _sub_net_kwargs(config)
         az_checked = 0
@@ -3433,7 +3468,7 @@ def build_seeded_governor_data(config: dict[str, Any]) -> tuple[list[dict[str, A
         {"agency": "Department of Revenue (DOR)", "agency_code": "DOR", "focus": False, "incoming_name": "Scott F. Brown", "status": "Announced", "outgoing_name": "David Casey", "announced_date": "2026-12-17", "source_url": r2_url, "data_origin": "seeded_sample"},
         {"agency": "Department of Veterans Affairs (DVA)", "agency_code": "DVA", "focus": False, "incoming_name": "Deborah McGrath", "status": "Announced", "outgoing_name": "James Bond", "announced_date": "2026-12-17", "source_url": r2_url, "data_origin": "seeded_sample"},
         {"agency": "Department of Corrections (DOC)", "agency_code": "DOC", "focus": False, "incoming_name": "Jared Hoy", "status": "Carryover", "outgoing_name": "Jared Hoy", "announced_date": "2026-12-17", "source_url": r2_url, "data_origin": "seeded_sample"},
-        {"agency": "Department of Natural Resources (DNR)", "agency_code": "DNR", "focus": False, "incoming_name": "Secretary Hyun", "status": "Carryover", "outgoing_name": "Secretary Hyun", "announced_date": "2026-12-16", "source_url": r2_url, "data_origin": "seeded_sample"},
+        {"agency": "Department of Natural Resources (DNR)", "agency_code": "DNR", "focus": False, "incoming_name": "Karen Hyun", "status": "Carryover", "outgoing_name": "Karen Hyun", "announced_date": "2026-12-16", "source_url": r2_url, "data_origin": "seeded_sample"},
         {"agency": "Department of Health Services (DHS)", "agency_code": "DHS", "focus": True, "incoming_name": "", "status": "Pending", "outgoing_name": "Kirsten Johnson", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
         {"agency": "Department of Transportation (DOT)", "agency_code": "DOT", "focus": True, "incoming_name": "", "status": "Pending", "outgoing_name": "Kristina Boardman", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
         {"agency": "Department of Employee Trust Funds (ETF)", "agency_code": "ETF", "focus": True, "incoming_name": "", "status": "Pending", "outgoing_name": "John Voelker", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
@@ -3526,6 +3561,56 @@ def scrape_governor_transition(config: dict[str, Any]) -> tuple[list[dict[str, A
     status["matched_count"] = status["count"] = len(deduped)
     status["error"] = "; ".join(errors[:3])
     return deduped, seeded_cabinet, status
+
+
+
+
+def build_seeded_governors_office(config: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    """Verified Dec 2026 Governor-elect David Crowley Senior Leadership Team (6 appointees)."""
+    wp_lead = "https://www.wispolitics.com/2026/gov-elect-crowley-announces-senior-leadership-team/"
+    um_lead = "https://urbanmilwaukee.com/2026/12/08/crowley-taps-milwaukee-county-staffers-for-governors-office/"
+    nfts_cos = "https://www.newsfromthestates.com/article/crowley-announces-chief-staff%C2%A0"
+    return [
+        {"name": "Jeff Pertl", "title": "Chief of Staff", "announced_date": "2026-11-11", "background": "Former DCF Secretary (2024-Sept. 2026), DCF Deputy Secretary (2019-2024), DPI senior policy advisor, former Dane County supervisor; UW-Madison BA, UC Berkeley MPP.", "source_url": nfts_cos, "data_origin": "seeded_sample"},
+        {"name": "Katie Domina", "title": "Deputy Chief of Staff, Policy and Government Affairs", "announced_date": "2026-12-08", "background": "Former Gov. Evers Policy Director, Legislature Chief of Staff; UW-Madison BA & JD.", "source_url": wp_lead, "data_origin": "seeded_sample"},
+        {"name": "Priya Bhatia", "title": "Policy Director", "announced_date": "2026-12-08", "background": "6+ yrs at DCF incl. Division of Early Care & Education, Acts Housing attorney; Northwestern BA, UChicago JD.", "source_url": wp_lead, "data_origin": "seeded_sample"},
+        {"name": "Kyle Ashley", "title": "Director of Public Engagement", "announced_date": "2026-12-08", "background": "Milwaukee County community outreach director, former Evers Milwaukee regional gov relations director.", "source_url": um_lead, "data_origin": "seeded_sample"},
+        {"name": "Brandon Weathersby", "title": "Communications Director", "announced_date": "2026-12-08", "background": "Crowley's 1st-term Milwaukee County comms director, UW-Madison grad.", "source_url": wp_lead, "data_origin": "seeded_sample"},
+        {"name": "Jonathan Fera", "title": "Deputy Communications Director", "announced_date": "2026-12-08", "background": "Crowley's Milwaukee County comms director past 3 yrs, former Sen. Tammy Baldwin state press secretary, City of Milwaukee.", "source_url": um_lead, "data_origin": "seeded_sample"},
+    ]
+
+
+def crosslink_governors_office_to_officials(officials: list[dict[str, Any]], gov_office: list[dict[str, Any]]) -> None:
+    """Ensure Governor's Office Senior Leadership appointees appear in Officials CRM without changing 15-seat cabinet_tracker."""
+    existing_names = {str(o.get("name") or "").strip().lower() for o in officials}
+    for row in gov_office:
+        nm = str(row.get("name") or "").strip()
+        if not nm or nm.lower() in existing_names:
+            continue
+        slug = re.sub(r"[^a-z0-9]+", "-", nm.lower()).strip("-")
+        officials.append({
+            "id": f"gov-office-{slug}",
+            "name": nm,
+            "official_type": "Governor's Office",
+            "chamber": "Executive",
+            "party": "D",
+            "district": "",
+            "agency": "Executive",
+            "title": row.get("title", "Senior Leadership"),
+            "email": "",
+            "phone_madison": "",
+            "phone_district": "",
+            "office": "State Capitol, Madison, WI",
+            "staff": [],
+            "committees": [],
+            "term_info": f"Announced {row.get('announced_date', '')}".strip(),
+            "focus_tags": ["Executive", "Transition"],
+            "related_items": [],
+            "linkedin_search_url": _linkedin_search_url(nm, "Wisconsin Governor's Office"),
+            "url": row.get("source_url") or "https://crowley.wi.gov/Pages/Home.aspx",
+            "data_origin": row.get("data_origin", "seeded_sample"),
+        })
+        existing_names.add(nm.lower())
 
 
 def crosslink_cabinet_to_officials(officials: list[dict[str, Any]], cabinet: list[dict[str, Any]]) -> None:
@@ -3782,6 +3867,7 @@ def build_seeded_dataset(config: dict[str, Any]) -> dict[str, list[dict[str, Any
         ],
         "governor_updates": build_seeded_governor_data(config)[0],
         "cabinet_tracker": build_seeded_governor_data(config)[1],
+        "governors_office": build_seeded_governors_office(config),
         "public_meetings": [
             {"id": "pm-doa-it-council", "meeting_id": "PM-DOA-01", "title": "DOA/DET Enterprise IT & Cybersecurity Advisory Council (Seeded Reference)", "agency": "DOA/DET", "agencies": ["DOA/DET"], "focus_agencies": ["DOA/DET"], "date": (dt.date.today() + dt.timedelta(days=4)).isoformat(), "time": "10:00 AM", "location": "Hybrid / 101 E. Wilson St., Madison", "calendar_category": "Public Meeting", "status": "Scheduled", "topics": ["IT Modernization", "Cybersecurity & Risk"], "snippet": "Executive branch public meeting covering state IT security & enterprise modernization.", "url": "https://publicmeetings.wi.gov/", "data_origin": "seeded_sample"},
             {"id": "pm-dhs-medicaid", "meeting_id": "PM-DHS-02", "title": "DHS Medicaid & Human Services Stakeholder Meeting (Seeded Reference)", "agency": "DHS", "agencies": ["DHS"], "focus_agencies": ["DHS"], "date": (dt.date.today() + dt.timedelta(days=6)).isoformat(), "time": "1:30 PM", "location": "Virtual / Zoom", "calendar_category": "Public Meeting", "status": "Scheduled", "topics": ["Citizen & Digital Services"], "snippet": "Executive branch public meeting posted on publicmeetings.wi.gov.", "url": "https://publicmeetings.wi.gov/", "data_origin": "seeded_sample"},
@@ -3833,6 +3919,7 @@ def run_tracker(
     if seed_only:
         data_sections = seeded
         crosslink_cabinet_to_officials(data_sections["officials"], data_sections["cabinet_tracker"])
+        crosslink_governors_office_to_officials(data_sections["officials"], data_sections.setdefault("governors_office", build_seeded_governors_office(config)))
         crosswalk_bills_and_lobbying(data_sections["bills"], data_sections["lobbying"], lob_session)
         data_sections.setdefault("lobbyists", [])
 
@@ -3915,6 +4002,7 @@ def run_tracker(
             data_sections["lobbyists"] = []
         source_statuses.append(lby_st)
         crosslink_cabinet_to_officials(data_sections["officials"], data_sections["cabinet_tracker"])
+        crosslink_governors_office_to_officials(data_sections["officials"], data_sections.setdefault("governors_office", build_seeded_governors_office(config)))
         crosswalk_bills_and_lobbying(data_sections["bills"], data_sections["lobbying"], lob_session)
 
         any_live = any(s["mode"] == "live" and s["ok"] and s["count"] > 0 for s in source_statuses)
