@@ -349,6 +349,63 @@ _INVALID_OFFICIAL_NAMES = {
 }
 
 
+def _fetch_rendered_html(
+    url: str,
+    wait_ms: int = 4000,
+    timeout_ms: int = 20000,
+    click_search: bool = False,
+) -> tuple[bool, int | None, bytes, list[str], str]:
+    """Render a JS/SPA page via headless Playwright Chromium and capture XHR/JSON URLs.
+
+    Gracefully returns (False, None, b"", [], "playwright_not_installed") if Playwright is unavailable.
+    """
+    try:
+        from playwright.sync_api import sync_playwright  # type: ignore
+    except Exception:
+        return False, None, b"", [], "playwright_not_installed"
+
+    xhr_urls: list[str] = []
+    status_code: int | None = None
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
+                user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+            )
+            page = context.new_page()
+
+            def _on_resp(resp: Any) -> None:
+                try:
+                    ct = (resp.headers.get("content-type") or "").lower()
+                    u = str(resp.url or "")
+                    if ("json" in ct or "api/" in u.lower() or "odata" in u.lower() or "search" in u.lower()) and len(xhr_urls) < 8:
+                        if u not in xhr_urls and not u.endswith((".js", ".css", ".png", ".jpg", ".svg")):
+                            xhr_urls.append(u[:140])
+                except Exception:
+                    pass
+
+            page.on("response", _on_resp)
+            resp = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+            if resp is not None:
+                status_code = resp.status
+            page.wait_for_timeout(wait_ms)
+            if click_search:
+                for sel in ("button:has-text('Search')", "input[type='submit'][value*='Search' i]", "button[type='submit']"):
+                    try:
+                        loc = page.locator(sel).first
+                        if loc.count() > 0:
+                            loc.click(timeout=2500)
+                            page.wait_for_timeout(2500)
+                            break
+                    except Exception:
+                        pass
+            html_str = page.content()
+            browser.close()
+        return True, status_code, html_str.encode("utf-8", errors="replace"), xhr_urls, ""
+    except Exception as exc:
+        return False, status_code, b"", xhr_urls, f"playwright_err: {exc}"
+
+
 def is_valid_official_name(name: str) -> bool:
     """Return True only if name looks like a real person/office name, not boilerplate link text."""
     s = re.sub(r"\s+", " ", str(name or "")).strip()
@@ -367,13 +424,13 @@ def is_valid_official_name(name: str) -> bool:
 
 
 def normalize_party(text: str) -> str:
-    """Normalize Wisconsin party labels to 'R', 'D', or 'I' (without broken \b around parens)."""
+    """Normalize Wisconsin party labels to 'R', 'D', or 'I' (handles parens, badges, dashes, classes)."""
     s = str(text or "")
-    if re.search(r"\(\s*R\s*\)|\bRepublican\b|\bRep\.\s*[-–]|\bR\s*[-–]\s*[A-Za-z]|\bGOP\b", s, re.IGNORECASE):
+    if re.search(r"\(\s*R\s*\)|\bRepublican\b|\bGOP\b|\bRep\.?(?:\s*[-–:])|\bR\s*[-–]\s*[A-Za-z]|\bparty[-_]r\b|\brepublican\b", s, re.IGNORECASE):
         return "R"
-    if re.search(r"\(\s*D\s*\)|\bDemocrat(?:ic)?\b|\bDem\.\s*[-–]|\bD\s*[-–]\s*[A-Za-z]", s, re.IGNORECASE):
+    if re.search(r"\(\s*D\s*\)|\bDemocrat(?:ic)?\b|\bDem\.?(?:\s*[-–:])|\bD\s*[-–]\s*[A-Za-z]|\bparty[-_]d\b|\bdemocrat\b", s, re.IGNORECASE):
         return "D"
-    if re.search(r"\(\s*I\s*\)|\bIndependent\b|\bInd\.\s*[-–]|\bI\s*[-–]\s*[A-Za-z]", s, re.IGNORECASE):
+    if re.search(r"\(\s*I\s*\)|\bIndependent\b|\bInd\.?(?:\s*[-–:])|\bI\s*[-–]\s*[A-Za-z]|\bparty[-_]i\b", s, re.IGNORECASE):
         return "I"
     return ""
 
@@ -1002,8 +1059,10 @@ def _linkedin_search_url(name: str, role_hint: str = "Wisconsin") -> str:
 
 
 def _extract_bill_key(bill_number: str) -> str:
-    """Normalize '2025 AB 150' or 'SB 45' -> 'AB150' or 'SB45' for lobbying.wi.gov BillKey."""
-    m = re.search(r"\b(AB|SB|AJR|SJR|AR|SR)\s*(\d+)\b", str(bill_number or "").upper())
+    """Normalize '2025 AB 150', 'AB-150', 'AB0150', or 'REGAB150' -> 'AB150' for lobbying.wi.gov BillKey."""
+    s = str(bill_number or "").upper().strip()
+    s = re.sub(r"^(?:REG|SS\d+)", "", s)
+    m = re.search(r"(?:^|[^A-Z])(AB|SB|AJR|SJR|AR|SR)[-\s]*0*(\d+)(?:\b|$)", s)
     return f"{m.group(1)}{m.group(2)}" if m else ""
 
 
@@ -1018,7 +1077,7 @@ def _parse_position(text: str) -> str:
     return "Undisclosed"
 
 
-def _parse_lobbying_principals_html(html_bytes: bytes, base_url: str, session: str, agencies: list[dict[str, Any]], keywords: dict[str, list[str]], limit: int = 40) -> tuple[list[dict[str, Any]], int, list[dict[str, str]]]:
+def _parse_lobbying_principals_html(html_bytes: bytes, base_url: str, session: str, agencies: list[dict[str, Any]], keywords: dict[str, list[str]], limit: int = 2500) -> tuple[list[dict[str, Any]], int, list[dict[str, str]]]:
     items: list[dict[str, Any]] = []
     samples: list[dict[str, str]] = []
     if BeautifulSoup is None:
@@ -1089,6 +1148,119 @@ def _parse_lobbying_bill_page(html_bytes: bytes, page_url: str) -> list[dict[str
     return results
 
 
+def _parse_lobbying_lobbyists_html(
+    html_bytes: bytes,
+    base_url: str,
+    session: str,
+    agencies: list[dict[str, Any]],
+    keywords: dict[str, list[str]],
+    limit: int = 2500,
+) -> tuple[list[dict[str, Any]], int, list[dict[str, str]]]:
+    """Parse ALL licensed lobbyists (individual people & firms) from lobbying.wi.gov/Who/Lobbyists/{session}/SearchNames."""
+    items: list[dict[str, Any]] = []
+    samples: list[dict[str, str]] = []
+    if BeautifulSoup is None or not html_bytes:
+        return items, 0, samples
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    anchors = soup.find_all("a", href=True)
+    seen: set[str] = set()
+    for a in anchors:
+        href = urljoin(base_url, a["href"]).split("#")[0]
+        name = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if not name or len(name) < 3 or href in seen:
+            continue
+        low_href = href.lower()
+        if "/who/lobbyistinformation/" not in low_href and "/who/lobbyists/" not in low_href and "lobbyistid" not in low_href:
+            if len(items) < 5:
+                record_unmatched(samples, href, name)
+            continue
+        if "searchnames" in low_href or name.lower() in ("search", "lobbyists", "back"):
+            continue
+        seen.add(href)
+        ctx = extract_row_context(a)
+        firm = ""
+        m_firm = re.search(r"(?:firm|employer|organization)\s*[:\-]\s*([^|;\n]{2,80})", ctx, re.IGNORECASE)
+        if m_firm:
+            firm = m_firm.group(1).strip()
+        items.append({
+            "id": f"lobby-person-{len(items) + 1}",
+            "record_type": "lobbyist",
+            "name": name[:160],
+            "firm": firm[:140],
+            "session": session,
+            "principals": [],
+            "agencies": match_agencies(ctx, agencies) or ["Cross-Agency"],
+            "topics": match_topics(ctx, keywords) or [],
+            "date": dt.date.today().isoformat(),
+            "status": f"Licensed Lobbyist ({session})",
+            "summary": ctx[:240] or f"Licensed Wisconsin lobbyist ({session}).",
+            "url": href,
+            "data_origin": "live",
+        })
+        if len(items) >= limit:
+            break
+    return items, len(anchors), samples
+
+
+def is_lobbyists_cache_fresh(cache_data: dict[str, Any], max_age_days: int = 7) -> bool:
+    """Return True if cached lobbyists directory exists and is newer than max_age_days."""
+    rows = cache_data.get("lobbyists") or []
+    if len(rows) < 50:
+        return False
+    ts = str((cache_data.get("metadata") or {}).get("lobbyists_refreshed_at_utc") or (cache_data.get("metadata") or {}).get("generated_at_utc") or "")
+    if not ts:
+        return False
+    try:
+        parsed = dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        age = (dt.datetime.now(dt.timezone.utc) - parsed).total_seconds() / 86400.0
+        return age < max_age_days
+    except Exception:
+        return False
+
+
+def scrape_lobbyists(
+    config: dict[str, Any],
+    cache_data: dict[str, Any] | None = None,
+    refresh: bool = False,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Fetch ALL licensed WI lobbyists (people & firms) with 7-day cache reuse & 60s budget."""
+    sources = config.get("sources", {})
+    net = config.get("network", {})
+    session = config.get("lobbying_session", "2025REG")
+    max_items = int(net.get("lobbying_max_lobbyists", 2500))
+    max_age_days = int(net.get("lobbying_cache_max_age_days", 7))
+    tpl = sources.get(
+        "lobbying_lobbyists_url_template",
+        "https://lobbying.wi.gov/Who/Lobbyists/{session}/SearchNames",
+    )
+    url = tpl.format(session=session)
+    status = make_status(f"Eye on Lobbying - Lobbyists ({session})", url, "lobbyists_search+cache_7d")
+    if (not refresh) and cache_data and is_lobbyists_cache_fresh(cache_data, max_age_days=max_age_days):
+        cached = list(cache_data.get("lobbyists") or [])
+        status["mode"] = "cached"
+        status["ok"] = True
+        status["raw_links_found"] = len(cached)
+        status["matched_count"] = status["count"] = len(cached)
+        return cached, status
+
+    kw = _net_kwargs(config, timeout_override=10)
+    kw["max_retries"] = 1
+    ok, code, raw, err = fetch_url(url, **kw)
+    status["http_status"] = code
+    if not ok:
+        status["error"] = err or "fetch_failed"
+        return [], status
+    items, raw_cnt, samples = _parse_lobbying_lobbyists_html(
+        raw, url, session, config.get("agencies", []), config.get("topic_keywords", {}), limit=max_items
+    )
+    status["ok"] = True
+    status["raw_links_found"] = raw_cnt
+    status["matched_count"] = status["count"] = len(items)
+    if not items:
+        status["sample_unmatched_hrefs"] = samples[:5]
+    return items, status
+
+
 def scrape_lobbying(
     config: dict[str, Any],
     bills: list[dict[str, Any]] | None = None,
@@ -1099,7 +1271,7 @@ def scrape_lobbying(
     sources, agencies, keywords = config["sources"], config["agencies"], config["keywords"]
     net = config.get("network", {})
     session = config.get("lobbying_session", "2025REG")
-    limit = int(max_items or net.get("lobbying_max_principals", 40))
+    limit = int(max_items or net.get("lobbying_max_principals", 2500))
     max_bill_lookups = int(net.get("lobbying_max_bill_lookups", 25))
     prin_url = sources.get(
         "lobbying_principals_url_template",
@@ -1901,7 +2073,24 @@ def scrape_vendornet_bids(config: dict[str, Any]) -> tuple[list[dict[str, Any]],
     home_url = sources.get("vendornet_url") or "https://vendornet.wi.gov/"
     esup_url = sources.get("esupplier_url") or "https://esupplier.wi.gov/"
     kw = _net_kwargs(config, timeout_override=20)
-    status = make_status("VendorNet RFIs / RFPs / RFBs", home_url, "vendornet_discover_public_html")
+    status = make_status("VendorNet RFIs / RFPs / RFBs", home_url, "vendornet_playwright+discover")
+    pw_ok, pw_code, pw_raw, pw_xhrs, pw_err = _fetch_rendered_html(home_url, wait_ms=4000, timeout_ms=18000)
+    if pw_ok and pw_raw:
+        status["http_status"] = pw_code or 200
+        status["ok"] = True
+        p_cnt, p_samples, p_hint = _collect_html_diagnostics(pw_raw, home_url)
+        status["raw_links_found"] = p_cnt
+        parsed = parse_vendornet_html(pw_raw, home_url, esupplier_url=esup_url)
+        if parsed:
+            status["matched_count"] = status["count"] = len(parsed)
+            return parsed, status
+        if p_samples:
+            status["sample_unmatched_hrefs"] = p_samples[:5]
+        extra = f"xhr={','.join(pw_xhrs[:3])}" if pw_xhrs else ""
+        if extra or p_hint:
+            errors.append(f"pw_0_matched ({'; '.join(x for x in (extra, p_hint) if x)})")
+    elif pw_err and pw_err != "playwright_not_installed":
+        errors.append(pw_err)
     items: list[dict[str, Any]] = []
     errors: list[str] = []
     last_raw = b""
@@ -2038,7 +2227,26 @@ def scrape_public_notices(config: dict[str, Any]) -> tuple[list[dict[str, Any]],
     sources = config.get("sources", {})
     url = sources.get("public_notices_url") or "https://publicnotices.wisconsin.gov/Search"
     kw = _net_kwargs(config, timeout_override=20)
-    status = make_status("Wisconsin Public Notices", url, "public_notices_html+jsonld_diag")
+    status = make_status("Wisconsin Public Notices", url, "public_notices_playwright+html")
+    pw_ok, pw_code, pw_raw, pw_xhrs, pw_err = _fetch_rendered_html(url, wait_ms=4000, timeout_ms=18000, click_search=True)
+    if pw_ok and pw_raw:
+        status["http_status"] = pw_code or 200
+        status["ok"] = True
+        p_cnt, p_samples, p_hint = _collect_html_diagnostics(pw_raw, url)
+        status["raw_links_found"] = p_cnt
+        items = parse_public_notices_html(pw_raw, url)
+        if items:
+            status["matched_count"] = status["count"] = len(items)
+            return items, status
+        if p_samples:
+            status["sample_unmatched_hrefs"] = p_samples[:5]
+        extra = f"xhr={','.join(pw_xhrs[:3])}" if pw_xhrs else ""
+        err_msg = f"pw 0 matched from {p_cnt} anchors ({'; '.join(x for x in (extra, p_hint) if x)})"
+        status["matched_count"] = status["count"] = 0
+        status["error"] = err_msg
+        return [], status
+    elif pw_err and pw_err != "playwright_not_installed":
+        err_msg = pw_err
     items: list[dict[str, Any]] = []
     err_msg = ""
 
@@ -2192,8 +2400,9 @@ def scrape_governor_transition(config: dict[str, Any]) -> tuple[list[dict[str, A
         ("crowley.wi.gov/policy", sources.get("crowley_policy_url", "https://crowley.wi.gov/Pages/PolicyCommittees.aspx"), False, True),
         ("crowleyforwi.com", sources.get("crowley_campaign_url", "https://www.crowleyforwi.com/"), True, False),
         ("evers.wi.gov/cabinet", sources.get("evers_cabinet_url", "https://evers.wi.gov/Pages/about/cabinet.aspx"), False, True),
-        ("wispolitics.com/rss", sources.get("wispolitics_press_url", "https://www.wispolitics.com/category/pressreleases/feed/"), True, False),
     ]
+    if sources.get("wispolitics_press_url"):
+        urls.append(("wispolitics.com/rss", sources["wispolitics_press_url"], True, False))
     kw = _net_kwargs(config, timeout_override=15)
     kw["max_retries"] = 1
     kw["legis_delay_sec"] = 0.8
@@ -2351,7 +2560,26 @@ def scrape_public_meetings(config: dict[str, Any]) -> tuple[list[dict[str, Any]]
     url = config.get("sources", {}).get("public_meetings_url") or "https://publicmeetings.wi.gov/"
     kw = _net_kwargs(config, timeout_override=15)
     kw["max_retries"] = 1
-    status = make_status("WI Public Meetings Portal", url, "publicmeetings_html+jsonld_diag")
+    status = make_status("WI Public Meetings Portal", url, "publicmeetings_playwright+html")
+    pw_ok, pw_code, pw_raw, pw_xhrs, pw_err = _fetch_rendered_html(url, wait_ms=4000, timeout_ms=18000)
+    if pw_ok and pw_raw:
+        status["http_status"] = pw_code or 200
+        status["ok"] = True
+        p_cnt, p_samples, p_hint = _collect_html_diagnostics(pw_raw, url)
+        status["raw_links_found"] = p_cnt
+        items = parse_public_meetings_html(pw_raw, url)
+        if items:
+            status["matched_count"] = status["count"] = len(items)
+            return items, status
+        if p_samples:
+            status["sample_unmatched_hrefs"] = p_samples[:5]
+        extra = f"xhr={','.join(pw_xhrs[:3])}" if pw_xhrs else ""
+        err_msg = f"pw 0 matched from {p_cnt} anchors ({'; '.join(x for x in (extra, p_hint) if x)})"
+        status["matched_count"] = status["count"] = 0
+        status["error"] = err_msg
+        return [], status
+    elif pw_err and pw_err != "playwright_not_installed":
+        err_msg = pw_err
     items: list[dict[str, Any]] = []
     err_msg = ""
     t0 = time.monotonic()
@@ -2544,6 +2772,21 @@ def run_tracker(
         data_sections = seeded
         crosslink_cabinet_to_officials(data_sections["officials"], data_sections["cabinet_tracker"])
         crosswalk_bills_and_lobbying(data_sections["bills"], data_sections["lobbying"], lob_session)
+        lby_rows, lby_status = scrape_lobbyists(config, cache_data=cache_data, refresh=getattr(args, "refresh_officials", False))
+        if lby_rows:
+            data_sections["lobbyists"] = lby_rows
+            if lby_status["mode"] != "cached":
+                lby_status["mode"] = "live"
+            sources_status.append(lby_status)
+        elif cache_data and cache_data.get("lobbyists"):
+            data_sections["lobbyists"] = list(cache_data["lobbyists"])
+            lby_status["mode"] = "cached"
+            lby_status["matched_count"] = lby_status["count"] = len(data_sections["lobbyists"])
+            sources_status.append(lby_status)
+        else:
+            data_sections.setdefault("lobbyists", [])
+            sources_status.append(lby_status)
+
         source_statuses = [
             {
                 **make_status("All Sources (13 official feeds)", config["sources"]["doa_current_budget_page"], "seed_only"),

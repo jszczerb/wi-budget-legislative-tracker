@@ -1,6 +1,6 @@
 {
   "project": "Wisconsin DOA Budget & Legislative Tracker",
-  "version": "6.7.0",
+  "version": "6.9.0",
   "biennium": "2027-29",
   "legislative_sessions": [
     "2027",
@@ -14,7 +14,7 @@
     "max_retries": 3,
     "backoff_base_sec": 1.5,
     "admin_rules_html_first": true,
-    "lobbying_max_principals": 40,
+    "lobbying_max_principals": 2500,
     "lobbying_max_bill_lookups": 20,
     "officials_fetch_profiles": true,
     "officials_max_profiles": 132,
@@ -23,7 +23,10 @@
     "lobbying_budget_sec": 60,
     "officials_budget_sec": 90,
     "officials_cache_max_age_days": 7,
-    "officials_profile_delay_sec": 0.4
+    "officials_profile_delay_sec": 0.4,
+    "playwright_budget_sec": 45,
+    "lobbying_max_lobbyists": 2500,
+    "lobbying_cache_max_age_days": 7
   },
   "sources": {
     "doa_current_budget_page": "https://doa.wi.gov/Pages/StateFinances/CurrentBiennialBudget.aspx",
@@ -76,8 +79,8 @@
     "crowley_policy_url": "https://crowley.wi.gov/Pages/PolicyCommittees.aspx",
     "crowley_campaign_url": "https://www.crowleyforwi.com/",
     "evers_cabinet_url": "https://evers.wi.gov/Pages/about/cabinet.aspx",
-    "wispolitics_press_url": "https://www.wispolitics.com/category/pressreleases/feed/",
-    "public_meetings_url": "https://publicmeetings.wi.gov/"
+    "public_meetings_url": "https://publicmeetings.wi.gov/",
+    "lobbying_lobbyists_url_template": "https://lobbying.wi.gov/Who/Lobbyists/{session}/SearchNames"
   },
   "agencies": [
     {
