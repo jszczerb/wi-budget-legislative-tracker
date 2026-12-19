@@ -52,10 +52,11 @@ jobs:
       - name: Install Playwright Chromium (for JS-rendered portals)
         run: python -m playwright install chromium --with-deps
 
-      - name: Run tracker scraper (v7.3.0)
+      - name: Run tracker scraper (v7.4.1)
         env:
           ALLOW_SEED_FALLBACK: "true"
           PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           ARGS="--config config.json --output data/data.json --cache-from data/data.json"
           if [ "${{ github.event.inputs.parse_pdfs || 'true' }}" = "true" ]; then
@@ -69,7 +70,7 @@ jobs:
           fi
           python -u scraper.py $ARGS
 
-      - name: Print source diagnostics summary (v7.3.0)
+      - name: Print source diagnostics summary (v7.4.1)
         run: |
           python - << 'PY'
           import json
@@ -87,6 +88,8 @@ jobs:
           bills = d.get("bills", [])
           bills_with_lob = sum(1 for b in bills if (b.get("lobbying_count") or 0) > 0 or b.get("lobbying_principals"))
           print(f"LOBBYING_CROSSWALK_STATS: bills_total={len(bills)} bills_with_lobbying={bills_with_lob}")
+          print("CABINET_SUMMARY:", m.get("cabinet_summary"))
+          print("LOBBYISTS_TOTAL:", len(d.get("lobbyists", [])))
           for s in m["sources_status"]:
               print(
                   " -", s["source"],

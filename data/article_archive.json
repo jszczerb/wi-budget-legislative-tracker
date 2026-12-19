@@ -1,1 +1,26 @@
-[]
+{
+  "editions": [],
+  "specials": [
+    {
+      "slug": "jenni-dye-doa-secretary",
+      "date": "2026-12-19",
+      "category": "Cabinet & Transition",
+      "subject": "Jenni Dye tapped as Wisconsin DOA Secretary",
+      "headline": "Meet the Quiet Broker Behind Wisconsin's Biggest Checkbook",
+      "subhead": "Governor-elect David Crowley tapped Jenni Dye to run the Department of Administration, putting a familiar Capitol operator at the center of the budget, state IT, and agency execution.",
+      "paragraphs": [
+        "If the Capitol had a master switchboard hidden behind a marble staircase, it would have the Department of Administration nameplate on the door. On December 15, 2026, Governor-elect David Crowley tapped Jenni Dye to run that shop as Wisconsin's next DOA Secretary, ahead of the January 4, 2027 swearing-in.",
+        "Most voters can name their local sheriff before they can explain what DOA does on a Tuesday morning, which is precisely why this pick matters. The Secretary of Administration sits where campaign promises meet spreadsheets, state contracts, facilities, and enterprise technology. When a governor announces a big idea, DOA is the office that figures out how to budget it, staff it, buy the software, and keep the lights on across state agencies.",
+        "Dye is not stepping into an unfamiliar hallway. She comes from serving as Deputy Chief of Staff to Governor Tony Evers and previously worked as DOA Policy Director. That resume matters because budget writing and agency management in Wisconsin reward people who already know which levers stick, which deadlines sneak up early, and how state agencies talk to the Legislature when the fiscal debates turn frosty.",
+        "For cities and taxpayers from Green Bay to Eau Claire to Milwaukee, the ripple effects are rarely flashy, yet they show up everywhere: how cleanly state technology upgrades roll out, how smoothly procurement moves from wish list to signed contract, and how clearly the governor's biennial budget priorities are translated into bills lawmakers can actually vote on.",
+        "What to watch next starts right after January 4, 2027. Look closely at how quickly DOA organizes its budget instructions, fills senior division posts, and sets the pace on state technology modernization and contracting timelines before the next round of legislative hearings heats up."
+      ],
+      "bottom_line": "The headline belongs to the corner office, but the math, contracts, and day-to-day execution run straight through Jenni Dye's desk at DOA.",
+      "source_urls": [
+        "https://doa.wi.gov/",
+        "https://docs.legis.wisconsin.gov/"
+      ],
+      "generated_by": "inaugural_verified"
+    }
+  ]
+}

@@ -1097,11 +1097,14 @@ def _parse_lobbying_principals_html(html_bytes: bytes, base_url: str, session: s
         if not name or len(name) < 3 or href in seen:
             continue
         low_href = href.lower()
-        if "/who/principalinformation/" not in low_href and "/who/principals/" not in low_href and "principalid" not in low_href:
+        if not any(tok in low_href for tok in (
+            "/who/principalinformation/", "/who/principal/", "/who/principals/",
+            "principalid=", "principalkey=", "orgid=",
+        )):
             if len(items) < 5:
                 record_unmatched(samples, href, name)
             continue
-        if "searchnames" in low_href or "search" in name.lower():
+        if "searchnames" in low_href or name.lower().strip() in ("search", "search names", "back", "home", "principals", "lobbyists", "who"):
             continue
         seen.add(href)
         ctx = extract_row_context(a)
@@ -1119,6 +1122,7 @@ def _parse_lobbying_principals_html(html_bytes: bytes, base_url: str, session: s
             "admin_rules": sorted(set(re.findall(r"\bCR\s*\d{2}-\d+\b", ctx.upper()))),
             "positions": {},
             "agencies": match_agencies(ctx, agencies) or ["Cross-Agency"],
+            "is_focus_agency": bool(match_agencies(ctx, agencies)),
             "date": dt.date.today().isoformat(),
             "status": f"Registered Principal ({session})",
             "summary": ctx[:280] or f"Registered lobbying principal for Wisconsin {session} session.",
@@ -1176,11 +1180,14 @@ def _parse_lobbying_lobbyists_html(
         if not name or len(name) < 3 or href in seen:
             continue
         low_href = href.lower()
-        if "/who/lobbyistinformation/" not in low_href and "/who/lobbyists/" not in low_href and "lobbyistid" not in low_href:
+        if not any(tok in low_href for tok in (
+            "/who/lobbyistinformation/", "/who/lobbyist/", "/who/lobbyists/",
+            "lobbyistid=", "lobbyistkey=",
+        )):
             if len(items) < 5:
                 record_unmatched(samples, href, name)
             continue
-        if "searchnames" in low_href or name.lower() in ("search", "lobbyists", "back"):
+        if "searchnames" in low_href or name.lower().strip() in ("search", "search names", "lobbyists", "back", "home", "principals", "who"):
             continue
         seen.add(href)
         ctx = extract_row_context(a)
@@ -1238,7 +1245,7 @@ def _discover_lobbying_pages(html_bytes: bytes, base_url: str, kind: str = "Prin
         txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
         if kind_low not in low or href in seen:
             continue
-        if any(tok in low for tok in ("page=", "letter=", "startwith", "startswith", "searchnames/", "search?")):
+        if any(tok in low for tok in ("page=", "p=", "letter=", "startwith", "startswith", "searchnames/", "searchresults", "search?")):
             seen.add(href)
             found.append(href)
         elif re.fullmatch(r"[A-Z]|Next|>", txt, re.IGNORECASE):
@@ -1307,8 +1314,12 @@ def scrape_lobbyists(
     status["ok"] = True
     status["raw_links_found"] = raw_cnt
     status["matched_count"] = status["count"] = len(items)
+    status["lobbyists_raw"] = raw_cnt
+    status["lobbyists_parsed"] = len(items)
+    status["lobbyists_pages_fetched"] = 1 + pages_checked
     if pages_checked:
         status["strategy"] = f"lobbyists_search+az({pages_checked}p)+cache_7d"
+    _log(f"  [lobbyists] lobbyists_raw={raw_cnt} lobbyists_parsed={len(items)} lobbyists_pages_fetched={1 + pages_checked} sample_urls={[r.get('url', '') for r in items[:3]]}")
     if not items:
         status["sample_unmatched_hrefs"] = samples[:5]
     return items, status
@@ -1380,8 +1391,12 @@ def scrape_lobbying(
                 if key not in prin_by_name and len(items) < limit:
                     items.append(rec)
                     prin_by_name[key] = rec
+        status["principals_raw"] = status["raw_links_found"]
+        status["principals_parsed"] = len(items)
+        status["principals_pages_fetched"] = 1 + az_checked
         if az_checked:
             status["strategy"] = f"principals_az({az_checked}p)+bill_crosswalk"
+        _log(f"  [lobbying] principals_raw={status['raw_links_found']} principals_parsed={len(items)} principals_pages_fetched={1 + az_checked} sample_urls={[r.get('url', '') for r in items[:3]]}")
     elif err:
         errors.append(f"Principals: {err}")
 
@@ -1962,6 +1977,35 @@ def normalize_calendar_fields(data_sections: dict[str, list[dict[str, Any]]]) ->
 
 
 
+CABINET_FILLED_STATUSES = (
+    "announced", "carryover", "named", "confirmed", "appointed", "acting", "filled", "nominated",
+)
+
+
+def compute_cabinet_summary(cabinet_tracker: list[dict[str, Any]] | None) -> dict[str, int]:
+    """Single source of truth for cabinet seat counts across UI badge, tab header, and Auggie prose."""
+    rows = cabinet_tracker or []
+    filled = 0
+    announced = 0
+    carryover = 0
+    for c in rows:
+        st = str(c.get("status") or "").strip().lower()
+        if st in CABINET_FILLED_STATUSES:
+            filled += 1
+        if st == "announced":
+            announced += 1
+        elif st == "carryover":
+            carryover += 1
+    total = len(rows)
+    return {
+        "total": total,
+        "filled": filled,
+        "pending": max(0, total - filled),
+        "announced": announced,
+        "carryover": carryover,
+    }
+
+
 AUGGIE_KOWALSKI_PROMPT = """
 Role & Persona:
 You are Auggie Kowalski, a sharp-eyed, goofy, deeply observant Wisconsin columnist (the Dairy State's answer to Dan Neil): dazzling, playful vocabulary, killer rhythm, allergic to stiff bureaucratic language, smashing high-brow wit against low-brow Midwest reality, with passing nods to a Friday fish fry.
@@ -2117,7 +2161,7 @@ def _compose_auggie_edition(
 
     gov_live = _live_items_only(sections.get("governor_updates"))
     cab_all = sections.get("cabinet_tracker") or []
-    cab_set = [c for c in cab_all if str(c.get("status") or "").lower() in ("named", "confirmed", "appointed", "announced", "acting")]
+    cab_sum = compute_cabinet_summary(cab_all)
     bud_live = _live_items_only(sections.get("budget_requests"))
     lfb_live = _live_items_only(sections.get("lfb_motions"))
     bills_live = _live_items_only(sections.get("bills"))
@@ -2160,7 +2204,7 @@ def _compose_auggie_edition(
     # Optional LLM upgrade if GEMINI_API_KEY is present
     llm_ctx_lines = [
         f"Date: {date_nice} ({sctx['session_label']} session, {sctx['budget_biennium']} budget)",
-        f"Cabinet chairs named: {len(cab_set)} of {len(cab_all)}",
+        f"Cabinet chairs set: {cab_sum['filled']} of {cab_sum['total']} ({cab_sum['announced']} announced, {cab_sum['carryover']} carryover, {cab_sum['pending']} pending)",
         f"Governor/Executive headlines: {'; '.join(_title(gov_live, i) for i in range(min(3, len(gov_live)))) or 'None'}",
         f"Bills: {'; '.join(_title(bills_live, i) for i in range(min(3, len(bills_live)))) or 'None'}",
         f"Executive actions: {top_exec or 'None'}",
@@ -2207,12 +2251,12 @@ def _compose_auggie_edition(
     if top_gov:
         p2 = (
             f"Across the hall, the real choreography is the follow-through. {top_gov} leads today's executive docket, "
-            f"with {len(cab_set)} of {len(cab_all)} cabinet chairs now spoken for. "
+            f"with {cab_sum['filled']} of {cab_sum['total']} cabinet chairs now spoken for. "
             + (f"Meanwhile, administrative rule writers quietly floated {top_rule}, which is Capitol shorthand for turning a headline into an actual Tuesday morning instruction manual." if top_rule else "Every empty chair left in that lineup is a polite reminder that Madison loves suspense almost as much as a supper club relish tray.")
         )
     else:
         p2 = (
-            f"In the Governor's wing, {len(cab_set)} of {len(cab_all)} cabinet chairs are accounted for while agency staff sort through the day's marching orders. "
+            f"In the Governor's wing, {cab_sum['filled']} of {cab_sum['total']} cabinet chairs are accounted for while agency staff sort through the day's marching orders. "
             + (f"Keep half an eye on {top_rule}, because rules written in tiny type always outlive the press release." if top_rule else "Quiet days in the executive wing rarely stay quiet for long.")
         )
 
@@ -2290,6 +2334,236 @@ def _compose_auggie_intraday_update(
     }
 
 
+
+
+AUGGIE_SPECIAL_PROMPT = """
+Role & Persona:
+You are Auggie Kowalski writing a standalone Special Report for Wisconsin readers: the same sharp-eyed, goofy, deeply observant Capitol columnist (Dan Neil cadence, dazzling vocabulary, zero stiff bureaucracy, light authentic Wisconsin flavor, occasional nod to a Friday fish fry), now slowing down for a deeper, single-subject explainer.
+
+Golden Rule 1 (NEVER talk about the plumbing):
+Absolutely NO mention of "data collection," "scraped," "feeds," "databases," "algorithms," "prompts," "live records," or "Dial X/10" anywhere inside the article prose.
+
+Golden Rule 2 (Trace the food chain with deeper stakes):
+1. The Spark: What happened and who made the move.
+2. The Follow-Through: How the agency, cabinet, committee, or law actually puts it into practice.
+3. The Wallet & Stakes: Where real money goes, who feels it from Green Bay to Eau Claire to Milwaukee, and what to watch next.
+
+Golden Rule 3 (Strict factual grounding):
+Use ONLY verified facts supplied below. Never invent quotes, dates, dollar figures, or titles. Zero car, automotive, racing, or mechanical metaphors. Zero em-dashes.
+
+Output Structure (JSON):
+- headline (punchy, clever, slightly cheeky)
+- subhead (one crisp explanatory sentence)
+- paragraphs (array of 4 to 6 cohesive paragraphs)
+- bottom_line (one sharp, memorable closing sentence)
+""".strip()
+
+
+def _slugify_topic(text: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", str(text or "").lower()).strip("-")
+    return s[:64] or "capitol-special"
+
+
+def _inaugural_jenni_dye_special() -> dict[str, Any]:
+    """Inaugural Special Report on Jenni Dye (strictly verified facts, zero invented quotes)."""
+    return {
+        "slug": "jenni-dye-doa-secretary",
+        "date": "2026-12-19",
+        "category": "Cabinet & Transition",
+        "subject": "Jenni Dye tapped as Wisconsin DOA Secretary",
+        "headline": "Meet the Quiet Broker Behind Wisconsin's Biggest Checkbook",
+        "subhead": "Governor-elect David Crowley tapped Jenni Dye to run the Department of Administration, putting a familiar Capitol operator at the center of the budget, state IT, and agency execution.",
+        "paragraphs": [
+            "If the Capitol had a master switchboard hidden behind a marble staircase, it would have the Department of Administration nameplate on the door. On December 15, 2026, Governor-elect David Crowley tapped Jenni Dye to run that shop as Wisconsin's next DOA Secretary, ahead of the January 4, 2027 swearing-in.",
+            "Most voters can name their local sheriff before they can explain what DOA does on a Tuesday morning, which is precisely why this pick matters. The Secretary of Administration sits where campaign promises meet spreadsheets, state contracts, facilities, and enterprise technology. When a governor announces a big idea, DOA is the office that figures out how to budget it, staff it, buy the software, and keep the lights on across state agencies.",
+            "Dye is not stepping into an unfamiliar hallway. She comes from serving as Deputy Chief of Staff to Governor Tony Evers and previously worked as DOA Policy Director. That resume matters because budget writing and agency management in Wisconsin reward people who already know which levers stick, which deadlines sneak up early, and how state agencies talk to the Legislature when the fiscal debates turn frosty.",
+            "For cities and taxpayers from Green Bay to Eau Claire to Milwaukee, the ripple effects are rarely flashy, yet they show up everywhere: how cleanly state technology upgrades roll out, how smoothly procurement moves from wish list to signed contract, and how clearly the governor's biennial budget priorities are translated into bills lawmakers can actually vote on.",
+            "What to watch next starts right after January 4, 2027. Look closely at how quickly DOA organizes its budget instructions, fills senior division posts, and sets the pace on state technology modernization and contracting timelines before the next round of legislative hearings heats up.",
+        ],
+        "bottom_line": "The headline belongs to the corner office, but the math, contracts, and day-to-day execution run straight through Jenni Dye's desk at DOA.",
+        "source_urls": [
+            "https://doa.wi.gov/",
+            "https://docs.legis.wisconsin.gov/",
+        ],
+        "generated_by": "inaugural_verified",
+    }
+
+
+def _load_archive_store(archive_path: Path | None) -> dict[str, list[dict[str, Any]]]:
+    """Backward-compatible loader supporting both v7.3 list format and v7.4 {editions, specials} dict."""
+    store: dict[str, list[dict[str, Any]]] = {"editions": [], "specials": []}
+    if archive_path and archive_path.exists():
+        try:
+            loaded = json.loads(archive_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                store["editions"] = [x for x in loaded if isinstance(x, dict)]
+            elif isinstance(loaded, dict):
+                ed = loaded.get("editions")
+                sp_list = loaded.get("specials")
+                if isinstance(ed, list):
+                    store["editions"] = [x for x in ed if isinstance(x, dict)]
+                if isinstance(sp_list, list):
+                    store["specials"] = [x for x in sp_list if isinstance(x, dict)]
+        except Exception:
+            pass
+    return store
+
+
+def _ensure_inaugural_special(specials: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    slugs = {str(s.get("slug") or "") for s in specials}
+    if "jenni-dye-doa-secretary" not in slugs:
+        specials = list(specials) + [_inaugural_jenni_dye_special()]
+    return specials
+
+
+def pick_special_topic(
+    data: dict[str, list[dict[str, Any]]],
+    existing_specials: list[dict[str, Any]],
+) -> dict[str, Any] | None:
+    """Pick one worthy Capitol topic across any category, deduplicated against existing specials."""
+    used_slugs = {str(s.get("slug") or "") for s in existing_specials}
+    used_subjects = {str(s.get("subject") or "").strip().lower() for s in existing_specials}
+
+    category_order = [
+        ("governor_updates", "Cabinet & Transition", 10),
+        ("budget_requests", "Budget & Fiscal", 9),
+        ("bills", "Legislation & Policy", 8),
+        ("lfb_motions", "Committee & Motions", 7),
+        ("solicitations", "Procurement & Contracts", 6),
+        ("public_notices", "Public Notice", 5),
+    ]
+    candidates: list[tuple[int, dict[str, Any]]] = []
+    for sec, cat_label, base_score in category_order:
+        for row in _live_items_only(data.get(sec)):
+            title = _strip_plumbing_terms(row.get("title") or row.get("principal_name") or row.get("name") or "")
+            if not title or len(title) < 10:
+                continue
+            low_t = title.lower()
+            # Avoid duplicating the inaugural Jenni Dye topic under a slightly different slug
+            if "jenni dye" in low_t and "jenni-dye-doa-secretary" in used_slugs:
+                continue
+            slug = _slugify_topic(f"{sec}-{title[:48]}")
+            if slug in used_slugs or low_t in used_subjects:
+                continue
+            score = base_score
+            if row.get("is_it_related"):
+                score += 2
+            if re.search(r"\$[\d,]+", f"{title} {row.get('summary', '')}"):
+                score += 2
+            if row.get("agencies"):
+                score += 1
+            candidates.append((score, {
+                "slug": slug,
+                "category": cat_label,
+                "section": sec,
+                "subject": title[:140],
+                "summary": _strip_plumbing_terms(row.get("summary") or row.get("snippet") or title)[:360],
+                "date": _clean_auggie_text(row.get("date") or ""),
+                "url": str(row.get("url") or ""),
+                "agencies": list(row.get("agencies") or row.get("focus_agencies") or []),
+            }))
+    if not candidates:
+        return None
+    candidates.sort(key=lambda pair: (pair[0], pair[1].get("date", "")), reverse=True)
+    return candidates[0][1]
+
+
+def _generate_special_with_gemini(topic: dict[str, Any]) -> dict[str, Any] | None:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key or requests is None:
+        return None
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    ctx = (
+        f"Category: {topic['category']}\n"
+        f"Subject: {topic['subject']}\n"
+        f"Date: {topic.get('date') or 'Recent'}\n"
+        f"Agencies: {', '.join(topic.get('agencies') or []) or 'Statewide'}\n"
+        f"Summary: {topic.get('summary') or topic['subject']}\n"
+        f"Official link: {topic.get('url') or ''}"
+    )
+    payload = {
+        "contents": [{"parts": [{"text": f"{AUGGIE_SPECIAL_PROMPT}\n\nFacts:\n{ctx}"}]}],
+        "generationConfig": {"temperature": 0.72, "responseMimeType": "application/json"},
+    }
+    try:
+        resp = requests.post(endpoint, json=payload, timeout=22)
+        if resp.status_code != 200:
+            return None
+        cand = ((resp.json().get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+        raw_txt = str(cand[0].get("text") or "").strip() if cand else ""
+        if not raw_txt:
+            return None
+        parsed = json.loads(raw_txt)
+        hl = _strip_plumbing_terms(parsed.get("headline") or "")
+        sh = _strip_plumbing_terms(parsed.get("subhead") or "")
+        paras = [_strip_plumbing_terms(p) for p in (parsed.get("paragraphs") or []) if str(p).strip()]
+        bl = _strip_plumbing_terms(parsed.get("bottom_line") or "")
+        if hl and paras and bl:
+            return {"headline": hl, "subhead": sh, "paragraphs": paras[:6], "bottom_line": bl, "generated_by": "gemini_api"}
+    except Exception:
+        return None
+    return None
+
+
+def _compose_special_report(topic: dict[str, Any], today_cst: str) -> dict[str, Any]:
+    """Generate a standalone Special Report (Gemini API if keyed, else deterministic plumbing-free fallback)."""
+    llm_out = _generate_special_with_gemini(topic)
+    if llm_out:
+        content = llm_out
+    else:
+        ag_str = ", ".join(topic.get("agencies") or []) or "Wisconsin state agencies"
+        subj = _strip_plumbing_terms(topic["subject"])
+        summ = _strip_plumbing_terms(topic.get("summary") or subj)
+        cat = topic["category"]
+        content = {
+            "headline": _strip_plumbing_terms(f"Closer Look: {subj[:82]}"),
+            "subhead": _strip_plumbing_terms(f"Why this {cat.lower()} move matters beyond the Madison headline."),
+            "paragraphs": [
+                _strip_plumbing_terms(f"Sometimes a Capitol development deserves more than a passing nod over morning coffee. At the center of today's spotlight sits {subj}, involving {ag_str}."),
+                _strip_plumbing_terms(f"The spark is straightforward: {summ}."),
+                _strip_plumbing_terms(f"The follow-through is where Wisconsin government really reveals its shape. Once an item leaves the announcement lectern, agency staff, budget analysts, and committee chairs decide how fast it moves, what gets trimmed, and what lands in actual practice."),
+                _strip_plumbing_terms(f"Now look at the wallet and local stakes. Decisions like this ripple quietly from Madison out to Green Bay, Eau Claire, and Milwaukee through budgets, state contracts, and public services that residents rely on every week."),
+            ],
+            "bottom_line": _strip_plumbing_terms(f"Watch how {ag_str} translates this {cat.lower()} headline into concrete dollars and deadlines over the coming weeks."),
+            "generated_by": "deterministic_auggie",
+        }
+    return {
+        "slug": topic["slug"],
+        "date": today_cst,
+        "category": topic["category"],
+        "subject": topic["subject"],
+        "headline": content["headline"],
+        "subhead": content.get("subhead", ""),
+        "paragraphs": content["paragraphs"],
+        "bottom_line": content["bottom_line"],
+        "source_urls": [topic["url"]] if topic.get("url") else [],
+        "generated_by": content["generated_by"],
+    }
+
+
+def maybe_add_daily_special(
+    sections: dict[str, list[dict[str, Any]]],
+    specials: list[dict[str, Any]],
+    today_cst: str,
+    max_specials: int = 60,
+    allow_auto_generate: bool = True,
+) -> list[dict[str, Any]]:
+    """Ensure inaugural Jenni Dye special exists and generate at most 1 new special per CST day."""
+    out = _ensure_inaugural_special(specials)
+    if not allow_auto_generate:
+        return out[:max_specials]
+    if any(str(s.get("date") or "") == today_cst and s.get("slug") != "jenni-dye-doa-secretary" for s in out):
+        return out[:max_specials]
+    # Also respect max 1/day strictly if the inaugural was added for today_cst
+    if any(str(s.get("date") or "") == today_cst for s in out):
+        return out[:max_specials]
+    topic = pick_special_topic(sections, out)
+    if topic:
+        new_sp = _compose_special_report(topic, today_cst)
+        out.insert(0, new_sp)
+    return out[:max_specials]
+
+
 def build_or_roll_auggie_edition(
     sections: dict[str, list[dict[str, Any]]],
     state_path: Path | None = None,
@@ -2310,15 +2584,10 @@ def build_or_roll_auggie_edition(
     today_cst = local_now.strftime("%Y-%m-%d")
     now_label = _fmt_chicago_time(now_utc)
 
-    # Load persisted archive and state
-    archive: list[dict[str, Any]] = []
-    if archive_path and archive_path.exists():
-        try:
-            loaded = json.loads(archive_path.read_text(encoding="utf-8"))
-            if isinstance(loaded, list):
-                archive = loaded
-        except Exception:
-            archive = []
+    # Load persisted archive store (backward-compatible with v7.3 list format) and state
+    store = _load_archive_store(archive_path)
+    archive: list[dict[str, Any]] = store["editions"]
+    specials: list[dict[str, Any]] = store["specials"]
 
     state: dict[str, Any] = {}
     if state_path and state_path.exists():
@@ -2406,14 +2675,17 @@ def build_or_roll_auggie_edition(
         "edition": edition,
     }
 
+    specials = maybe_add_daily_special(sections, specials, today_cst)
     if archive_path:
         archive_path.parent.mkdir(parents=True, exist_ok=True)
-        archive_path.write_text(json.dumps(archive, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        archive_store = {"editions": archive, "specials": specials}
+        archive_path.write_text(json.dumps(archive_store, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if state_path:
         state_path.parent.mkdir(parents=True, exist_ok=True)
         state_path.write_text(json.dumps(new_state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    return edition, archive, new_state
+    new_state["specials_count"] = len(specials)
+    return edition, {"editions": archive, "specials": specials}, new_state
 
 
 VELVET_SCALPEL_PROMPT = """
@@ -2459,7 +2731,8 @@ def velvet_scalpel_dial(sections: dict[str, list[dict[str, Any]]]) -> dict[str, 
         rows = sections.get(key) or []
         return [r for r in rows if "seed" not in str(r.get("data_origin") or "").lower()]
 
-    cab_set = [c for c in (sections.get("cabinet_tracker") or []) if c.get("status") in ("Announced", "Carryover")]
+    cab_sum = compute_cabinet_summary(sections.get("cabinet_tracker"))
+    cab_set_count = cab_sum["filled"]
     gov_live = _live("governor_updates")
     lfb_live = _live("lfb_motions")
     bills_live = _live("bills")
@@ -2468,8 +2741,8 @@ def velvet_scalpel_dial(sections: dict[str, list[dict[str, Any]]]) -> dict[str, 
     has_veto = any("veto" in str(e.get("title") or "").lower() for e in exec_live)
 
     score = 2
-    if gov_live or cab_set:
-        score += 2 if len(cab_set) >= 6 else 1
+    if gov_live or cab_set_count:
+        score += 2 if cab_set_count >= 6 else 1
     if len(lfb_live) >= 15:
         score += 1
     if has_veto:
@@ -2478,7 +2751,7 @@ def velvet_scalpel_dial(sections: dict[str, list[dict[str, Any]]]) -> dict[str, 
         score += 1
     if len(sol_live) >= 3:
         score += 1
-    if len(cab_set) >= 10:
+    if cab_set_count >= 10:
         score += 1
     dial = max(2, min(10, score))
     if dial <= 4:
@@ -2536,11 +2809,23 @@ def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list
         "first_published_cst": edition["first_published_cst"],
         "last_checked_cst": edition["last_checked_cst"],
         "author_mode": edition.get("author_mode", "deterministic_auggie"),
+        "cabinet_summary": compute_cabinet_summary(sections.get("cabinet_tracker")),
         "notice": edition.get("notice"),
         "long_headline": edition["headline"],
         "story_paragraphs": edition["story_paragraphs"],
         "bottom_line": edition["bottom_line"],
         "updates": edition.get("updates", []),
+        "featured_special": (
+            {
+                "slug": archive["specials"][0]["slug"],
+                "headline": archive["specials"][0]["headline"],
+                "subject": archive["specials"][0]["subject"],
+                "category": archive["specials"][0]["category"],
+                "date": archive["specials"][0]["date"],
+            }
+            if isinstance(archive, dict) and archive.get("specials")
+            else None
+        ),
         "highlights": highlights,
         "by_agency": by_agency,
     }
@@ -3522,11 +3807,13 @@ def run_tracker(
             ),
             "focus_agencies": focus_agencies,
             "topic_categories": list(config["keywords"].keys()),
+            "cabinet_summary": compute_cabinet_summary(data_sections.get("cabinet_tracker")),
             "counts": {k: len(v) for k, v in data_sections.items()},
             "sources_status": source_statuses,
         },
         "digest": digest,
-        "article_archive": article_archive,
+        "article_archive": article_archive["editions"] if isinstance(article_archive, dict) else article_archive,
+        "special_reports": article_archive["specials"] if isinstance(article_archive, dict) else [],
         "digest_state": {"date_cst": digest_state.get("date_cst"), "first_published_cst": digest_state.get("first_published_cst"), "last_checked_cst": digest_state.get("last_checked_cst"), "seen_count": len(digest_state.get("seen_fingerprints") or [])},
         **data_sections,
     }
