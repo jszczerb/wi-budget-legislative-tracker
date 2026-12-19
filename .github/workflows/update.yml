@@ -52,7 +52,7 @@ jobs:
       - name: Install Playwright Chromium (for JS-rendered portals)
         run: python -m playwright install chromium --with-deps
 
-      - name: Run tracker scraper (v7.2.0)
+      - name: Run tracker scraper (v7.3.0)
         env:
           ALLOW_SEED_FALLBACK: "true"
           PYTHONUNBUFFERED: "1"
@@ -69,7 +69,7 @@ jobs:
           fi
           python -u scraper.py $ARGS
 
-      - name: Print source diagnostics summary (v7.2.0)
+      - name: Print source diagnostics summary (v7.3.0)
         run: |
           python - << 'PY'
           import json
@@ -105,8 +105,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git status --porcelain data/data.json | grep -q .; then
-            git add data/data.json
+          if git status --porcelain data/data.json data/article_archive.json data/article_state.json | grep -q .; then
+            git add data/data.json data/article_archive.json data/article_state.json
             git commit -m "chore(data): refresh WI budget & legislative tracker [$(date -u +'%Y-%m-%d %H:%M UTC')]"
             git pull --rebase --autostash origin main
             git push origin main || (sleep 3 && git pull --rebase --autostash origin main && git push origin main)

@@ -1960,6 +1960,462 @@ def normalize_calendar_fields(data_sections: dict[str, list[dict[str, Any]]]) ->
 
 
 
+
+
+AUGGIE_KOWALSKI_PROMPT = """
+Role & Persona:
+You are Auggie Kowalski, a sharp-eyed, goofy, deeply observant Wisconsin columnist (the Dairy State's answer to Dan Neil): dazzling, playful vocabulary, killer rhythm, allergic to stiff bureaucratic language, smashing high-brow wit against low-brow Midwest reality, with passing nods to a Friday fish fry.
+
+Golden Rule 1 (NEVER talk about the plumbing):
+Absolutely NO mention of "data collection," "scraped," "feeds," "databases," "algorithms," "prompts," "live records," or "Dial X/10" anywhere inside the article prose. Keep every trace of technical plumbing out of the column.
+
+Golden Rule 2 (Trace the food chain):
+Connect The Spark (bill, motion, or action introduced or passed) -> The Follow-Through (Governor and cabinet putting it into motion) -> The Wallet (where real money goes and who feels it in Green Bay, Eau Claire, or Milwaukee).
+
+Golden Rule 3 (Explain the Why & What):
+Translate legalese and Capitol shorthand into plain, punchy English.
+
+Tone:
+Dan Neil cadence. NO car, automotive, racing, or mechanical metaphors. Light, authentic Wisconsin flavor (no "ya der hey" cartoon accent). Zero filler ("In this article..."). Zero em-dashes.
+
+Output Structure:
+- Headline (punchy, clever, slightly cheeky)
+- The Story (short, snappy, cohesive paragraphs flowing from the Capitol down to the checkbook)
+- The Bottom Line (one sharp, funny closing sentence: who won, who paid, what to watch next)
+""".strip()
+
+_PLUMBING_BAN_RE = re.compile(
+    r"\b(data\s+collection|scraped?|scraping|feeds?|databases?|algorithms?|prompts?|live\s+records?|records?|dial\s+\d+/10|playwright|blazor|api\s+call|json)\b",
+    re.IGNORECASE,
+)
+
+
+def _chicago_tz() -> dt.tzinfo:
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo("America/Chicago")
+    except Exception:
+        return dt.timezone(dt.timedelta(hours=-6))
+
+
+def _fmt_chicago_time(ts: dt.datetime) -> str:
+    local = ts.astimezone(_chicago_tz())
+    tz_abbr = local.tzname() or "CST"
+    return f"{local.strftime('%I:%M %p').lstrip('0')} {tz_abbr}"
+
+
+def _clean_auggie_text(s: Any) -> str:
+    txt = re.sub(r"\s+", " ", str(s or "")).strip()
+    txt = txt.replace("\u2014", ", ").replace("\u2013", "-")
+    txt = re.sub(r"\s*--\s*", ", ", txt)
+    txt = re.sub(r",\s*,", ",", txt)
+    return txt.strip(" ,")
+
+
+def _strip_plumbing_terms(text: str) -> str:
+    """Safety net ensuring zero plumbing jargon slips into Auggie Kowalski prose."""
+    out = _clean_auggie_text(text)
+    out = re.sub(r"\bdata\s+collection\b", "Capitol paperwork", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bscraped?\b|\bscraping\b", "pulled", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bfeeds?\b", "dispatches", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bdatabases?\b", "dockets", out, flags=re.IGNORECASE)
+    out = re.sub(r"\balgorithms?\b", "ledger math", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bprompts?\b", "notes", out, flags=re.IGNORECASE)
+    out = re.sub(r"\blive\s+records?\b|\brecords?\b", "items", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bDial\s+\d+/10:?\s*", "", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bplaywright\b|\bblazor\b|\bjson\b", "", out, flags=re.IGNORECASE)
+    return re.sub(r"\s{2,}", " ", out).strip()
+
+
+def _live_items_only(rows: list[dict[str, Any]] | None) -> list[dict[str, Any]]:
+    return [r for r in (rows or []) if "seed" not in str(r.get("data_origin") or "").lower()]
+
+
+def _item_fingerprint(section: str, row: dict[str, Any]) -> str:
+    ident = str(
+        row.get("id")
+        or row.get("bill_number")
+        or row.get("notice_id")
+        or row.get("meeting_id")
+        or row.get("url")
+        or row.get("title")
+        or ""
+    ).strip().lower()
+    title = str(row.get("title") or row.get("principal_name") or row.get("name") or "").strip().lower()[:90]
+    return f"{section}:{ident}|{title}"
+
+
+def _collect_live_fingerprints(sections: dict[str, list[dict[str, Any]]]) -> dict[str, dict[str, str]]:
+    """Map fingerprint -> concise metadata for all live content items relevant to Auggie's column."""
+    out: dict[str, dict[str, str]] = {}
+    tracked = (
+        "governor_updates", "budget_requests", "lfb_motions", "bills",
+        "executive_actions", "admin_rules", "solicitations", "public_notices",
+        "daybook", "public_meetings",
+    )
+    for sec in tracked:
+        for r in _live_items_only(sections.get(sec)):
+            title = _clean_auggie_text(r.get("title") or r.get("principal_name") or r.get("name") or "")
+            if not title:
+                continue
+            fp = _item_fingerprint(sec, r)
+            out[fp] = {
+                "section": sec,
+                "title": title[:140],
+                "date": _clean_auggie_text(r.get("date") or ""),
+                "url": str(r.get("url") or ""),
+            }
+    return out
+
+
+def _generate_auggie_with_gemini(context_summary: str) -> dict[str, Any] | None:
+    """Optional clean Gemini API hook when GEMINI_API_KEY is configured in environment/Secrets."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key or requests is None:
+        return None
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    payload = {
+        "contents": [{
+            "parts": [{
+                "text": (
+                    f"{AUGGIE_KOWALSKI_PROMPT}\n\n"
+                    "Return strict JSON with keys: headline (string), story_paragraphs (array of 3 to 5 short strings), "
+                    "bottom_line (string). Use ONLY the facts below:\n\n"
+                    f"{context_summary[:10000]}"
+                )
+            }]
+        }],
+        "generationConfig": {"temperature": 0.75, "responseMimeType": "application/json"},
+    }
+    try:
+        resp = requests.post(endpoint, json=payload, timeout=20)
+        if resp.status_code != 200:
+            return None
+        cand = ((resp.json().get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+        raw_txt = str(cand[0].get("text") or "").strip() if cand else ""
+        if not raw_txt:
+            return None
+        parsed = json.loads(raw_txt)
+        hl = _strip_plumbing_terms(parsed.get("headline") or "")
+        paras = [_strip_plumbing_terms(p) for p in (parsed.get("story_paragraphs") or []) if str(p).strip()]
+        bl = _strip_plumbing_terms(parsed.get("bottom_line") or "")
+        if hl and paras and bl:
+            return {"headline": hl, "story_paragraphs": paras[:6], "bottom_line": bl, "author_mode": "gemini_api"}
+    except Exception:
+        return None
+    return None
+
+
+def _compose_auggie_edition(
+    sections: dict[str, list[dict[str, Any]]],
+    now_utc: dt.datetime,
+) -> dict[str, Any]:
+    """Deterministic, plumbing-free Auggie Kowalski morning column tracing Spark -> Follow-Through -> Wallet."""
+    sctx = compute_wi_session_context(now_utc)
+    local_now = now_utc.astimezone(_chicago_tz())
+    date_nice = local_now.strftime("%A, %B %d, %Y").replace(" 0", " ")
+
+    gov_live = _live_items_only(sections.get("governor_updates"))
+    cab_all = sections.get("cabinet_tracker") or []
+    cab_set = [c for c in cab_all if str(c.get("status") or "").lower() in ("named", "confirmed", "appointed", "announced", "acting")]
+    bud_live = _live_items_only(sections.get("budget_requests"))
+    lfb_live = _live_items_only(sections.get("lfb_motions"))
+    bills_live = _live_items_only(sections.get("bills"))
+    exec_live = _live_items_only(sections.get("executive_actions"))
+    rules_live = _live_items_only(sections.get("admin_rules"))
+    lob_live = _live_items_only(sections.get("lobbying"))
+    sol_live = _live_items_only(sections.get("solicitations"))
+    it_sols = [s for s in sol_live if s.get("is_it_related")]
+    pn_live = _live_items_only(sections.get("public_notices"))
+    pm_live = _live_items_only(sections.get("public_meetings"))
+    db_live = _live_items_only(sections.get("daybook"))
+
+    def _title(rows: list[dict[str, Any]], idx: int = 0) -> str:
+        if len(rows) <= idx:
+            return ""
+        r = rows[idx]
+        return _strip_plumbing_terms(r.get("title") or r.get("principal_name") or r.get("name") or "")[:120]
+
+    def _dollar_note(rows: list[dict[str, Any]]) -> str:
+        for r in rows[:8]:
+            blob = f"{r.get('title', '')} {r.get('summary', '')} {r.get('amount', '')}"
+            m = re.search(r"\$[\d,]+(?:\.\d+)?\s*(?:million|billion|M|B|K)?", blob, re.IGNORECASE)
+            if m:
+                return m.group(0)
+        return ""
+
+    top_gov = _title(gov_live, 0)
+    top_bill = _title(bills_live, 0)
+    top_bill_2 = _title(bills_live, 1)
+    top_bud = _title(bud_live, 0)
+    top_lfb = _title(lfb_live, 0)
+    top_exec = _title(exec_live, 0)
+    top_rule = _title(rules_live, 0)
+    top_sol = _title(it_sols or sol_live, 0)
+    top_pn = _title(pn_live, 0)
+    top_pm = _title(pm_live, 0)
+    top_db = _title(db_live, 0)
+    top_dollar = _dollar_note(bud_live + lfb_live + sol_live + bills_live)
+
+    # Optional LLM upgrade if GEMINI_API_KEY is present
+    llm_ctx_lines = [
+        f"Date: {date_nice} ({sctx['session_label']} session, {sctx['budget_biennium']} budget)",
+        f"Cabinet chairs named: {len(cab_set)} of {len(cab_all)}",
+        f"Governor/Executive headlines: {'; '.join(_title(gov_live, i) for i in range(min(3, len(gov_live)))) or 'None'}",
+        f"Bills: {'; '.join(_title(bills_live, i) for i in range(min(3, len(bills_live)))) or 'None'}",
+        f"Executive actions: {top_exec or 'None'}",
+        f"Budget requests: {'; '.join(_title(bud_live, i) for i in range(min(3, len(bud_live)))) or 'None'}",
+        f"LFB/JFC motions: {top_lfb or 'None'}",
+        f"Admin rules: {top_rule or 'None'}",
+        f"Lobbying principals active: {len(lob_live)}",
+        f"Procurement/RFPs: {top_sol or 'None'} (IT-focused: {len(it_sols)})",
+        f"Public notices: {top_pn or 'None'}",
+        f"Upcoming meetings/daybook: {top_db or top_pm or 'None'}",
+    ]
+    llm_out = _generate_auggie_with_gemini("\n".join(llm_ctx_lines))
+    if llm_out:
+        return llm_out
+
+    # Headline (punchy, clever, zero plumbing, zero car metaphors)
+    if top_gov:
+        headline = f"Madison Moves the Furniture: {top_gov[:76]}"
+    elif top_bud:
+        headline = f"Follow the Checkbook: {top_bud[:78]}"
+    elif top_bill:
+        headline = f"Capitol Paperwork With Teeth: {top_bill[:74]}"
+    else:
+        headline = f"Quiet Hallways, Sharp Pencils Under the {sctx['session_label']} Dome"
+    headline = _strip_plumbing_terms(headline)
+
+    # Paragraph 1: The Spark
+    if top_bill and top_bill_2:
+        p1 = (
+            f"Under the limestone rotunda this {date_nice}, the opening volley comes straight from the legislative floor: "
+            f"{top_bill}, shadowed closely by {top_bill_2}. "
+            + (f"Throw in {top_exec} on the executive ledger, and " if top_exec else "")
+            + f"suddenly a sleepy morning in Madison has the unmistakable aroma of fresh ink and Friday night fish fry politics."
+        )
+    elif top_bill:
+        p1 = (
+            f"Madison woke up to a brisk bit of paperwork on {date_nice}, led by {top_bill}. "
+            + (f"Alongside {top_exec}, lawmakers are setting the tone for the {sctx['session_label']} session with polite smiles and sharpened elbows." if top_exec else f"It is early yet in the {sctx['session_label']} session, when every proposal sounds harmless until someone actually reads footnote four.")
+        )
+    else:
+        p1 = f"Madison opened on {date_nice} with a hushed rotunda and plenty of coffee refills, keeping the {sctx['session_label']} session simmering just below a boil."
+
+    # Paragraph 2: The Follow-Through (Governor & Cabinet)
+    if top_gov:
+        p2 = (
+            f"Across the hall, the real choreography is the follow-through. {top_gov} leads today's executive docket, "
+            f"with {len(cab_set)} of {len(cab_all)} cabinet chairs now spoken for. "
+            + (f"Meanwhile, administrative rule writers quietly floated {top_rule}, which is Capitol shorthand for turning a headline into an actual Tuesday morning instruction manual." if top_rule else "Every empty chair left in that lineup is a polite reminder that Madison loves suspense almost as much as a supper club relish tray.")
+        )
+    else:
+        p2 = (
+            f"In the Governor's wing, {len(cab_set)} of {len(cab_all)} cabinet chairs are accounted for while agency staff sort through the day's marching orders. "
+            + (f"Keep half an eye on {top_rule}, because rules written in tiny type always outlive the press release." if top_rule else "Quiet days in the executive wing rarely stay quiet for long.")
+        )
+
+    # Paragraph 3: The Wallet (Money & Real People in WI)
+    money_bits = []
+    if top_bud:
+        money_bits.append(f"DOA's {sctx['budget_biennium']} budget wish list puts {top_bud} near the front of the line")
+    if top_lfb:
+        money_bits.append(f"the Fiscal Bureau is weighing {top_lfb}")
+    if top_sol:
+        money_bits.append(f"state buyers have {top_sol} on the street")
+    if top_dollar:
+        money_bits.append(f"with headline figures like {top_dollar} already circling the table")
+    if money_bits:
+        p3 = (
+            "Now follow the wallet, because rhetoric is free and Wisconsin pays for everything in real dollars from Green Bay to Eau Claire to Milwaukee: "
+            + "; ".join(money_bits)
+            + ". Whether that shows up as a smoother web portal or one more line item in a county clerk's binder depends entirely on who holds the red pen when the caucus doors swing shut."
+        )
+    else:
+        p3 = (
+            f"When the speeches settle, the checkbook always gets the last word across Green Bay, Eau Claire, and Milwaukee. "
+            f"No major new spending surprise broke cover before press time for the {sctx['budget_biennium']} cycle, which gives taxpayers a brief breather before the next round of agency math lands."
+        )
+
+    # Paragraph 4: Watchlist / Public Arena
+    watch_bits = []
+    if top_pn:
+        watch_bits.append(f"public notice {top_pn}")
+    if top_pm:
+        watch_bits.append(f"board meeting {top_pm}")
+    elif top_db:
+        watch_bits.append(f"upcoming hearing {top_db}")
+    p4 = (
+        f"Outside the marble foyer, {len(lob_live)} registered lobbying organizations are keeping tabs on every comma"
+        + (f", while citizens can weigh in on {' and '.join(watch_bits)}." if watch_bits else ", waiting for the next public hearing notice to hit the bulletin board.")
+    )
+
+    # Bottom Line (1 sharp, funny closing sentence)
+    if top_bud or top_sol:
+        bl = f"The bottom line: Madison wrote a lot of crisp promises today, taxpayers in Green Bay and Milwaukee are keeping the receipts, and the real bargaining starts the minute the coffee cools."
+    elif top_gov:
+        bl = f"The bottom line: The Capitol loves announcing who gets the corner office, but everybody from Eau Claire to Kenosha is waiting to see what that office actually spends."
+    else:
+        bl = f"The bottom line: A calm morning under the dome simply means the quiet bargaining is happening offstage, so keep your pen dry until the next fish fry."
+
+    return {
+        "headline": _strip_plumbing_terms(headline),
+        "story_paragraphs": [_strip_plumbing_terms(p) for p in (p1, p2, p3, p4)],
+        "bottom_line": _strip_plumbing_terms(bl),
+        "author_mode": "deterministic_auggie",
+    }
+
+
+def _compose_auggie_intraday_update(
+    new_items: list[dict[str, str]],
+    now_time_label: str,
+) -> dict[str, Any]:
+    """Compose a concise, plumbing-free intraday update block for newly arrived same-day items."""
+    titles = [_strip_plumbing_terms(x.get("title") or "")[:110] for x in new_items if x.get("title")]
+    sample = "; ".join(titles[:3])
+    more = f" (plus {len(titles) - 3} more)" if len(titles) > 3 else ""
+    lead = f"Fresh movement crossed the Capitol desk before {now_time_label}: {sample}{more}."
+    if len(titles) > 3:
+        tail = "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        paras = [lead, tail]
+    else:
+        paras = [lead, "The morning edition above stands as written; check the updated tabs if you want the full paper trail."]
+    return {
+        "timestamp_cst": now_time_label,
+        "headline": f"{now_time_label} Update: {titles[0][:68] if titles else 'Late Capitol Movement'}",
+        "paragraphs": [_strip_plumbing_terms(p) for p in paras],
+        "summary_1line": f"{len(titles)} new item(s) led by {titles[0][:60]}" if titles else f"{len(new_items)} new development(s)",
+        "item_count": len(new_items),
+    }
+
+
+def build_or_roll_auggie_edition(
+    sections: dict[str, list[dict[str, Any]]],
+    state_path: Path | None = None,
+    archive_path: Path | None = None,
+    now_utc: dt.datetime | None = None,
+    max_archive: int = 120,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    """Smart 3x daily CST roll-forward edition logic with persistent archive & seen fingerprints.
+
+    - New CST day: archives yesterday's edition (if present) and writes a fresh morning column.
+    - Same CST day, 0 new items: preserves exact earlier story & emits 'No new developments since ...'.
+    - Same CST day, >=1 new items: preserves exact earlier story, appends intraday update & emits 'New since ...'.
+    """
+    now_utc = now_utc or dt.datetime.now(dt.timezone.utc)
+    if now_utc.tzinfo is None:
+        now_utc = now_utc.replace(tzinfo=dt.timezone.utc)
+    local_now = now_utc.astimezone(_chicago_tz())
+    today_cst = local_now.strftime("%Y-%m-%d")
+    now_label = _fmt_chicago_time(now_utc)
+
+    # Load persisted archive and state
+    archive: list[dict[str, Any]] = []
+    if archive_path and archive_path.exists():
+        try:
+            loaded = json.loads(archive_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                archive = loaded
+        except Exception:
+            archive = []
+
+    state: dict[str, Any] = {}
+    if state_path and state_path.exists():
+        try:
+            loaded = json.loads(state_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                state = loaded
+        except Exception:
+            state = {}
+
+    cur_fps_map = _collect_live_fingerprints(sections)
+    cur_fps = sorted(cur_fps_map.keys())
+    prev_date = str(state.get("date_cst") or "")
+    prev_edition = state.get("edition") if isinstance(state.get("edition"), dict) else None
+    prev_seen = set(state.get("seen_fingerprints") or [])
+    prev_checked_label = str(state.get("last_checked_cst") or (prev_edition or {}).get("first_published_cst") or now_label)
+
+    if prev_edition and prev_date == today_cst:
+        # SAME CST DAY — NEVER overwrite the morning edition!
+        edition = dict(prev_edition)
+        updates = list(edition.get("updates") or [])
+        new_fp_keys = [fp for fp in cur_fps if fp not in prev_seen]
+        if not new_fp_keys:
+            notice = {
+                "type": "no_change",
+                "since_cst": prev_checked_label,
+                "message": f"No new developments since {prev_checked_label}. Morning edition stands as written.",
+                "target_id": "",
+            }
+        else:
+            new_items = [cur_fps_map[fp] for fp in new_fp_keys]
+            upd = _compose_auggie_intraday_update(new_items, now_label)
+            upd_id = f"update-{len(updates) + 1}"
+            upd["id"] = upd_id
+            updates.append(upd)
+            edition["updates"] = updates
+            notice = {
+                "type": "new_items",
+                "since_cst": prev_checked_label,
+                "message": f"New since {prev_checked_label}: {upd['summary_1line']}",
+                "target_id": upd_id,
+            }
+        edition["last_checked_cst"] = now_label
+        edition["notice"] = notice
+        seen_union = sorted(prev_seen | set(cur_fps))
+    else:
+        # NEW CST DAY (or first ever run) — archive yesterday's edition if present
+        if prev_edition and prev_date and prev_date != today_cst:
+            arch_entry = {
+                "date": prev_date,
+                "headline": prev_edition.get("headline", ""),
+                "story_paragraphs": prev_edition.get("story_paragraphs", []),
+                "bottom_line": prev_edition.get("bottom_line", ""),
+                "updates": prev_edition.get("updates", []),
+                "first_published_cst": prev_edition.get("first_published_cst", ""),
+                "last_checked_cst": prev_edition.get("last_checked_cst", prev_checked_label),
+                "columnist": "Auggie Kowalski",
+                "writing_style": "Velvet Scalpel",
+            }
+            archive = [a for a in archive if str(a.get("date") or "") != prev_date]
+            archive.insert(0, arch_entry)
+            archive = archive[:max_archive]
+
+        fresh = _compose_auggie_edition(sections, now_utc)
+        edition = {
+            "date": today_cst,
+            "headline": fresh["headline"],
+            "story_paragraphs": fresh["story_paragraphs"],
+            "bottom_line": fresh["bottom_line"],
+            "updates": [],
+            "first_published_cst": now_label,
+            "last_checked_cst": now_label,
+            "author_mode": fresh.get("author_mode", "deterministic_auggie"),
+            "columnist": "Auggie Kowalski",
+            "writing_style": "Velvet Scalpel",
+            "notice": None,
+        }
+        seen_union = cur_fps
+
+    new_state = {
+        "date_cst": today_cst,
+        "first_published_cst": edition.get("first_published_cst", now_label),
+        "last_checked_cst": now_label,
+        "seen_fingerprints": seen_union,
+        "edition": edition,
+    }
+
+    if archive_path:
+        archive_path.parent.mkdir(parents=True, exist_ok=True)
+        archive_path.write_text(json.dumps(archive, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if state_path:
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_text(json.dumps(new_state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    return edition, archive, new_state
+
+
 VELVET_SCALPEL_PROMPT = """
 House Style: Velvet Scalpel (Columnist: Auggie Kowalski, Wisconsin State Capitol Morning Column)
 - Voice: Lush, witty, weird, hyper-specific word choice colliding with everyday slang.
@@ -2034,7 +2490,7 @@ def velvet_scalpel_dial(sections: dict[str, list[dict[str, Any]]]) -> dict[str, 
     return {"style": "Velvet Scalpel", "columnist": "Auggie Kowalski", "dial": dial, "tier": tier, "prompt_version": "7.2.0"}
 
 
-def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list[str]) -> dict[str, Any]:
+def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list[str], state_path: Path | None = None, archive_path: Path | None = None, now_utc: dt.datetime | None = None) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
     """Generate a focus-agency Daily Digest rollup from content sections."""
     candidates: list[dict[str, Any]] = []
     for section_name, rows in sections.items():
@@ -2069,165 +2525,26 @@ def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list
                 for r in ag_rows[:3]
             ],
         }
-    # v7.2.0: Dynamic Auggie Kowalski / Velvet Scalpel Long column built strictly from live items
-    def _live_rows(key: str) -> list[dict[str, Any]]:
-        return [r for r in (sections.get(key) or []) if "seed" not in str(r.get("data_origin") or "").lower()]
-
-    def _clean(s: Any) -> str:
-        txt = re.sub(r"\s+", " ", str(s or "")).strip()
-        txt = txt.replace("\u2014", ", ").replace("\u2013", "-")
-        return re.sub(r",\s*,", ",", txt).strip(" ,")
-
-    now_utc = dt.datetime.now(dt.timezone.utc)
-    cst_tz = dt.timezone(dt.timedelta(hours=-6))
-    now_cst = now_utc.astimezone(cst_tz)
-    date_nice = now_cst.strftime("%a, %b %d, %Y")
-    time_nice = now_cst.strftime("%I:%M %p").lstrip("0")
-    sctx = compute_wi_session_context(now_utc)
-    vs = velvet_scalpel_dial(sections)
-    dial = int(vs["dial"])
-    tier = str(vs["tier"])
-    refreshed_label = f"Refreshed {date_nice} at {time_nice} CST · Dial {dial}/10"
-
-    gov_live = _live_rows("governor_updates")
-    cab_all = sections.get("cabinet_tracker") or []
-    cab_set = [c for c in cab_all if str(c.get("status") or "").lower() in ("named", "confirmed", "appointed", "announced", "acting")]
-    bud_live = _live_rows("budget_requests")
-    lfb_live = _live_rows("lfb_motions")
-    bills_live = _live_rows("bills")
-    exec_live = _live_rows("executive_actions")
-    rules_live = _live_rows("admin_rules")
-    lob_live = _live_rows("lobbying")
-    lby_live = _live_rows("lobbyists")
-    off_live = _live_rows("officials")
-    sol_live = _live_rows("solicitations")
-    it_sols = [s for s in sol_live if s.get("is_it_related")]
-    pn_live = _live_rows("public_notices")
-    db_live = _live_rows("daybook")
-    pm_live = _live_rows("public_meetings")
-
-    top_gov = _clean((gov_live[0] if gov_live else {}).get("title") or "")
-    top_bill = _clean((bills_live[0] if bills_live else {}).get("title") or "")
-    top_bud = _clean((bud_live[0] if bud_live else {}).get("title") or "")
-    top_pn = _clean((pn_live[0] if pn_live else {}).get("title") or "")
-
-    if top_gov:
-        long_headline = f"{top_gov[:96]}"
-    elif top_bill:
-        long_headline = f"Capitol Dispatch: {top_bill[:88]}"
-    else:
-        long_headline = f"Madison Morning Dispatch for the {sctx['session_label']} Session"
-
-    total_live = sum(len(_live_rows(k)) for k in (
-        "governor_updates", "budget_requests", "lfb_motions", "bills",
-        "executive_actions", "admin_rules", "lobbying", "lobbyists",
-        "solicitations", "public_notices", "daybook", "public_meetings"
-    ))
-    lead_open = (
-        f"Good morning from Madison, where Auggie Kowalski counted {total_live:,} live official Wisconsin records "
-        f"for {date_nice} in the {sctx['session_label']} session (Dial {dial}/10: {tier})."
+    edition, archive, digest_state = build_or_roll_auggie_edition(
+        sections, state_path=state_path, archive_path=archive_path, now_utc=now_utc
     )
-    if top_gov:
-        lead_open += f" Leading the pile: {top_gov}."
-    long_lead = (
-        f"Zero placeholder noise, zero stale sample items: {len(bills_live)} live bills, "
-        f"{len(bud_live)} {sctx['budget_biennium']} budget requests, {len(sol_live)} live VendorNet solicitations "
-        f"({len(it_sols)} IT or software), {len(pn_live)} public notices, {len(pm_live)} public meetings, "
-        f"{len(lob_live)} lobbying principals, and {len(lby_live)} licensed lobbyists."
-    )
-
-    def _top_list(rows: list[dict[str, Any]], n: int = 3) -> str:
-        bits = []
-        for r in rows[:n]:
-            t = _clean(r.get("title") or r.get("principal_name") or r.get("name") or "")
-            d_str = _clean(r.get("date") or "")
-            if t:
-                bits.append(f"{t[:110]} ({d_str})" if d_str else t[:110])
-        return "; ".join(bits)
-
-    long_sections = [
-        {
-            "key": "governor",
-            "heading": "1. Governor & Cabinet",
-            "jump_tab": "governor",
-            "jump_label": "Cabinet Tracker",
-            "paragraphs": [
-                f"{len(cab_set)} of {len(cab_all)} tracked cabinet seats are currently filled or named, with {len(gov_live)} live transition and executive updates on file.",
-                (f"Latest executive headlines: {_top_list(gov_live, 3)}." if gov_live else "No live governor transition updates were returned on this run."),
-            ],
-        },
-        {
-            "key": "budget",
-            "heading": "2. Budget & LFB",
-            "jump_tab": "budget_requests",
-            "jump_label": "DOA Budget",
-            "paragraphs": [
-                (f"DOA posted {len(bud_live)} live {sctx['budget_biennium']} budget request(s). Top items: {_top_list(bud_live, 3)}." if bud_live else f"No live DOA {sctx['budget_biennium']} budget requests were returned on this run."),
-                (f"Legislative Fiscal Bureau and JFC logged {len(lfb_live)} live motion(s) and paper(s), led by {_top_list(lfb_live, 2)}." if lfb_live else "No live JFC/LFB motions were returned on this run."),
-            ],
-        },
-        {
-            "key": "bills",
-            "heading": "3. Bills & Rules",
-            "jump_tab": "bills",
-            "jump_label": "All Bills",
-            "paragraphs": [
-                (f"The Legislature feed holds {len(bills_live)} live proposal(s), led by {_top_list(bills_live, 3)}." if bills_live else "No live legislative bills were returned on this run."),
-                (f"Executive and floor actions logged {len(exec_live)} live item(s): {_top_list(exec_live, 2)}." if exec_live else "No live executive or floor actions were returned on this run."),
-                (f"Administrative rules logged {len(rules_live)} live clearinghouse update(s): {_top_list(rules_live, 2)}." if rules_live else "No live administrative rules were returned on this run."),
-            ],
-        },
-        {
-            "key": "lobbying",
-            "heading": "4. Lobbying & CRM",
-            "jump_tab": "lobbying",
-            "jump_label": "Lobbying Directory",
-            "paragraphs": [
-                f"Eye on Lobbying tracks {len(lob_live)} live principal(s) and {len(lby_live)} licensed lobbyist(s)/firm(s), alongside {len(off_live)} live officials in the CRM.",
-                (f"Featured principals: {_top_list(lob_live, 3)}." if lob_live else "No live lobbying principals were returned on this run."),
-            ],
-        },
-        {
-            "key": "procurement",
-            "heading": "5. VendorNet / RFIs & Public Notices",
-            "jump_tab": "solicitations",
-            "jump_label": "RFIs / RFPs",
-            "paragraphs": [
-                (f"VendorNet returned {len(sol_live)} live solicitation(s) ({len(it_sols)} IT or software): {_top_list(sol_live, 3)}." if sol_live else "No live VendorNet solicitations were returned on this run."),
-                (f"Wisconsin Public Notices returned {len(pn_live)} live notice(s), including {_top_list(pn_live, 3)}." if pn_live else "No live Wisconsin Public Notices were returned on this run."),
-            ],
-        },
-        {
-            "key": "schedule",
-            "heading": "6. Daybook & Public Meetings",
-            "jump_tab": "daybook",
-            "jump_label": "Open Calendar",
-            "paragraphs": [
-                (f"The Capitol Daybook lists {len(db_live)} live scheduled item(s): {_top_list(db_live, 3)}." if db_live else "No live Capitol Daybook items were returned on this run."),
-                (f"The WI Public Meetings Portal lists {len(pm_live)} live board and agency meeting(s): {_top_list(pm_live, 3)}." if pm_live else "No live public meetings were returned on this run."),
-            ],
-        },
-    ]
-    long_paragraphs = [lead_open, long_lead]
-    for sec in long_sections:
-        long_paragraphs.extend(sec["paragraphs"])
-
-    return {
-        "generated_at_utc": now_utc.isoformat(timespec="seconds"),
-        "refreshed_label": refreshed_label,
+    digest_obj = {
+        "generated_at_utc": (now_utc or dt.datetime.now(dt.timezone.utc)).isoformat(timespec="seconds"),
+        "date_cst": edition["date"],
         "columnist": "Auggie Kowalski",
         "writing_style": "Velvet Scalpel",
-        "dial": dial,
-        "dial_tier": tier,
-        "long_headline": long_headline,
-        "long_lead": lead_open,
-        "long_sublead": long_lead,
-        "long_sections": long_sections,
-        "long_paragraphs": long_paragraphs,
+        "first_published_cst": edition["first_published_cst"],
+        "last_checked_cst": edition["last_checked_cst"],
+        "author_mode": edition.get("author_mode", "deterministic_auggie"),
+        "notice": edition.get("notice"),
+        "long_headline": edition["headline"],
+        "story_paragraphs": edition["story_paragraphs"],
+        "bottom_line": edition["bottom_line"],
+        "updates": edition.get("updates", []),
         "highlights": highlights,
         "by_agency": by_agency,
     }
-
+    return digest_obj, archive, digest_state
 
 
 _IT_PROCUREMENT_RE = re.compile(
@@ -3182,7 +3499,11 @@ def run_tracker(
         run_mode = "live" if all_live else ("hybrid" if any_live else "seeded_fallback")
 
     normalize_calendar_fields(data_sections)
-    digest = build_digest(data_sections, focus_agencies)
+    archive_file = output_path.parent / "article_archive.json"
+    state_file = output_path.parent / "article_state.json"
+    digest, article_archive, digest_state = build_digest(
+        data_sections, focus_agencies, state_path=state_file, archive_path=archive_file
+    )
     payload: dict[str, Any] = {
         "metadata": {
             "project": config["project"],
@@ -3205,6 +3526,8 @@ def run_tracker(
             "sources_status": source_statuses,
         },
         "digest": digest,
+        "article_archive": article_archive,
+        "digest_state": {"date_cst": digest_state.get("date_cst"), "first_published_cst": digest_state.get("first_published_cst"), "last_checked_cst": digest_state.get("last_checked_cst"), "seen_count": len(digest_state.get("seen_fingerprints") or [])},
         **data_sections,
     }
 
