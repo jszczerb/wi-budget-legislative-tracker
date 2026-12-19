@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wisconsin DOA Budget &amp; Legislative Tracker (v5.2.0)</title>
+  <title>Wisconsin DOA Budget &amp; Legislative Tracker (v5.3.0)</title>
   <style>
     :root {
       --navy: #0f2a4a;
@@ -230,7 +230,7 @@
       .item-grid, .agency-grid, .crm-form-row { grid-template-columns: 1fr; }
     }
 
-    /* Visual Calendar (v5.2.0) */
+    /* Visual Calendar (v5.3.0) */
     .cal-toolbar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -386,6 +386,71 @@
       .cal-cell { min-height: 82px; }
       .cal-month-label { min-width: 120px; font-size: 0.95rem; }
     }
+
+    /* Salesforce-style CRM List View (v5.3.0) */
+    .crm-table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 1px 2px rgba(15,42,74,0.04);
+    }
+    table.crm-table { width: 100%; min-width: 920px; border-collapse: collapse; font-size: 0.8rem; }
+    table.crm-table thead th {
+      background: #f0f4f8;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.56rem 0.62rem;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+    th.crm-sort { cursor: pointer; user-select: none; }
+    th.crm-sort:hover { background: #e4ecf4; }
+    tr.crm-row { cursor: pointer; transition: background 0.1s ease; }
+    tr.crm-row:hover { background: #f5f9fe; }
+    tr.crm-row.is-expanded { background: #eef5fc; }
+    tr.crm-row td { padding: 0.48rem 0.62rem; border-bottom: 1px solid #e6ecf2; vertical-align: middle; }
+    .crm-name-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: left;
+      cursor: pointer;
+    }
+    .crm-name-btn:hover { color: var(--steel); text-decoration: underline; }
+    .crm-sub { font-size: 0.71rem; color: var(--muted); display: block; margin-top: 0.08rem; }
+    .crm-status-sel {
+      padding: 0.22rem 0.42rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid #c6d2de;
+      background: #fff;
+      cursor: pointer;
+    }
+    tr.crm-drawer-row td {
+      background: #f8fbff;
+      border-bottom: 2px solid var(--border);
+      padding: 0.85rem 1rem;
+    }
+    .crm-drawer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .crm-drawer-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -396,7 +461,7 @@
         <p class="subtitle">Official public Wisconsin government sources only &mdash; 2027&ndash;29 Budget, Legislature, Daybook, LFB/JFC, Executive Actions, Eye on Lobbying &amp; Officials CRM</p>
       </div>
       <div class="meta-badges">
-        <span class="badge badge-version" id="badgeVersion">v5.2.0</span>
+        <span class="badge badge-version" id="badgeVersion">v5.3.0</span>
         <span class="badge badge-neutral" id="badgeLobSession">2025REG</span>
         <span class="badge badge-neutral" id="badgeRunMode">loading...</span>
         <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
@@ -461,7 +526,7 @@
     const FALLBACK_DATA = {
       metadata: {
         project: "Wisconsin DOA Budget & Legislative Tracker",
-        version: "5.2.0",
+        version: "5.3.0",
         biennium: "2027-29",
         lobbying_session: "2025REG",
         generated_at_utc: "2026-12-18T21:55:00+00:00",
@@ -514,6 +579,10 @@
       crmChamber: "ALL",
       crmTag: "ALL",
       crmStatus: "ALL",
+      crmView: "list",
+      crmSortKey: "name",
+      crmSortDir: "asc",
+      crmExpandedId: null,
       calView: "month",
       calChip: "ALL",
       calYear: new Date().getFullYear(),
@@ -772,69 +841,38 @@
       </article>`;
     }
 
+    function sortOfficials(list) {
+      const dir = state.crmSortDir === "desc" ? -1 : 1;
+      const key = state.crmSortKey;
+      return [...list].sort((a, b) => {
+        let va = "", vb = "";
+        if (key === "name") { va = a.name || ""; vb = b.name || ""; }
+        else if (key === "chamber") { va = `${a.chamber || ""} ${a.agency || ""}`; vb = `${b.chamber || ""} ${b.agency || ""}`; }
+        else if (key === "district") {
+          const na = parseInt(a.district, 10), nb = parseInt(b.district, 10);
+          if (!isNaN(na) && !isNaN(nb)) return (na - nb) * dir;
+          va = String(a.district || ""); vb = String(b.district || "");
+        } else if (key === "party") { va = a.party || ""; vb = b.party || ""; }
+        else if (key === "status") { va = getCrmEntry(a.id).status || ""; vb = getCrmEntry(b.id).status || ""; }
+        else if (key === "last_outreach") { va = getCrmEntry(a.id).last_outreach || ""; vb = getCrmEntry(b.id).last_outreach || ""; }
+        return String(va).localeCompare(String(vb), undefined, { sensitivity: "base" }) * dir;
+      });
+    }
+
+    function sortArrow(key) {
+      if (state.crmSortKey !== key) return ' <span style="opacity:0.35;">&#8597;</span>';
+      return state.crmSortDir === "asc" ? ' <span>&#9650;</span>' : ' <span>&#9660;</span>';
+    }
+
     function renderOfficialsCrm() {
       const allOfficials = Array.isArray(state.data.officials) ? state.data.officials : [];
       const tagSet = new Set();
       allOfficials.forEach(o => (o.focus_tags || []).forEach(t => tagSet.add(t)));
       const tags = ["ALL", ...Array.from(tagSet).sort()];
-      const filtered = getFilteredOfficials();
+      const filtered = sortOfficials(getFilteredOfficials());
 
       const statusBadgeCls = st => st === "Active" ? "live" : st === "Follow-Up" ? "seeded" : st === "Cold" ? "error" : "neutral";
-
-      const cards = filtered.map(o => {
-        const crm = getCrmEntry(o.id);
-        const liHref = crm.linkedin_url && /^https?:\/\//i.test(crm.linkedin_url) ? crm.linkedin_url : o.linkedin_search_url;
-        const liLabel = crm.linkedin_url ? "Verified LinkedIn" : "LinkedIn Search";
-        const comms = Array.isArray(o.committees) ? o.committees : [];
-        return `<article class="item-card" data-official-id="${esc(o.id)}">
-          <div class="item-meta">
-            ${originBadge(o.data_origin)}
-            <span class="badge badge-neutral">${esc(o.chamber || o.official_type)}</span>
-            ${o.party ? `<span class="badge badge-tag">${esc(o.party)}${o.district ? " • Dist " + esc(o.district) : ""}</span>` : ""}
-            <span class="badge badge-${statusBadgeCls(crm.status)}">${esc(crm.status)}</span>
-          </div>
-          <h4><a href="${safeUrl(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a></h4>
-          <div style="font-size:0.8rem;color:var(--muted);">${esc(o.title || "")}${o.agency ? " • " + esc(o.agency) : ""}</div>
-          <div class="item-meta">
-            ${o.email ? `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>` : ""}
-            ${o.phone_madison ? `<span>📞 ${esc(o.phone_madison)}</span>` : ""}
-            ${o.office ? `<span>🏛 ${esc(o.office)}</span>` : ""}
-          </div>
-          ${o.term_info ? `<div style="font-size:0.74rem;color:var(--muted);">${esc(o.term_info)}</div>` : ""}
-          ${comms.length ? `<div style="font-size:0.76rem;"><strong>Committees:</strong> ${comms.slice(0, 5).map(c => `${esc(c.name)} (${esc(c.role)})`).join("; ")}</div>` : ""}
-          <div class="item-meta">
-            ${(o.focus_tags || []).map(t => `<span class="badge badge-tag">${esc(t)}</span>`).join("")}
-            <a class="badge badge-cached" href="${safeUrl(liHref)}" target="_blank" rel="noopener">${esc(liLabel)} &nearr;</a>
-          </div>
-          <details class="sub-panel">
-            <summary>My CRM Notes &amp; Status${crm.last_outreach ? " • Last: " + esc(crm.last_outreach) : ""}</summary>
-            <form class="crm-form" data-crm-id="${esc(o.id)}">
-              <div class="crm-form-row">
-                <label>Status
-                  <select name="status">
-                    ${["New", "Active", "Follow-Up", "Cold"].map(s => `<option value="${s}" ${crm.status === s ? "selected" : ""}>${s}</option>`).join("")}
-                  </select>
-                </label>
-                <label>Last Outreach Date
-                  <input type="date" name="last_outreach" value="${esc(crm.last_outreach || "")}" />
-                </label>
-              </div>
-              <label>Custom Tags (comma-separated)
-                <input type="text" name="tags" value="${esc(crm.tags || "")}" placeholder="e.g. Champion, Budget, AI" />
-              </label>
-              <label>Manual Verified LinkedIn URL
-                <input type="url" name="linkedin_url" value="${esc(crm.linkedin_url || "")}" placeholder="https://www.linkedin.com/in/..." />
-              </label>
-              <label>Personal Notes
-                <textarea name="notes" rows="2" placeholder="Outreach context, follow-ups...">${esc(crm.notes || "")}</textarea>
-              </label>
-              <div><button class="btn btn-sm" type="submit">Save to Browser</button></div>
-            </form>
-          </details>
-        </article>`;
-      }).join("");
-
-      return `
+      const toolbar = `
         <div class="crm-toolbar">
           <div class="crm-filters">
             <select id="crmChamberSel">
@@ -846,14 +884,152 @@
             <select id="crmStatusSel">
               ${["ALL", "New", "Active", "Follow-Up", "Cold"].map(s => `<option value="${s}" ${state.crmStatus === s ? "selected" : ""}>${s === "ALL" ? "All CRM Statuses" : s}</option>`).join("")}
             </select>
+            <div class="cal-view-toggle" aria-label="CRM view mode">
+              <button type="button" class="cal-view-btn ${state.crmView === "list" ? "active" : ""}" data-crm-view="list">List</button>
+              <button type="button" class="cal-view-btn ${state.crmView === "cards" ? "active" : ""}" data-crm-view="cards">Cards</button>
+            </div>
           </div>
           <div class="crm-actions">
+            <span style="font-size:0.74rem;color:var(--muted);">${filtered.length} shown</span>
             <button type="button" class="btn btn-ghost btn-sm" id="crmBackupBtn">Backup CRM JSON</button>
             <label class="btn btn-ghost btn-sm" style="margin:0;">Import CRM JSON<input type="file" id="crmImportInput" accept=".json,application/json" style="display:none;" /></label>
           </div>
+        </div>`;
+
+      if (!filtered.length) {
+        return toolbar + `<div class="empty-state">No officials match your current filters.</div>`;
+      }
+
+      if (state.crmView === "cards") {
+        const cards = filtered.map(o => {
+          const crm = getCrmEntry(o.id);
+          const liHref = crm.linkedin_url && /^https?:\/\//i.test(crm.linkedin_url) ? crm.linkedin_url : o.linkedin_search_url;
+          const liLabel = crm.linkedin_url ? "Verified LinkedIn" : "LinkedIn Search";
+          const comms = Array.isArray(o.committees) ? o.committees : [];
+          return `<article class="item-card" data-official-id="${esc(o.id)}">
+            <div class="item-meta">
+              ${originBadge(o.data_origin)}
+              <span class="badge badge-neutral">${esc(o.chamber || o.official_type)}</span>
+              ${o.party ? `<span class="badge badge-tag">${esc(o.party)}${o.district ? " • Dist " + esc(o.district) : ""}</span>` : ""}
+              <span class="badge badge-${statusBadgeCls(crm.status)}">${esc(crm.status)}</span>
+            </div>
+            <h4><a href="${safeUrl(o.url)}" target="_blank" rel="noopener">${esc(o.name)}</a></h4>
+            <div style="font-size:0.8rem;color:var(--muted);">${esc(o.title || "")}${o.agency ? " • " + esc(o.agency) : ""}</div>
+            <div class="item-meta">
+              ${o.email ? `<a href="mailto:${esc(o.email)}">${esc(o.email)}</a>` : ""}
+              ${o.phone_madison ? `<a href="tel:${esc(o.phone_madison.replace(/[^\d+]/g, ""))}">${esc(o.phone_madison)}</a>` : ""}
+              ${o.office ? `<span>${esc(o.office)}</span>` : ""}
+            </div>
+            ${comms.length ? `<div style="font-size:0.75rem;"><strong>Committees:</strong> ${comms.slice(0, 4).map(c => `${esc(c.name)} (${esc(c.role)})`).join("; ")}</div>` : ""}
+            <div class="item-meta">
+              ${(o.focus_tags || []).map(t => `<span class="badge badge-tag">${esc(t)}</span>`).join("")}
+              <a class="badge badge-cached" href="${safeUrl(liHref)}" target="_blank" rel="noopener">${esc(liLabel)} &nearr;</a>
+            </div>
+            <details class="sub-panel">
+              <summary>My CRM Notes &amp; Status${crm.last_outreach ? " • Last: " + esc(crm.last_outreach) : ""}</summary>
+              ${renderCrmFormHtml(o, crm)}
+            </details>
+          </article>`;
+        }).join("");
+        return toolbar + `<div class="item-grid">${cards}</div>`;
+      }
+
+      // Default: dense, sortable Salesforce-style List View
+      const rowsHtml = filtered.map(o => {
+        const crm = getCrmEntry(o.id);
+        const expanded = state.crmExpandedId === o.id;
+        const liHref = crm.linkedin_url && /^https?:\/\//i.test(crm.linkedin_url) ? crm.linkedin_url : o.linkedin_search_url;
+        const liLabel = crm.linkedin_url ? "in ✓" : "Search ↗";
+        const telHref = o.phone_madison ? "tel:" + o.phone_madison.replace(/[^\d+]/g, "") : "";
+        const comms = Array.isArray(o.committees) ? o.committees : [];
+        const focusBadges = (o.focus_tags || []).slice(0, 3).map(t => `<span class="badge badge-tag">${esc(t)}</span>`).join("");
+        const commHint = comms.length ? `<span class="crm-sub">${esc(comms[0].name)}${comms.length > 1 ? " +" + (comms.length - 1) : ""}</span>` : "";
+
+        const mainRow = `<tr class="crm-row ${expanded ? "is-expanded" : ""}" data-row-id="${esc(o.id)}">
+          <td>
+            <button type="button" class="crm-name-btn" data-toggle-id="${esc(o.id)}">${expanded ? "▾ " : "▸ "}${esc(o.name)}</button>
+            <span class="crm-sub">${esc(o.chamber || o.official_type)}${o.agency && o.agency !== "Wisconsin Legislature" ? " • " + esc(o.agency) : ""}</span>
+          </td>
+          <td>${esc(o.title || "")}${o.district ? `<span class="crm-sub">District ${esc(o.district)}</span>` : ""}</td>
+          <td>${o.party ? `<span class="badge badge-neutral">${esc(o.party)}</span>` : "&mdash;"}</td>
+          <td style="white-space:nowrap;">
+            ${o.email ? `<a href="mailto:${esc(o.email)}" onclick="event.stopPropagation();">${esc(o.email)}</a>` : ""}
+            ${o.phone_madison ? `<span class="crm-sub"><a href="${esc(telHref)}" onclick="event.stopPropagation();">${esc(o.phone_madison)}</a></span>` : (!o.email ? "&mdash;" : "")}
+          </td>
+          <td>${focusBadges}${commHint}</td>
+          <td onclick="event.stopPropagation();">
+            <select class="crm-status-sel" data-inline-status="${esc(o.id)}" aria-label="Status for ${esc(o.name)}">
+              ${["New", "Active", "Follow-Up", "Cold"].map(s => `<option value="${s}" ${crm.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+          </td>
+          <td style="white-space:nowrap;color:var(--muted);">${crm.last_outreach ? esc(crm.last_outreach) : "&mdash;"}</td>
+          <td style="white-space:nowrap;" onclick="event.stopPropagation();">
+            <a class="badge badge-cached" href="${safeUrl(liHref)}" target="_blank" rel="noopener" title="${crm.linkedin_url ? "Verified LinkedIn" : "LinkedIn People Search"}">${esc(liLabel)}</a>
+          </td>
+        </tr>`;
+
+        if (!expanded) return mainRow;
+
+        const staffList = Array.isArray(o.staff) && o.staff.length ? o.staff.map(s => esc(s)).join(", ") : "None publicly listed";
+        const drawerRow = `<tr class="crm-drawer-row"><td colspan="8">
+          <div class="crm-drawer-grid">
+            <div style="font-size:0.8rem;display:grid;gap:0.35rem;">
+              <div><strong>Official Profile:</strong> <a href="${safeUrl(o.url)}" target="_blank" rel="noopener">${esc(o.url)}</a></div>
+              <div><strong>Office / Address:</strong> ${esc(o.office || "—")}${o.phone_district ? " • District Phone: " + esc(o.phone_district) : ""}</div>
+              <div><strong>Term / Time in Office:</strong> ${esc(o.term_info || "—")}</div>
+              <div><strong>Staff / Aides:</strong> ${staffList}</div>
+              <div><strong>Committees &amp; Roles:</strong> ${comms.length ? comms.map(c => `<span class="badge badge-neutral">${esc(c.name)} (${esc(c.role)})</span>`).join(" ") : "—"}</div>
+              <div><strong>Source:</strong> ${originBadge(o.data_origin)}</div>
+            </div>
+            <div>${renderCrmFormHtml(o, crm)}</div>
+          </div>
+        </td></tr>`;
+        return mainRow + drawerRow;
+      }).join("");
+
+      return toolbar + `
+        <div class="crm-table-wrap">
+          <table class="crm-table">
+            <thead>
+              <tr>
+                <th class="crm-sort" data-sort="name">Name${sortArrow("name")}</th>
+                <th class="crm-sort" data-sort="district">Role / District${sortArrow("district")}</th>
+                <th class="crm-sort" data-sort="party">Party${sortArrow("party")}</th>
+                <th>Contact</th>
+                <th class="crm-sort" data-sort="chamber">Committees &amp; Tags${sortArrow("chamber")}</th>
+                <th class="crm-sort" data-sort="status">Status${sortArrow("status")}</th>
+                <th class="crm-sort" data-sort="last_outreach">Last Outreach${sortArrow("last_outreach")}</th>
+                <th>LinkedIn</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function renderCrmFormHtml(o, crm) {
+      return `<form class="crm-form" data-crm-id="${esc(o.id)}">
+        <div class="crm-form-row">
+          <label>Status
+            <select name="status">
+              ${["New", "Active", "Follow-Up", "Cold"].map(s => `<option value="${s}" ${crm.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+          </label>
+          <label>Last Outreach Date
+            <input type="date" name="last_outreach" value="${esc(crm.last_outreach || "")}" />
+          </label>
         </div>
-        ${cards ? `<div class="item-grid">${cards}</div>` : `<div class="empty-state">No officials match your current filters.</div>`}
-      `;
+        <label>Custom Tags (comma-separated)
+          <input type="text" name="tags" value="${esc(crm.tags || "")}" placeholder="e.g. Champion, Budget, AI" />
+        </label>
+        <label>Manual Verified LinkedIn URL
+          <input type="url" name="linkedin_url" value="${esc(crm.linkedin_url || "")}" placeholder="https://www.linkedin.com/in/..." />
+        </label>
+        <label>Personal Notes
+          <textarea name="notes" rows="2" placeholder="Outreach context, follow-ups...">${esc(crm.notes || "")}</textarea>
+        </label>
+        <div><button class="btn btn-sm" type="submit">Save to Browser</button></div>
+      </form>`;
     }
 
     function bindCrmEvents() {
@@ -864,9 +1040,44 @@
       const st = document.getElementById("crmStatusSel");
       if (st) st.addEventListener("change", e => { state.crmStatus = e.target.value; renderTabs(); renderView(); });
 
+      document.querySelectorAll("[data-crm-view]").forEach(btn => {
+        btn.addEventListener("click", () => { state.crmView = btn.dataset.crmView; renderView(); });
+      });
+
+      document.querySelectorAll("th.crm-sort[data-sort]").forEach(th => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.sort;
+          if (state.crmSortKey === k) {
+            state.crmSortDir = state.crmSortDir === "asc" ? "desc" : "asc";
+          } else {
+            state.crmSortKey = k;
+            state.crmSortDir = "asc";
+          }
+          renderView();
+        });
+      });
+
+      document.querySelectorAll("tr.crm-row[data-row-id]").forEach(tr => {
+        tr.addEventListener("click", () => {
+          const id = tr.dataset.rowId;
+          state.crmExpandedId = state.crmExpandedId === id ? null : id;
+          renderView();
+        });
+      });
+
+      document.querySelectorAll("[data-inline-status]").forEach(sel => {
+        sel.addEventListener("change", e => {
+          const id = sel.dataset.inlineStatus;
+          const prev = getCrmEntry(id);
+          state.crm[id] = { ...prev, status: String(e.target.value || "New") };
+          saveCrm();
+          renderTabs();
+        });
+      });
+
       const bk = document.getElementById("crmBackupBtn");
       if (bk) bk.addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify({ version: "5.2.0", exported_at_utc: new Date().toISOString(), crm: state.crm }, null, 2)], { type: "application/json" });
+        const blob = new Blob([JSON.stringify({ version: "5.3.0", exported_at_utc: new Date().toISOString(), crm: state.crm }, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url; a.download = "wi-tracker-crm-backup.json";
