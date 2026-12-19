@@ -257,11 +257,87 @@ def _sub_net_kwargs(config: dict[str, Any]) -> dict[str, Any]:
     """Shorter timeout & fewer retries for per-item sub-requests (bill lookups / leg profiles)."""
     net = config.get("network", {})
     return {
-        "timeout": int(net.get("subrequest_timeout", 10)),
+        "timeout": int(net.get("subrequest_timeout", 8)),
         "max_retries": int(net.get("subrequest_max_retries", 1)),
-        "backoff_base_sec": 0.75,
-        "legis_delay_sec": min(float(net.get("legis_request_delay_sec", 1.0)), 0.35),
+        "backoff_base_sec": 0.5,
+        "legis_delay_sec": float(net.get("officials_profile_delay_sec", 0.4)),
     }
+
+
+def _collect_html_diagnostics(html_bytes: bytes, base_url: str) -> tuple[int, list[dict[str, str]], str]:
+    """Return (raw_anchor_count, sample_unmatched_hrefs[:5], diag_hint) for 0-match debugging."""
+    if BeautifulSoup is None or not html_bytes:
+        return 0, [], ""
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    anchors = soup.find_all("a", href=True)
+    samples: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for a in anchors:
+        raw_href = (a.get("href") or "").strip()
+        if not raw_href or raw_href.startswith("#") or raw_href.lower().startswith("javascript:"):
+            continue
+        full = urljoin(base_url, raw_href)
+        if full in seen:
+            continue
+        seen.add(full)
+        txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))[:60]
+        samples.append({"href": full[:140], "text": txt})
+        if len(samples) >= 5:
+            break
+    hints: list[str] = []
+    forms = [urljoin(base_url, (f.get("action") or "").strip()) for f in soup.find_all("form") if f.get("action")][:2]
+    if forms:
+        hints.append("forms=" + ",".join(u[:100] for u in forms))
+    scripts = [urljoin(base_url, (s.get("src") or "").strip()) for s in soup.find_all("script", src=True)][:2]
+    if scripts:
+        hints.append("scripts=" + ",".join(u[:100] for u in scripts))
+    return len(anchors), samples, "; ".join(hints)
+
+
+def _discover_vendornet_bid_links(html_bytes: bytes, base_url: str) -> list[str]:
+    """Dynamically discover public bid/solicitation links from VendorNet homepage."""
+    if BeautifulSoup is None or not html_bytes:
+        return []
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    found: list[str] = []
+    seen: set[str] = set()
+    pat = re.compile(r"\b(bid|bids|solicit|solicitation|rfp|rfi|rfb)\b", re.IGNORECASE)
+    for a in soup.find_all("a", href=True):
+        href_raw = (a.get("href") or "").strip()
+        txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        if not href_raw or href_raw.startswith("#") or href_raw.lower().startswith("javascript:"):
+            continue
+        if pat.search(href_raw) or pat.search(txt):
+            full = urljoin(base_url, href_raw)
+            if full.rstrip("/") == base_url.rstrip("/") or full in seen:
+                continue
+            if "vendornet" not in full.lower():
+                continue
+            seen.add(full)
+            found.append(full)
+            if len(found) >= 3:
+                break
+    return found
+
+
+def _extract_jsonld_items(html_bytes: bytes) -> list[dict[str, Any]]:
+    """Extract JSON-LD Event/Notice dicts if embedded in <script type='application/ld+json'>."""
+    if BeautifulSoup is None or not html_bytes:
+        return []
+    soup = BeautifulSoup(html_bytes, "html.parser")
+    out: list[dict[str, Any]] = []
+    for s in soup.find_all("script", attrs={"type": re.compile("ld\+json", re.IGNORECASE)}):
+        try:
+            payload = json.loads(s.string or s.get_text() or "")
+        except Exception:
+            continue
+        objs = payload if isinstance(payload, list) else [payload]
+        for obj in objs:
+            if isinstance(obj, dict):
+                out.append(obj)
+                if isinstance(obj.get("@graph"), list):
+                    out.extend(g for g in obj["@graph"] if isinstance(g, dict))
+    return out
 
 
 _INVALID_OFFICIAL_NAMES = {
@@ -1820,28 +1896,63 @@ def parse_vendornet_html(
 
 
 def scrape_vendornet_bids(config: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Fetch public Wisconsin VendorNet RFIs/RFPs/RFBs (no login required)."""
+    """Fetch public Wisconsin VendorNet RFIs/RFPs/RFBs via homepage link discovery (no dead /Bids.aspx)."""
     sources = config.get("sources", {})
-    url = sources.get("vendornet_bids_url") or sources.get("vendornet_url") or "https://vendornet.wi.gov/"
     home_url = sources.get("vendornet_url") or "https://vendornet.wi.gov/"
     esup_url = sources.get("esupplier_url") or "https://esupplier.wi.gov/"
     kw = _net_kwargs(config, timeout_override=20)
-    status = make_status("VendorNet RFIs / RFPs / RFBs", url, "vendornet_public_html")
+    status = make_status("VendorNet RFIs / RFPs / RFBs", home_url, "vendornet_discover_public_html")
     items: list[dict[str, Any]] = []
     errors: list[str] = []
+    last_raw = b""
+    last_url = home_url
 
-    for candidate in dict.fromkeys([url, home_url]):
-        ok, code, raw, err = fetch_url(candidate, **kw)
-        status["http_status"] = code or status["http_status"]
-        if ok:
-            status["ok"] = True
-            parsed = parse_vendornet_html(raw, candidate, esupplier_url=esup_url)
-            status["raw_links_found"] += len(parsed)
-            if parsed:
-                items = parsed
-                break
-        elif err:
-            errors.append(f"{candidate}: {err}")
+    ok, code, home_raw, err = fetch_url(home_url, **kw)
+    status["http_status"] = code or status["http_status"]
+    candidates: list[str] = []
+    if ok:
+        status["ok"] = True
+        last_raw = home_raw
+        raw_cnt, samples, hint = _collect_html_diagnostics(home_raw, home_url)
+        status["raw_links_found"] = raw_cnt
+        parsed = parse_vendornet_html(home_raw, home_url, esupplier_url=esup_url)
+        if parsed:
+            items = parsed
+        else:
+            candidates = _discover_vendornet_bid_links(home_raw, home_url)
+            if not candidates and hint:
+                errors.append(f"0 matched on homepage ({hint})")
+            if samples and not candidates:
+                status["sample_unmatched_hrefs"] = samples[:5]
+    elif err:
+        errors.append(f"{home_url}: {err}")
+
+    if not items and candidates:
+        for cand in candidates:
+            c_ok, c_code, c_raw, c_err = fetch_url(cand, **kw)
+            if c_code and not status["http_status"]:
+                status["http_status"] = c_code
+            if c_ok:
+                last_raw, last_url = c_raw, cand
+                c_cnt, c_samples, c_hint = _collect_html_diagnostics(c_raw, cand)
+                status["raw_links_found"] += c_cnt
+                parsed = parse_vendornet_html(c_raw, cand, esupplier_url=esup_url)
+                if parsed:
+                    items = parsed
+                    status["url"] = cand
+                    break
+                if not status.get("sample_unmatched_hrefs") and c_samples:
+                    status["sample_unmatched_hrefs"] = c_samples[:5]
+                if c_hint:
+                    errors.append(f"{cand}: 0 matched ({c_hint})")
+            elif c_err:
+                errors.append(f"{cand}: {c_err}")
+
+    if not items and last_raw and not status.get("sample_unmatched_hrefs"):
+        _, samples, hint = _collect_html_diagnostics(last_raw, last_url)
+        status["sample_unmatched_hrefs"] = samples[:5]
+        if hint and hint not in " ".join(errors):
+            errors.append(hint)
 
     status["matched_count"] = status["count"] = len(items)
     status["error"] = "; ".join(errors[:2])
@@ -1860,7 +1971,7 @@ def parse_public_notices_html(
     seen_urls: set[str] = set()
 
     # Check table rows and result cards/articles
-    nodes = list(soup.find_all("tr")) + list(soup.select(".notice-item, .search-result, .result-item, article"))
+    nodes = list(soup.find_all("tr")) + list(soup.select(".notice-item, .search-result, .result-item, .grid-row, [id*='Grid'] tr, [class*='notice'], article, .card"))
     for node in nodes:
         text = re.sub(r"\s+", " ", node.get_text(" ", strip=True))
         if len(text) < 25:
@@ -1923,11 +2034,11 @@ def parse_public_notices_html(
 
 
 def scrape_public_notices(config: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Fetch official Wisconsin Public Notices search page."""
+    """Fetch official Wisconsin Public Notices search page with full HTML/form diagnostics."""
     sources = config.get("sources", {})
     url = sources.get("public_notices_url") or "https://publicnotices.wisconsin.gov/Search"
     kw = _net_kwargs(config, timeout_override=20)
-    status = make_status("Wisconsin Public Notices", url, "public_notices_html")
+    status = make_status("Wisconsin Public Notices", url, "public_notices_html+jsonld_diag")
     items: list[dict[str, Any]] = []
     err_msg = ""
 
@@ -1935,8 +2046,35 @@ def scrape_public_notices(config: dict[str, Any]) -> tuple[list[dict[str, Any]],
     status["http_status"] = code or status["http_status"]
     if ok:
         status["ok"] = True
+        raw_cnt, samples, hint = _collect_html_diagnostics(raw, url)
+        status["raw_links_found"] = raw_cnt
         items = parse_public_notices_html(raw, url)
-        status["raw_links_found"] = len(items)
+        if not items:
+            for obj in _extract_jsonld_items(raw):
+                title = str(obj.get("name") or obj.get("headline") or "").strip()
+                link = str(obj.get("url") or "").strip()
+                if title and link:
+                    items.append({
+                        "id": f"pn-ld-{len(items)+1}",
+                        "notice_id": f"PN-LD-{len(items)+1}",
+                        "title": title[:200],
+                        "entity": "State / Local Notice",
+                        "agencies": ["Cross-Agency"],
+                        "focus_agencies": _detect_focus_agencies(title),
+                        "category": _detect_notice_category(title),
+                        "county": "Statewide",
+                        "published_date": _extract_iso_date_str(str(obj.get("datePublished") or "")),
+                        "deadline_date": "",
+                        "date": _extract_iso_date_str(str(obj.get("datePublished") or "")),
+                        "is_it_related": _is_it_procurement_text(title),
+                        "topics": [],
+                        "snippet": str(obj.get("description") or title)[:280],
+                        "url": urljoin(url, link),
+                        "data_origin": "live",
+                    })
+        if not items:
+            status["sample_unmatched_hrefs"] = samples[:5]
+            err_msg = f"0 matched from {raw_cnt} anchors" + (f" ({hint})" if hint else "")
     elif err:
         err_msg = err
 
@@ -2050,33 +2188,60 @@ def scrape_governor_transition(config: dict[str, Any]) -> tuple[list[dict[str, A
     """Scrape official Crowley transition, campaign, Evers cabinet baseline, and WisPolitics press releases."""
     sources = config.get("sources", {})
     urls = [
-        ("crowley.wi.gov", sources.get("crowley_home_url", "https://crowley.wi.gov/Pages/Home.aspx"), False),
-        ("crowley.wi.gov/policy", sources.get("crowley_policy_url", "https://crowley.wi.gov/Pages/PolicyCommittees.aspx"), False),
-        ("crowleyforwi.com", sources.get("crowley_campaign_url", "https://www.crowleyforwi.com/"), True),
-        ("evers.wi.gov/cabinet", sources.get("evers_cabinet_url", "https://evers.wi.gov/Pages/about/cabinet.aspx"), False),
-        ("wispolitics.com", sources.get("wispolitics_press_url", "https://www.wispolitics.com/category/pressreleases/"), True),
+        ("crowley.wi.gov", sources.get("crowley_home_url", "https://crowley.wi.gov/Pages/Home.aspx"), False, True),
+        ("crowley.wi.gov/policy", sources.get("crowley_policy_url", "https://crowley.wi.gov/Pages/PolicyCommittees.aspx"), False, True),
+        ("crowleyforwi.com", sources.get("crowley_campaign_url", "https://www.crowleyforwi.com/"), True, False),
+        ("evers.wi.gov/cabinet", sources.get("evers_cabinet_url", "https://evers.wi.gov/Pages/about/cabinet.aspx"), False, True),
+        ("wispolitics.com/rss", sources.get("wispolitics_press_url", "https://www.wispolitics.com/category/pressreleases/feed/"), True, False),
     ]
     kw = _net_kwargs(config, timeout_override=15)
     kw["max_retries"] = 1
-    kw["legis_delay_sec"] = 1.0
-    status = make_status("Governor Transition & Cabinet", urls[0][1], "crowley_transition+evers_baseline+wispolitics")
+    kw["legis_delay_sec"] = 0.8
+    status = make_status("Governor Transition & Cabinet", urls[0][1], "crowley_transition+evers_baseline+wispolitics_rss_opt")
     updates: list[dict[str, Any]] = []
     errors: list[str] = []
     t0 = time.monotonic()
 
-    for label, u, filt in urls:
+    for label, u, filt, is_primary in urls:
         if (time.monotonic() - t0) >= 45.0:
             errors.append("Hit 45s transition time budget")
             break
         ok, code, raw, err = fetch_url(u, **kw)
-        status["http_status"] = code or status["http_status"]
+        if is_primary or status["http_status"] is None:
+            status["http_status"] = code or status["http_status"]
+        elif ok and status["http_status"] != 200:
+            status["http_status"] = code or status["http_status"]
         if ok:
             status["ok"] = True
-            parsed = parse_governor_transition_html(raw, u, filter_keywords=filt)
+            if u.endswith("/feed/") or b"<rss" in raw[:500].lower():
+                parsed = []
+                if BeautifulSoup is not None:
+                    xsoup = BeautifulSoup(raw, "xml") if "xml" else BeautifulSoup(raw, "html.parser")
+                    for it in xsoup.find_all("item"):
+                        t_el, l_el, d_el = it.find("title"), it.find("link"), it.find("pubDate")
+                        title = re.sub(r"\s+", " ", t_el.get_text(" ", strip=True)) if t_el else ""
+                        link = (l_el.get_text(strip=True) if l_el else "").strip()
+                        if title and link and (not filt or _GOV_FILTER_RE.search(title)):
+                            parsed.append({
+                                "id": f"gov-rss-{len(parsed)+1}",
+                                "title": title[:200],
+                                "category": _classify_governor_update(title),
+                                "agencies": _detect_focus_agencies(title) or ["Executive"],
+                                "focus_agencies": _detect_focus_agencies(title),
+                                "date": _extract_iso_date_str(d_el.get_text(strip=True)) if d_el else "",
+                                "status": "Reported",
+                                "summary": title[:240],
+                                "url": link,
+                                "source_host": "wispolitics.com",
+                                "data_origin": "live",
+                            })
+            else:
+                parsed = parse_governor_transition_html(raw, u, filter_keywords=filt)
             status["raw_links_found"] += len(parsed)
             updates.extend(parsed)
         elif err:
-            errors.append(f"{label}: {err}")
+            note_prefix = f"{label}" if is_primary else f"{label} (optional)"
+            errors.append(f"{note_prefix}: {err}")
 
     # Deduplicate by URL
     deduped: list[dict[str, Any]] = []
@@ -2137,7 +2302,7 @@ def parse_public_meetings_html(
         return results
     soup = BeautifulSoup(html_bytes, "html.parser")
     seen: set[str] = set()
-    nodes = list(soup.find_all("tr")) + list(soup.select(".meeting, .meeting-item, .event, article, li"))
+    nodes = list(soup.find_all("tr")) + list(soup.select(".meeting, .meeting-item, .event, [id*='Grid'] tr, [class*='meeting'], [class*='event'], article, .card, li"))
     for node in nodes:
         text = re.sub(r"\s+", " ", node.get_text(" ", strip=True))
         if len(text) < 20:
@@ -2182,11 +2347,11 @@ def parse_public_meetings_html(
 
 
 def scrape_public_meetings(config: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Fetch official Wisconsin Public Meetings portal (https://publicmeetings.wi.gov/)."""
+    """Fetch official Wisconsin Public Meetings portal with full HTML/form diagnostics."""
     url = config.get("sources", {}).get("public_meetings_url") or "https://publicmeetings.wi.gov/"
     kw = _net_kwargs(config, timeout_override=15)
     kw["max_retries"] = 1
-    status = make_status("WI Public Meetings Portal", url, "publicmeetings_html_budget_30s")
+    status = make_status("WI Public Meetings Portal", url, "publicmeetings_html+jsonld_diag")
     items: list[dict[str, Any]] = []
     err_msg = ""
     t0 = time.monotonic()
@@ -2194,8 +2359,38 @@ def scrape_public_meetings(config: dict[str, Any]) -> tuple[list[dict[str, Any]]
     status["http_status"] = code or status["http_status"]
     if ok and (time.monotonic() - t0) < 30.0:
         status["ok"] = True
+        raw_cnt, samples, hint = _collect_html_diagnostics(raw, url)
+        status["raw_links_found"] = raw_cnt
         items = parse_public_meetings_html(raw, url)
-        status["raw_links_found"] = len(items)
+        if not items:
+            for obj in _extract_jsonld_items(raw):
+                if str(obj.get("@type") or "").lower() != "event":
+                    continue
+                title = str(obj.get("name") or "").strip()
+                link = str(obj.get("url") or url).strip()
+                iso_date, time_str = extract_date_time(str(obj.get("startDate") or ""))
+                if title:
+                    focus_ags = _detect_focus_agencies(title)
+                    items.append({
+                        "id": f"pm-ld-{len(items)+1}",
+                        "meeting_id": f"PM-LD-{len(items)+1}",
+                        "title": title[:200],
+                        "agency": focus_ags[0] if focus_ags else "Executive Branch",
+                        "agencies": focus_ags or ["Executive"],
+                        "focus_agencies": focus_ags,
+                        "date": iso_date,
+                        "time": time_str,
+                        "location": "See Official Notice",
+                        "calendar_category": "Public Meeting",
+                        "status": "Scheduled",
+                        "topics": ["Citizen & Digital Services"] if focus_ags else [],
+                        "snippet": str(obj.get("description") or title)[:240],
+                        "url": urljoin(url, link),
+                        "data_origin": "live",
+                    })
+        if not items:
+            status["sample_unmatched_hrefs"] = samples[:5]
+            err_msg = f"0 matched from {raw_cnt} anchors" + (f" ({hint})" if hint else "")
     elif err:
         err_msg = err
     status["matched_count"] = status["count"] = len(items)

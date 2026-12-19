@@ -2,7 +2,6 @@ name: Update Wisconsin Budget & Legislative Tracker Data
 
 on:
   schedule:
-    # Runs daily at 12:15 UTC (6:15 AM CST / 7:15 AM CDT)
     - cron: "0 11,18,23 * * *"  # 5 AM, 12 PM, 5 PM CST (6 AM, 1 PM, 6 PM CDT)
   workflow_dispatch:
     inputs:
@@ -22,6 +21,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: wi-tracker-update
+  cancel-in-progress: false
+
 jobs:
   scrape-and-publish:
     runs-on: ubuntu-latest
@@ -40,7 +43,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run tracker scraper (v5.2)
+      - name: Run tracker scraper (v6.7)
         env:
           ALLOW_SEED_FALLBACK: "true"
           PYTHONUNBUFFERED: "1"
@@ -57,7 +60,7 @@ jobs:
           fi
           python -u scraper.py $ARGS
 
-      - name: Print source diagnostics summary
+      - name: Print source diagnostics summary (v6.7)
         run: |
           python - << 'PY'
           import json
@@ -66,6 +69,15 @@ jobs:
           print("VERSION:", m["version"], "MODE:", m["run_mode"], "LOBBYING_SESSION:", m.get("lobbying_session"), "COUNTS:", m["counts"])
           print("OFFICIALS_REFRESHED_AT:", m.get("officials_refreshed_at_utc", "—"))
           print("DIGEST ITEMS:", len(d.get("digest", {}).get("highlights", [])))
+          officials = d.get("officials", [])
+          legs = [o for o in officials if o.get("official_type") == "Legislator"]
+          valid_names = sum(1 for o in legs if (o.get("name") or "").strip().lower() not in ("", "details"))
+          party_filled = sum(1 for o in legs if (o.get("party") or "").strip())
+          comms_filled = sum(1 for o in legs if o.get("committees"))
+          print(f"OFFICIALS_CRM_LEG_STATS: total={len(legs)} valid_name={valid_names} party_filled={party_filled} committees_filled={comms_filled}")
+          bills = d.get("bills", [])
+          bills_with_lob = sum(1 for b in bills if (b.get("lobbying_count") or 0) > 0 or b.get("lobbying_principals"))
+          print(f"LOBBYING_CROSSWALK_STATS: bills_total={len(bills)} bills_with_lobbying={bills_with_lob}")
           for s in m["sources_status"]:
               print(
                   " -", s["source"],
@@ -87,7 +99,8 @@ jobs:
           if git status --porcelain data/data.json | grep -q .; then
             git add data/data.json
             git commit -m "chore(data): refresh WI budget & legislative tracker [$(date -u +'%Y-%m-%d %H:%M UTC')]"
-            git push
+            git pull --rebase --autostash origin main
+            git push origin main || (sleep 3 && git pull --rebase --autostash origin main && git push origin main)
           else
             echo "No changes to data/data.json; skipping commit."
           fi
