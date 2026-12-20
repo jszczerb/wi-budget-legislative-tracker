@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "7.5.4",
+    "version": "7.5.6",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-20T01:28:07+00:00",
+    "generated_at_utc": "2026-12-20T02:12:28+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -37,7 +37,7 @@
       "carryover": 3
     },
     "counts": {
-      "budget_requests": 8,
+      "budget_requests": 58,
       "bills": 40,
       "committees": 6,
       "admin_rules": 30,
@@ -56,17 +56,25 @@
     },
     "sources_status": [
       {
-        "source": "DOA State Budget Office (2027-29)",
+        "source": "DOA State Budget Office (2027-29) - All Agencies",
         "url": "https://doa.wi.gov/Pages/StateFinances/CurrentBiennialBudget.aspx",
-        "strategy": "html_index_follow+direct_pdf",
+        "strategy": "html_index_follow+all_agencies_pdf",
         "http_status": 200,
         "raw_links_found": 322,
-        "matched_count": 8,
+        "matched_count": 58,
         "mode": "live",
         "ok": true,
-        "count": 8,
-        "checked_at_utc": "2026-12-20T01:27:01+00:00",
+        "count": 58,
+        "checked_at_utc": "2026-12-20T02:08:55+00:00",
         "error": "",
+        "agency_count": 55,
+        "focus_agency_count": 7,
+        "statewide_doc_count": 3,
+        "stage_counts": {
+          "agency_request": 58,
+          "governors_budget": 0,
+          "enacted": 0
+        },
         "sample_unmatched_hrefs": []
       },
       {
@@ -79,7 +87,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-20T01:27:12+00:00",
+        "checked_at_utc": "2026-12-20T02:09:18+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -93,7 +101,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-20T01:27:22+00:00",
+        "checked_at_utc": "2026-12-20T02:09:50+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -107,7 +115,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T01:27:30+00:00",
+        "checked_at_utc": "2026-12-20T02:10:41+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -121,7 +129,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-20T01:27:32+00:00",
+        "checked_at_utc": "2026-12-20T02:10:43+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -135,7 +143,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T01:27:34+00:00",
+        "checked_at_utc": "2026-12-20T02:11:08+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -149,7 +157,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T01:27:36+00:00",
+        "checked_at_utc": "2026-12-20T02:11:31+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -163,7 +171,7 @@
         "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-20T01:27:43+00:00",
+        "checked_at_utc": "2026-12-20T02:12:00+00:00",
         "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
@@ -182,7 +190,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-20T01:28:06+00:00",
+        "checked_at_utc": "2026-12-20T02:12:26+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -198,7 +206,7 @@
         "mode": "live",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-20T01:27:43+00:00",
+        "checked_at_utc": "2026-12-20T02:12:00+00:00",
         "error": ""
       },
       {
@@ -211,7 +219,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-20T01:27:52+00:00",
+        "checked_at_utc": "2026-12-20T02:12:10+00:00",
         "error": ""
       },
       {
@@ -224,7 +232,7 @@
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-20T01:28:00+00:00",
+        "checked_at_utc": "2026-12-20T02:12:19+00:00",
         "error": ""
       },
       {
@@ -237,7 +245,7 @@
         "mode": "live",
         "ok": true,
         "count": 57,
-        "checked_at_utc": "2026-12-20T01:28:05+00:00",
+        "checked_at_utc": "2026-12-20T02:12:24+00:00",
         "error": ""
       },
       {
@@ -250,18 +258,18 @@
         "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-20T01:27:43+00:00",
+        "checked_at_utc": "2026-12-20T02:12:00+00:00",
         "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-20T01:28:07+00:00",
+    "generated_at_utc": "2026-12-20T02:12:28+00:00",
     "date_cst": "2026-12-19",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "12:52 PM CST",
-    "last_checked_cst": "7:28 PM CST",
+    "last_checked_cst": "8:12 PM CST",
     "author_mode": "deterministic_auggie",
     "cabinet_summary": {
       "total": 15,
@@ -272,9 +280,9 @@
     },
     "notice": {
       "type": "new_items",
-      "since_cst": "6:54 PM CST",
-      "message": "New since 6:54 PM CST: 57 new item(s) led by twitter.com/DHSWI",
-      "target_id": "update-7"
+      "since_cst": "7:28 PM CST",
+      "message": "New since 7:28 PM CST: 115 new item(s) led by 2027-29 115 - Agriculture, Trade and Consumer Protection, De",
+      "target_id": "update-8"
     },
     "long_headline": "Madison Moves the Furniture: Skip to main content",
     "story_paragraphs": [
@@ -361,6 +369,17 @@
         "summary_1line": "57 new item(s) led by twitter.com/DHSWI",
         "item_count": 57,
         "id": "update-7"
+      },
+      {
+        "timestamp_cst": "8:12 PM CST",
+        "headline": "8:12 PM CST Update: 2027-29 115 - Agriculture, Trade and Consumer Protection, Department",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 8:12 PM CST: 2027-29 115 - Agriculture, Trade and Consumer Protection, Department of Budget Request; 2027-29 144 - Financial Institutions, Department of Budget Request; 2027-29 145 - Insurance, Office of the Commissioner of Budget Request (plus 112 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "115 new item(s) led by 2027-29 115 - Agriculture, Trade and Consumer Protection, De",
+        "item_count": 115,
+        "id": "update-8"
       }
     ],
     "featured_special": {
@@ -627,7 +646,7 @@
     ],
     "by_agency": {
       "DOA/DET": {
-        "count": 13,
+        "count": 15,
         "top_items": [
           {
             "section": "solicitations",
@@ -729,7 +748,7 @@
           },
           {
             "section": "budget_requests",
-            "title": "515 - Employee Trust Funds, Department of​",
+            "title": "2027-29 515 - Department of Employee Trust Funds Budget Request",
             "url": "https://doa.wi.gov/budget/SBO/2027-29%20515%20ETF%20Budget%20Request.pdf",
             "date": "2026-09-15"
           },
@@ -1378,121 +1397,301 @@
   "digest_state": {
     "date_cst": "2026-12-19",
     "first_published_cst": "12:52 PM CST",
-    "last_checked_cst": "7:28 PM CST",
-    "seen_count": 650
+    "last_checked_cst": "8:12 PM CST",
+    "seen_count": 765
   },
   "budget_requests": [
     {
-      "id": "doa-505-2027-29",
-      "agency_code": "DOA/DET",
-      "agency_num": "505",
-      "agency_name": "Department of Administration / Division of Enterprise Technology",
-      "title": "505 - Administration, Department of​​",
+      "id": "doa-115-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DATCP",
+      "agency_num": "115",
+      "agency_name": "Agriculture, Trade and Consumer Protection, Department of",
+      "agencies": [
+        "DATCP"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 115 - Agriculture, Trade and Consumer Protection, Department of Budget Request",
       "biennium": "2027-29",
       "date": "2026-09-15",
-      "status": "Live Direct PDF Verified",
-      "appropriation_ref": "Wis. Stat. s. 20.505",
-      "summary": "State of Wisconsin Department of Administration Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Table of Contents Cover Letter ................................................................................................................................................. 3 Description .......................................",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.115",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Agriculture, Trade and Consumer Protection, Department of.",
       "topics": [
-        "IT Modernization"
+        "State Budget"
       ],
-      "url": "https://doa.wi.gov/budget/SBO/2027-29%20505%20DOA%20Budget%20Request.pdf",
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20115%20DATCP%20Agency%20Request.pdf",
       "data_origin": "live"
     },
     {
-      "id": "doa-435-2027-29",
-      "agency_code": "DHS",
-      "agency_num": "435",
-      "agency_name": "Department of Health Services",
-      "title": "435 - Health Services, Department of",
+      "id": "doa-144-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DFI",
+      "agency_num": "144",
+      "agency_name": "Financial Institutions, Department of",
+      "agencies": [
+        "DFI"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 144 - Financial Institutions, Department of Budget Request",
       "biennium": "2027-29",
       "date": "2026-09-15",
-      "status": "Live Direct PDF Verified",
-      "appropriation_ref": "Wis. Stat. s. 20.435",
-      "summary": "State of Wisconsin Department of Health Services Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Page 2 of 386 Table of Contents Cover Letter ................................................................................................................................................. 3 Description ........................",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.144",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Financial Institutions, Department of.",
       "topics": [
-        "IT Modernization"
+        "State Budget"
       ],
-      "url": "https://doa.wi.gov/budget/SBO/2027-29%20435%20DHS%20Budget%20Request.pdf",
+      "url": "https://doa.wi.gov/budget/SBO/Uploaded%20to%20Website/2027-29%20144%20DFI%20Budget%20Request_JM.pdf",
       "data_origin": "live"
     },
     {
-      "id": "doa-445-2027-29",
-      "agency_code": "DWD",
-      "agency_num": "445",
-      "agency_name": "Department of Workforce Development",
-      "title": "445 - Workforce Development, Department of",
+      "id": "doa-145-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "OCI",
+      "agency_num": "145",
+      "agency_name": "Insurance, Office of the Commissioner of",
+      "agencies": [
+        "OCI"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 145 - Insurance, Office of the Commissioner of Budget Request",
       "biennium": "2027-29",
       "date": "2026-09-15",
-      "status": "Live Direct PDF Verified",
-      "appropriation_ref": "Wis. Stat. s. 20.445",
-      "summary": "State of Wisconsin Department of Workforce Development Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Page 2 of 108 Table of Contents Cover Letter ......................................................................................................................................3 Description ..............................",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.145",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Insurance, Office of the Commissioner of.",
       "topics": [
-        "Citizen & Digital Services"
+        "State Budget"
       ],
-      "url": "https://doa.wi.gov/budget/SBO/2027-29%20445%20DWD%20Budget%20Request.pdf",
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20145%20%20OCI%20Budget%20Request.pdf",
       "data_origin": "live"
     },
     {
-      "id": "doa-395-2027-29",
-      "agency_code": "DOT",
-      "agency_num": "395",
-      "agency_name": "Department of Transportation",
-      "title": "395 - Transportation, Department of",
+      "id": "doa-155-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "PSC",
+      "agency_num": "155",
+      "agency_name": "Public Service Commission",
+      "agencies": [
+        "PSC"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 155 - Public Service Commission Budget Request",
       "biennium": "2027-29",
       "date": "2026-09-15",
-      "status": "Live Direct PDF Verified",
-      "appropriation_ref": "Wis. Stat. s. 20.395",
-      "summary": "State of Wisconsin Department of Transportation Agency Budget Request 2027 – 2029 Biennium November 12, 2026 1 Table of Contents Cover Letter ................................................................................................................................................. 3 Description ......................................",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.155",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Public Service Commission.",
       "topics": [
-        "IT Modernization"
+        "State Budget"
       ],
-      "url": "https://doa.wi.gov/budget/SBO/2027-29%20395%20DOT%20Budget%20Request.pdf",
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20155%20PSC%20Budget%20Request.pdf",
       "data_origin": "live"
     },
     {
-      "id": "doa-515-2027-29",
-      "agency_code": "ETF",
-      "agency_num": "515",
-      "agency_name": "Department of Employee Trust Funds",
-      "title": "515 - Employee Trust Funds, Department of​",
+      "id": "doa-165-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DSPS",
+      "agency_num": "165",
+      "agency_name": "Safety and Professional Services, Department o",
+      "agencies": [
+        "DSPS"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 165 - Safety and Professional Services, Department o Budget Request",
       "biennium": "2027-29",
       "date": "2026-09-15",
-      "status": "Live Direct PDF Verified",
-      "appropriation_ref": "Wis. Stat. s. 20.515",
-      "summary": "State of Wisconsin Department of Employee Trust Funds Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Page 2 of 122 Table of Contents Cover Letter ................................................................................................................................................. 3 Description ...................",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.165",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Safety and Professional Services, Department o.",
       "topics": [
-        "IT Modernization"
+        "State Budget"
       ],
-      "url": "https://doa.wi.gov/budget/SBO/2027-29%20515%20ETF%20Budget%20Request.pdf",
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20165%20DSPS%20Budget%20Request.pdf",
       "data_origin": "live"
     },
     {
-      "id": "doa-437-2027-29",
-      "agency_code": "DCF",
-      "agency_num": "437",
-      "agency_name": "Department of Children and Families",
-      "title": "437 - Children and Families, Department of*",
+      "id": "doa-190-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "SFP",
+      "agency_num": "190",
+      "agency_name": "State Fair Park Board",
+      "agencies": [
+        "SFP"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 190 - State Fair Park Board Budget Request",
       "biennium": "2027-29",
       "date": "2026-09-15",
-      "status": "Live Direct PDF Verified",
-      "appropriation_ref": "Wis. Stat. s. 20.437",
-      "summary": "State of Wisconsin Department of Children and Families Agency Budget Request 2027 – 2029 Biennium November 13, 2026 Page 2 of 170 Table of Contents Cover Letter ................................................................................................................................................. 3 Description ...................",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.190",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for State Fair Park Board.",
       "topics": [
-        "IT Modernization"
+        "State Budget"
       ],
-      "url": "https://doa.wi.gov/budget/SBO/2027-29%20437%20DCF%20Budget%20Request.pdf",
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20190%20SFP%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-192-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "WEDC",
+      "agency_num": "192",
+      "agency_name": "Wisconsin Economic Development Corporation",
+      "agencies": [
+        "WEDC"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 192 - Wisconsin Economic Development Corporation Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.192",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Wisconsin Economic Development Corporation.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20192%20WEDC%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-225-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "ECB",
+      "agency_num": "225",
+      "agency_name": "Educational Communications Board",
+      "agencies": [
+        "ECB"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 225 - Educational Communications Board Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.225",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Educational Communications Board.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20225%20ECB%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-235-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "HEAB",
+      "agency_num": "235",
+      "agency_name": "Higher Educational Aids Board",
+      "agencies": [
+        "HEAB"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 235 - Higher Educational Aids Board Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.235",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Higher Educational Aids Board.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20235%20HEAB%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-245-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "WHS",
+      "agency_num": "245",
+      "agency_name": "Historical Society",
+      "agencies": [
+        "WHS"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 245 - Historical Society Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.245",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Historical Society.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20245%20WHS%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-250-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "MCW",
+      "agency_num": "250",
+      "agency_name": "Medical College of Wisconsin",
+      "agencies": [
+        "MCW"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 250 - Medical College of Wisconsin Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.250",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Medical College of Wisconsin.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20250%20MCW%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-255-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DPI",
+      "agency_num": "255",
+      "agency_name": "Public Instruction, Department of",
+      "agencies": [
+        "DPI"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 255 - Public Instruction, Department of Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.255",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Public Instruction, Department of.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20255%20DPI%20Budget%20Request.pdf",
       "data_origin": "live"
     },
     {
       "id": "doa-285-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
       "agency_code": "UW System",
       "agency_num": "285",
       "agency_name": "Universities of Wisconsin (UW System)",
-      "title": "285 - University of Wisconsin System​",
+      "agencies": [
+        "UW System"
+      ],
+      "is_focus_agency": true,
+      "title": "2027-29 285 - Universities of Wisconsin (UW System) Budget Request",
       "biennium": "2027-29",
       "date": "2026-09-15",
-      "status": "Live Direct PDF Verified",
+      "status": "Published",
       "appropriation_ref": "Wis. Stat. s. 20.285",
       "summary": "State of Wisconsin University of Wisconsin System Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Page 2 of 101 Table of Contents Cover Letter ................................................................................................................................................. 3 Description .......................",
       "topics": [
@@ -1502,20 +1701,1042 @@
       "data_origin": "live"
     },
     {
-      "id": "doa-policy-2027-29",
+      "id": "doa-292-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "WTCSB",
+      "agency_num": "292",
+      "agency_name": "Wisconsin Technical College System, Board of",
+      "agencies": [
+        "WTCSB"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 292 - Wisconsin Technical College System, Board of Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.292",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Wisconsin Technical College System, Board of.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20292%20WTCSB%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-320-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "EIF",
+      "agency_num": "320",
+      "agency_name": "Environmental Improvement Program",
+      "agencies": [
+        "EIF"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 320 - Environmental Improvement Program Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.320",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Environmental Improvement Program.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20320%20EIF%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-360-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "LWSRB",
+      "agency_num": "360",
+      "agency_name": "Lower Wisconsin State Riverway Board",
+      "agencies": [
+        "LWSRB"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 360 - Lower Wisconsin State Riverway Board Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.360",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Lower Wisconsin State Riverway Board.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20360%20LWSRB%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-370-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DNR",
+      "agency_num": "370",
+      "agency_name": "Natural Resources, Department of",
+      "agencies": [
+        "DNR"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 370 - Natural Resources, Department of Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.370",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Natural Resources, Department of.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20370%20DNR%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-373-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "FRNSA",
+      "agency_num": "373",
+      "agency_name": "Fox River Navigational System Authority",
+      "agencies": [
+        "FRNSA"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 373 - Fox River Navigational System Authority Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.373",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Fox River Navigational System Authority.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20373%20FRNSA%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-380-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "TOUR",
+      "agency_num": "380",
+      "agency_name": "Tourism, Department of",
+      "agencies": [
+        "TOUR"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 380 - Tourism, Department of Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.380",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Tourism, Department of.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20380%20Tour%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-385-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "KRMB",
+      "agency_num": "385",
+      "agency_name": "Kickapoo Reserve Management Board",
+      "agencies": [
+        "KRMB"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 385 - Kickapoo Reserve Management Board Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.385",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Kickapoo Reserve Management Board.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20385%20KRMB%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-395-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DOT",
+      "agency_num": "395",
+      "agency_name": "Department of Transportation",
+      "agencies": [
+        "DOT"
+      ],
+      "is_focus_agency": true,
+      "title": "2027-29 395 - Department of Transportation Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.395",
+      "summary": "State of Wisconsin Department of Transportation Agency Budget Request 2027 – 2029 Biennium November 12, 2026 1 Table of Contents Cover Letter ................................................................................................................................................. 3 Description ......................................",
+      "topics": [
+        "IT Modernization"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20395%20DOT%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-410-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DOC",
+      "agency_num": "410",
+      "agency_name": "Corrections, Department of",
+      "agencies": [
+        "DOC"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 410 - Corrections, Department of Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.410",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Corrections, Department of.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20410%20DOC%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-425-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "WERC",
+      "agency_num": "425",
+      "agency_name": "Employment Relations Commission",
+      "agencies": [
+        "WERC"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 425 - Employment Relations Commission Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.425",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Employment Relations Commission.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20425%20WERC%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-427-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "LIRC",
+      "agency_num": "427",
+      "agency_name": "Labor and Industry Review Commission",
+      "agencies": [
+        "LIRC"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 427 - Labor and Industry Review Commission Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.427",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Labor and Industry Review Commission.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20427%20LIRC%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-432-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "BOALTC",
+      "agency_num": "432",
+      "agency_name": "Board on Aging and Long-Term Care",
+      "agencies": [
+        "BOALTC"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 432 - Board on Aging and Long-Term Care Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.432",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Board on Aging and Long-Term Care.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20432%20BOALTC%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-433-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "CANPB",
+      "agency_num": "433",
+      "agency_name": "Child Abuse and Neglect Prevention Board",
+      "agencies": [
+        "CANPB"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 433 - Child Abuse and Neglect Prevention Board Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.433",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Child Abuse and Neglect Prevention Board.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20433%20CANPB%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-435-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DHS",
+      "agency_num": "435",
+      "agency_name": "Department of Health Services",
+      "agencies": [
+        "DHS"
+      ],
+      "is_focus_agency": true,
+      "title": "2027-29 435 - Department of Health Services Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.435",
+      "summary": "State of Wisconsin Department of Health Services Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Page 2 of 386 Table of Contents Cover Letter ................................................................................................................................................. 3 Description ........................",
+      "topics": [
+        "IT Modernization"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20435%20DHS%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-437-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DCF",
+      "agency_num": "437",
+      "agency_name": "Department of Children and Families",
+      "agencies": [
+        "DCF"
+      ],
+      "is_focus_agency": true,
+      "title": "2027-29 437 - Department of Children and Families Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.437",
+      "summary": "State of Wisconsin Department of Children and Families Agency Budget Request 2027 – 2029 Biennium November 13, 2026 Page 2 of 170 Table of Contents Cover Letter ................................................................................................................................................. 3 Description ...................",
+      "topics": [
+        "IT Modernization"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20437%20DCF%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-438-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "BPDD",
+      "agency_num": "438",
+      "agency_name": "Board for People with Developmental Disabilities",
+      "agencies": [
+        "BPDD"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 438 - Board for People with Developmental Disabilities Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.438",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Board for People with Developmental Disabilities.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20438%20BPDD%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-440-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "WHEFA",
+      "agency_num": "440",
+      "agency_name": "Health and Educational Facilities Authority",
+      "agencies": [
+        "WHEFA"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 440 - Health and Educational Facilities Authority Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.440",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Health and Educational Facilities Authority.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20440%20WHEFA%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-445-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DWD",
+      "agency_num": "445",
+      "agency_name": "Department of Workforce Development",
+      "agencies": [
+        "DWD"
+      ],
+      "is_focus_agency": true,
+      "title": "2027-29 445 - Department of Workforce Development Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.445",
+      "summary": "State of Wisconsin Department of Workforce Development Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Page 2 of 108 Table of Contents Cover Letter ......................................................................................................................................3 Description ..............................",
+      "topics": [
+        "IT Modernization"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20445%20DWD%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-455-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DOJ",
+      "agency_num": "455",
+      "agency_name": "Justice, Department of",
+      "agencies": [
+        "DOJ"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 455 - Justice, Department of Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.455",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Justice, Department of.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20455%20DOJ%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-465-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DMA",
+      "agency_num": "465",
+      "agency_name": "Military Affairs, Department of",
+      "agencies": [
+        "DMA"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 465 - Military Affairs, Department of Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.465",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Military Affairs, Department of.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20465%20DMA%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-475-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DA",
+      "agency_num": "475",
+      "agency_name": "District Attorneys",
+      "agencies": [
+        "DA"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 475 - District Attorneys Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.475",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for District Attorneys.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20475%20DA%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-485-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DVA",
+      "agency_num": "485",
+      "agency_name": "Veterans Affairs, Department of",
+      "agencies": [
+        "DVA"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 485 - Veterans Affairs, Department of Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.485",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Veterans Affairs, Department of.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20485%20DVA%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-490-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "WHEDA",
+      "agency_num": "490",
+      "agency_name": "Wisconsin Housing and Economic Development Authority",
+      "agencies": [
+        "WHEDA"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 490 - Wisconsin Housing and Economic Development Authority Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.490",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Wisconsin Housing and Economic Development Authority.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20490_WHEDA%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-505-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
       "agency_code": "DOA/DET",
       "agency_num": "505",
-      "agency_name": "DOA State Budget Office (Statewide Policy)",
-      "title": "Agency Budget Requests & Revenue Estimates 1​1/20/2​026",
+      "agency_name": "Department of Administration / Division of Enterprise Technology",
+      "agencies": [
+        "DOA/DET"
+      ],
+      "is_focus_agency": true,
+      "title": "2027-29 505 - Department of Administration / Division of Enterprise Technology Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.505",
+      "summary": "State of Wisconsin Department of Administration Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Table of Contents Cover Letter ................................................................................................................................................. 3 Description .......................................",
+      "topics": [
+        "IT Modernization"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20505%20DOA%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-507-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "BCPL",
+      "agency_num": "507",
+      "agency_name": "Board of Commissioners of Public Lands",
+      "agencies": [
+        "BCPL"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 507 - Board of Commissioners of Public Lands Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.507",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Board of Commissioners of Public Lands.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20507%20BCPL%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-510-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "WEC",
+      "agency_num": "510",
+      "agency_name": "Elections Commission",
+      "agencies": [
+        "WEC"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 510 - Elections Commission Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.510",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Elections Commission.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20510%20WEC%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-515-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "ETF",
+      "agency_num": "515",
+      "agency_name": "Department of Employee Trust Funds",
+      "agencies": [
+        "ETF"
+      ],
+      "is_focus_agency": true,
+      "title": "2027-29 515 - Department of Employee Trust Funds Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.515",
+      "summary": "State of Wisconsin Department of Employee Trust Funds Agency Budget Request 2027 – 2029 Biennium September 15, 2026 Page 2 of 122 Table of Contents Cover Letter ................................................................................................................................................. 3 Description ...................",
+      "topics": [
+        "IT Modernization"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20515%20ETF%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-521-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "ETHIC",
+      "agency_num": "521",
+      "agency_name": "Ethics Commission",
+      "agencies": [
+        "ETHIC"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 521 - Ethics Commission Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.521",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Ethics Commission.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20521%20ETHIC%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-525-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "GOV",
+      "agency_num": "525",
+      "agency_name": "Governor, Office of the",
+      "agencies": [
+        "GOV"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 525 - Governor, Office of the Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.525",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Governor, Office of the.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20525%20GOV%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-536-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "SWIB",
+      "agency_num": "536",
+      "agency_name": "Investment Board",
+      "agencies": [
+        "SWIB"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 536 - Investment Board Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.536",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Investment Board.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20536%20SWIB%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-540-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "AGY-540",
+      "agency_num": "540",
+      "agency_name": "Lieutenant Governor, Office of the",
+      "agencies": [
+        "AGY-540"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 540 - Lieutenant Governor, Office of the Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.540",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Lieutenant Governor, Office of the.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20540%20Lt%20Gov%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-550-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "SPD",
+      "agency_num": "550",
+      "agency_name": "Public Defender Board",
+      "agencies": [
+        "SPD"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 550 - Public Defender Board Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.550",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Public Defender Board.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20550%20SPD%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-566-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "DOR",
+      "agency_num": "566",
+      "agency_name": "Revenue, Department of",
+      "agencies": [
+        "DOR"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 566 - Revenue, Department of Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.566",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Revenue, Department of.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20566%20DOR%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-575-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "SOS",
+      "agency_num": "575",
+      "agency_name": "Secretary of State",
+      "agencies": [
+        "SOS"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 575 - Secretary of State Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.575",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Secretary of State.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20575%20SOS%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-585-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "OST",
+      "agency_num": "585",
+      "agency_name": "Treasurer, State",
+      "agencies": [
+        "OST"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 585 - Treasurer, State Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.585",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Treasurer, State.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20585%20OST%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-625-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "COURTS-CC",
+      "agency_num": "625",
+      "agency_name": "Circuit Courts",
+      "agencies": [
+        "COURTS-CC"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 625 - Circuit Courts Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.625",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Circuit Courts.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20625%20Courts-CC%20%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-660-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "COURTS-CA",
+      "agency_num": "660",
+      "agency_name": "Court of Appeals",
+      "agencies": [
+        "COURTS-CA"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 660 - Court of Appeals Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.660",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Court of Appeals.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20660%20Courts-CA%20%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-665-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "JUDCMM",
+      "agency_num": "665",
+      "agency_name": "Judicial Commission",
+      "agencies": [
+        "JUDCMM"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 665 - Judicial Commission Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.665",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Judicial Commission.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20665%20Judcmm%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-670-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "JC",
+      "agency_num": "670",
+      "agency_name": "Judicial Council",
+      "agencies": [
+        "JC"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 670 - Judicial Council Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.670",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Judicial Council.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20670%20JC%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-680-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "COURTS-SC",
+      "agency_num": "680",
+      "agency_name": "Supreme Court",
+      "agencies": [
+        "COURTS-SC"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 680 - Supreme Court Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.680",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Supreme Court.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20680%20Courts-SC%20%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-765-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "LEG",
+      "agency_num": "765",
+      "agency_name": "Legislature",
+      "agencies": [
+        "LEG"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 765 - Legislature Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.765",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Legislature.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20765%20LEG%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-867-2027-29",
+      "doc_type": "agency_request",
+      "budget_stage": "agency_request",
+      "agency_code": "BLD",
+      "agency_num": "867",
+      "agency_name": "Building Commission",
+      "agencies": [
+        "BLD"
+      ],
+      "is_focus_agency": false,
+      "title": "2027-29 867 - Building Commission Budget Request",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 20.867",
+      "summary": "Official DOA 2027-29 biennial budget request PDF for Building Commission.",
+      "topics": [
+        "State Budget"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20867%20BLD%20Budget%20Request.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-statewide-56-2027-29",
+      "doc_type": "statewide_policy",
+      "budget_stage": "agency_request",
+      "agency_code": "STATEWIDE",
+      "agency_num": "505",
+      "agency_name": "Statewide / DOA State Budget Office",
+      "agencies": [
+        "DOA/DET",
+        "Statewide"
+      ],
+      "is_focus_agency": true,
+      "title": "2027-29 Governor's Budget Letter to Agencies 7/10/2026",
+      "biennium": "2027-29",
+      "date": "2026-07-10",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 16.423 / s. 16.43",
+      "summary": "Official 2027-29 statewide budget document published by the Wisconsin DOA State Budget Office.",
+      "topics": [
+        "State Budget",
+        "Procurement & Contracting"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20Governor%27s%20Budget%20Letter%20to%20Agencies%2007102026.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-statewide-57-2027-29",
+      "doc_type": "statewide_policy",
+      "budget_stage": "agency_request",
+      "agency_code": "STATEWIDE",
+      "agency_num": "505",
+      "agency_name": "Statewide / DOA State Budget Office",
+      "agencies": [
+        "DOA/DET",
+        "Statewide"
+      ],
+      "is_focus_agency": true,
+      "title": "2027-29 Major Budget Policies",
+      "biennium": "2027-29",
+      "date": "2026-09-15",
+      "status": "Published",
+      "appropriation_ref": "Wis. Stat. s. 16.423 / s. 16.43",
+      "summary": "Official 2027-29 statewide budget document published by the Wisconsin DOA State Budget Office.",
+      "topics": [
+        "State Budget",
+        "Procurement & Contracting"
+      ],
+      "url": "https://doa.wi.gov/budget/SBO/2027-29%20Major%20Budget%20Policies.pdf",
+      "data_origin": "live"
+    },
+    {
+      "id": "doa-statewide-58-2027-29",
+      "doc_type": "statewide_policy",
+      "budget_stage": "agency_request",
+      "agency_code": "STATEWIDE",
+      "agency_num": "505",
+      "agency_name": "Statewide / DOA State Budget Office",
+      "agencies": [
+        "DOA/DET",
+        "Statewide"
+      ],
+      "is_focus_agency": true,
+      "title": "2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
       "biennium": "2027-29",
       "date": "2026-11-20",
       "status": "Published",
       "appropriation_ref": "Wis. Stat. s. 16.423 / s. 16.43",
-      "summary": "Statewide 2027-29 budget request summary and revenue estimates published by DOA State Budget Office.",
+      "summary": "Official 2027-29 statewide budget document published by the Wisconsin DOA State Budget Office.",
       "topics": [
-        "IT Modernization",
-        "Procurement & Contracting",
-        "Cybersecurity & Risk"
+        "State Budget",
+        "Procurement & Contracting"
       ],
       "url": "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf",
       "data_origin": "live"
@@ -46804,7 +48025,7 @@
   ],
   "governor_updates": [
     {
-      "id": "gov-1140040",
+      "id": "gov-46639661",
       "title": "Skip to main content",
       "category": "Press Release",
       "agencies": [
@@ -46819,7 +48040,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-87645664",
+      "id": "gov-69020852",
       "title": "Agency Directory",
       "category": "Press Release",
       "agencies": [
@@ -46834,7 +48055,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-4161617",
+      "id": "gov-11784757",
       "title": "Online Services",
       "category": "Press Release",
       "agencies": [
@@ -46849,7 +48070,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-76244247",
+      "id": "gov-61513483",
       "title": "Facebook Page",
       "category": "Press Release",
       "agencies": [
@@ -46864,7 +48085,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-52772040",
+      "id": "gov-68394009",
       "title": "Instagram Page",
       "category": "Press Release",
       "agencies": [
@@ -46879,7 +48100,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-18115202",
+      "id": "gov-8311635",
       "title": "Right Sidebar",
       "category": "Press Release",
       "agencies": [
@@ -46894,7 +48115,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-95207982",
+      "id": "gov-80986909",
       "title": "Left Sidebar",
       "category": "Press Release",
       "agencies": [
@@ -46909,7 +48130,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-31197878",
+      "id": "gov-28757379",
       "title": "Agency Personnel",
       "category": "Press Release",
       "agencies": [
@@ -46924,7 +48145,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-27645429",
+      "id": "gov-76501882",
       "title": "Press Releases",
       "category": "Press Release",
       "agencies": [
@@ -46939,7 +48160,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-67044105",
+      "id": "gov-28729484",
       "title": "Sample Content",
       "category": "Press Release",
       "agencies": [
@@ -46954,7 +48175,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-4659348",
+      "id": "gov-67175528",
       "title": "Learn more aboutDavid & Sarah",
       "category": "Press Release",
       "agencies": [
@@ -46969,7 +48190,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-7604718",
+      "id": "gov-34366697",
       "title": "Apply for a job",
       "category": "Press Release",
       "agencies": [
@@ -46984,7 +48205,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-48086804",
+      "id": "gov-33869085",
       "title": "Connect with the administration",
       "category": "Press Release",
       "agencies": [
@@ -46999,7 +48220,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-31451870",
+      "id": "gov-63448220",
       "title": "Apply to serve",
       "category": "Boards & Commissions",
       "agencies": [
@@ -47014,7 +48235,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-98601333",
+      "id": "gov-14353606",
       "title": "Learn more a​bout committees​",
       "category": "Press Release",
       "agencies": [
@@ -47029,7 +48250,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-86973294",
+      "id": "gov-40127473",
       "title": "View frequ​ently asked quest​ions",
       "category": "Press Release",
       "agencies": [
@@ -47044,7 +48265,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-80043681",
+      "id": "gov-70850113",
       "title": "Wisconsin.Gov",
       "category": "Initiative / Policy",
       "agencies": [
@@ -47059,7 +48280,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-78214567",
+      "id": "gov-972995",
       "title": "Privacy Policy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -47074,7 +48295,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-20744852",
+      "id": "gov-37223265",
       "title": "www.crowleyforwi.com/privacy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -47089,7 +48310,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-7131215",
+      "id": "gov-72499048",
       "title": "Skip to main content",
       "category": "Press Release",
       "agencies": [
@@ -47104,7 +48325,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-18562239",
+      "id": "gov-11415117",
       "title": "About the Governor",
       "category": "Press Release",
       "agencies": [
@@ -47119,7 +48340,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-277659",
+      "id": "gov-60612228",
       "title": "About the Lieutenant Governor",
       "category": "Press Release",
       "agencies": [
@@ -47134,7 +48355,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-14987320",
+      "id": "gov-46024774",
       "title": "Social Media Policy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -47149,7 +48370,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-3255129",
+      "id": "gov-5392423",
       "title": "Press Releases",
       "category": "Press Release",
       "agencies": [
@@ -47164,7 +48385,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-96516837",
+      "id": "gov-50339581",
       "title": "Executive Orders",
       "category": "Executive Action",
       "agencies": [
@@ -47179,7 +48400,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-56621925",
+      "id": "gov-99249509",
       "title": "Proclamations",
       "category": "Press Release",
       "agencies": [
@@ -47194,7 +48415,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-41187778",
+      "id": "gov-94585328",
       "title": "Voice an Opinion",
       "category": "Press Release",
       "agencies": [
@@ -47209,7 +48430,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-47681620",
+      "id": "gov-90870412",
       "title": "Assistance Request",
       "category": "Press Release",
       "agencies": [
@@ -47224,7 +48445,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-61604117",
+      "id": "gov-3350208",
       "title": "Scheduling Request",
       "category": "Press Release",
       "agencies": [
@@ -47239,7 +48460,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-87143311",
+      "id": "gov-95940704",
       "title": "Document Request",
       "category": "Press Release",
       "agencies": [
@@ -47254,7 +48475,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-164031",
+      "id": "gov-93580023",
       "title": "Student Inquiry",
       "category": "Press Release",
       "agencies": [
@@ -47269,7 +48490,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-75619936",
+      "id": "gov-91679827",
       "title": "Public Records Request",
       "category": "Press Release",
       "agencies": [
@@ -47284,7 +48505,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-76928897",
+      "id": "gov-87670110",
       "title": "Pardon Information",
       "category": "Press Release",
       "agencies": [
@@ -47299,7 +48520,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-19494543",
+      "id": "gov-39705086",
       "title": "Commutation Information",
       "category": "Press Release",
       "agencies": [
@@ -47314,7 +48535,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-99230741",
+      "id": "gov-21679573",
       "title": "DOC Contact Forms",
       "category": "Press Release",
       "agencies": [
@@ -47329,7 +48550,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-31588616",
+      "id": "gov-78221298",
       "title": "Apply To Serve",
       "category": "Boards & Commissions",
       "agencies": [
@@ -47344,7 +48565,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-88478685",
+      "id": "gov-96077403",
       "title": "Official Website for Wisconsin Governor Tony Evers",
       "category": "Cabinet Appointment",
       "agencies": [
@@ -47359,7 +48580,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-72905603",
+      "id": "gov-14060872",
       "title": "facebook.com/WisconsinDOA",
       "category": "Press Release",
       "agencies": [
@@ -47376,7 +48597,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-7118915",
+      "id": "gov-62600361",
       "title": "twitter.com/wisconsindoa",
       "category": "Press Release",
       "agencies": [
@@ -47393,7 +48614,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-17944217",
+      "id": "gov-54637563",
       "title": "facebook.com/WICorrections",
       "category": "Press Release",
       "agencies": [
@@ -47408,7 +48629,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-49234861",
+      "id": "gov-80135552",
       "title": "linkedin.com/company/wicorrections",
       "category": "Press Release",
       "agencies": [
@@ -47423,7 +48644,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-33772982",
+      "id": "gov-40528844",
       "title": "twitter.com/PSCWisconsin",
       "category": "Press Release",
       "agencies": [
@@ -47438,7 +48659,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-6295147",
+      "id": "gov-55866479",
       "title": "facebook.com/PSCWisconsin",
       "category": "Press Release",
       "agencies": [
@@ -47453,7 +48674,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-36926276",
+      "id": "gov-89706029",
       "title": "linkedin.com/company/public-service-commission-of-wisconsin",
       "category": "Boards & Commissions",
       "agencies": [
@@ -47468,7 +48689,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-47154567",
+      "id": "gov-11033059",
       "title": "wisconsindot.gov",
       "category": "Press Release",
       "agencies": [
@@ -47483,7 +48704,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-920034",
+      "id": "gov-28017702",
       "title": "twitter.com/WisconsinDOT",
       "category": "Press Release",
       "agencies": [
@@ -47500,7 +48721,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-30530990",
+      "id": "gov-34352517",
       "title": "youtube.com/user/wisdot",
       "category": "Press Release",
       "agencies": [
@@ -47517,7 +48738,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-2952196",
+      "id": "gov-10243771",
       "title": "facebook.com/WisDOT",
       "category": "Press Release",
       "agencies": [
@@ -47534,7 +48755,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-54317137",
+      "id": "gov-47420017",
       "title": "linkedin.com/company/wisconsin-department-of-transportation",
       "category": "Press Release",
       "agencies": [
@@ -47549,7 +48770,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-74174806",
+      "id": "gov-98690679",
       "title": "dhs.wisconsin.gov",
       "category": "Press Release",
       "agencies": [
@@ -47566,7 +48787,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-11040031",
+      "id": "gov-67336573",
       "title": "twitter.com/DHSWI",
       "category": "Press Release",
       "agencies": [
@@ -47583,7 +48804,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-14587702",
+      "id": "gov-25995476",
       "title": "youtube.com/user/dhswi",
       "category": "Press Release",
       "agencies": [
@@ -47600,7 +48821,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-31010248",
+      "id": "gov-75250606",
       "title": "facebook.com/DHSWI",
       "category": "Press Release",
       "agencies": [
@@ -47617,7 +48838,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-1975639",
+      "id": "gov-89507891",
       "title": "linkedin.com/company/wisconsin-department-of-health-services",
       "category": "Press Release",
       "agencies": [
@@ -47632,7 +48853,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-78594920",
+      "id": "gov-62856480",
       "title": "datcp.wi.gov",
       "category": "Press Release",
       "agencies": [
@@ -47647,7 +48868,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-28296570",
+      "id": "gov-20669886",
       "title": "twitter.com/widatcp",
       "category": "Press Release",
       "agencies": [
@@ -47662,7 +48883,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-46604070",
+      "id": "gov-90954697",
       "title": "youtube.com/user/widatcp",
       "category": "Press Release",
       "agencies": [
