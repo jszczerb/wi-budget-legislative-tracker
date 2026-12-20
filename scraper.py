@@ -2992,7 +2992,7 @@ def _compose_auggie_edition(
     local_now = now_utc.astimezone(_chicago_tz())
     date_nice = local_now.strftime("%A, %B %d, %Y").replace(" 0", " ")
 
-    gov_live = _live_items_only(sections.get("governor_updates"))
+    gov_live = [r for r in _live_items_only(sections.get("governor_updates")) if not _is_junk_nav_item(r.get("title", ""), raw_href=str(r.get("url") or "https://example.org/x"), url=str(r.get("url") or ""))]
     cab_all = sections.get("cabinet_tracker") or []
     cab_sum = compute_cabinet_summary(cab_all)
     bud_live = _live_items_only(sections.get("budget_requests"))
@@ -3282,6 +3282,115 @@ def _inaugural_jenni_dye_special() -> dict[str, Any]:
     "generated_by": "inaugural_verified_longform"
 }
 
+
+# ==============================================================================
+# v7.6.1: Strict Accessibility / Nav / SharePoint Boilerplate Guardrail
+# ==============================================================================
+_JUNK_NAV_EXACT_OR_PHRASE_RE = re.compile(
+    r"(?:"
+    r"skip\s+to\s+(?:the\s+)?(?:main\s+)?content"
+    r"|skip\s+(?:to\s+)?nav(?:igation)?"
+    r"|toggle\s+navigation"
+    r"|main\s+menu"
+    r"|back\s+to\s+top"
+    r"|jump\s+to\s+(?:main|content|nav)"
+    r"|read\s+more"
+    r"|learn\s+more\b"
+    r"|click\s+here"
+    r"|privacy\s+policy"
+    r"|terms\s+(?:of\s+use|and\s+conditions)"
+    r"|accessibility\s+(?:statement|policy|notice)"
+    r"|cookie\s+(?:policy|settings|preferences)"
+    r"|right\s+sidebar"
+    r"|left\s+sidebar"
+    r"|sample\s+content"
+    r"|agency\s+directory"
+    r"|online\s+services"
+    r"|agency\s+personnel"
+    r"|facebook\s+page"
+    r"|instagram\s+page"
+    r"|twitter\s+page"
+    r"|linkedin\s+page"
+    r"|youtube\s+channel"
+    r"|apply\s+to\s+serve"
+    r"|apply\s+for\s+a\s+job"
+    r"|connect\s+with\s+the\s+administration"
+    r"|contact\s+us"
+    r"|sign\s+in|log\s+in|sign\s+up|subscribe"
+    r"|^(?:menu|search|home|contact|print|share|close|open|press\s+releases|proclamations|newsroom|wisconsin\.gov|datcp\.wi\.gov|more)$"
+    r")",
+    re.I,
+)
+
+_JUNK_NAV_URL_PARTS = (
+    "javascript:",
+    "mailto:",
+    "tel:",
+    "/login",
+    "/apply",
+    "facebook.com/",
+    "instagram.com/",
+    "twitter.com/",
+    "x.com/",
+    "youtube.com/",
+    "linkedin.com/",
+    "rightsidebar.aspx",
+    "leftsidebar.aspx",
+    "samplecontent.aspx",
+    "test-agency-personnel.aspx",
+    "pages/policies.aspx",
+    "pages/allagencies.aspx",
+    "pages/onlineservices.aspx",
+    "pages/learnmore.aspx",
+    "pages/news.aspx",
+    "pages/newsroom/press-releases.aspx",
+    "pages/newsroom/proclamations.aspx",
+    "pages/application_process.aspx",
+    "gov-boardsandcommissions",
+    "governor-apply",
+    "governor-schedule",
+)
+
+
+def _is_junk_nav_item(title: str, raw_href: str = "", url: str = "") -> bool:
+    """Return True if a scraped link/title/slug is accessibility, nav, social, or SharePoint chrome."""
+    clean = re.sub(r"[\u200b-\u200f\ufeff]+", "", str(title or ""))
+    clean = re.sub(r"\s+", " ", clean).strip()
+    if len(clean) < 12:
+        return True
+    if _JUNK_NAV_EXACT_OR_PHRASE_RE.search(clean):
+        return True
+    rh = str(raw_href or "").strip().lower()
+    if rh.startswith("#") or rh in ("", "/", "./"):
+        return True
+    if any(p in rh for p in ("javascript:", "mailto:", "tel:")):
+        return True
+    u_low = str(url or "").strip().lower()
+    if any(part in u_low for part in _JUNK_NAV_URL_PARTS):
+        return True
+    # Pure fragment or root-only homepage URL (e.g., https://www.wisconsin.gov/ or https://datcp.wi.gov/)
+    m_root = re.match(r"^https?://[^/]+/?$", u_low)
+    if m_root and ("wisconsin.gov" in u_low or ".wi.gov" in u_low):
+        return True
+    return False
+
+
+def _is_junk_archive_entry(entry: dict[str, Any]) -> bool:
+    """Return True if an archive Special Report or Edition is built on nav/accessibility boilerplate."""
+    if not isinstance(entry, dict):
+        return True
+    slug = str(entry.get("slug") or "").lower()
+    subject = str(entry.get("subject") or "")
+    headline = str(entry.get("headline") or entry.get("title") or "")
+    if any(tok in slug for tok in ("skip-to-main", "skip-to-content", "skip-navigation", "privacy-policy", "right-sidebar", "left-sidebar", "sample-content", "facebook-page", "instagram-page")):
+        return True
+    for candidate in (subject, headline):
+        c = re.sub(r"^(?:Closer Look:|Madison Moves the Furniture:)\s*", "", candidate, flags=re.I).strip()
+        if c and _JUNK_NAV_EXACT_OR_PHRASE_RE.search(c):
+            return True
+    return False
+
+
 def _load_archive_store(archive_path: Path | None) -> dict[str, list[dict[str, Any]]]:
     """Backward-compatible loader supporting both v7.3 list format and v7.4 {editions, specials} dict."""
     store: dict[str, list[dict[str, Any]]] = {"editions": [], "specials": []}
@@ -3299,6 +3408,8 @@ def _load_archive_store(archive_path: Path | None) -> dict[str, list[dict[str, A
                     store["specials"] = [x for x in sp_list if isinstance(x, dict)]
         except Exception:
             pass
+    store["specials"] = [x for x in store["specials"] if not _is_junk_archive_entry(x)]
+    store["editions"] = [x for x in store["editions"] if not _is_junk_archive_entry(x)]
     return store
 
 
@@ -3340,7 +3451,7 @@ def pick_special_topic(
     for sec, cat_label, base_score in category_order:
         for row in _live_items_only(data.get(sec)):
             title = _strip_plumbing_terms(row.get("title") or row.get("principal_name") or row.get("name") or "")
-            if not title or len(title) < 10:
+            if not title or len(title) < 12 or _is_junk_nav_item(title, raw_href=str(row.get("url") or "https://example.org/x"), url=str(row.get("url") or "")):
                 continue
             low_t = title.lower()
             # Avoid duplicating the inaugural Jenni Dye topic under a slightly different slug
@@ -4151,13 +4262,20 @@ def parse_governor_transition_html(
     if BeautifulSoup is None:
         return items
     soup = BeautifulSoup(html_bytes, "html.parser")
+    # Remove accessibility/navigation/header/footer chrome before scanning links
+    for chrome in soup.select('nav, header, footer, [role="navigation"], [role="banner"], [role="contentinfo"], .sr-only, .visually-hidden, .skip-link'):
+        chrome.decompose()
     seen: set[str] = set()
     for a in soup.find_all("a", href=True):
-        title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
+        raw_href = str(a.get("href") or "").strip()
+        if not raw_href or raw_href.startswith("#"):
+            continue
+        title = re.sub(r"[\u200b-\u200f\ufeff]+", "", a.get_text(" ", strip=True))
+        title = re.sub(r"\s+", " ", title).strip()
         if len(title) < 12 or len(title) > 220:
             continue
-        href = urljoin(base_url, a["href"]).split("#")[0]
-        if href in seen or any(skip in href.lower() for skip in ("javascript:", "mailto:", "tel:", "/login", "/apply")):
+        href = urljoin(base_url, raw_href).split("#")[0]
+        if href in seen or _is_junk_nav_item(title, raw_href=raw_href, url=href):
             continue
         ctx = extract_row_context(a)
         if filter_keywords and not _GOV_FILTER_RE.search(f"{title} {ctx}"):
