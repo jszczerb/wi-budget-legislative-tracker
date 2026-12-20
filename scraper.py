@@ -1236,17 +1236,112 @@ def _xlsx_col_idx(cell_ref: str) -> int:
     return max(0, col - 1)
 
 
+OLE2_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+
+
+def _is_valid_excel_bytes(data: bytes) -> bool:
+    """Return True if bytes look like OLE2 .xls, OOXML .xlsx, or an HTML table .xls export."""
+    if not data or len(data) < 64:
+        return False
+    if data[:8] == OLE2_MAGIC or data[:2] == b"PK":
+        return True
+    head = data[:600].decode("utf-8", errors="replace").lower()
+    return "<table" in head or "<tr" in head
+
+
+def _clean_excel_id(val: str) -> str:
+    """Normalize numeric Excel ID strings like '11158.0' -> '11158'."""
+    s = str(val or "").strip()
+    if re.fullmatch(r"\d+\.0+", s):
+        return s.split(".", 1)[0]
+    return s
+
+
+def _excel_serial_to_iso(val: str) -> str:
+    """Convert raw Excel date serial strings like '46059.478926041666' to ISO YYYY-MM-DD."""
+    s = str(val or "").strip()
+    if not s:
+        return ""
+    if re.fullmatch(r"\d{5}(?:\.\d+)?", s):
+        try:
+            num = float(s)
+            if 30000 <= num <= 60000:
+                return (dt.date(1899, 12, 30) + dt.timedelta(days=int(num))).isoformat()
+        except Exception:
+            pass
+    return s
+
+
+def _parse_city_state_zip(raw_csz: str) -> tuple[str, str, str]:
+    """Parse 'Madison, WI 53703' into (city, state, zip)."""
+    s = re.sub(r"\s+", " ", str(raw_csz or "")).strip()
+    if not s:
+        return "", "", ""
+    m = re.match(r"^(.+?),\s*([A-Z]{2})\s+(\d{5}(?:-\d{4})?)?$", s, re.IGNORECASE)
+    if m:
+        return m.group(1).strip(), m.group(2).upper(), (m.group(3) or "").strip()
+    m2 = re.match(r"^(.+?),\s*([A-Z]{2})$", s, re.IGNORECASE)
+    if m2:
+        return m2.group(1).strip(), m2.group(2).upper(), ""
+    return s, "", ""
+
+
 def _read_tabular_bytes(data: bytes) -> list[list[str]]:
-    """Parse .xlsx (openpyxl or stdlib zipfile+XML), .csv, or HTML table bytes into rows of strings."""
+    """Parse OLE2 .xls (xlrd), .xlsx (openpyxl or stdlib zipfile+XML), HTML table, or CSV/TSV bytes."""
     if not data:
         return []
+    # 0. Legacy binary OLE2/BIFF8 .xls (used by WI Ethics Commission ReportExport?outRpt=Excel)
+    if data[:8] == OLE2_MAGIC:
+        try:
+            import xlrd  # type: ignore
+            wb = xlrd.open_workbook(file_contents=data)
+            sh = wb.sheet_by_index(0)
+            rows_xls: list[list[str]] = []
+            for r in range(sh.nrows):
+                row_vals: list[str] = []
+                for c in range(sh.ncols):
+                    cell = sh.cell(r, c)
+                    if cell.ctype == xlrd.XL_CELL_EMPTY:
+                        row_vals.append("")
+                    elif cell.ctype == xlrd.XL_CELL_DATE:
+                        try:
+                            d = xlrd.xldate_as_datetime(cell.value, wb.datemode)
+                            row_vals.append(d.date().isoformat())
+                        except Exception:
+                            row_vals.append(str(cell.value).strip())
+                    elif cell.ctype == xlrd.XL_CELL_NUMBER:
+                        if float(cell.value).is_integer():
+                            row_vals.append(str(int(cell.value)))
+                        else:
+                            row_vals.append(str(cell.value).strip())
+                    else:
+                        row_vals.append(str(cell.value).strip())
+                if any(row_vals):
+                    rows_xls.append(row_vals)
+            if rows_xls:
+                return rows_xls
+        except Exception as exc:
+            _log(f"  [excel] xlrd parse error: {exc}")
     # 1. Try openpyxl if installed and data looks like zip/xlsx
     if data[:2] == b"PK":
         try:
             import openpyxl  # type: ignore
             wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
             ws = wb.active
-            rows = [["" if v is None else str(v).strip() for v in r] for r in ws.iter_rows(values_only=True)]
+            rows = []
+            for r in ws.iter_rows(values_only=True):
+                row_vals = []
+                for v in r:
+                    if v is None:
+                        row_vals.append("")
+                    elif isinstance(v, (dt.datetime, dt.date)):
+                        row_vals.append(v.date().isoformat() if isinstance(v, dt.datetime) else v.isoformat())
+                    elif isinstance(v, float) and v.is_integer():
+                        row_vals.append(str(int(v)))
+                    else:
+                        row_vals.append(str(v).strip())
+                if any(row_vals):
+                    rows.append(row_vals)
             wb.close()
             if rows:
                 return rows
@@ -1254,7 +1349,6 @@ def _read_tabular_bytes(data: bytes) -> list[list[str]]:
             pass
         # 2. Zero-dependency stdlib .xlsx reader (zipfile + ElementTree)
         try:
-            import xml.etree.ElementTree as ET
             with zipfile.ZipFile(io.BytesIO(data), "r") as zf:
                 names = zf.namelist()
                 shared: list[str] = []
@@ -1297,7 +1391,9 @@ def _read_tabular_bytes(data: bytes) -> list[list[str]]:
                         if idx > max_c:
                             max_c = idx
                     if max_c >= 0:
-                        rows_out.append([row_map.get(i, "") for i in range(max_c + 1)])
+                        row_vals = [row_map.get(i, "") for i in range(max_c + 1)]
+                        if any(row_vals):
+                            rows_out.append(row_vals)
                 if rows_out:
                     return rows_out
         except Exception:
@@ -1314,44 +1410,67 @@ def _read_tabular_bytes(data: bytes) -> list[list[str]]:
                     rows_html.append(cells)
             if rows_html:
                 return rows_html
-    # 4. CSV / TSV fallback
+    # 4. CSV / TSV fallback (skip binary OLE2 garbage)
+    if data[:8] == OLE2_MAGIC:
+        return []
     try:
         txt = data.decode("utf-8-sig", errors="replace")
-        delim = "\t" if txt.count("\t") > txt.count(",") and "\t" in txt.splitlines()[0] else ","
+        first_line = txt.splitlines()[0] if txt.splitlines() else ""
+        delim = "\t" if txt.count("\t") > txt.count(",") and "\t" in first_line else ","
         return [[c.strip() for c in r] for r in csv.reader(io.StringIO(txt), delimiter=delim) if any(c.strip() for c in r)]
     except Exception:
         return []
 
 
 def _find_header_and_map(rows: list[list[str]], kind: str = "Principals") -> tuple[int, dict[str, int]]:
-    """Dynamically locate the header row and map flexible Wisconsin Ethics Excel column names."""
+    """Dynamically locate the header row and map Wisconsin Ethics .xls/.xlsx column names cleanly."""
     if kind.lower().startswith("lob"):
         needles = {
-            "name": ("lobbyist name", "lobbyist", "name"),
-            "firm": ("firm", "employer", "organization", "company"),
-            "status": ("license status", "status"),
+            "name": ("lobbyist name", "lobbyist"),
+            "licensed_date": ("licensed date",),
+            "title": ("title",),
+            "firm": ("organization name", "firm", "employer", "company"),
+            "address": ("address", "street"),
+            "city_state_zip": ("city, state zip", "city state zip"),
             "city": ("city",),
             "state": ("state",),
-            "phone": ("phone", "telephone"),
+            "phone": ("phone 1", "phone1", "phone", "telephone"),
+            "phone2": ("phone 2", "phone2"),
+            "fax": ("fax",),
             "email": ("email", "e-mail"),
+            "license_type": ("license type", "license status", "status"),
+            "surrendered_date": ("surrendered date", "cessation date"),
             "id": ("lobbyist id", "license number", "id"),
-            "principals": ("principal", "clients"),
+            "principals": ("principals", "clients"),
         }
     else:
         needles = {
-            "name": ("principal name", "organization name", "organization", "principal", "name"),
-            "city": ("city",),
-            "state": ("state",),
-            "address": ("address", "street"),
-            "phone": ("phone", "telephone"),
-            "email": ("email", "e-mail"),
-            "interest": ("interest", "areas of interest", "area", "subject", "description"),
+            "name": ("principal name", "organization name", "principal"),
             "id": ("principal id", "org id", "id"),
+            "website": ("principal web site address", "web site", "website", "url"),
+            "business_interest": ("principal business interest", "business interest"),
+            "interest": ("principal area of interest", "areas of interest", "area of interest", "interest", "subject", "description"),
+            "registration_date": ("principal registration date", "registration date"),
+            "cessation_date": ("principal cessation date", "cessation date"),
+            "contact_last": ("principal contact last name", "contact last name"),
+            "contact_first": ("principal contact first name", "contact first name"),
+            "contact_middle": ("principal contact middle name", "contact middle name"),
+            "contact_title": ("principal contact title", "contact title"),
+            "address": ("principal mailing address", "mailing address", "address", "street"),
+            "city": ("principal mailing city", "city",),
+            "state": ("principal mailing state", "state",),
+            "zip": ("principal mailing zip", "zip", "postal"),
+            "phone": ("principal phone1", "phone 1", "phone1", "phone", "telephone"),
+            "phone2": ("principal phone2", "phone 2", "phone2"),
+            "fax": ("principal fax", "fax"),
+            "email": ("principal email", "email", "e-mail"),
+            "member_count": ("principal number of members", "number of members", "members"),
+            "session_id": ("principal session id", "session id"),
             "status": ("status",),
         }
     best_idx = 0
     best_map: dict[str, int] = {}
-    for r_idx, row in enumerate(rows[:15]):
+    for r_idx, row in enumerate(rows[:20]):
         col_map: dict[str, int] = {}
         norm_cells = [re.sub(r"\s+", " ", str(cell or "")).strip().lower() for cell in row]
         # Pass 1: exact header matches take strict precedence
@@ -1362,14 +1481,14 @@ def _find_header_and_map(rows: list[list[str]], kind: str = "Principals") -> tup
                 if any(low == o for o in opts):
                     col_map[field] = c_idx
                     break
-        # Pass 2: substring fallback (never map an ID/number/key column to "name")
+        # Pass 2: substring fallback (never map an ID/number/key/code/license/date column to "name")
         for field, opts in needles.items():
             if field in col_map:
                 continue
             for c_idx, low in enumerate(norm_cells):
                 if not low or c_idx in col_map.values():
                     continue
-                if field == "name" and any(tok in low for tok in (" id", "id ", "number", "key", "code", "license")):
+                if field == "name" and any(tok in low for tok in (" id", "id ", "number", "key", "code", "license", "date", "phone", "email", "address", "interest", "web")):
                     continue
                 if any(o in low for o in opts):
                     col_map[field] = c_idx
@@ -1380,6 +1499,18 @@ def _find_header_and_map(rows: list[list[str]], kind: str = "Principals") -> tup
     return best_idx, best_map
 
 
+def _is_ethics_footnote_row(row: list[str]) -> bool:
+    """Detect trailing Wisconsin Ethics Commission statutory disclaimer rows."""
+    joined = " ".join(str(c or "") for c in row).strip().lower()
+    if not joined:
+        return True
+    return (
+        "wisconsin ethics commission compiled this directory" in joined
+        or "13.64, wisconsin statutes" in joined
+        or "§13.64" in joined
+    )
+
+
 def _parse_lobbying_directory_excel_bytes(
     data: bytes,
     kind: str,
@@ -1388,7 +1519,7 @@ def _parse_lobbying_directory_excel_bytes(
     keywords: dict[str, list[str]],
     limit: int = 5000,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Parse official WI Ethics Commission Generate Directory Excel bytes into structured items + diagnostics."""
+    """Parse official WI Ethics Commission directory .xls/.xlsx bytes into structured items + diagnostics."""
     diag: dict[str, Any] = {
         "excel_bytes": len(data or b""),
         "excel_headers": [],
@@ -1400,7 +1531,7 @@ def _parse_lobbying_directory_excel_bytes(
         return [], diag
     hdr_idx, col_map = _find_header_and_map(rows, kind=kind)
     diag["excel_headers"] = [h for h in rows[hdr_idx] if str(h).strip()]
-    data_rows = rows[hdr_idx + 1:]
+    data_rows = [r for r in rows[hdr_idx + 1:] if not _is_ethics_footnote_row(r)]
     diag["excel_rows_raw"] = len(data_rows)
     if "name" not in col_map:
         return [], diag
@@ -1419,20 +1550,33 @@ def _parse_lobbying_directory_excel_bytes(
         if not name or len(name) < 2:
             continue
         low_key = name.lower()
-        pid = _cell(row, "id")
-        dedup_key = f"{low_key}|{pid}" if pid else low_key
+        pid = _clean_excel_id(_cell(row, "id"))
+        firm = _cell(row, "firm") if is_lob else ""
+        dedup_key = f"{low_key}|{pid}" if pid else (f"{low_key}|{firm.lower()}" if is_lob and firm else low_key)
         if dedup_key in seen:
             continue
         seen.add(dedup_key)
-        city = _cell(row, "city")
-        st_code = _cell(row, "state")
         phone = _cell(row, "phone")
         email = _cell(row, "email")
+        addr = _cell(row, "address")
         if is_lob:
-            firm = _cell(row, "firm")
-            lic_status = _cell(row, "status") or f"Licensed Lobbyist ({session})"
+            csz = _cell(row, "city_state_zip")
+            if csz:
+                city, st_code, zip_code = _parse_city_state_zip(csz)
+            else:
+                city, st_code, zip_code = _cell(row, "city"), _cell(row, "state"), ""
+            lic_type = _cell(row, "license_type")
+            surr_date = _excel_serial_to_iso(_cell(row, "surrendered_date"))
+            lic_date = _excel_serial_to_iso(_cell(row, "licensed_date"))
+            title_val = _cell(row, "title")
             prins_raw = _cell(row, "principals")
-            ctx = " | ".join(x for x in [name, firm, city, st_code, prins_raw] if x)
+            if surr_date:
+                lic_status = f"Surrendered ({surr_date})"
+            elif lic_type:
+                lic_status = f"{lic_type} ({session})"
+            else:
+                lic_status = f"Licensed Lobbyist ({session})"
+            ctx = " | ".join(x for x in [name, title_val, firm, city, st_code, prins_raw] if x)
             url = (
                 f"https://lobbying.wi.gov/Who/LobbyistInformation/{session}/Information/{pid}"
                 if pid.isdigit()
@@ -1442,44 +1586,74 @@ def _parse_lobbying_directory_excel_bytes(
                 "id": f"lobby-person-{len(items) + 1}",
                 "record_type": "lobbyist",
                 "name": name[:160],
-                "firm": firm[:140],
+                "title": title_val[:120],
+                "firm": firm[:160],
+                "address": addr[:180],
                 "city": city,
                 "state": st_code,
+                "zip": zip_code,
                 "phone": phone,
                 "email": email,
+                "license_type": lic_type,
+                "licensed_date": lic_date,
+                "surrendered_date": surr_date,
+                "is_active": not bool(surr_date),
                 "session": session,
                 "principals": [p.strip() for p in re.split(r"[;|]", prins_raw) if p.strip()] if prins_raw else [],
                 "agencies": match_agencies(ctx, agencies) or ["Cross-Agency"],
                 "topics": match_topics(ctx, keywords) or [],
-                "date": dt.date.today().isoformat(),
+                "date": lic_date or dt.date.today().isoformat(),
                 "status": lic_status,
                 "summary": ctx[:240] or f"Licensed Wisconsin lobbyist ({session}).",
                 "url": url,
                 "data_origin": "live",
             })
         else:
-            interest = _cell(row, "interest")
-            addr = _cell(row, "address")
-            reg_status = _cell(row, "status") or f"Registered Principal ({session})"
-            ctx = " | ".join(x for x in [name, interest, addr, city, st_code] if x)
+            city = _cell(row, "city")
+            st_code = _cell(row, "state")
+            zip_code = _clean_excel_id(_cell(row, "zip"))
+            website = _cell(row, "website")
+            bus_interest = _cell(row, "business_interest")
+            area_interest = _cell(row, "interest")
+            interest = area_interest or bus_interest
+            reg_date = _excel_serial_to_iso(_cell(row, "registration_date"))
+            cess_date = _excel_serial_to_iso(_cell(row, "cessation_date"))
+            contact_parts = [_cell(row, "contact_first"), _cell(row, "contact_middle"), _cell(row, "contact_last")]
+            contact_name = re.sub(r"\s+", " ", " ".join(p for p in contact_parts if p)).strip()
+            contact_title = _cell(row, "contact_title")
+            member_count = _clean_excel_id(_cell(row, "member_count"))
+            sess_val = _cell(row, "session_id") or session
+            reg_status = f"Ceased ({cess_date})" if cess_date else (_cell(row, "status") or f"Registered Principal ({sess_val})")
+            ctx = " | ".join(x for x in [name, bus_interest, area_interest, addr, city, st_code] if x)
             matched_ag = match_agencies(ctx, agencies)
             url = (
-                f"https://lobbying.wi.gov/Who/PrincipalInformation/{session}/Information/{pid}"
+                f"https://lobbying.wi.gov/Who/PrincipalInformation/{sess_val}/Information/{pid}"
                 if pid.isdigit()
-                else f"https://lobbying.wi.gov/Who/Principals/{session}/SearchNames"
+                else f"https://lobbying.wi.gov/Who/Principals/{sess_val}/SearchNames"
             )
             items.append({
                 "id": f"lobby-prin-{len(items) + 1}",
                 "record_type": "principal",
+                "principal_id": pid,
                 "principal_name": name[:180],
                 "title": name[:180],
+                "website": website,
+                "business_interest": bus_interest[:280],
+                "area_of_interest": area_interest[:400],
+                "interest": interest[:280],
+                "registration_date": reg_date,
+                "cessation_date": cess_date,
+                "contact_name": contact_name[:140],
+                "contact_title": contact_title[:120],
+                "address": addr,
                 "city": city,
                 "state": st_code,
-                "address": addr,
+                "zip": zip_code,
                 "phone": phone,
                 "email": email,
-                "interest": interest[:280],
-                "session": session,
+                "member_count": member_count,
+                "session": sess_val,
+                "is_active": not bool(cess_date),
                 "lobbyists": [],
                 "bills": sorted(set(re.findall(r"\b(?:AB|SB)\s*\d+\b", ctx.upper()))),
                 "budget_subjects": [],
@@ -1488,9 +1662,9 @@ def _parse_lobbying_directory_excel_bytes(
                 "positions": {},
                 "agencies": matched_ag or ["Cross-Agency"],
                 "is_focus_agency": bool(matched_ag),
-                "date": dt.date.today().isoformat(),
+                "date": reg_date or dt.date.today().isoformat(),
                 "status": reg_status,
-                "summary": (interest or ctx)[:280] or f"Registered lobbying principal for Wisconsin {session} session.",
+                "summary": (interest or ctx)[:280] or f"Registered lobbying principal for Wisconsin {sess_val} session.",
                 "url": url,
                 "data_origin": "live",
             })
@@ -1500,12 +1674,38 @@ def _parse_lobbying_directory_excel_bytes(
     return items, diag
 
 
-def _download_lobbying_directory_excel(url: str, kind: str = "Principals", timeout_ms: int = 30000) -> tuple[bool, bytes, str]:
-    """Use Playwright Chromium to click 'Generate Directory Excel' on lobbying.wi.gov and return raw bytes."""
+def _direct_excel_export_url(search_url: str) -> str:
+    """Derive direct WI Ethics ReportExport?outRpt=Excel URL from a SearchNames URL."""
+    base = str(search_url or "").split("?")[0].rstrip("/")
+    if base.lower().endswith("/searchnames"):
+        return base[:-len("/SearchNames")] + "/ReportExport?outRpt=Excel"
+    return ""
+
+
+def _download_lobbying_directory_excel(
+    url: str,
+    kind: str = "Principals",
+    timeout_ms: int = 30000,
+    config: dict[str, Any] | None = None,
+) -> tuple[bool, bytes, str]:
+    """Download official WI Ethics directory .xls via direct GET ReportExport first, Playwright fallback only."""
+    export_url = _direct_excel_export_url(url)
+    direct_err = ""
+    if export_url and requests is not None:
+        try:
+            timeout_sec = max(15, int(timeout_ms / 1000))
+            ua = (config or {}).get("network", {}).get("user_agent") or "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.5.3)"
+            resp = requests.get(export_url, headers={"User-Agent": ua}, timeout=timeout_sec)
+            if resp.status_code == 200 and _is_valid_excel_bytes(resp.content):
+                return True, resp.content, ""
+            direct_err = f"direct_get_http_{resp.status_code}_len_{len(resp.content)}"
+        except Exception as exc:
+            direct_err = f"direct_get_err: {exc}"
+    # Fallback: Playwright Chromium clicking 'Generate Directory Excel'
     try:
         from playwright.sync_api import sync_playwright  # type: ignore
     except Exception:
-        return False, b"", "playwright_not_installed"
+        return False, b"", direct_err or "playwright_not_installed"
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
@@ -1519,6 +1719,7 @@ def _download_lobbying_directory_excel(url: str, kind: str = "Principals", timeo
             selectors = [
                 'a:has-text("Generate Directory Excel")',
                 'button:has-text("Generate Directory Excel")',
+                'a[href*="ReportExport" i][href*="Excel" i]',
                 'input[value*="Excel" i]',
                 'a:has-text("Directory Excel")',
                 'button:has-text("Directory Excel")',
@@ -1535,25 +1736,27 @@ def _download_lobbying_directory_excel(url: str, kind: str = "Principals", timeo
                     break
             if target is None:
                 browser.close()
-                return False, b"", "excel_button_not_found"
+                return False, b"", direct_err or "excel_button_not_found"
             with page.expect_download(timeout=timeout_ms) as dl_info:
                 target.click()
             download = dl_info.value
             tmp_path = download.path()
             if not tmp_path:
                 browser.close()
-                return False, b"", "download_path_empty"
+                return False, b"", direct_err or "download_path_empty"
             raw = Path(tmp_path).read_bytes()
             browser.close()
-            return bool(raw), raw, "" if raw else "empty_excel_bytes"
+            if _is_valid_excel_bytes(raw):
+                return True, raw, ""
+            return False, raw, direct_err or "playwright_invalid_excel_bytes"
     except Exception as exc:
-        return False, b"", f"excel_download_err: {exc}"
+        return False, b"", f"{direct_err}; excel_download_err: {exc}".strip("; ")
 
 
 def is_lobbyists_cache_fresh(cache_data: dict[str, Any], max_age_days: int = 7) -> bool:
     """Return True if cached lobbyists directory exists and is newer than max_age_days."""
     rows = cache_data.get("lobbyists") or []
-    if len(rows) <= 20:
+    if len(rows) <= 100:
         return False
     ts = str((cache_data.get("metadata") or {}).get("lobbyists_refreshed_at_utc") or (cache_data.get("metadata") or {}).get("generated_at_utc") or "")
     if not ts:
@@ -1615,7 +1818,7 @@ def scrape_lobbyists(
         return cached, status
 
     # 0. Primary strategy: official WI Ethics 'Generate Directory Excel' download via Playwright
-    xl_ok, xl_bytes, xl_err = _download_lobbying_directory_excel(url, kind="Lobbyists", timeout_ms=30000)
+    xl_ok, xl_bytes, xl_err = _download_lobbying_directory_excel(url, kind="Lobbyists", timeout_ms=30000, config=config)
     status["excel_download_ok"] = xl_ok
     status["download_error"] = xl_err
     if xl_ok and xl_bytes:
@@ -1730,7 +1933,7 @@ def scrape_lobbying(
 
     # 1. Principals directory (primary: official WI Ethics 'Generate Directory Excel' download + 7d cache)
     cached_prin = list((cache_data or {}).get("lobbying") or [])
-    if len(cached_prin) > 40:
+    if len(cached_prin) > 100:
         ts_c = str(((cache_data or {}).get("metadata") or {}).get("generated_at_utc") or "")
         try:
             age_d = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(ts_c.replace("Z", "+00:00"))).total_seconds() / 86400.0
@@ -1756,7 +1959,7 @@ def scrape_lobbying(
         ok, code, raw, err = False, None, b"", "excel_pending"
 
     if not items:
-        xl_ok, xl_bytes, xl_err = _download_lobbying_directory_excel(prin_url, kind="Principals", timeout_ms=30000)
+        xl_ok, xl_bytes, xl_err = _download_lobbying_directory_excel(prin_url, kind="Principals", timeout_ms=30000, config=config)
         status["excel_download_ok"] = xl_ok
         status["download_error"] = xl_err
         if xl_ok and xl_bytes:
