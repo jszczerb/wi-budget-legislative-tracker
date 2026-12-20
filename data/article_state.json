@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-20",
   "first_published_cst": "6:54 AM CST",
-  "last_checked_cst": "10:13 AM CST",
+  "last_checked_cst": "11:41 AM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -203,6 +203,7 @@
     "governor_updates:gov-3441657|instagram page",
     "governor_updates:gov-35283059|www.crowleyforwi.com/privacy",
     "governor_updates:gov-35868078|travelwisconsin.com",
+    "governor_updates:gov-36706657|travelwisconsin.com",
     "governor_updates:gov-37635889|right sidebar",
     "governor_updates:gov-37868902|social media policy",
     "governor_updates:gov-42105621|apply to serve",
@@ -214,16 +215,21 @@
     "governor_updates:gov-45364190|agency directory",
     "governor_updates:gov-46490554|voice an opinion",
     "governor_updates:gov-46735265|twitter.com/widatcp",
+    "governor_updates:gov-49182860|official website for wisconsin governor tony evers",
     "governor_updates:gov-49294874|public records request",
+    "governor_updates:gov-50239315|view frequently asked questions",
     "governor_updates:gov-50434501|learn more aboutdavid & sarah",
     "governor_updates:gov-52509877|proclamations",
     "governor_updates:gov-5263095|youtube.com/user/dhswi",
     "governor_updates:gov-52946900|apply to serve",
     "governor_updates:gov-56343904|linkedin.com/company/wicorrections",
     "governor_updates:gov-59148591|sample content",
+    "governor_updates:gov-5915068|flickr.com/photos/146160635@n08",
     "governor_updates:gov-59246490|left sidebar",
     "governor_updates:gov-59332418|facebook page",
     "governor_updates:gov-6071276|official website for wisconsin governor tony evers",
+    "governor_updates:gov-62360962|www.crowleyforwi.com/privacy",
+    "governor_updates:gov-63107393|wisconsindot.gov",
     "governor_updates:gov-64588104|connect with the administration",
     "governor_updates:gov-6529641|skip to main content",
     "governor_updates:gov-65879841|twitter.com/wisconsindoa",
@@ -232,6 +238,7 @@
     "governor_updates:gov-67718445|assistance request",
     "governor_updates:gov-68264437|linkedin.com/company/wisconsin-department-of-transportation",
     "governor_updates:gov-69194110|document request",
+    "governor_updates:gov-69715115|flickr.com/photos/widatcp",
     "governor_updates:gov-71750652|dhs.wisconsin.gov",
     "governor_updates:gov-72688928|facebook.com/wisconsindoa",
     "governor_updates:gov-75182850|twitter.com/dhswi",
@@ -328,18 +335,29 @@
         "summary_1line": "7 new item(s) led by View frequently asked questions",
         "item_count": 7,
         "id": "update-1"
+      },
+      {
+        "timestamp_cst": "11:41 AM CST",
+        "headline": "11:41 AM CST Update: travelwisconsin.com",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 11:41 AM CST: travelwisconsin.com; Official Website for Wisconsin Governor Tony Evers; View frequently asked questions (plus 4 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "7 new item(s) led by travelwisconsin.com",
+        "item_count": 7,
+        "id": "update-2"
       }
     ],
     "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "10:13 AM CST",
+    "last_checked_cst": "11:41 AM CST",
     "author_mode": "deterministic_auggie",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "6:54 AM CST",
-      "message": "New since 6:54 AM CST: 7 new item(s) led by View frequently asked questions",
-      "target_id": "update-1"
+      "since_cst": "10:13 AM CST",
+      "message": "New since 10:13 AM CST: 7 new item(s) led by travelwisconsin.com",
+      "target_id": "update-2"
     }
   }
 }

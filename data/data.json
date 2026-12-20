@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "7.6.1",
+    "version": "7.6.2",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-20T16:13:30+00:00",
+    "generated_at_utc": "2026-12-20T17:41:29+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -66,7 +66,7 @@
         "mode": "live",
         "ok": true,
         "count": 58,
-        "checked_at_utc": "2026-12-20T16:11:38+00:00",
+        "checked_at_utc": "2026-12-20T17:39:51+00:00",
         "error": "",
         "agency_count": 55,
         "focus_agency_count": 7,
@@ -82,13 +82,13 @@
         "source": "Wisconsin Legislative Audit Bureau (LAB)",
         "url": "https://legis.wisconsin.gov/lab/audit-reports/reports-by-year-2026/",
         "strategy": "index_html+recent_detail",
-        "http_status": null,
-        "raw_links_found": 0,
+        "http_status": 200,
+        "raw_links_found": 593,
         "matched_count": 593,
         "mode": "live",
         "ok": true,
         "count": 593,
-        "checked_at_utc": "2026-12-20T16:12:01+00:00",
+        "checked_at_utc": "2026-12-20T17:40:01+00:00",
         "error": "",
         "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
         "current_year_count": 23,
@@ -109,7 +109,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-20T16:12:29+00:00",
+        "checked_at_utc": "2026-12-20T17:40:29+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -123,7 +123,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-20T16:12:40+00:00",
+        "checked_at_utc": "2026-12-20T17:40:40+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -137,7 +137,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T16:12:47+00:00",
+        "checked_at_utc": "2026-12-20T17:40:48+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -151,7 +151,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-20T16:12:50+00:00",
+        "checked_at_utc": "2026-12-20T17:40:50+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -165,7 +165,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T16:12:52+00:00",
+        "checked_at_utc": "2026-12-20T17:40:52+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -179,7 +179,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T16:12:54+00:00",
+        "checked_at_utc": "2026-12-20T17:40:54+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -193,7 +193,7 @@
         "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-20T16:13:01+00:00",
+        "checked_at_utc": "2026-12-20T17:41:05+00:00",
         "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
@@ -212,7 +212,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-20T16:13:28+00:00",
+        "checked_at_utc": "2026-12-20T17:41:28+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -228,7 +228,7 @@
         "mode": "live",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-20T16:13:01+00:00",
+        "checked_at_utc": "2026-12-20T17:41:05+00:00",
         "error": ""
       },
       {
@@ -241,7 +241,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-20T16:13:11+00:00",
+        "checked_at_utc": "2026-12-20T17:41:14+00:00",
         "error": ""
       },
       {
@@ -254,7 +254,7 @@
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-20T16:13:21+00:00",
+        "checked_at_utc": "2026-12-20T17:41:22+00:00",
         "error": ""
       },
       {
@@ -267,7 +267,7 @@
         "mode": "live",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-20T16:13:26+00:00",
+        "checked_at_utc": "2026-12-20T17:41:27+00:00",
         "error": ""
       },
       {
@@ -280,18 +280,18 @@
         "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-20T16:13:01+00:00",
+        "checked_at_utc": "2026-12-20T17:41:05+00:00",
         "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-20T16:13:30+00:00",
+    "generated_at_utc": "2026-12-20T17:41:29+00:00",
     "date_cst": "2026-12-20",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "10:13 AM CST",
+    "last_checked_cst": "11:41 AM CST",
     "author_mode": "deterministic_auggie",
     "cabinet_summary": {
       "total": 15,
@@ -302,9 +302,9 @@
     },
     "notice": {
       "type": "new_items",
-      "since_cst": "6:54 AM CST",
-      "message": "New since 6:54 AM CST: 7 new item(s) led by View frequently asked questions",
-      "target_id": "update-1"
+      "since_cst": "10:13 AM CST",
+      "message": "New since 10:13 AM CST: 7 new item(s) led by travelwisconsin.com",
+      "target_id": "update-2"
     },
     "long_headline": "Madison Moves the Furniture: Skip to main content",
     "story_paragraphs": [
@@ -325,6 +325,17 @@
         "summary_1line": "7 new item(s) led by View frequently asked questions",
         "item_count": 7,
         "id": "update-1"
+      },
+      {
+        "timestamp_cst": "11:41 AM CST",
+        "headline": "11:41 AM CST Update: travelwisconsin.com",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 11:41 AM CST: travelwisconsin.com; Official Website for Wisconsin Governor Tony Evers; View frequently asked questions (plus 4 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "7 new item(s) led by travelwisconsin.com",
+        "item_count": 7,
+        "id": "update-2"
       }
     ],
     "featured_special": {
@@ -1361,8 +1372,8 @@
   "digest_state": {
     "date_cst": "2026-12-20",
     "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "10:13 AM CST",
-    "seen_count": 303
+    "last_checked_cst": "11:41 AM CST",
+    "seen_count": 310
   },
   "budget_requests": [
     {
@@ -58702,7 +58713,7 @@
   ],
   "governor_updates": [
     {
-      "id": "gov-26834455",
+      "id": "gov-50239315",
       "title": "View frequently asked questions",
       "category": "Press Release",
       "agencies": [
@@ -58717,7 +58728,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-96400957",
+      "id": "gov-62360962",
       "title": "www.crowleyforwi.com/privacy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -58732,7 +58743,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-6071276",
+      "id": "gov-49182860",
       "title": "Official Website for Wisconsin Governor Tony Evers",
       "category": "Cabinet Appointment",
       "agencies": [
@@ -58747,7 +58758,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-4449832",
+      "id": "gov-63107393",
       "title": "wisconsindot.gov",
       "category": "Press Release",
       "agencies": [
@@ -58762,7 +58773,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-32002272",
+      "id": "gov-69715115",
       "title": "flickr.com/photos/widatcp",
       "category": "Press Release",
       "agencies": [
@@ -58777,7 +58788,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-35868078",
+      "id": "gov-36706657",
       "title": "travelwisconsin.com",
       "category": "Press Release",
       "agencies": [
@@ -58792,7 +58803,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-78833023",
+      "id": "gov-5915068",
       "title": "flickr.com/photos/146160635@N08",
       "category": "Press Release",
       "agencies": [
