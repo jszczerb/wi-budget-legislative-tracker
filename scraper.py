@@ -489,13 +489,72 @@ def _net_kwargs(config: dict[str, Any], timeout_override: int | None = None) -> 
     }
 
 
+def _strip_zw(text: str) -> str:
+    """Strip SharePoint zero-width characters and collapse whitespace."""
+    return re.sub(r"\s+", " ", re.sub(r"[\u200b\u200c\u200d\ufeff]", "", str(text or ""))).strip()
+
+
+def _infer_agency_code_from_pdf_url(pdf_url: str, agency_num: str, focus_by_num: dict[str, dict[str, Any]]) -> str:
+    """Infer short acronym/code from DOA budget PDF filename (e.g. '2027-29%20370%20DNR%20Budget%20Request.pdf' -> 'DNR')."""
+    if agency_num in focus_by_num:
+        return str(focus_by_num[agency_num]["code"])
+    from urllib.parse import unquote
+    fname = unquote(Path(pdf_url.split("?")[0]).name)
+    m = re.search(r"\b" + re.escape(agency_num) + r"[\s_-]+([A-Za-z][A-Za-z0-9-]{1,12})[\s_-]+(?:Agency|Budget|Request)", fname, re.IGNORECASE)
+    if m:
+        raw_code = m.group(1).upper()
+        if raw_code not in ("AGENCY", "BUDGET", "REQUEST", "UPLOADED"):
+            return raw_code
+    return f"AGY-{agency_num}" if agency_num else "WI"
+
+
+def _parse_agency_budget_label(raw_text: str, pdf_url: str) -> tuple[str, str]:
+    """Parse '115 - Agriculture, Trade and Consumer Protection, Department of*' -> ('115', 'Department of Agriculture...')."""
+    from urllib.parse import unquote
+    txt = _strip_zw(raw_text).rstrip("*").strip()
+    m = re.match(r"^(\d{3})\s*[-–:]\s*(.+)$", txt)
+    if m:
+        return m.group(1), m.group(2).strip().rstrip("*").strip()
+    fname = unquote(Path(pdf_url.split("?")[0]).name)
+    m2 = re.search(r"\b(\d{3})[\s_-]+([A-Za-z][A-Za-z0-9-\s]{1,40}?)\s*(?:Agency|Budget)\s*Request", fname, re.IGNORECASE)
+    if m2:
+        return m2.group(1), m2.group(2).strip(" _-")
+    return "", txt or Path(unquote(pdf_url.split("?")[0])).stem
+
+
+def _classify_budget_stage(url: str, text: str = "", default_stage: str = "agency_request") -> str:
+    """Classify a DOA budget document into one of 3 canonical stages: agency_request, governors_budget, enacted."""
+    blob = _strip_zw(f"{url} {text}").lower()
+    if any(k in blob for k in ("enacted budget", "veto message", "/related/acts/", "signed into law", "enacted-budget", "enacted_budget")):
+        return "enacted"
+    # Pre-executive planning letters/summaries belong to the Agency Requests stage
+    if any(k in blob for k in ("letter to agencies", "major budget policies", "agency budget requests", "agency-requests", "agency%20budget%20requests")):
+        return "agency_request"
+    if any(k in blob for k in ("executive budget", "budget in brief", "budget message", "governor's budget", "governors budget", "executive-budget", "executive_budget")):
+        return "governors_budget"
+    return default_stage
+
+
 def scrape_doa_budget_requests(config: dict[str, Any], parse_pdfs: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Fetch ALL Wisconsin state agency biennial budget PDFs + statewide policy docs (tagging is_focus_agency)."""
     sources, agencies, keywords = config["sources"], config["agencies"], config["keywords"]
+    biennium = str(config.get("biennium") or "2027-29").strip()
     landing_url = sources["doa_current_budget_page"]
     kw = _net_kwargs(config)
-    status = make_status("DOA State Budget Office (2027-29)", landing_url, "html_index_follow+direct_pdf")
+    status = make_status(f"DOA State Budget Office ({biennium}) - All Agencies", landing_url, "html_index_follow+all_agencies_pdf")
     samples: list[dict[str, str]] = []
-    discovered_pdfs: dict[str, str] = {}
+    focus_by_num = {str(a.get("agency_num")): a for a in agencies if a.get("agency_num")}
+    ignore_hosts_tokens = ("casinos in wisconsin", "casino%20location", "statecapitolpolice.wi.gov", "dpm.wi.gov")
+    # Identify prior biennium token so stray old links (e.g. 2025-27 icon link on 2027-29 page) are excluded
+    other_bienniums = []
+    m_bi = re.match(r"^(\d{4})-(\d{2})$", biennium)
+    if m_bi:
+        y0 = int(m_bi.group(1))
+        other_bienniums = [f"{y0 - 2}-{str(y0)[-2:]}", f"{y0 - 4}-{str(y0 - 2)[-2:]}"]
+
+    statewide_pdfs: dict[str, str] = {}
+    agency_pdfs: dict[str, str] = {}
+    subpage_urls: list[str] = []
 
     ok, code, raw, err = fetch_url(landing_url, **kw)
     status["http_status"] = code
@@ -506,94 +565,166 @@ def scrape_doa_budget_requests(config: dict[str, Any], parse_pdfs: bool = False)
         soup = BeautifulSoup(raw, "html.parser")
         all_links = soup.find_all("a", href=True)
         status["raw_links_found"] = len(all_links)
-        subpage_urls: list[str] = []
         for a in all_links:
-            href = urljoin(landing_url, a["href"])
-            txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-            if "2027-29" in (href + " " + txt) and href.lower().endswith(".pdf"):
-                discovered_pdfs[href] = txt or Path(href).name
+            href = urljoin(landing_url, a["href"]).strip()
+            txt = _strip_zw(a.get_text(" ", strip=True))
+            low = (href + " " + txt).lower()
+            if any(tok in low for tok in ignore_hosts_tokens):
+                continue
+            if biennium in low and href.lower().split("?")[0].endswith(".pdf"):
+                statewide_pdfs[href] = txt or Path(href).name
             elif (
-                ("agency budget requests" in txt.lower() or "budget-agency-requests" in href.lower())
-                and ("2027-29" in href or "2027-29" in txt or "9/15/2026" in txt)
+                any(k in (txt.lower() + " " + href.lower()) for k in (
+                    "agency budget requests", "biennial-budget-agency-requests",
+                    "executive budget", "executive-budget",
+                    "enacted budget", "enacted-budget", "budget in brief",
+                ))
+                and biennium in low
                 and "doa.wi.gov" in href.lower()
                 and "allitems.aspx" not in href.lower()
+                and not href.lower().split("?")[0].endswith(".pdf")
             ):
                 if href not in subpage_urls:
                     subpage_urls.append(href)
             else:
                 record_unmatched(samples, href, txt)
-        for sub_url in subpage_urls[:2]:
+
+        for sub_url in subpage_urls[:3]:
             sub_ok, _, sub_raw, _ = fetch_url(sub_url, **kw)
-            if sub_ok:
-                sub_soup = BeautifulSoup(sub_raw, "html.parser")
-                sub_links = sub_soup.find_all("a", href=True)
-                status["raw_links_found"] += len(sub_links)
-                for a in sub_links:
-                    href = urljoin(sub_url, a["href"])
-                    txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-                    if href.lower().endswith(".pdf"):
-                        discovered_pdfs[href] = txt or Path(href).name
+            if not sub_ok or not sub_raw:
+                continue
+            sub_soup = BeautifulSoup(sub_raw, "html.parser")
+            sub_links = sub_soup.find_all("a", href=True)
+            status["raw_links_found"] += len(sub_links)
+            for a in sub_links:
+                href = urljoin(sub_url, a["href"]).strip()
+                txt = _strip_zw(a.get_text(" ", strip=True))
+                low = href.lower()
+                if not low.split("?")[0].endswith(".pdf"):
+                    continue
+                if any(tok in low for tok in ignore_hosts_tokens):
+                    continue
+                if any(ob in low for ob in other_bienniums) and biennium not in low:
+                    continue
+                # Skip empty anchor duplicates if URL already captured with label
+                if href in agency_pdfs and not txt:
+                    continue
+                if href not in agency_pdfs or (not agency_pdfs[href] and txt):
+                    agency_pdfs[href] = txt
 
     items: list[dict[str, Any]] = []
-    for agency in agencies:
-        pdf_url = agency["budget_pdf_url"]
-        snippet = ""
-        verified_live = pdf_url in discovered_pdfs
-        if parse_pdfs:
-            pdf_ok, pdf_code, pdf_raw, _ = fetch_url(pdf_url, method="GET", **kw)
-            if pdf_ok:
-                verified_live = True
-                snippet = extract_pdf_snippet(pdf_raw, max_pages=4)
-                status["ok"] = True
-            elif status["http_status"] is None:
-                status["http_status"] = pdf_code
-        else:
-            head_ok, head_code, _, _ = fetch_url(pdf_url, method="HEAD", **kw)
-            if head_ok:
-                verified_live = True
-                status["ok"] = True
-            elif head_code not in (403, 405) and status["http_status"] is None:
-                status["http_status"] = head_code
-        if not verified_live:
+    seen_urls: set[str] = set()
+    unique_agency_nums: set[str] = set()
+    focus_count = 0
+
+    # 1. Include ALL discovered agency budget request PDFs (never drop non-DOA or non-focus agencies)
+    for pdf_url, raw_label in sorted(agency_pdfs.items(), key=lambda kv: _parse_agency_budget_label(kv[1], kv[0])[0] or "999"):
+        if pdf_url in seen_urls:
             continue
-        title = discovered_pdfs.get(pdf_url, f"2027-29 {agency['code']} Biennial Budget Request")
-        combined = f"{agency['name']} {agency['code']} {title} {snippet}"
+        seen_urls.add(pdf_url)
+        agency_num, agency_name = _parse_agency_budget_label(raw_label, pdf_url)
+        agency_code = _infer_agency_code_from_pdf_url(pdf_url, agency_num, focus_by_num)
+        is_focus = agency_num in focus_by_num
+        if is_focus:
+            focus_count += 1
+            focus_ag = focus_by_num[agency_num]
+            agency_display = str(focus_ag.get("name") or agency_name)
+        else:
+            agency_display = agency_name or agency_code
+        if agency_num:
+            unique_agency_nums.add(agency_num)
+        snippet = ""
+        if parse_pdfs and is_focus:
+            pdf_ok, _, pdf_raw, _ = fetch_url(pdf_url, method="GET", **kw)
+            if pdf_ok and pdf_raw:
+                snippet = extract_pdf_snippet(pdf_raw, max_pages=3)
+        title = f"{biennium} {agency_num + ' - ' if agency_num else ''}{agency_display} Budget Request"
+        combined = f"{agency_display} {agency_code} {raw_label} {snippet}"
         items.append({
-            "id": f"doa-{agency['agency_num']}-2027-29",
-            "agency_code": agency["code"],
-            "agency_num": agency["agency_num"],
-            "agency_name": agency["name"],
+            "id": f"doa-{agency_num or abs(hash(pdf_url)) % 100000}-{biennium}",
+            "doc_type": "agency_request",
+            "budget_stage": _classify_budget_stage(pdf_url, raw_label, default_stage="agency_request"),
+            "agency_code": agency_code,
+            "agency_num": agency_num,
+            "agency_name": agency_display,
+            "agencies": [agency_code],
+            "is_focus_agency": is_focus,
             "title": title,
-            "biennium": config["biennium"],
-            "date": "2026-09-15",
-            "status": "Live Direct PDF Verified",
-            "appropriation_ref": f"Wis. Stat. s. 20.{agency['agency_num']}",
-            "summary": snippet[:340] if snippet else f"Official DOA 2027-29 biennial budget PDF for {agency['name']}.",
-            "topics": match_topics(combined, keywords) or ["IT Modernization"],
+            "biennium": biennium,
+            "date": "2026-09-15" if biennium == "2027-29" else dt.date.today().isoformat(),
+            "status": "Published",
+            "appropriation_ref": f"Wis. Stat. s. 20.{agency_num}" if agency_num else "",
+            "summary": snippet[:340] if snippet else f"Official DOA {biennium} biennial budget request PDF for {agency_display}.",
+            "topics": match_topics(combined, keywords) or (["IT Modernization"] if is_focus else ["State Budget"]),
             "url": pdf_url,
             "data_origin": "live",
         })
 
-    summary_pdf = sources.get("doa_agency_requests_summary_pdf")
-    if summary_pdf and (summary_pdf in discovered_pdfs or parse_pdfs):
+    # 2. Include statewide policy / overview PDFs discovered on CurrentBiennialBudget.aspx
+    for pdf_url, raw_label in statewide_pdfs.items():
+        if pdf_url in seen_urls:
+            continue
+        seen_urls.add(pdf_url)
+        clean_title = _strip_zw(raw_label) or Path(pdf_url).name
+        if biennium not in clean_title:
+            clean_title = f"{biennium} {clean_title}"
+        date_val = "2026-11-20" if "revenue estimates" in clean_title.lower() else ("2026-07-10" if "letter" in clean_title.lower() else "2026-09-15")
         items.append({
-            "id": "doa-policy-2027-29",
-            "agency_code": "DOA/DET",
+            "id": f"doa-statewide-{len(items) + 1}-{biennium}",
+            "doc_type": "statewide_policy",
+            "budget_stage": _classify_budget_stage(pdf_url, clean_title, default_stage="agency_request"),
+            "agency_code": "STATEWIDE",
             "agency_num": "505",
-            "agency_name": "DOA State Budget Office (Statewide Policy)",
-            "title": discovered_pdfs.get(summary_pdf, "2027-29 Agency Budget Requests & Revenue Estimates (Nov 20, 2026)"),
-            "biennium": config["biennium"],
+            "agency_name": "Statewide / DOA State Budget Office",
+            "agencies": ["DOA/DET", "Statewide"],
+            "is_focus_agency": True,
+            "title": clean_title,
+            "biennium": biennium,
+            "date": date_val,
+            "status": "Published",
+            "appropriation_ref": "Wis. Stat. s. 16.423 / s. 16.43",
+            "summary": f"Official {biennium} statewide budget document published by the Wisconsin DOA State Budget Office.",
+            "topics": ["State Budget", "Procurement & Contracting"],
+            "url": pdf_url,
+            "data_origin": "live",
+        })
+
+    # Ensure summary PDF is included even if anchor text didn't match biennium filter
+    summary_pdf = sources.get("doa_agency_requests_summary_pdf")
+    if summary_pdf and summary_pdf not in seen_urls and (summary_pdf in statewide_pdfs or parse_pdfs):
+        items.append({
+            "id": f"doa-policy-{biennium}",
+            "doc_type": "statewide_policy",
+            "budget_stage": "agency_request",
+            "agency_code": "STATEWIDE",
+            "agency_num": "505",
+            "agency_name": "Statewide / DOA State Budget Office",
+            "agencies": ["DOA/DET", "Statewide"],
+            "is_focus_agency": True,
+            "title": f"{biennium} Agency Budget Requests & Revenue Estimates",
+            "biennium": biennium,
             "date": "2026-11-20",
             "status": "Published",
             "appropriation_ref": "Wis. Stat. s. 16.423 / s. 16.43",
-            "summary": "Statewide 2027-29 budget request summary and revenue estimates published by DOA State Budget Office.",
-            "topics": ["IT Modernization", "Procurement & Contracting", "Cybersecurity & Risk"],
+            "summary": f"Statewide {biennium} budget request summary and revenue estimates published by DOA State Budget Office.",
+            "topics": ["State Budget", "IT Modernization", "Procurement & Contracting"],
             "url": summary_pdf,
             "data_origin": "live",
         })
 
+    status["agency_count"] = len(unique_agency_nums)
+    status["focus_agency_count"] = focus_count
+    status["statewide_doc_count"] = sum(1 for x in items if x.get("doc_type") == "statewide_policy")
+    status["stage_counts"] = {
+        "agency_request": sum(1 for x in items if x.get("budget_stage") == "agency_request"),
+        "governors_budget": sum(1 for x in items if x.get("budget_stage") == "governors_budget"),
+        "enacted": sum(1 for x in items if x.get("budget_stage") == "enacted"),
+    }
     status["matched_count"] = status["count"] = len(items)
+    if items:
+        status["ok"] = True
     finalize_samples(status, samples)
+    _log(f"  [budget_docs] {biennium}: {len(items)} docs across {len(unique_agency_nums)} agencies ({focus_count} focus, {status['statewide_doc_count']} statewide)")
     return items, status
 
 
