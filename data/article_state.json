@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-20",
   "first_published_cst": "6:54 AM CST",
-  "last_checked_cst": "6:54 AM CST",
+  "last_checked_cst": "10:13 AM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -193,19 +193,23 @@
     "governor_updates:gov-18338078|linkedin.com/company/wisconsin-department-of-health-services",
     "governor_updates:gov-23949373|doc contact forms",
     "governor_updates:gov-26667373|linkedin.com/company/public-service-commission-of-wisconsin",
+    "governor_updates:gov-26834455|view frequently asked questions",
     "governor_updates:gov-2828760|facebook.com/wicorrections",
     "governor_updates:gov-28685011|executive orders",
     "governor_updates:gov-31041883|apply for a job",
+    "governor_updates:gov-32002272|flickr.com/photos/widatcp",
     "governor_updates:gov-3306948|about the lieutenant governor",
     "governor_updates:gov-33106658|online services",
     "governor_updates:gov-3441657|instagram page",
     "governor_updates:gov-35283059|www.crowleyforwi.com/privacy",
+    "governor_updates:gov-35868078|travelwisconsin.com",
     "governor_updates:gov-37635889|right sidebar",
     "governor_updates:gov-37868902|social media policy",
     "governor_updates:gov-42105621|apply to serve",
     "governor_updates:gov-42529722|wisconsin.gov",
     "governor_updates:gov-42772145|official website for wisconsin governor tony evers",
     "governor_updates:gov-42857785|student inquiry",
+    "governor_updates:gov-4449832|wisconsindot.gov",
     "governor_updates:gov-45112399|datcp.wi.gov",
     "governor_updates:gov-45364190|agency directory",
     "governor_updates:gov-46490554|voice an opinion",
@@ -219,6 +223,7 @@
     "governor_updates:gov-59148591|sample content",
     "governor_updates:gov-59246490|left sidebar",
     "governor_updates:gov-59332418|facebook page",
+    "governor_updates:gov-6071276|official website for wisconsin governor tony evers",
     "governor_updates:gov-64588104|connect with the administration",
     "governor_updates:gov-6529641|skip to main content",
     "governor_updates:gov-65879841|twitter.com/wisconsindoa",
@@ -233,6 +238,7 @@
     "governor_updates:gov-76718720|privacy policy",
     "governor_updates:gov-76986146|about the governor",
     "governor_updates:gov-77903488|skip to main content",
+    "governor_updates:gov-78833023|flickr.com/photos/146160635@n08",
     "governor_updates:gov-80198943|facebook.com/pscwisconsin",
     "governor_updates:gov-80202585|twitter.com/pscwisconsin",
     "governor_updates:gov-83667093|pardon information",
@@ -243,6 +249,7 @@
     "governor_updates:gov-93481000|learn more a​bout committees​",
     "governor_updates:gov-9469931|press releases",
     "governor_updates:gov-9590519|twitter.com/wisconsindot",
+    "governor_updates:gov-96400957|www.crowleyforwi.com/privacy",
     "lfb_motions:lfb-10|miscellaneous",
     "lfb_motions:lfb-11|2025 biennium statutes admin. rules indices miscellaneous archives home",
     "lfb_motions:lfb-12|feeds preferences show tree hide tree feedback help home",
@@ -310,12 +317,29 @@
       "Outside the marble foyer, 934 registered lobbying organizations are keeping tabs on every comma, while citizens can weigh in on public notice Procurement of Instructional Services in the field of AASHTO Management Institute (AMI) and board meeting https://www.youtube.com/c/WisconsinArtsBoard."
     ],
     "bottom_line": "The bottom line: Madison wrote a lot of crisp promises today, taxpayers in Green Bay and Milwaukee are keeping the receipts, and the real bargaining starts the minute the coffee cools.",
-    "updates": [],
+    "updates": [
+      {
+        "timestamp_cst": "10:13 AM CST",
+        "headline": "10:13 AM CST Update: View frequently asked questions",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 10:13 AM CST: View frequently asked questions; flickr.com/photos/widatcp; travelwisconsin.com (plus 4 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "7 new item(s) led by View frequently asked questions",
+        "item_count": 7,
+        "id": "update-1"
+      }
+    ],
     "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "6:54 AM CST",
+    "last_checked_cst": "10:13 AM CST",
     "author_mode": "deterministic_auggie",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "notice": null
+    "notice": {
+      "type": "new_items",
+      "since_cst": "6:54 AM CST",
+      "message": "New since 6:54 AM CST: 7 new item(s) led by View frequently asked questions",
+      "target_id": "update-1"
+    }
   }
 }

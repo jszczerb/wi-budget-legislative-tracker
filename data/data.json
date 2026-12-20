@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "7.6.0",
+    "version": "7.6.1",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-20T12:54:28+00:00",
+    "generated_at_utc": "2026-12-20T16:13:30+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -50,7 +50,7 @@
       "solicitations": 7,
       "public_notices": 10,
       "public_meetings": 9,
-      "governor_updates": 57,
+      "governor_updates": 7,
       "cabinet_tracker": 15,
       "lobbyists": 820,
       "governors_office": 6
@@ -66,7 +66,7 @@
         "mode": "live",
         "ok": true,
         "count": 58,
-        "checked_at_utc": "2026-12-20T12:50:41+00:00",
+        "checked_at_utc": "2026-12-20T16:11:38+00:00",
         "error": "",
         "agency_count": 55,
         "focus_agency_count": 7,
@@ -88,14 +88,14 @@
         "mode": "live",
         "ok": true,
         "count": 593,
-        "checked_at_utc": "2026-12-20T12:50:51+00:00",
+        "checked_at_utc": "2026-12-20T16:12:01+00:00",
         "error": "",
         "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
         "current_year_count": 23,
         "archive_count": 570,
         "raw_count": 593,
-        "focus_count": 72,
-        "enriched_count": 21,
+        "focus_count": 74,
+        "enriched_count": 25,
         "years_covered": "2005-2026",
         "sample_unmatched_hrefs": []
       },
@@ -109,7 +109,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-20T12:52:04+00:00",
+        "checked_at_utc": "2026-12-20T16:12:29+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -123,7 +123,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-20T12:52:35+00:00",
+        "checked_at_utc": "2026-12-20T16:12:40+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -137,7 +137,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T12:53:04+00:00",
+        "checked_at_utc": "2026-12-20T16:12:47+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -151,7 +151,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-20T12:53:07+00:00",
+        "checked_at_utc": "2026-12-20T16:12:50+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -165,7 +165,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T12:53:10+00:00",
+        "checked_at_utc": "2026-12-20T16:12:52+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -179,7 +179,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T12:53:33+00:00",
+        "checked_at_utc": "2026-12-20T16:12:54+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -193,7 +193,7 @@
         "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-20T12:54:02+00:00",
+        "checked_at_utc": "2026-12-20T16:13:01+00:00",
         "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
@@ -212,7 +212,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-20T12:54:26+00:00",
+        "checked_at_utc": "2026-12-20T16:13:28+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -228,7 +228,7 @@
         "mode": "live",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-20T12:54:02+00:00",
+        "checked_at_utc": "2026-12-20T16:13:01+00:00",
         "error": ""
       },
       {
@@ -241,7 +241,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-20T12:54:12+00:00",
+        "checked_at_utc": "2026-12-20T16:13:11+00:00",
         "error": ""
       },
       {
@@ -254,7 +254,7 @@
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-20T12:54:20+00:00",
+        "checked_at_utc": "2026-12-20T16:13:21+00:00",
         "error": ""
       },
       {
@@ -262,12 +262,12 @@
         "url": "https://crowley.wi.gov/Pages/Home.aspx",
         "strategy": "crowley_transition+evers_baseline+wispolitics_rss_opt",
         "http_status": 200,
-        "raw_links_found": 72,
-        "matched_count": 57,
+        "raw_links_found": 7,
+        "matched_count": 7,
         "mode": "live",
         "ok": true,
-        "count": 57,
-        "checked_at_utc": "2026-12-20T12:54:25+00:00",
+        "count": 7,
+        "checked_at_utc": "2026-12-20T16:13:26+00:00",
         "error": ""
       },
       {
@@ -280,18 +280,18 @@
         "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-20T12:54:02+00:00",
+        "checked_at_utc": "2026-12-20T16:13:01+00:00",
         "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-20T12:54:28+00:00",
+    "generated_at_utc": "2026-12-20T16:13:30+00:00",
     "date_cst": "2026-12-20",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "6:54 AM CST",
+    "last_checked_cst": "10:13 AM CST",
     "author_mode": "deterministic_auggie",
     "cabinet_summary": {
       "total": 15,
@@ -300,7 +300,12 @@
       "announced": 5,
       "carryover": 3
     },
-    "notice": null,
+    "notice": {
+      "type": "new_items",
+      "since_cst": "6:54 AM CST",
+      "message": "New since 6:54 AM CST: 7 new item(s) led by View frequently asked questions",
+      "target_id": "update-1"
+    },
     "long_headline": "Madison Moves the Furniture: Skip to main content",
     "story_paragraphs": [
       "Under the limestone rotunda this Sunday, December 20, 2026, the opening volley comes straight from the legislative floor: 2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registra, shadowed closely by 2025 Assembly Bill 40 A - Education Relating to: school safety grants and making an appropriation. (FE). Throw in 2025 Wisconsin Act 192 - 2026-05-28 on the executive ledger, and suddenly a sleepy morning in Madison has the unmistakable aroma of fresh ink and Friday night fish fry politics.",
@@ -309,11 +314,23 @@
       "Outside the marble foyer, 934 registered lobbying organizations are keeping tabs on every comma, while citizens can weigh in on public notice Procurement of Instructional Services in the field of AASHTO Management Institute (AMI) and board meeting https://www.youtube.com/c/WisconsinArtsBoard."
     ],
     "bottom_line": "The bottom line: Madison wrote a lot of crisp promises today, taxpayers in Green Bay and Milwaukee are keeping the receipts, and the real bargaining starts the minute the coffee cools.",
-    "updates": [],
+    "updates": [
+      {
+        "timestamp_cst": "10:13 AM CST",
+        "headline": "10:13 AM CST Update: View frequently asked questions",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 10:13 AM CST: View frequently asked questions; flickr.com/photos/widatcp; travelwisconsin.com (plus 4 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "7 new item(s) led by View frequently asked questions",
+        "item_count": 7,
+        "id": "update-1"
+      }
+    ],
     "featured_special": {
-      "slug": "governor-updates-skip-to-main-content",
-      "headline": "Closer Look: Skip to main content",
-      "subject": "Skip to main content",
+      "slug": "governor-updates-view-frequently-asked-questions",
+      "headline": "Closer Look: View frequently asked questions",
+      "subject": "View frequently asked questions",
       "category": "Cabinet & Transition",
       "date": "2026-12-20"
     },
@@ -574,7 +591,7 @@
     ],
     "by_agency": {
       "DOA/DET": {
-        "count": 19,
+        "count": 17,
         "top_items": [
           {
             "section": "solicitations",
@@ -597,7 +614,7 @@
         ]
       },
       "DHS": {
-        "count": 79,
+        "count": 75,
         "top_items": [
           {
             "section": "bills",
@@ -643,7 +660,7 @@
         ]
       },
       "DOT": {
-        "count": 16,
+        "count": 13,
         "top_items": [
           {
             "section": "admin_rules",
@@ -666,7 +683,7 @@
         ]
       },
       "ETF": {
-        "count": 33,
+        "count": 34,
         "top_items": [
           {
             "section": "admin_rules",
@@ -712,7 +729,7 @@
         ]
       },
       "UW System": {
-        "count": 47,
+        "count": 48,
         "top_items": [
           {
             "section": "solicitations",
@@ -736,130 +753,24 @@
       }
     }
   },
-  "article_archive": [
-    {
-      "date": "2026-12-19",
-      "headline": "Madison Moves the Furniture: Skip to main content",
-      "story_paragraphs": [
-        "Under the limestone rotunda this Saturday, December 19, 2026, the opening volley comes straight from the legislative floor: 2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registra, shadowed closely by 2025 Assembly Bill 40 A - Education Relating to: school safety grants and making an appropriation. (FE). Throw in 2025 Wisconsin Act 192 - 2026-05-28 on the executive ledger, and suddenly a sleepy morning in Madison has the unmistakable aroma of fresh ink and Friday night fish fry politics.",
-        "Across the hall, the real choreography is the follow-through. Skip to main content leads today's executive docket, with 5 of 15 cabinet chairs now spoken for. Meanwhile, administrative rule writers quietly floated CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, removal and red, which is Capitol shorthand for turning a headline into an actual Tuesday morning instruction manual.",
-        "Now follow the wallet, because rhetoric is free and Wisconsin pays for everything in real dollars from Green Bay to Eau Claire to Milwaukee: DOA's 2027-29 budget wish list puts 505 - Administration, Department of​​ near the front of the line; the Fiscal Bureau is weighing Skip navigation; state buyers have Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories on the street. Whether that shows up as a smoother web portal or one more line item in a county clerk's binder depends entirely on who holds the red pen when the caucus doors swing shut.",
-        "Outside the marble foyer, 27 registered lobbying organizations are keeping tabs on every comma, while citizens can weigh in on public notice Procurement of Instructional Services in the field of AASHTO Management Institute (AMI) and board meeting https://www.youtube.com/c/WisconsinArtsBoard."
-      ],
-      "bottom_line": "The bottom line: Madison wrote a lot of crisp promises today, taxpayers in Green Bay and Milwaukee are keeping the receipts, and the real bargaining starts the minute the coffee cools.",
-      "updates": [
-        {
-          "timestamp_cst": "1:58 PM CST",
-          "headline": "1:58 PM CST Update: Assistance Request",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 1:58 PM CST: Assistance Request; linkedin.com/company/wicorrections; youtube.com/user/wisdot (plus 54 more).",
-            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-          ],
-          "summary_1line": "57 new item(s) led by Assistance Request",
-          "item_count": 57,
-          "id": "update-1"
-        },
-        {
-          "timestamp_cst": "2:33 PM CST",
-          "headline": "2:33 PM CST Update: Privacy Policy",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 2:33 PM CST: Privacy Policy; Press Releases; Wisconsin.Gov (plus 54 more).",
-            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-          ],
-          "summary_1line": "57 new item(s) led by Privacy Policy",
-          "item_count": 57,
-          "id": "update-2"
-        },
-        {
-          "timestamp_cst": "3:01 PM CST",
-          "headline": "3:01 PM CST Update: linkedin.com/company/public-service-commission-of-wisconsin",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 3:01 PM CST: linkedin.com/company/public-service-commission-of-wisconsin; dhs.wisconsin.gov; Commutation Information (plus 54 more).",
-            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-          ],
-          "summary_1line": "57 new item(s) led by linkedin.com/company/public-service-commission-of-wisconsin",
-          "item_count": 57,
-          "id": "update-3"
-        },
-        {
-          "timestamp_cst": "3:46 PM CST",
-          "headline": "3:46 PM CST Update: About the Governor",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 3:46 PM CST: About the Governor; Executive Orders; Assistance Request (plus 54 more).",
-            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-          ],
-          "summary_1line": "57 new item(s) led by About the Governor",
-          "item_count": 57,
-          "id": "update-4"
-        },
-        {
-          "timestamp_cst": "6:16 PM CST",
-          "headline": "6:16 PM CST Update: View frequ​ently asked quest​ions",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 6:16 PM CST: View frequ​ently asked quest​ions; Skip to main content; Official Website for Wisconsin Governor Tony Evers (plus 59 more).",
-            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-          ],
-          "summary_1line": "62 new item(s) led by View frequ​ently asked quest​ions",
-          "item_count": 62,
-          "id": "update-5"
-        },
-        {
-          "timestamp_cst": "6:54 PM CST",
-          "headline": "6:54 PM CST Update: twitter.com/widatcp",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 6:54 PM CST: twitter.com/widatcp; youtube.com/user/widatcp; facebook.com/WisconsinDOA (plus 54 more).",
-            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-          ],
-          "summary_1line": "57 new item(s) led by twitter.com/widatcp",
-          "item_count": 57,
-          "id": "update-6"
-        },
-        {
-          "timestamp_cst": "7:28 PM CST",
-          "headline": "7:28 PM CST Update: twitter.com/DHSWI",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 7:28 PM CST: twitter.com/DHSWI; Skip to main content; youtube.com/user/dhswi (plus 54 more).",
-            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-          ],
-          "summary_1line": "57 new item(s) led by twitter.com/DHSWI",
-          "item_count": 57,
-          "id": "update-7"
-        },
-        {
-          "timestamp_cst": "8:12 PM CST",
-          "headline": "8:12 PM CST Update: 2027-29 115 - Agriculture, Trade and Consumer Protection, Department",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 8:12 PM CST: 2027-29 115 - Agriculture, Trade and Consumer Protection, Department of Budget Request; 2027-29 144 - Financial Institutions, Department of Budget Request; 2027-29 145 - Insurance, Office of the Commissioner of Budget Request (plus 112 more).",
-            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-          ],
-          "summary_1line": "115 new item(s) led by 2027-29 115 - Agriculture, Trade and Consumer Protection, De",
-          "item_count": 115,
-          "id": "update-8"
-        }
-      ],
-      "first_published_cst": "12:52 PM CST",
-      "last_checked_cst": "8:12 PM CST",
-      "columnist": "Auggie Kowalski",
-      "writing_style": "Velvet Scalpel"
-    }
-  ],
+  "article_archive": [],
   "special_reports": [
     {
-      "slug": "governor-updates-skip-to-main-content",
+      "slug": "governor-updates-view-frequently-asked-questions",
       "date": "2026-12-20",
       "category": "Cabinet & Transition",
-      "subject": "Skip to main content",
-      "headline": "Closer Look: Skip to main content",
+      "subject": "View frequently asked questions",
+      "headline": "Closer Look: View frequently asked questions",
       "subhead": "Why this cabinet & transition move matters beyond the Madison headline.",
       "paragraphs": [
-        "Sometimes a Capitol development deserves more than a passing nod over morning coffee. At the center of today's spotlight sits Skip to main content, involving Executive.",
-        "The spark is straightforward: Skip to main content.",
+        "Sometimes a Capitol development deserves more than a passing nod over morning coffee. At the center of today's spotlight sits View frequently asked questions, involving Executive.",
+        "The spark is straightforward: View frequ​ently asked quest​ions.",
         "The follow-through is where Wisconsin government really reveals its shape. Once an item leaves the announcement lectern, agency staff, budget analysts, and committee chairs decide how fast it moves, what gets trimmed, and what lands in actual practice.",
         "Now look at the wallet and local stakes. Decisions like this ripple quietly from Madison out to Green Bay, Eau Claire, and Milwaukee through budgets, state contracts, and public services that residents rely on every week."
       ],
       "bottom_line": "Watch how Executive translates this cabinet & transition headline into concrete dollars and deadlines over the coming weeks.",
       "source_urls": [
-        "https://crowley.wi.gov/Pages/Home.aspx"
+        "https://crowley.wi.gov/Pages/FAQs.aspx"
       ],
       "generated_by": "deterministic_auggie"
     },
@@ -1450,8 +1361,8 @@
   "digest_state": {
     "date_cst": "2026-12-20",
     "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "6:54 AM CST",
-    "seen_count": 296
+    "last_checked_cst": "10:13 AM CST",
+    "seen_count": 303
   },
   "budget_requests": [
     {
@@ -2854,18 +2765,18 @@
       "report_number": "26-20",
       "label": "Report 26-20",
       "title": "Transfer of Credit and Instructional Workload",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-12-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Program Evaluation",
-      "agency": "Other / Local",
+      "agency": "UW System",
       "agencies": [
-        "Other / Local"
+        "UW System"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "As required annually by statutes , we completed an evaluation of the Board of Regents’ compliance with requirements established in 2025 Wisconsin Act 15 pertaining to transfer of credit among University of Wisconsin (UW) institutions, and the Board of Regents’ compliance with instructional workload requirements for UW System faculty and...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-20-transfer-of-credit-and-instructional-workload/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/media/s22dh5zm/26-20full.pdf",
       "data_origin": "live"
     },
     {
@@ -2982,19 +2893,18 @@
       "report_number": "26-13",
       "label": "Report 26-13",
       "title": "State Retiree Life Insurance Reporting for the State of Wisconsin",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS",
-        "Statewide"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live"
     },
     {
@@ -3109,8 +3019,8 @@
       "report_number": "26-06",
       "label": "Report 26-06",
       "title": "Employees’ Retirement System of the County of Milwaukee",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-07-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
       "agency": "Other / Local",
@@ -3118,9 +3028,9 @@
         "Other / Local"
       ],
       "is_focus_agency": false,
-      "summary": "",
+      "summary": "The Employees’ Retirement System of the County of Milwaukee (ERS) is a single-employer, defined-benefit retirement system with 12,335 participants and a fiduciary net position of $1.9 billion as of December 31, 2025. The ERS is administered by Retirement Plan Services (RPS), which is a unit within Milwaukee County’s Department of Human...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-06-employees-retirement-system-of-the-county-of-milwaukee/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/s3vdfqnm/26-06_7521453_full.pdf",
       "data_origin": "live"
     },
     {
@@ -3235,8 +3145,8 @@
       "report_number": "25-32",
       "label": "Report 25-32",
       "title": "University of Wisconsin System",
-      "date": "2025-01-01",
-      "date_precision": "year",
+      "date": "2025-12-01",
+      "date_precision": "month",
       "year": 2025,
       "report_type": "Audit Report",
       "agency": "UW System",
@@ -3244,9 +3154,9 @@
         "UW System"
       ],
       "is_focus_agency": true,
-      "summary": "",
+      "summary": "The University of Wisconsin (UW) System , which rebranded itself as the Universities of Wisconsin, provided postsecondary academic education for approximately 164,000 students as of fall 2024. As of June 30, 2025 , UW System included 13 four-year universities, 7 two-year branch campuses associated with a university, UW System...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2025-2025/report-25-32-university-of-wisconsin-system/",
-      "pdf_url": "",
+      "pdf_url": "https://www.wisconsin.edu/financial-administration/download/university_of_wisconsin_system_annual_financial_reports/Universities-of-Wisconsin---AFR-2025-Final-(1).pdf",
       "data_origin": "live"
     },
     {
@@ -58792,233 +58702,8 @@
   ],
   "governor_updates": [
     {
-      "id": "gov-6529641",
-      "title": "Skip to main content",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Skip to main content",
-      "url": "https://crowley.wi.gov/Pages/Home.aspx",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-45364190",
-      "title": "Agency Directory",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Agency Directory",
-      "url": "https://www.wisconsin.gov/Pages/AllAgencies.aspx",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-33106658",
-      "title": "Online Services",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Online Services",
-      "url": "https://www.wisconsin.gov/Pages/onlineServices.aspx",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-59332418",
-      "title": "Facebook Page",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Facebook Page",
-      "url": "https://www.facebook.com/GovCrowley/",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-3441657",
-      "title": "Instagram Page",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Instagram Page",
-      "url": "https://www.instagram.com/govcrowley/",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-37635889",
-      "title": "Right Sidebar",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Right Sidebar",
-      "url": "https://crowley.wi.gov/Pages/RightSidebar.aspx",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-59246490",
-      "title": "Left Sidebar",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Left Sidebar",
-      "url": "https://crowley.wi.gov/Pages/LeftSidebar.aspx",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-88069921",
-      "title": "Agency Personnel",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Agency Personnel",
-      "url": "https://crowley.wi.gov/Pages/Test-Agency-Personnel.aspx",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-9469931",
-      "title": "Press Releases",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Press Releases",
-      "url": "https://crowley.wi.gov/Pages/News.aspx",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-59148591",
-      "title": "Sample Content",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Sample Content",
-      "url": "https://crowley.wi.gov/Pages/SampleContent.aspx",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-50434501",
-      "title": "Learn more aboutDavid & Sarah",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Learn more aboutDavid & Sarah",
-      "url": "https://crowley.wi.gov/Pages/LearnMore.aspx",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-31041883",
-      "title": "Apply for a job",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Apply for a job",
-      "url": "https://wi.accessgov.com/public/Forms/Page/gov-crowley/governor-apply/",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-64588104",
-      "title": "Connect with the administration",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Connect with the administration",
-      "url": "https://wi.accessgov.com/public/Forms/Page/gov-crowley/governor-schedule/",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-42105621",
-      "title": "Apply to serve",
-      "category": "Boards & Commissions",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Boards & Commissions",
-      "summary": "Apply to serve",
-      "url": "https://wi.accessgov.com/public/Forms/Page/gov-crowley/gov-boardsandcommissions",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-93481000",
-      "title": "Learn more a​bout committees​",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Learn more a​bout committees​",
-      "url": "https://crowley.wi.gov/Pages/PolicyCommittees.aspx",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-14179666",
-      "title": "View frequ​ently asked quest​ions",
+      "id": "gov-26834455",
+      "title": "View frequently asked questions",
       "category": "Press Release",
       "agencies": [
         "Executive"
@@ -59032,37 +58717,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-42529722",
-      "title": "Wisconsin.Gov",
-      "category": "Initiative / Policy",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Initiative / Policy",
-      "summary": "Wisconsin.Gov Privacy Policy",
-      "url": "https://www.wisconsin.gov/",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-76718720",
-      "title": "Privacy Policy",
-      "category": "Initiative / Policy",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Initiative / Policy",
-      "summary": "Wisconsin.Gov Privacy Policy",
-      "url": "https://www.wisconsin.gov/Pages/Policies.aspx",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-35283059",
+      "id": "gov-96400957",
       "title": "www.crowleyforwi.com/privacy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -59077,262 +58732,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-77903488",
-      "title": "Skip to main content",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Skip to main content",
-      "url": "https://evers.wi.gov/Pages/about/cabinet.aspx",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-76986146",
-      "title": "About the Governor",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "About the Governor",
-      "url": "https://evers.wi.gov/Pages/About/About_Tony.aspx",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-3306948",
-      "title": "About the Lieutenant Governor",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "About the Lieutenant Governor",
-      "url": "https://evers.wi.gov/ltgov",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-37868902",
-      "title": "Social Media Policy",
-      "category": "Initiative / Policy",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Initiative / Policy",
-      "summary": "Social Media Policy",
-      "url": "https://evers.wi.gov/Pages/About/Social-Media-Policy.aspx",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-16729671",
-      "title": "Press Releases",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Press Releases",
-      "url": "https://evers.wi.gov/Pages/Newsroom/Press-Releases.aspx",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-28685011",
-      "title": "Executive Orders",
-      "category": "Executive Action",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Executive Action",
-      "summary": "Executive Orders",
-      "url": "https://evers.wi.gov/Pages/Newsroom/Executive-Orders.aspx",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-52509877",
-      "title": "Proclamations",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Proclamations",
-      "url": "https://evers.wi.gov/Pages/Newsroom/Proclamations.aspx",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-46490554",
-      "title": "Voice an Opinion",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Voice an Opinion",
-      "url": "https://wi.accessgov.com/public/Forms/Page/governor/voice-an-opinion",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-67718445",
-      "title": "Assistance Request",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Assistance Request",
-      "url": "https://wi.accessgov.com/public/Forms/Page/governor/assistance-request",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-84802561",
-      "title": "Scheduling Request",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Scheduling Request",
-      "url": "https://wi.accessgov.com/public/Forms/Page/governor/governor-schedule",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-69194110",
-      "title": "Document Request",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Document Request",
-      "url": "https://wi.accessgov.com/public/Forms/Page/governor/document-request",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-42857785",
-      "title": "Student Inquiry",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Student Inquiry",
-      "url": "https://wi.accessgov.com/public/Forms/Page/governor/student-inquiry",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-49294874",
-      "title": "Public Records Request",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Public Records Request",
-      "url": "https://wi.accessgov.com/public/Forms/Page/governor/governor-public-records-request",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-83667093",
-      "title": "Pardon Information",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Pardon Information",
-      "url": "https://evers.wi.gov/Pages/pardon-information.aspx",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-16353131",
-      "title": "Commutation Information",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Commutation Information",
-      "url": "https://evers.wi.gov/Pages/CommutationInformation.aspx",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-23949373",
-      "title": "DOC Contact Forms",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "DOC Contact Forms",
-      "url": "https://evers.wi.gov/Pages/DOC_Contact.aspx",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-52946900",
-      "title": "Apply To Serve",
-      "category": "Boards & Commissions",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Boards & Commissions",
-      "summary": "Apply To Serve",
-      "url": "https://evers.wi.gov/Pages/Application_Process.aspx",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-42772145",
+      "id": "gov-6071276",
       "title": "Official Website for Wisconsin Governor Tony Evers",
       "category": "Cabinet Appointment",
       "agencies": [
@@ -59347,116 +58747,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-72688928",
-      "title": "facebook.com/WisconsinDOA",
-      "category": "Press Release",
-      "agencies": [
-        "DOA/DET"
-      ],
-      "focus_agencies": [
-        "DOA/DET"
-      ],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Facebook: facebook.com/WisconsinDOA",
-      "url": "https://www.facebook.com/WisconsinDOA",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-65879841",
-      "title": "twitter.com/wisconsindoa",
-      "category": "Press Release",
-      "agencies": [
-        "DOA/DET"
-      ],
-      "focus_agencies": [
-        "DOA/DET"
-      ],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Twitter: twitter.com/wisconsindoa",
-      "url": "https://twitter.com/wisconsindoa",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-2828760",
-      "title": "facebook.com/WICorrections",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Facebook: facebook.com/WICorrections",
-      "url": "https://www.facebook.com/WICorrections/",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-56343904",
-      "title": "linkedin.com/company/wicorrections",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "LinkedIn: linkedin.com/company/wicorrections",
-      "url": "https://www.linkedin.com/company/wicorrections/",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-80202585",
-      "title": "twitter.com/PSCWisconsin",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Twitter: twitter.com/PSCWisconsin",
-      "url": "https://twitter.com/PSCWisconsin",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-80198943",
-      "title": "facebook.com/PSCWisconsin",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Facebook: facebook.com/PSCWisconsin",
-      "url": "https://www.facebook.com/PSCWisconsin",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-26667373",
-      "title": "linkedin.com/company/public-service-commission-of-wisconsin",
-      "category": "Boards & Commissions",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Boards & Commissions",
-      "summary": "LinkedIn: linkedin.com/company/public-service-commission-of-wisconsin",
-      "url": "https://www.linkedin.com/company/public-service-commission-of-wisconsin/",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-90935205",
+      "id": "gov-4449832",
       "title": "wisconsindot.gov",
       "category": "Press Release",
       "agencies": [
@@ -59471,59 +58762,8 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-9590519",
-      "title": "twitter.com/WisconsinDOT",
-      "category": "Press Release",
-      "agencies": [
-        "DOT"
-      ],
-      "focus_agencies": [
-        "DOT"
-      ],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Twitter: twitter.com/WisconsinDOT",
-      "url": "https://twitter.com/WisconsinDOT",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-85091276",
-      "title": "youtube.com/user/wisdot",
-      "category": "Press Release",
-      "agencies": [
-        "DOT"
-      ],
-      "focus_agencies": [
-        "DOT"
-      ],
-      "date": "",
-      "status": "Press Release",
-      "summary": "YouTube: youtube.com/user/wisdot",
-      "url": "https://www.youtube.com/user/wisdot",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-14058937",
-      "title": "facebook.com/WisDOT",
-      "category": "Press Release",
-      "agencies": [
-        "DOT"
-      ],
-      "focus_agencies": [
-        "DOT"
-      ],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Facebook: facebook.com/WisDOT",
-      "url": "https://www.facebook.com/WisDOT",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-68264437",
-      "title": "linkedin.com/company/wisconsin-department-of-transportation",
+      "id": "gov-32002272",
+      "title": "flickr.com/photos/widatcp",
       "category": "Press Release",
       "agencies": [
         "Executive"
@@ -59531,82 +58771,14 @@
       "focus_agencies": [],
       "date": "",
       "status": "Press Release",
-      "summary": "LinkedIn: linkedin.com/company/wisconsin-department-of-transportation",
-      "url": "https://www.linkedin.com/company/wisconsin-department-of-transportation/",
+      "summary": "Flickr: flickr.com/photos/widatcp",
+      "url": "https://www.flickr.com/photos/widatcp",
       "source_host": "evers.wi.gov",
       "data_origin": "live"
     },
     {
-      "id": "gov-71750652",
-      "title": "dhs.wisconsin.gov",
-      "category": "Press Release",
-      "agencies": [
-        "DHS"
-      ],
-      "focus_agencies": [
-        "DHS"
-      ],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Website: dhs.wisconsin.gov",
-      "url": "https://www.dhs.wisconsin.gov/",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-75182850",
-      "title": "twitter.com/DHSWI",
-      "category": "Press Release",
-      "agencies": [
-        "DHS"
-      ],
-      "focus_agencies": [
-        "DHS"
-      ],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Twitter: twitter.com/DHSWI",
-      "url": "https://twitter.com/DHSWI",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-5263095",
-      "title": "youtube.com/user/dhswi",
-      "category": "Press Release",
-      "agencies": [
-        "DHS"
-      ],
-      "focus_agencies": [
-        "DHS"
-      ],
-      "date": "",
-      "status": "Press Release",
-      "summary": "YouTube: youtube.com/user/dhswi",
-      "url": "https://www.youtube.com/user/dhswi",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-67159336",
-      "title": "facebook.com/DHSWI",
-      "category": "Press Release",
-      "agencies": [
-        "DHS"
-      ],
-      "focus_agencies": [
-        "DHS"
-      ],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Facebook: facebook.com/DHSWI",
-      "url": "https://www.facebook.com/DHSWI/",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-18338078",
-      "title": "linkedin.com/company/wisconsin-department-of-health-services",
+      "id": "gov-35868078",
+      "title": "travelwisconsin.com",
       "category": "Press Release",
       "agencies": [
         "Executive"
@@ -59614,14 +58786,14 @@
       "focus_agencies": [],
       "date": "",
       "status": "Press Release",
-      "summary": "LinkedIn: linkedin.com/company/wisconsin-department-of-health-services",
-      "url": "https://www.linkedin.com/company/wisconsin-department-of-health-services/",
+      "summary": "Website: travelwisconsin.com",
+      "url": "https://www.travelwisconsin.com/",
       "source_host": "evers.wi.gov",
       "data_origin": "live"
     },
     {
-      "id": "gov-45112399",
-      "title": "datcp.wi.gov",
+      "id": "gov-78833023",
+      "title": "flickr.com/photos/146160635@N08",
       "category": "Press Release",
       "agencies": [
         "Executive"
@@ -59629,38 +58801,8 @@
       "focus_agencies": [],
       "date": "",
       "status": "Press Release",
-      "summary": "Website: datcp.wi.gov",
-      "url": "https://datcp.wi.gov/",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-46735265",
-      "title": "twitter.com/widatcp",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "Twitter: twitter.com/widatcp",
-      "url": "https://twitter.com/widatcp",
-      "source_host": "evers.wi.gov",
-      "data_origin": "live"
-    },
-    {
-      "id": "gov-66896807",
-      "title": "youtube.com/user/widatcp",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Press Release",
-      "summary": "YouTube: youtube.com/user/widatcp",
-      "url": "https://www.youtube.com/user/widatcp",
+      "summary": "Flickr: flickr.com/photos/146160635@N08",
+      "url": "https://www.flickr.com/photos/146160635%40N08/",
       "source_host": "evers.wi.gov",
       "data_origin": "live"
     }
