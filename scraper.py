@@ -22,6 +22,7 @@ v4 enhancements over v3:
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import io
 import json
@@ -30,6 +31,7 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin, urlparse
@@ -1106,8 +1108,7 @@ def _parse_lobbying_principals_html(html_bytes: bytes, base_url: str, session: s
             continue
         low_href = href.lower()
         if not any(tok in low_href for tok in (
-            "/who/principalinformation/", "/who/principal/", "/who/principals/",
-            "principalid=", "principalkey=", "orgid=",
+            "/who/principalinformation/", "principalid=", "principalkey=",
         )):
             if len(items) < 5:
                 record_unmatched(samples, href, name)
@@ -1189,8 +1190,7 @@ def _parse_lobbying_lobbyists_html(
             continue
         low_href = href.lower()
         if not any(tok in low_href for tok in (
-            "/who/lobbyistinformation/", "/who/lobbyist/", "/who/lobbyists/",
-            "lobbyistid=", "lobbyistkey=",
+            "/who/lobbyistinformation/", "lobbyistid=", "lobbyistkey=",
         )):
             if len(items) < 5:
                 record_unmatched(samples, href, name)
@@ -1223,10 +1223,337 @@ def _parse_lobbying_lobbyists_html(
     return items, len(anchors), samples
 
 
+
+
+def _xlsx_col_idx(cell_ref: str) -> int:
+    """Convert Excel column letters (e.g. 'A1', 'AB12') to 0-based index."""
+    col = 0
+    for ch in str(cell_ref or ""):
+        if ch.isalpha():
+            col = col * 26 + (ord(ch.upper()) - ord("A") + 1)
+        else:
+            break
+    return max(0, col - 1)
+
+
+def _read_tabular_bytes(data: bytes) -> list[list[str]]:
+    """Parse .xlsx (openpyxl or stdlib zipfile+XML), .csv, or HTML table bytes into rows of strings."""
+    if not data:
+        return []
+    # 1. Try openpyxl if installed and data looks like zip/xlsx
+    if data[:2] == b"PK":
+        try:
+            import openpyxl  # type: ignore
+            wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+            ws = wb.active
+            rows = [["" if v is None else str(v).strip() for v in r] for r in ws.iter_rows(values_only=True)]
+            wb.close()
+            if rows:
+                return rows
+        except Exception:
+            pass
+        # 2. Zero-dependency stdlib .xlsx reader (zipfile + ElementTree)
+        try:
+            import xml.etree.ElementTree as ET
+            with zipfile.ZipFile(io.BytesIO(data), "r") as zf:
+                names = zf.namelist()
+                shared: list[str] = []
+                ss_name = next((n for n in names if n.lower().endswith("xl/sharedstrings.xml")), None)
+                if ss_name:
+                    ss_root = ET.fromstring(zf.read(ss_name))
+                    for si in ss_root.iter():
+                        if si.tag.endswith("}si") or si.tag == "si":
+                            parts = [t.text or "" for t in si.iter() if (t.tag.endswith("}t") or t.tag == "t")]
+                            shared.append("".join(parts))
+                sheet_names = sorted(n for n in names if re.match(r"xl/worksheets/sheet\d+\.xml$", n, re.IGNORECASE))
+                if not sheet_names:
+                    return []
+                ws_root = ET.fromstring(zf.read(sheet_names[0]))
+                rows_out: list[list[str]] = []
+                for row_el in ws_root.iter():
+                    if not (row_el.tag.endswith("}row") or row_el.tag == "row"):
+                        continue
+                    row_map: dict[int, str] = {}
+                    max_c = -1
+                    for c_el in row_el:
+                        if not (c_el.tag.endswith("}c") or c_el.tag == "c"):
+                            continue
+                        idx = _xlsx_col_idx(c_el.attrib.get("r", "")) if c_el.attrib.get("r") else (max_c + 1)
+                        c_type = c_el.attrib.get("t", "")
+                        val = ""
+                        if c_type == "inlineStr":
+                            val = "".join(t.text or "" for t in c_el.iter() if (t.tag.endswith("}t") or t.tag == "t"))
+                        else:
+                            v_el = next((ch for ch in c_el if (ch.tag.endswith("}v") or ch.tag == "v")), None)
+                            if v_el is not None and v_el.text is not None:
+                                if c_type == "s":
+                                    try:
+                                        val = shared[int(v_el.text)]
+                                    except Exception:
+                                        val = v_el.text
+                                else:
+                                    val = v_el.text
+                        row_map[idx] = val.strip()
+                        if idx > max_c:
+                            max_c = idx
+                    if max_c >= 0:
+                        rows_out.append([row_map.get(i, "") for i in range(max_c + 1)])
+                if rows_out:
+                    return rows_out
+        except Exception:
+            pass
+    # 3. HTML table fallback (some ASP.NET/MVC "Excel" exports emit HTML <table> with .xls content-type)
+    head_low = data[:600].decode("utf-8", errors="replace").lower()
+    if "<table" in head_low or "<tr" in head_low or "<html" in head_low:
+        if BeautifulSoup is not None:
+            soup = BeautifulSoup(data, "html.parser")
+            rows_html = []
+            for tr in soup.find_all("tr"):
+                cells = [re.sub(r"\s+", " ", td.get_text(" ", strip=True)) for td in tr.find_all(["th", "td"])]
+                if any(cells):
+                    rows_html.append(cells)
+            if rows_html:
+                return rows_html
+    # 4. CSV / TSV fallback
+    try:
+        txt = data.decode("utf-8-sig", errors="replace")
+        delim = "\t" if txt.count("\t") > txt.count(",") and "\t" in txt.splitlines()[0] else ","
+        return [[c.strip() for c in r] for r in csv.reader(io.StringIO(txt), delimiter=delim) if any(c.strip() for c in r)]
+    except Exception:
+        return []
+
+
+def _find_header_and_map(rows: list[list[str]], kind: str = "Principals") -> tuple[int, dict[str, int]]:
+    """Dynamically locate the header row and map flexible Wisconsin Ethics Excel column names."""
+    if kind.lower().startswith("lob"):
+        needles = {
+            "name": ("lobbyist name", "lobbyist", "name"),
+            "firm": ("firm", "employer", "organization", "company"),
+            "status": ("license status", "status"),
+            "city": ("city",),
+            "state": ("state",),
+            "phone": ("phone", "telephone"),
+            "email": ("email", "e-mail"),
+            "id": ("lobbyist id", "license number", "id"),
+            "principals": ("principal", "clients"),
+        }
+    else:
+        needles = {
+            "name": ("principal name", "organization name", "organization", "principal", "name"),
+            "city": ("city",),
+            "state": ("state",),
+            "address": ("address", "street"),
+            "phone": ("phone", "telephone"),
+            "email": ("email", "e-mail"),
+            "interest": ("interest", "areas of interest", "area", "subject", "description"),
+            "id": ("principal id", "org id", "id"),
+            "status": ("status",),
+        }
+    best_idx = 0
+    best_map: dict[str, int] = {}
+    for r_idx, row in enumerate(rows[:15]):
+        col_map: dict[str, int] = {}
+        norm_cells = [re.sub(r"\s+", " ", str(cell or "")).strip().lower() for cell in row]
+        # Pass 1: exact header matches take strict precedence
+        for field, opts in needles.items():
+            for c_idx, low in enumerate(norm_cells):
+                if not low or c_idx in col_map.values():
+                    continue
+                if any(low == o for o in opts):
+                    col_map[field] = c_idx
+                    break
+        # Pass 2: substring fallback (never map an ID/number/key column to "name")
+        for field, opts in needles.items():
+            if field in col_map:
+                continue
+            for c_idx, low in enumerate(norm_cells):
+                if not low or c_idx in col_map.values():
+                    continue
+                if field == "name" and any(tok in low for tok in (" id", "id ", "number", "key", "code", "license")):
+                    continue
+                if any(o in low for o in opts):
+                    col_map[field] = c_idx
+                    break
+        if len(col_map) > len(best_map) and "name" in col_map:
+            best_idx = r_idx
+            best_map = col_map
+    return best_idx, best_map
+
+
+def _parse_lobbying_directory_excel_bytes(
+    data: bytes,
+    kind: str,
+    session: str,
+    agencies: list[dict[str, Any]],
+    keywords: dict[str, list[str]],
+    limit: int = 5000,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Parse official WI Ethics Commission Generate Directory Excel bytes into structured items + diagnostics."""
+    diag: dict[str, Any] = {
+        "excel_bytes": len(data or b""),
+        "excel_headers": [],
+        "excel_rows_raw": 0,
+        "excel_rows_parsed": 0,
+    }
+    rows = _read_tabular_bytes(data)
+    if not rows:
+        return [], diag
+    hdr_idx, col_map = _find_header_and_map(rows, kind=kind)
+    diag["excel_headers"] = [h for h in rows[hdr_idx] if str(h).strip()]
+    data_rows = rows[hdr_idx + 1:]
+    diag["excel_rows_raw"] = len(data_rows)
+    if "name" not in col_map:
+        return [], diag
+
+    def _cell(row: list[str], key: str) -> str:
+        idx = col_map.get(key)
+        if idx is None or idx >= len(row):
+            return ""
+        return str(row[idx] or "").strip()
+
+    items: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    is_lob = kind.lower().startswith("lob")
+    for row in data_rows:
+        name = re.sub(r"\s+", " ", _cell(row, "name")).strip()
+        if not name or len(name) < 2:
+            continue
+        low_key = name.lower()
+        pid = _cell(row, "id")
+        dedup_key = f"{low_key}|{pid}" if pid else low_key
+        if dedup_key in seen:
+            continue
+        seen.add(dedup_key)
+        city = _cell(row, "city")
+        st_code = _cell(row, "state")
+        phone = _cell(row, "phone")
+        email = _cell(row, "email")
+        if is_lob:
+            firm = _cell(row, "firm")
+            lic_status = _cell(row, "status") or f"Licensed Lobbyist ({session})"
+            prins_raw = _cell(row, "principals")
+            ctx = " | ".join(x for x in [name, firm, city, st_code, prins_raw] if x)
+            url = (
+                f"https://lobbying.wi.gov/Who/LobbyistInformation/{session}/Information/{pid}"
+                if pid.isdigit()
+                else f"https://lobbying.wi.gov/Who/Lobbyists/{session}/SearchNames"
+            )
+            items.append({
+                "id": f"lobby-person-{len(items) + 1}",
+                "record_type": "lobbyist",
+                "name": name[:160],
+                "firm": firm[:140],
+                "city": city,
+                "state": st_code,
+                "phone": phone,
+                "email": email,
+                "session": session,
+                "principals": [p.strip() for p in re.split(r"[;|]", prins_raw) if p.strip()] if prins_raw else [],
+                "agencies": match_agencies(ctx, agencies) or ["Cross-Agency"],
+                "topics": match_topics(ctx, keywords) or [],
+                "date": dt.date.today().isoformat(),
+                "status": lic_status,
+                "summary": ctx[:240] or f"Licensed Wisconsin lobbyist ({session}).",
+                "url": url,
+                "data_origin": "live",
+            })
+        else:
+            interest = _cell(row, "interest")
+            addr = _cell(row, "address")
+            reg_status = _cell(row, "status") or f"Registered Principal ({session})"
+            ctx = " | ".join(x for x in [name, interest, addr, city, st_code] if x)
+            matched_ag = match_agencies(ctx, agencies)
+            url = (
+                f"https://lobbying.wi.gov/Who/PrincipalInformation/{session}/Information/{pid}"
+                if pid.isdigit()
+                else f"https://lobbying.wi.gov/Who/Principals/{session}/SearchNames"
+            )
+            items.append({
+                "id": f"lobby-prin-{len(items) + 1}",
+                "record_type": "principal",
+                "principal_name": name[:180],
+                "title": name[:180],
+                "city": city,
+                "state": st_code,
+                "address": addr,
+                "phone": phone,
+                "email": email,
+                "interest": interest[:280],
+                "session": session,
+                "lobbyists": [],
+                "bills": sorted(set(re.findall(r"\b(?:AB|SB)\s*\d+\b", ctx.upper()))),
+                "budget_subjects": [],
+                "topics": match_topics(ctx, keywords) or ["Procurement & Contracting"],
+                "admin_rules": sorted(set(re.findall(r"\bCR\s*\d{2}-\d+\b", ctx.upper()))),
+                "positions": {},
+                "agencies": matched_ag or ["Cross-Agency"],
+                "is_focus_agency": bool(matched_ag),
+                "date": dt.date.today().isoformat(),
+                "status": reg_status,
+                "summary": (interest or ctx)[:280] or f"Registered lobbying principal for Wisconsin {session} session.",
+                "url": url,
+                "data_origin": "live",
+            })
+        if len(items) >= limit:
+            break
+    diag["excel_rows_parsed"] = len(items)
+    return items, diag
+
+
+def _download_lobbying_directory_excel(url: str, kind: str = "Principals", timeout_ms: int = 30000) -> tuple[bool, bytes, str]:
+    """Use Playwright Chromium to click 'Generate Directory Excel' on lobbying.wi.gov and return raw bytes."""
+    try:
+        from playwright.sync_api import sync_playwright  # type: ignore
+    except Exception:
+        return False, b"", "playwright_not_installed"
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(accept_downloads=True)
+            page = context.new_page()
+            page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+            try:
+                page.wait_for_load_state("networkidle", timeout=10000)
+            except Exception:
+                page.wait_for_timeout(1500)
+            selectors = [
+                'a:has-text("Generate Directory Excel")',
+                'button:has-text("Generate Directory Excel")',
+                'input[value*="Excel" i]',
+                'a:has-text("Directory Excel")',
+                'button:has-text("Directory Excel")',
+                'a[href*="Excel" i]',
+                'a[href*="Export" i]',
+                'button:has-text("Excel")',
+                'a:has-text("Excel")',
+            ]
+            target = None
+            for sel in selectors:
+                loc = page.locator(sel)
+                if loc.count() > 0:
+                    target = loc.first
+                    break
+            if target is None:
+                browser.close()
+                return False, b"", "excel_button_not_found"
+            with page.expect_download(timeout=timeout_ms) as dl_info:
+                target.click()
+            download = dl_info.value
+            tmp_path = download.path()
+            if not tmp_path:
+                browser.close()
+                return False, b"", "download_path_empty"
+            raw = Path(tmp_path).read_bytes()
+            browser.close()
+            return bool(raw), raw, "" if raw else "empty_excel_bytes"
+    except Exception as exc:
+        return False, b"", f"excel_download_err: {exc}"
+
+
 def is_lobbyists_cache_fresh(cache_data: dict[str, Any], max_age_days: int = 7) -> bool:
     """Return True if cached lobbyists directory exists and is newer than max_age_days."""
     rows = cache_data.get("lobbyists") or []
-    if len(rows) < 50:
+    if len(rows) <= 20:
         return False
     ts = str((cache_data.get("metadata") or {}).get("lobbyists_refreshed_at_utc") or (cache_data.get("metadata") or {}).get("generated_at_utc") or "")
     if not ts:
@@ -1287,6 +1614,28 @@ def scrape_lobbyists(
         status["matched_count"] = status["count"] = len(cached)
         return cached, status
 
+    # 0. Primary strategy: official WI Ethics 'Generate Directory Excel' download via Playwright
+    xl_ok, xl_bytes, xl_err = _download_lobbying_directory_excel(url, kind="Lobbyists", timeout_ms=30000)
+    status["excel_download_ok"] = xl_ok
+    status["download_error"] = xl_err
+    if xl_ok and xl_bytes:
+        xl_items, xl_diag = _parse_lobbying_directory_excel_bytes(
+            xl_bytes, "Lobbyists", session, config.get("agencies", []), config.get("keywords", {}), limit=max_items
+        )
+        status.update(xl_diag)
+        if xl_items:
+            status["ok"] = True
+            status["http_status"] = 200
+            status["strategy"] = "excel_directory_download+cache_7d"
+            status["raw_links_found"] = xl_diag["excel_rows_raw"]
+            status["matched_count"] = status["count"] = len(xl_items)
+            status["lobbyists_raw"] = xl_diag["excel_rows_raw"]
+            status["lobbyists_parsed"] = len(xl_items)
+            status["lobbyists_pages_fetched"] = 1
+            _log(f"  [lobbyists] excel_download_ok=True bytes={xl_diag['excel_bytes']} raw={xl_diag['excel_rows_raw']} parsed={len(xl_items)} headers={xl_diag['excel_headers'][:6]}")
+            return xl_items, status
+    _log(f"  [lobbyists] excel_download_ok={xl_ok} err={xl_err or 'no_rows'}; falling back to HTML")
+
     kw = _net_kwargs(config, timeout_override=10)
     kw["max_retries"] = 1
     ok, code, raw, err = fetch_url(url, **kw)
@@ -1295,7 +1644,7 @@ def scrape_lobbyists(
         status["error"] = err or "fetch_failed"
         return [], status
     items, raw_cnt, samples = _parse_lobbying_lobbyists_html(
-        raw, url, session, config.get("agencies", []), config.get("topic_keywords", {}), limit=max_items
+        raw, url, session, config.get("agencies", []), config.get("keywords", {}), limit=max_items
     )
     seen_urls = {r["url"] for r in items if r.get("url")}
     budget_sec = float(net.get("lobbying_lobbyists_budget_sec", 40))
@@ -1307,7 +1656,7 @@ def scrape_lobbyists(
         )
         if pw_ok and pw_raw:
             pw_more, pw_raw_cnt, _ = _parse_lobbying_lobbyists_html(
-                pw_raw, url, session, config.get("agencies", []), config.get("topic_keywords", {}), limit=max_items - len(items)
+                pw_raw, url, session, config.get("agencies", []), config.get("keywords", {}), limit=max_items - len(items)
             )
             raw_cnt += pw_raw_cnt
             for r in pw_more:
@@ -1329,7 +1678,7 @@ def scrape_lobbyists(
         if not p_ok or not p_raw:
             continue
         more, m_raw, _ = _parse_lobbying_lobbyists_html(
-            p_raw, purl, session, config.get("agencies", []), config.get("topic_keywords", {}), limit=max_items - len(items)
+            p_raw, purl, session, config.get("agencies", []), config.get("keywords", {}), limit=max_items - len(items)
         )
         raw_cnt += m_raw
         for r in more:
@@ -1379,8 +1728,56 @@ def scrape_lobbying(
     samples: list[dict[str, str]] = []
     errors: list[str] = []
 
-    # 1. Principals directory
-    ok, code, raw, err = fetch_url(prin_url, **kw)
+    # 1. Principals directory (primary: official WI Ethics 'Generate Directory Excel' download + 7d cache)
+    cached_prin = list((cache_data or {}).get("lobbying") or [])
+    if len(cached_prin) > 40:
+        ts_c = str(((cache_data or {}).get("metadata") or {}).get("generated_at_utc") or "")
+        try:
+            age_d = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(ts_c.replace("Z", "+00:00"))).total_seconds() / 86400.0
+        except Exception:
+            age_d = 999.0
+        if age_d < int(net.get("lobbying_cache_max_age_days", 7)):
+            items = cached_prin[:limit]
+            prin_by_name = {str(r.get("principal_name") or "").lower(): r for r in items if r.get("principal_name")}
+            status["ok"] = True
+            status["mode"] = "cached"
+            status["strategy"] = "excel_directory_cached_7d+bill_crosswalk"
+            status["raw_links_found"] = len(items)
+            status["principals_raw"] = len(items)
+            status["principals_parsed"] = len(items)
+            status["principals_pages_fetched"] = 0
+            status["excel_download_ok"] = False
+            status["download_error"] = "cache_hit_fresh"
+            _log(f"  [lobbying] reusing fresh cached principals directory ({len(items)} rows)")
+            ok, code, raw, err = False, 200, b"", ""
+        else:
+            ok, code, raw, err = False, None, b"", "excel_pending"
+    else:
+        ok, code, raw, err = False, None, b"", "excel_pending"
+
+    if not items:
+        xl_ok, xl_bytes, xl_err = _download_lobbying_directory_excel(prin_url, kind="Principals", timeout_ms=30000)
+        status["excel_download_ok"] = xl_ok
+        status["download_error"] = xl_err
+        if xl_ok and xl_bytes:
+            xl_items, xl_diag = _parse_lobbying_directory_excel_bytes(
+                xl_bytes, "Principals", session, agencies, keywords, limit=limit
+            )
+            status.update(xl_diag)
+            if xl_items:
+                items = xl_items
+                prin_by_name = {str(r.get("principal_name") or "").lower(): r for r in items if r.get("principal_name")}
+                status["ok"] = True
+                status["http_status"] = 200
+                status["strategy"] = "excel_directory_download+bill_crosswalk"
+                status["raw_links_found"] = xl_diag["excel_rows_raw"]
+                status["principals_raw"] = xl_diag["excel_rows_raw"]
+                status["principals_parsed"] = len(items)
+                status["principals_pages_fetched"] = 1
+                _log(f"  [lobbying] excel_download_ok=True bytes={xl_diag['excel_bytes']} raw={xl_diag['excel_rows_raw']} parsed={len(items)} headers={xl_diag['excel_headers'][:6]}")
+        if not items:
+            _log(f"  [lobbying] excel_download_ok={xl_ok} err={xl_err or 'no_rows'}; falling back to HTML")
+            ok, code, raw, err = fetch_url(prin_url, **kw)
     status["http_status"] = code
     if ok:
         status["ok"] = True
