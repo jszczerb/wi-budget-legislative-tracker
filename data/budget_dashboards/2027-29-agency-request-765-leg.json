@@ -1,0 +1,54 @@
+{
+  "slug": "2027-29-agency-request-765-leg",
+  "title": "2027-29 765 - Legislature Budget Request",
+  "agency": "Legislature",
+  "agency_num": "765",
+  "agency_code": "LEG",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20765%20LEG%20Budget%20Request.pdf",
+  "page_count": 87,
+  "pages_scanned": 87,
+  "parsed_at_utc": "2026-12-20T19:04:20+00:00",
+  "sha256": "df65901ea7654a44226b209ede1c3dd0298cabba71b756b0b811164b62feb17f",
+  "parse_mode": "decision_items",
+  "executive_summary": "Co-Chair Co-Chair Mary Felzkowski | Senate President Robin Vos | Assembly Speaker S T A T E O F W I S C O N S I N JOINT COMMITTEE ON LEGISLATIVE ORGANIZATION November 13, 2026 Mr. Brian D. Pahnke, Administrator Division of Executive Budget and Finance Department of Administration 101 East Wilson Street, 10th Floor Madison, WI 53703 Dear Mr. Pahnke: Pursuant to s. 13.90 (1) (b), Stats., the Joint Committee on...",
+  "kpis": {
+    "items_count": 2,
+    "total_fy28": null,
+    "total_fy29": null,
+    "total_biennial": null,
+    "net_fte": null,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2729",
+      "din": "2729",
+      "title": "Biennial Budget",
+      "category": "Decision Item",
+      "fy28": null,
+      "fy29": null,
+      "biennial": null,
+      "fte": null,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Decision Item item from Legislature (PDF page 20).",
+      "page": 20
+    },
+    {
+      "id": "DIN-3003",
+      "din": "3003",
+      "title": "Full Funding of Continuing Position Salaries and Fringe",
+      "category": "Standard Budget Adjustment",
+      "fy28": null,
+      "fy29": null,
+      "biennial": null,
+      "fte": null,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Standard Budget Adjustment item from Legislature (PDF page 59).",
+      "page": 59
+    }
+  ]
+}

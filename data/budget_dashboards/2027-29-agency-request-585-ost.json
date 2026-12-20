@@ -1,0 +1,82 @@
+{
+  "slug": "2027-29-agency-request-585-ost",
+  "title": "2027-29 585 - Treasurer, State Budget Request",
+  "agency": "Treasurer, State",
+  "agency_num": "585",
+  "agency_code": "OST",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20585%20OST%20Budget%20Request.pdf",
+  "page_count": 32,
+  "pages_scanned": 32,
+  "parsed_at_utc": "2026-12-20T19:04:05+00:00",
+  "sha256": "86c6922dc6a5794fa10cfb8cac6d0fe6e129fa6e2a683368446369e7ba3e68f9",
+  "parse_mode": "decision_items",
+  "executive_summary": "State of Wisconsin Office of the State Treasurer Tony Evers, Governor John Leiber, Treasurer September 15, 2026 Mr. Brian Pahnke, State Budget Director Division of Executive Budget and Finance Wisconsin Department of Administration 101 E. Wilson Street Madison, WI 53703 Dear Mr. Pahnke: I am pleased to submit the State Treasurer’s 2027-29 biennial budget proposal. The proposal contains standard budget adjustments to...",
+  "kpis": {
+    "items_count": 4,
+    "total_fy28": 254900.0,
+    "total_fy29": 277300.0,
+    "total_biennial": 532200.0,
+    "net_fte": 2.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 146000.0,
+      "fy29": 146000.0,
+      "biennial": 292000.0,
+      "fte": 1.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $146,000 $146,000 1.00 1.00",
+      "page": 16
+    },
+    {
+      "id": "DIN-3003",
+      "din": "3003",
+      "title": "Full Funding of Continuing Position Salaries and Fringe",
+      "category": "Standard Budget Adjustment",
+      "fy28": 12000.0,
+      "fy29": 12000.0,
+      "biennial": 24000.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Salaries and Fringe Benefits Total $12,000 $12,000 0.00 0.00 Agency Total $12,000 $12,000 0.00 0.00",
+      "page": 20
+    },
+    {
+      "id": "DIN-4001",
+      "din": "4001",
+      "title": "Unclaimed Property Program Service Delivery",
+      "category": "Agency Initiative",
+      "fy28": 96000.0,
+      "fy29": 118400.0,
+      "biennial": 214400.0,
+      "fte": 1.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Delivery Optimization Total $96,000 $118,400 1.00 1.00 Agency Total $96,000 $118,400 1.00 1.00",
+      "page": 25
+    },
+    {
+      "id": "DIN-7910",
+      "din": "7910",
+      "title": "DOA Allocated Central Services",
+      "category": "Other / Technical",
+      "fy28": 900.0,
+      "fy29": 900.0,
+      "biennial": 1800.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $900 $900 0.00 0.00",
+      "page": 29
+    }
+  ]
+}

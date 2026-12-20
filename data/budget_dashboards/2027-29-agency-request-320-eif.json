@@ -1,0 +1,40 @@
+{
+  "slug": "2027-29-agency-request-320-eif",
+  "title": "2027-29 320 - Environmental Improvement Program Budget Request",
+  "agency": "Environmental Improvement Program",
+  "agency_num": "320",
+  "agency_code": "EIF",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20320%20EIF%20Budget%20Request.pdf",
+  "page_count": 13,
+  "pages_scanned": 13,
+  "parsed_at_utc": "2026-12-20T19:02:53+00:00",
+  "sha256": "639691c48c4731d02df0bf0c1cdcf480bf3c68ffc88d0a328af342b55a079f52",
+  "parse_mode": "decision_items",
+  "executive_summary": "State of Wisconsin Environmental Improvement Program Agency Budget Request 2027 – 2029 Biennium September 15, 2026",
+  "kpis": {
+    "items_count": 1,
+    "total_fy28": 8476600.0,
+    "total_fy29": 8476600.0,
+    "total_biennial": 16953200.0,
+    "net_fte": 0.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 8476600.0,
+      "fy29": 8476600.0,
+      "biennial": 16953200.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $8,476,600 $8,476,600 0.00 0.00",
+      "page": 12
+    }
+  ]
+}

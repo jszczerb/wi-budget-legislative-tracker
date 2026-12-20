@@ -1,0 +1,82 @@
+{
+  "slug": "2027-29-agency-request-425-werc",
+  "title": "2027-29 425 - Employment Relations Commission Budget Request",
+  "agency": "Employment Relations Commission",
+  "agency_num": "425",
+  "agency_code": "WERC",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20425%20WERC%20Budget%20Request.pdf",
+  "page_count": 29,
+  "pages_scanned": 29,
+  "parsed_at_utc": "2026-12-20T19:03:13+00:00",
+  "sha256": "5a7885eb997f31fc65247a8d8b205eed304a65f2a78e1bd4ec57af24150f2b6d",
+  "parse_mode": "decision_items",
+  "executive_summary": "State of Wisconsin Employment Relations Commission Agency Budget Request 2027 – 2029 Biennium September 15, 2026",
+  "kpis": {
+    "items_count": 4,
+    "total_fy28": 1192400.0,
+    "total_fy29": 1194300.0,
+    "total_biennial": 2386700.0,
+    "net_fte": 6.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 1164100.0,
+      "fy29": 1164100.0,
+      "biennial": 2328200.0,
+      "fte": 6.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $1,164,100 $1,164,100 6.00 6.00",
+      "page": 15
+    },
+    {
+      "id": "DIN-3003",
+      "din": "3003",
+      "title": "Full Funding of Continuing Position Salaries and Fringe",
+      "category": "Standard Budget Adjustment",
+      "fy28": 26400.0,
+      "fy29": 26400.0,
+      "biennial": 52800.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Salaries and Fringe Benefits Total $26,400 $26,400 0.00 0.00 Agency Total $26,400 $26,400 0.00 0.00",
+      "page": 18
+    },
+    {
+      "id": "DIN-3010",
+      "din": "3010",
+      "title": "Full Funding of Lease and Directed Moves Costs",
+      "category": "Standard Budget Adjustment",
+      "fy28": 400.0,
+      "fy29": 2300.0,
+      "biennial": 2700.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Moves Costs Total $400 $2,300 0.00 0.00 Agency Total $400 $2,300 0.00 0.00",
+      "page": 21
+    },
+    {
+      "id": "DIN-7910",
+      "din": "7910",
+      "title": "Allocated Central Service Costs",
+      "category": "Other / Technical",
+      "fy28": 1500.0,
+      "fy29": 1500.0,
+      "biennial": 3000.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $1,500 $1,500 0.00 0.00",
+      "page": 24
+    }
+  ]
+}

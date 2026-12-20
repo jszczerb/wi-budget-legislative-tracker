@@ -1,0 +1,582 @@
+{
+  "https://doa.wi.gov/budget/SBO/Uploaded%20to%20Website/2027-29%20144%20DFI%20Budget%20Request_JM.pdf": {
+    "slug": "2027-29-agency-request-144-dfi",
+    "sha256": "f545954fe228c5203ac7ccac75cdd51077d05333e2b92c193072799ed137acaa",
+    "etag": "\"{7FC81447-F223-4010-8479-DD620FD3F613},2pub\"",
+    "last_modified": "Tue, 15 Sep 2026 20:11:32 GMT",
+    "bytes": 1288720,
+    "parsed_at_utc": "2026-12-20T19:02:35+00:00",
+    "items_count": 10,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20115%20DATCP%20Agency%20Request.pdf": {
+    "slug": "2027-29-agency-request-115-datcp",
+    "sha256": "46447281fb8df0d50b0546e10a47eeaf1224dc3b09f0af41e60e1dc46d8698ce",
+    "etag": "\"{B3D6A748-7A72-49AD-9CE5-B49D0013304D},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 14:59:37 GMT",
+    "bytes": 1948073,
+    "parsed_at_utc": "2026-12-20T19:02:37+00:00",
+    "items_count": 18,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20145%20%20OCI%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-145-oci",
+    "sha256": "328278eae5ac1c1a8f633ed22f30c8bf61c62d4912949d5b86734e09be8c0245",
+    "etag": "\"{E42690DE-05C1-4B80-B313-6FBD54DB4305},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:00:34 GMT",
+    "bytes": 1813044,
+    "parsed_at_utc": "2026-12-20T19:02:38+00:00",
+    "items_count": 9,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20190%20SFP%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-190-sfp",
+    "sha256": "f028c4c1d22e8933f7a9801a3f85d531aed72df51507897b8a2417a40baadd0a",
+    "etag": "\"{56CE82E4-0BB2-444D-888E-33A682A3580D},5pub\"",
+    "last_modified": "Wed, 16 Sep 2026 20:19:20 GMT",
+    "bytes": 1721003,
+    "parsed_at_utc": "2026-12-20T19:02:41+00:00",
+    "items_count": 6,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20155%20PSC%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-155-psc",
+    "sha256": "a30485b480f6c35847f726a5896568a92656c9b2d2069e966357a0a9ac62f1c2",
+    "etag": "\"{8BE11896-53F0-436E-A8DB-49880335000D},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 14:58:38 GMT",
+    "bytes": 3748162,
+    "parsed_at_utc": "2026-12-20T19:02:42+00:00",
+    "items_count": 12,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20192%20WEDC%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-192-wedc",
+    "sha256": "a0c75c4f262686b861f83786d1b14c5373f51d6b5ad7365fdc1e5846ba0895fa",
+    "etag": "\"{224BD414-4202-43B0-957C-38B3FDAA98FC},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 14:58:55 GMT",
+    "bytes": 1353725,
+    "parsed_at_utc": "2026-12-20T19:02:43+00:00",
+    "items_count": 2,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20165%20DSPS%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-165-dsps",
+    "sha256": "4560e0716feecf36d066aaf259840e9acd8122a6810274272a75dff6cfcc91ab",
+    "etag": "\"{FCEB3A3D-5A7C-4C39-ADB6-9411B7A5C9B5},5pub\"",
+    "last_modified": "Thu, 17 Sep 2026 01:00:49 GMT",
+    "bytes": 3190073,
+    "parsed_at_utc": "2026-12-20T19:02:43+00:00",
+    "items_count": 21,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20235%20HEAB%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-235-heab",
+    "sha256": "8226b6e84d83e426f9a2d2428986fcc2f78ba7e1adda22270189dc28bd688d50",
+    "etag": "\"{787B9400-1857-4C96-A366-35B7B547BBB8},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 14:59:52 GMT",
+    "bytes": 938301,
+    "parsed_at_utc": "2026-12-20T19:02:44+00:00",
+    "items_count": 3,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20250%20MCW%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-250-mcw",
+    "sha256": "988fb17d2f49862edf35ced84e5bd3df197fe7e87e26d9de246843192f8a0a8a",
+    "etag": "\"{4E2EB475-09BB-4610-9D7C-BB04342580C0},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:02:07 GMT",
+    "bytes": 1321591,
+    "parsed_at_utc": "2026-12-20T19:02:46+00:00",
+    "items_count": 1,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20245%20WHS%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-245-whs",
+    "sha256": "37c286872ec93a7e2329e9b778983f131a66776064c2babecd85951f76b62c90",
+    "etag": "\"{1C7AE7D6-801D-45C9-ABFB-E232F4813274},5pub\"",
+    "last_modified": "Wed, 16 Sep 2026 20:19:25 GMT",
+    "bytes": 2048610,
+    "parsed_at_utc": "2026-12-20T19:02:49+00:00",
+    "items_count": 16,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20225%20ECB%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-225-ecb",
+    "sha256": "cfe7477df4a66d2d77d1221f2aa3ca8577a3c8c25d8206e7d19b281f41f5d4c2",
+    "etag": "\"{B4E86762-4104-4FE2-B18C-A8249673C346},5pub\"",
+    "last_modified": "Fri, 18 Sep 2026 13:36:56 GMT",
+    "bytes": 4913631,
+    "parsed_at_utc": "2026-12-20T19:02:50+00:00",
+    "items_count": 8,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20320%20EIF%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-320-eif",
+    "sha256": "639691c48c4731d02df0bf0c1cdcf480bf3c68ffc88d0a328af342b55a079f52",
+    "etag": "\"{B4CF0FB2-4385-485A-A8B7-463ECCD6C8E2},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:02:17 GMT",
+    "bytes": 325683,
+    "parsed_at_utc": "2026-12-20T19:02:53+00:00",
+    "items_count": 1,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20360%20LWSRB%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-360-lwsrb",
+    "sha256": "4f3e271bbd8cb0db26263311b47de76c78bf790131cd59b414c9b28624ad40cc",
+    "etag": "\"{B5511BA6-FA82-457E-AAB6-652B1A61EA54},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 14:59:28 GMT",
+    "bytes": 1964661,
+    "parsed_at_utc": "2026-12-20T19:02:57+00:00",
+    "items_count": 4,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20255%20DPI%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-255-dpi",
+    "sha256": "3f89c88cb70e11942ec7529dc971197063086fde627cfc77b7c66ac237248cb8",
+    "etag": "\"{2B306F5B-280F-48A8-BB00-85B485A9D05D},2pub\"",
+    "last_modified": "Fri, 13 Nov 2026 21:30:34 GMT",
+    "bytes": 6038384,
+    "parsed_at_utc": "2026-12-20T19:03:01+00:00",
+    "items_count": 55,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20285%20UWS%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-285-uw-system",
+    "sha256": "596054d972e750d8be80dfbd8cb589df3ea3b678a01a5c9fbbebb031b06ca07e",
+    "etag": "\"{7BF8AD1E-DCE2-4D66-96E2-0F34DFBC5840},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:00:01 GMT",
+    "bytes": 9944212,
+    "parsed_at_utc": "2026-12-20T19:03:04+00:00",
+    "items_count": 14,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20373%20FRNSA%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-373-frnsa",
+    "sha256": "c8e4c6c8e37f5955936d9c456d5d72915c9d8335ddd7970bbf6354404e88b0f8",
+    "etag": "\"{F64B2810-407E-4C3B-8DF8-95767867C1BB},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:01:59 GMT",
+    "bytes": 987217,
+    "parsed_at_utc": "2026-12-20T19:03:07+00:00",
+    "items_count": 2,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20380%20Tour%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-380-tour",
+    "sha256": "3ed58747861654329abca7a9eb4f12e32bae2776dbcfe7fd32fcf7cf69c17559",
+    "etag": "\"{64E82F78-ABBA-43DB-8542-6612DB09990B},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 14:58:00 GMT",
+    "bytes": 1540254,
+    "parsed_at_utc": "2026-12-20T19:03:07+00:00",
+    "items_count": 6,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20292%20WTCSB%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-292-wtcsb",
+    "sha256": "dc05ec300a389c150f55422ada727fb062e5e66c1b1387133177a80e1d587871",
+    "etag": "\"{AE796131-0E40-4342-858E-4CD78A2C9F38},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 14:58:29 GMT",
+    "bytes": 10643013,
+    "parsed_at_utc": "2026-12-20T19:03:08+00:00",
+    "items_count": 10,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20385%20KRMB%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-385-krmb",
+    "sha256": "eefa43ab489d1cab702efaac4a3e450cb198e41ce14ee535d70cce404c6cf822",
+    "etag": "\"{BDBD9164-AE1F-4D60-AC30-C16E88588FC7},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:01:51 GMT",
+    "bytes": 1275066,
+    "parsed_at_utc": "2026-12-20T19:03:09+00:00",
+    "items_count": 5,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20425%20WERC%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-425-werc",
+    "sha256": "5a7885eb997f31fc65247a8d8b205eed304a65f2a78e1bd4ec57af24150f2b6d",
+    "etag": "\"{4D215A90-DC30-4E16-BEDB-0677C2EB53E5},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:01:33 GMT",
+    "bytes": 1561332,
+    "parsed_at_utc": "2026-12-20T19:03:13+00:00",
+    "items_count": 4,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20410%20DOC%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-410-doc",
+    "sha256": "2a3f2e883bfb3ed0c1a9e7a890c333d5ac91fae05fba03a27a5cb9b1a21af47c",
+    "etag": "\"{6E445FFB-EE0F-4545-8760-E566559A718E},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 14:54:56 GMT",
+    "bytes": 1939717,
+    "parsed_at_utc": "2026-12-20T19:03:13+00:00",
+    "items_count": 28,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20427%20LIRC%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-427-lirc",
+    "sha256": "595a8732ca0b06b538b217294a7818379463c8c49cd8ea9e45021687d15fbe94",
+    "etag": "\"{A15A00A1-690C-4030-BF62-C9991E580553},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:01:42 GMT",
+    "bytes": 900229,
+    "parsed_at_utc": "2026-12-20T19:03:15+00:00",
+    "items_count": 5,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20432%20BOALTC%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-432-boaltc",
+    "sha256": "6b7ab74d90f1d9842cde79a7a87dd7626dd22c732e8c285a147fe90f50208dff",
+    "etag": "\"{EB4D3ABF-0E76-4AFD-B60B-2A1C8261686E},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:00:42 GMT",
+    "bytes": 1575705,
+    "parsed_at_utc": "2026-12-20T19:03:19+00:00",
+    "items_count": 7,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20395%20DOT%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-395-dot",
+    "sha256": "ac33ba5a1ae9483a1036f034dc650a90150fad065c73f3f06243a81196f232c7",
+    "etag": "\"{EF46D0F9-658B-4495-82DC-2C917687CCB5},6pub\"",
+    "last_modified": "Fri, 13 Nov 2026 21:30:43 GMT",
+    "bytes": 6072131,
+    "parsed_at_utc": "2026-12-20T19:03:20+00:00",
+    "items_count": 35,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20433%20CANPB%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-433-canpb",
+    "sha256": "55f4a749b3358104cfbb314ba2ecf185d96a94154d801a41ecb37181fd7fe8a0",
+    "etag": "\"{14A446DD-F274-47E1-AB07-571DD602E7EA},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:01:08 GMT",
+    "bytes": 1191777,
+    "parsed_at_utc": "2026-12-20T19:03:21+00:00",
+    "items_count": 3,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20370%20DNR%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-370-dnr",
+    "sha256": "df3824e59de88fded1074ded963a6d943e9ff762036af8077c35567692a4a110",
+    "etag": "\"{0C997F1B-B74A-40D0-9C32-F1D81E33C620},5pub\"",
+    "last_modified": "Fri, 18 Sep 2026 19:19:40 GMT",
+    "bytes": 12119032,
+    "parsed_at_utc": "2026-12-20T19:03:22+00:00",
+    "items_count": 13,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20440%20WHEFA%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-440-whefa",
+    "sha256": "4b6b5c787ba368331fd5ff341f662ac981bad64070ba5582d2a4e399bab79308",
+    "etag": "\"{73849C3F-B242-4329-8F89-6F2C13CA98E0},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:01:00 GMT",
+    "bytes": 366005,
+    "parsed_at_utc": "2026-12-20T19:03:24+00:00",
+    "items_count": 9,
+    "parse_mode": "sections"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20438%20BPDD%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-438-bpdd",
+    "sha256": "9b7acf42b2fbab7383dd77265e62c884d50d18d65b976a375b485cab718e31c4",
+    "etag": "\"{9717525E-17DD-47D3-BF5A-1092BF2AC469},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:01:17 GMT",
+    "bytes": 828711,
+    "parsed_at_utc": "2026-12-20T19:03:25+00:00",
+    "items_count": 4,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20437%20DCF%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-437-dcf",
+    "sha256": "f5d51f0bb0361db35501f63d1584ff25688384e67d5eb08d50f4fe1ee6e7cc5c",
+    "etag": "\"{CAD73973-1BA8-4E10-8834-D0DADBE047B6},5pub\"",
+    "last_modified": "Fri, 13 Nov 2026 21:31:10 GMT",
+    "bytes": 3017523,
+    "parsed_at_utc": "2026-12-20T19:03:28+00:00",
+    "items_count": 17,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20435%20DHS%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-435-dhs",
+    "sha256": "3c148fc6cbf7f1ff11b065288b2165e25dffd5c9625dc23cffdf9515ab1647cf",
+    "etag": "\"{252FAEA8-504C-42A7-910E-25B125315107},5pub\"",
+    "last_modified": "Fri, 25 Sep 2026 16:37:42 GMT",
+    "bytes": 3203970,
+    "parsed_at_utc": "2026-12-20T19:03:31+00:00",
+    "items_count": 26,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20445%20DWD%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-445-dwd",
+    "sha256": "319202a4e540738d30d4e3ba875a299f79ae98583d7fb88b6083c45c7ed5b94d",
+    "etag": "\"{A633C38C-197B-43D4-817F-9B93F231A68F},6pub\"",
+    "last_modified": "Tue, 22 Sep 2026 13:17:38 GMT",
+    "bytes": 1439400,
+    "parsed_at_utc": "2026-12-20T19:03:31+00:00",
+    "items_count": 12,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20485%20DVA%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-485-dva",
+    "sha256": "9306e6b9161114c5c328cdc9e49a553f2c32c17029c001b6e0d6e2101d10331f",
+    "etag": "\"{7DBF88E2-4642-4AC3-ADCE-DD6AB75D2AFD},5pub\"",
+    "last_modified": "Tue, 22 Sep 2026 16:27:26 GMT",
+    "bytes": 1779954,
+    "parsed_at_utc": "2026-12-20T19:03:37+00:00",
+    "items_count": 14,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20475%20DA%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-475-da",
+    "sha256": "bead5c07e75d9401833c30bf697a7686ae2779af6d4f075a33e3f434a2b451e4",
+    "etag": "\"{06942335-076E-4E78-9F73-79D576F55F5A},5pub\"",
+    "last_modified": "Mon, 23 Nov 2026 20:29:57 GMT",
+    "bytes": 1138646,
+    "parsed_at_utc": "2026-12-20T19:03:37+00:00",
+    "items_count": 24,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20490_WHEDA%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-490-wheda",
+    "sha256": "dfe9f15ef9b8d85ef935240d06f558fd700426577c7fae8ab98ea9e8b6ea7bb3",
+    "etag": "\"{0E709C98-D39F-4DB9-BFF5-6CF7BA26C678},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 14:58:10 GMT",
+    "bytes": 727221,
+    "parsed_at_utc": "2026-12-20T19:03:39+00:00",
+    "items_count": 11,
+    "parse_mode": "sections"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20507%20BCPL%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-507-bcpl",
+    "sha256": "178276f94ae8584bc89582bf09335c0563fca7679212c3fd669b04d659c49a1f",
+    "etag": "\"{1E4DBF77-0CE7-49D2-9BC0-40D5FBD33F06},2pub\"",
+    "last_modified": "Fri, 18 Sep 2026 12:25:42 GMT",
+    "bytes": 1394570,
+    "parsed_at_utc": "2026-12-20T19:03:42+00:00",
+    "items_count": 9,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20505%20DOA%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-505-doa-det",
+    "sha256": "ed87320274c7819935b62bdb9c1c08bde60e08682ac877e5098ca73de6ead607",
+    "etag": "\"{9304C898-9E17-4AC0-9795-9AC2178D9442},6pub\"",
+    "last_modified": "Fri, 06 Nov 2026 17:40:51 GMT",
+    "bytes": 2522692,
+    "parsed_at_utc": "2026-12-20T19:03:43+00:00",
+    "items_count": 33,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20465%20DMA%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-465-dma",
+    "sha256": "3b2c45c2663cc2a2796a5dc10e96353ef2b02162ce9279db3c1213fb4581d6aa",
+    "etag": "\"{70408035-2678-41D5-8F0A-659AD05F8A37},5pub\"",
+    "last_modified": "Mon, 28 Sep 2026 13:48:41 GMT",
+    "bytes": 9687186,
+    "parsed_at_utc": "2026-12-20T19:03:47+00:00",
+    "items_count": 13,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20510%20WEC%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-510-wec",
+    "sha256": "bc0a93d25fa46271c98c65fdd6d4a288ad4ccbe82dae0e03231e9ce1e20972d7",
+    "etag": "\"{9277B502-D0CB-4538-9010-D18A45E849C8},5pub\"",
+    "last_modified": "Tue, 22 Sep 2026 13:17:31 GMT",
+    "bytes": 2177299,
+    "parsed_at_utc": "2026-12-20T19:03:49+00:00",
+    "items_count": 16,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20455%20DOJ%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-455-doj",
+    "sha256": "ea4ee50cdf77991b631a7b338e3849d29d6bc31db75a5a071007e9185a4ecbba",
+    "etag": "\"{18B69925-5BE9-477C-B6F5-7FCB8D5797A2},6pub\"",
+    "last_modified": "Mon, 26 Oct 2026 18:12:33 GMT",
+    "bytes": 9424783,
+    "parsed_at_utc": "2026-12-20T19:03:51+00:00",
+    "items_count": 36,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20525%20GOV%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-525-gov",
+    "sha256": "3030cabd78afe86a99f94f390f422c33e04a69e9cc3f69c9e264fac0a700fd10",
+    "etag": "\"{9AA58954-28CB-4D9F-86EC-61B701C5BF66},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:00:51 GMT",
+    "bytes": 1105197,
+    "parsed_at_utc": "2026-12-20T19:03:52+00:00",
+    "items_count": 3,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20540%20Lt%20Gov%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-540-agy-540",
+    "sha256": "b6b5946f482ab688f71003a88bb3a40d5223e205b8aef51bc9701d4c5411022a",
+    "etag": "\"{32EBB80F-95E0-4E64-A79B-7169D8896833},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:03:11 GMT",
+    "bytes": 694837,
+    "parsed_at_utc": "2026-12-20T19:03:53+00:00",
+    "items_count": 3,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20536%20SWIB%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-536-swib",
+    "sha256": "fbcac281044b538b81b1c6eb89d0275ba1a1aad2e0d02cf40b6eb8d228348fd3",
+    "etag": "\"{27085F38-544C-4D7A-90BC-ED92B49EFEA1},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:03:02 GMT",
+    "bytes": 1763129,
+    "parsed_at_utc": "2026-12-20T19:03:54+00:00",
+    "items_count": 1,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20521%20ETHIC%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-521-ethic",
+    "sha256": "681a3bae6dd448c17b9eaec9bb906385bd3d0b22f25e0a3d97ce84fbb8e00dd9",
+    "etag": "\"{D7E2AF72-73CA-402F-B8AC-D733B0116542},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 14:57:29 GMT",
+    "bytes": 6377209,
+    "parsed_at_utc": "2026-12-20T19:04:00+00:00",
+    "items_count": 11,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20575%20SOS%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-575-sos",
+    "sha256": "2f21102fc24c027c5191cebacee746923c0d18880b2cb353f3e77de11b7f2101",
+    "etag": "\"{B8328945-512C-47BE-8373-DEC7D2F8D900},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:00:26 GMT",
+    "bytes": 1062387,
+    "parsed_at_utc": "2026-12-20T19:04:02+00:00",
+    "items_count": 8,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20585%20OST%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-585-ost",
+    "sha256": "86c6922dc6a5794fa10cfb8cac6d0fe6e129fa6e2a683368446369e7ba3e68f9",
+    "etag": "\"{5D9C1236-F4F0-4E9B-874F-618D9DE05AF9},5pub\"",
+    "last_modified": "Wed, 16 Sep 2026 20:19:32 GMT",
+    "bytes": 688747,
+    "parsed_at_utc": "2026-12-20T19:04:05+00:00",
+    "items_count": 4,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20515%20ETF%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-515-etf",
+    "sha256": "4330ab670c426b6a72576827917d720c3553722cbf2a5f0d767132345c85ce27",
+    "etag": "\"{FCC49628-F03A-4F72-B4B2-53FA988490FB},3pub\"",
+    "last_modified": "Thu, 29 Oct 2026 18:44:56 GMT",
+    "bytes": 11978156,
+    "parsed_at_utc": "2026-12-20T19:04:05+00:00",
+    "items_count": 16,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20566%20DOR%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-566-dor",
+    "sha256": "7c5d5b73c42d490d9095f3820405f8b1cf3384b8a5d0773f2a05e215b22abb12",
+    "etag": "\"{7B7B8259-3933-41FD-8076-F81B5978F333},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:02:37 GMT",
+    "bytes": 5625754,
+    "parsed_at_utc": "2026-12-20T19:04:06+00:00",
+    "items_count": 14,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20625%20Courts-CC%20%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-625-courts-cc",
+    "sha256": "f7065323e67dcfa2da05b45f26864c9b68d371ae7dc6e1561d525e99d3df2a9f",
+    "etag": "\"{B49794C4-1D12-4377-97CE-7306A58B88B6},2pub\"",
+    "last_modified": "Tue, 06 Oct 2026 20:33:48 GMT",
+    "bytes": 1277646,
+    "parsed_at_utc": "2026-12-20T19:04:08+00:00",
+    "items_count": 7,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20660%20Courts-CA%20%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-660-courts-ca",
+    "sha256": "546b0b078eb2dd3db9c7e858215985425e92ccfc80984a7b880a47d6584d54df",
+    "etag": "\"{44B7A19C-55C2-4016-B411-6695DEB2AEBB},2pub\"",
+    "last_modified": "Tue, 06 Oct 2026 20:33:47 GMT",
+    "bytes": 1350903,
+    "parsed_at_utc": "2026-12-20T19:04:08+00:00",
+    "items_count": 6,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20665%20Judcmm%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-665-judcmm",
+    "sha256": "22ca34f0b207579861dfc0e64cf7554d5361666bafb78d7703316bf1a0242170",
+    "etag": "\"{E4901C48-DAAC-4C77-AA21-30378C61FE10},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 14:56:45 GMT",
+    "bytes": 1889004,
+    "parsed_at_utc": "2026-12-20T19:04:10+00:00",
+    "items_count": 4,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20670%20JC%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-670-jc",
+    "sha256": "7c85bc453427f30ee4278f9792e26584fffae5f3b93d0fb858ddc03a07d14ccd",
+    "etag": "\"{581B2A32-B785-4B67-8943-03C56805D787},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:00:09 GMT",
+    "bytes": 567428,
+    "parsed_at_utc": "2026-12-20T19:04:11+00:00",
+    "items_count": 3,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20867%20BLD%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-867-bld",
+    "sha256": "112fee5fcd31fcb4131a5f202000bd98459ec344818397dc7e0d9511a4323321",
+    "etag": "\"{664A8782-0D38-465F-9772-8F1806480650},4pub\"",
+    "last_modified": "Wed, 16 Sep 2026 15:02:46 GMT",
+    "bytes": 348805,
+    "parsed_at_utc": "2026-12-20T19:04:12+00:00",
+    "items_count": 1,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20Governor%27s%20Budget%20Letter%20to%20Agencies%2007102026.pdf": {
+    "slug": "2027-29-agency-request-statewide-2027-29-governor-s-budget-letter-to-agenci",
+    "sha256": "4e453c3d971afa191e24a817645fb8114c159ced0822739eece222932d9a7ad6",
+    "etag": "\"{5E1F8508-30A6-4CDC-8655-BB2AD446EE08},2pub\"",
+    "last_modified": "Thu, 09 Jul 2026 19:58:26 GMT",
+    "bytes": 554880,
+    "parsed_at_utc": "2026-12-20T19:04:13+00:00",
+    "items_count": 2,
+    "parse_mode": "sections"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20680%20Courts-SC%20%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-680-courts-sc",
+    "sha256": "265abcaa0bebcadf03d52424e4de152f65e78d9ef8668218835c4b6ee0ac5cf9",
+    "etag": "\"{7A52A264-63BE-4338-B079-0D6761637BA9},2pub\"",
+    "last_modified": "Tue, 06 Oct 2026 20:33:52 GMT",
+    "bytes": 1886515,
+    "parsed_at_utc": "2026-12-20T19:04:13+00:00",
+    "items_count": 12,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20Major%20Budget%20Policies.pdf": {
+    "slug": "2027-29-agency-request-statewide-2027-29-major-budget-policies",
+    "sha256": "91ea1a04d6008362c0d38b73d9d7990688d3f245619b9c90e255ee58ce0263e4",
+    "etag": "\"{203272C7-EE12-4E5C-A225-6BDF7E5C363D},2pub\"",
+    "last_modified": "Thu, 09 Jul 2026 19:58:24 GMT",
+    "bytes": 99027,
+    "parsed_at_utc": "2026-12-20T19:04:14+00:00",
+    "items_count": 4,
+    "parse_mode": "sections"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf": {
+    "slug": "2027-29-agency-request-statewide-2027-29-agency-budget-requests-revenue-e",
+    "sha256": "9cff139e0d866054a45d846921fbf88614a08652196ade2532ca20cfd9450731",
+    "etag": "\"{C9429349-5E9D-4942-A0D4-3326436BF5CA},2pub\"",
+    "last_modified": "Fri, 20 Nov 2026 15:57:07 GMT",
+    "bytes": 1178297,
+    "parsed_at_utc": "2026-12-20T19:04:17+00:00",
+    "items_count": 40,
+    "parse_mode": "sections"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20765%20LEG%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-765-leg",
+    "sha256": "df65901ea7654a44226b209ede1c3dd0298cabba71b756b0b811164b62feb17f",
+    "etag": "\"{BFC9E15E-9803-4BC2-8D17-BB4E2F1045C7},2pub\"",
+    "last_modified": "Fri, 13 Nov 2026 21:30:31 GMT",
+    "bytes": 5564151,
+    "parsed_at_utc": "2026-12-20T19:04:20+00:00",
+    "items_count": 2,
+    "parse_mode": "decision_items"
+  },
+  "https://doa.wi.gov/budget/SBO/2027-29%20550%20SPD%20Budget%20Request.pdf": {
+    "slug": "2027-29-agency-request-550-spd",
+    "sha256": "cb38f9d2dfba421b83de1f3ba033c1c7eabd725967c267b8ecdaf494c485cca4",
+    "etag": "\"{04810E80-ADAF-451E-85F5-5B7B77147621},5pub\"",
+    "last_modified": "Fri, 18 Sep 2026 20:08:56 GMT",
+    "bytes": 19670569,
+    "parsed_at_utc": "2026-12-20T19:04:26+00:00",
+    "items_count": 19,
+    "parse_mode": "decision_items"
+  }
+}

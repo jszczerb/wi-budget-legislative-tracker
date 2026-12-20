@@ -1,0 +1,68 @@
+{
+  "slug": "2027-29-agency-request-525-gov",
+  "title": "2027-29 525 - Governor, Office of the Budget Request",
+  "agency": "Governor, Office of the",
+  "agency_num": "525",
+  "agency_code": "GOV",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20525%20GOV%20Budget%20Request.pdf",
+  "page_count": 26,
+  "pages_scanned": 26,
+  "parsed_at_utc": "2026-12-20T19:03:52+00:00",
+  "sha256": "3030cabd78afe86a99f94f390f422c33e04a69e9cc3f69c9e264fac0a700fd10",
+  "parse_mode": "decision_items",
+  "executive_summary": "State of Wisconsin Office of the Governor Agency Budget Request 2027 – 2029 Biennium September 15, 2026",
+  "kpis": {
+    "items_count": 3,
+    "total_fy28": 4960300.0,
+    "total_fy29": 4960300.0,
+    "total_biennial": 9920600.0,
+    "net_fte": 37.25,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 5010900.0,
+      "fy29": 5010900.0,
+      "biennial": 10021800.0,
+      "fte": 37.25,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $5,010,900 $5,010,900 37.25 37.25",
+      "page": 15
+    },
+    {
+      "id": "DIN-3003",
+      "din": "3003",
+      "title": "Full Funding of Continuing Position Salaries and Fringe",
+      "category": "Standard Budget Adjustment",
+      "fy28": -80200.0,
+      "fy29": -80200.0,
+      "biennial": -160400.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Salaries and Fringe Benefits Total ($80,200) ($80,200) 0.00 0.00 Agency Total ($80,200) ($80,200) 0.00 0.00",
+      "page": 19
+    },
+    {
+      "id": "DIN-7910",
+      "din": "7910",
+      "title": "DOA Allocated Central Services",
+      "category": "Other / Technical",
+      "fy28": 29600.0,
+      "fy29": 29600.0,
+      "biennial": 59200.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $29,600 $29,600 0.00 0.00",
+      "page": 23
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "2027-29-agency-request-433-canpb",
+  "title": "2027-29 433 - Child Abuse and Neglect Prevention Board Budget Request",
+  "agency": "Child Abuse and Neglect Prevention Board",
+  "agency_num": "433",
+  "agency_code": "CANPB",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20433%20CANPB%20Budget%20Request.pdf",
+  "page_count": 34,
+  "pages_scanned": 34,
+  "parsed_at_utc": "2026-12-20T19:03:21+00:00",
+  "sha256": "55f4a749b3358104cfbb314ba2ecf185d96a94154d801a41ecb37181fd7fe8a0",
+  "parse_mode": "decision_items",
+  "executive_summary": "State of Wisconsin Child Abuse and Neglect Prevention Board Agency Budget Request 2027 – 2029 Biennium September 15, 2026",
+  "kpis": {
+    "items_count": 3,
+    "total_fy28": 4420500.0,
+    "total_fy29": 4420500.0,
+    "total_biennial": 8841000.0,
+    "net_fte": 7.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 4410000.0,
+      "fy29": 4410000.0,
+      "biennial": 8820000.0,
+      "fte": 7.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $4,410,000 $4,410,000 7.00 7.00",
+      "page": 21
+    },
+    {
+      "id": "DIN-3003",
+      "din": "3003",
+      "title": "Full Funding of Continuing Position Salaries and Fringe",
+      "category": "Standard Budget Adjustment",
+      "fy28": 7400.0,
+      "fy29": 7400.0,
+      "biennial": 14800.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Salaries and Fringe Benefits Total $7,400 $7,400 0.00 0.00 Agency Total $7,400 $7,400 0.00 0.00",
+      "page": 25
+    },
+    {
+      "id": "DIN-3010",
+      "din": "3010",
+      "title": "Full Funding of Lease and Directed Moves Costs",
+      "category": "Standard Budget Adjustment",
+      "fy28": 3100.0,
+      "fy29": 3100.0,
+      "biennial": 6200.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Moves Costs Total $3,100 $3,100 0.00 0.00 Agency Total $3,100 $3,100 0.00 0.00",
+      "page": 29
+    }
+  ]
+}

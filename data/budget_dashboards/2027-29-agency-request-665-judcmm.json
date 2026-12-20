@@ -1,0 +1,82 @@
+{
+  "slug": "2027-29-agency-request-665-judcmm",
+  "title": "2027-29 665 - Judicial Commission Budget Request",
+  "agency": "Judicial Commission",
+  "agency_num": "665",
+  "agency_code": "JUDCMM",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20665%20Judcmm%20Budget%20Request.pdf",
+  "page_count": 31,
+  "pages_scanned": 31,
+  "parsed_at_utc": "2026-12-20T19:04:10+00:00",
+  "sha256": "22ca34f0b207579861dfc0e64cf7554d5361666bafb78d7703316bf1a0242170",
+  "parse_mode": "decision_items",
+  "executive_summary": "Page 3 of 31 STATE OF WISCONSIN JUDICIAL COMMISSION Suite 700, Tenney Building 110 East Main Street Madison, Wisconsin 53703-3328 Jeremiah C. Van Hecke Executive Director Phone: (608) 266-7637 Fax: (608) 266-8647 MEMORANDUM DATE: September 15, 2026 TO: Michael Schmidt FROM: Jeremiah C. Van Hecke RE: 2027-2029 Budget Request Enclosed is a copy of the Judicial Commission’s 2025-2027 budget request. Thank you. cc...",
+  "kpis": {
+    "items_count": 4,
+    "total_fy28": 500700.0,
+    "total_fy29": 535800.0,
+    "total_biennial": 1036500.0,
+    "net_fte": 3.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 390100.0,
+      "fy29": 390100.0,
+      "biennial": 780200.0,
+      "fte": 2.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $390,100 $390,100 2.00 2.00",
+      "page": 14
+    },
+    {
+      "id": "DIN-3003",
+      "din": "3003",
+      "title": "Full Funding of Continuing Position Salaries and Fringe",
+      "category": "Standard Budget Adjustment",
+      "fy28": 7500.0,
+      "fy29": 7500.0,
+      "biennial": 15000.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Salaries and Fringe Benefits Total $7,500 $7,500 0.00 0.00 Agency Total $7,500 $7,500 0.00 0.00",
+      "page": 18
+    },
+    {
+      "id": "DIN-3010",
+      "din": "3010",
+      "title": "Full Funding of Lease and Directed Moves Costs",
+      "category": "Standard Budget Adjustment",
+      "fy28": -100.0,
+      "fy29": 600.0,
+      "biennial": 500.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Moves Costs Total ($100) $600 0.00 0.00 Agency Total ($100) $600 0.00 0.00",
+      "page": 22
+    },
+    {
+      "id": "DIN-4000",
+      "din": "4000",
+      "title": "Funding for Judicial Commission Staff Attorney Position",
+      "category": "Agency Initiative",
+      "fy28": 103200.0,
+      "fy29": 137600.0,
+      "biennial": 240800.0,
+      "fte": 1.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Attorney Position Total $103,200 $137,600 1.00 1.00 Agency Total $103,200 $137,600 1.00 1.00",
+      "page": 30
+    }
+  ]
+}

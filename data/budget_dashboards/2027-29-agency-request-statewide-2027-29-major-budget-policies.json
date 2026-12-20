@@ -1,0 +1,88 @@
+{
+  "slug": "2027-29-agency-request-statewide-2027-29-major-budget-policies",
+  "title": "2027-29 Major Budget Policies",
+  "agency": "Statewide / DOA State Budget Office",
+  "agency_num": "505",
+  "agency_code": "STATEWIDE",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20Major%20Budget%20Policies.pdf",
+  "page_count": 4,
+  "pages_scanned": 4,
+  "parsed_at_utc": "2026-12-20T19:04:14+00:00",
+  "sha256": "91ea1a04d6008362c0d38b73d9d7990688d3f245619b9c90e255ee58ce0263e4",
+  "parse_mode": "sections",
+  "executive_summary": "MAJOR BUDGET POLICIES 2027-29 BUDGET TARGETS • In general, agencies should prepare their 2027-2029 biennial budget requests based on 100 percent of their fiscal year 2026-27 adjusted base. - All agencies should assume there will be zero growth in overall GPR appropriations in each fiscal year during the 2027-29 biennium, and specific program needs should be managed within this...",
+  "kpis": {
+    "items_count": 4,
+    "total_fy28": null,
+    "total_fy29": null,
+    "total_biennial": null,
+    "net_fte": null,
+    "fund_sources": [
+      "GPR",
+      "SEG"
+    ]
+  },
+  "items": [
+    {
+      "id": "P-1",
+      "din": "p.1",
+      "title": "MAJOR BUDGET POLICIES 2027-29",
+      "category": "Section / Page",
+      "fy28": null,
+      "fy29": null,
+      "biennial": null,
+      "fte": null,
+      "fund_source": "GPR, SEG",
+      "fund_sources": [
+        "GPR",
+        "SEG"
+      ],
+      "summary": "MAJOR BUDGET POLICIES 2027-29 BUDGET TARGETS • In general, agencies should prepare their 2027-2029 biennial budget requests based on 100 percent of their fiscal year 2026-27 adjusted base. - All agencies should assume there will be zero growth in overall GPR appropriations in each fiscal year during the 2027-29 biennium, and specific program needs should be managed within this...",
+      "page": 1
+    },
+    {
+      "id": "P-2",
+      "din": "p.2",
+      "title": "• Proposals that transfer functions or programs, including related costs and staff, between",
+      "category": "Section / Page",
+      "fy28": null,
+      "fy29": null,
+      "biennial": null,
+      "fte": null,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "• Proposals that transfer functions or programs, including related costs and staff, between agencies should not result in growth greater than would be allowed under these instructions if no transfer were to occur (i.e., the transferring agency should have lower overall appropriations to offset the increase at the receiving agency). All agencies involved in the transfer should...",
+      "page": 2
+    },
+    {
+      "id": "P-3",
+      "din": "p.3",
+      "title": "2026-27, fiscal year 2027-28, and fiscal year 2028-29. Agencies should track and maintain",
+      "category": "Section / Page",
+      "fy28": null,
+      "fy29": null,
+      "biennial": null,
+      "fte": null,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "2026-27, fiscal year 2027-28, and fiscal year 2028-29. Agencies should track and maintain data going forward to present actual performance data for a fiscal year compared to planned performance. A calendar year may be used if data are collected on that basis (please note where calendar years are used). • The State Budget Office will include performance measures developed by an...",
+      "page": 3
+    },
+    {
+      "id": "P-4",
+      "din": "p.4",
+      "title": "STATUTORY LANGUAGE GUIDELINES",
+      "category": "Section / Page",
+      "fy28": null,
+      "fy29": null,
+      "biennial": null,
+      "fte": null,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "STATUTORY LANGUAGE GUIDELINES • Agencies should seek to limit policy items unrelated to appropriation changes for inclusion in the Governor's budget. Note: Please contact your assigned State Budget Office analyst to discuss whether a particular initiative is appropriate for submission as a budget request. • Agencies should not submit extensive lists of technical or...",
+      "page": 4
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "2027-29-agency-request-250-mcw",
+  "title": "2027-29 250 - Medical College of Wisconsin Budget Request",
+  "agency": "Medical College of Wisconsin",
+  "agency_num": "250",
+  "agency_code": "MCW",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20250%20MCW%20Budget%20Request.pdf",
+  "page_count": 23,
+  "pages_scanned": 23,
+  "parsed_at_utc": "2026-12-20T19:02:46+00:00",
+  "sha256": "988fb17d2f49862edf35ced84e5bd3df197fe7e87e26d9de246843192f8a0a8a",
+  "parse_mode": "decision_items",
+  "executive_summary": "State of Wisconsin Medical College of Wisconsin Agency Budget Request 2027 – 2029 Biennium September 15, 2026",
+  "kpis": {
+    "items_count": 1,
+    "total_fy28": 14712900.0,
+    "total_fy29": 14712900.0,
+    "total_biennial": 29425800.0,
+    "net_fte": 0.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 14712900.0,
+      "fy29": 14712900.0,
+      "biennial": 29425800.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $14,712,900 $14,712,900 0.00 0.00",
+      "page": 18
+    }
+  ]
+}

@@ -5090,6 +5090,23 @@ def run_tracker(
         data_sections = seeded
         crosslink_cabinet_to_officials(data_sections["officials"], data_sections["cabinet_tracker"])
         crosslink_governors_office_to_officials(data_sections["officials"], data_sections.setdefault("governors_office", build_seeded_governors_office(config)))
+        # v7.7.0: Incremental Budget PDF -> Walkthrough Dashboard JSON builder
+        try:
+            import budget_pdf_parser
+            dash_out = output_path.parent / "budget_dashboards"
+            dash_manifest = _timed(
+                "Budget PDF Walkthrough Dashboards (incremental)",
+                lambda: budget_pdf_parser.build_budget_dashboards(
+                    data_sections.get("budget_requests") or [],
+                    out_dir=dash_out,
+                    max_workers=4,
+                    timeout=35,
+                    max_pages=100,
+                ),
+            )
+            _log(f"  [budget_dashboards] ready={dash_manifest.get('dashboards_ready')}/{dash_manifest.get('total_docs')} cached={dash_manifest.get('cached_reused')} failed={dash_manifest.get('failed')} items={dash_manifest.get('total_items_extracted')}")
+        except Exception as _dash_err:
+            _log(f"  [budget_dashboards] skipped due to error: {_dash_err}")
         crosswalk_bills_and_lobbying(data_sections["bills"], data_sections["lobbying"], lob_session)
         data_sections.setdefault("lobbyists", [])
 

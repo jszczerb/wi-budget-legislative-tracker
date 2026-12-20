@@ -1,0 +1,68 @@
+{
+  "slug": "2027-29-agency-request-670-jc",
+  "title": "2027-29 670 - Judicial Council Budget Request",
+  "agency": "Judicial Council",
+  "agency_num": "670",
+  "agency_code": "JC",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20670%20JC%20Budget%20Request.pdf",
+  "page_count": 28,
+  "pages_scanned": 28,
+  "parsed_at_utc": "2026-12-20T19:04:11+00:00",
+  "sha256": "7c85bc453427f30ee4278f9792e26584fffae5f3b93d0fb858ddc03a07d14ccd",
+  "parse_mode": "decision_items",
+  "executive_summary": "STATE OF WISCONSIN – JUDICIAL COUNCIL September 15, 2026 Mr. Brian Pahnke Division of Executive Budget and Finance Department of Administration 101 E. Wilson St., 10th Floor Madison, WI 53703 Dear Mr. Pahnke, Enclosed please find the Judicial Council’s 2027-2029 biennial budget request. The Judicial Council is a unique organization whose volunteer members work collaboratively to improve court practice and procedure...",
+  "kpis": {
+    "items_count": 3,
+    "total_fy28": 192900.0,
+    "total_fy29": 192900.0,
+    "total_biennial": 385800.0,
+    "net_fte": 1.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 164000.0,
+      "fy29": 164000.0,
+      "biennial": 328000.0,
+      "fte": 1.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $164,000 $164,000 1.00 1.00",
+      "page": 19
+    },
+    {
+      "id": "DIN-3003",
+      "din": "3003",
+      "title": "Full Funding of Continuing Position Salaries and Fringe",
+      "category": "Standard Budget Adjustment",
+      "fy28": 20700.0,
+      "fy29": 20700.0,
+      "biennial": 41400.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Salaries and Fringe Benefits Total $20,700 $20,700 0.00 0.00 Agency Total $20,700 $20,700 0.00 0.00",
+      "page": 23
+    },
+    {
+      "id": "DIN-4001",
+      "din": "4001",
+      "title": "Supplies and Services Expenditure Authority Re",
+      "category": "Agency Initiative",
+      "fy28": 8200.0,
+      "fy29": 8200.0,
+      "biennial": 16400.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Authority Re-estimate Total $8,200 $8,200 0.00 0.00 Agency Total $8,200 $8,200 0.00 0.00",
+      "page": 27
+    }
+  ]
+}

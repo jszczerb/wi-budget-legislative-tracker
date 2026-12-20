@@ -1,0 +1,68 @@
+{
+  "slug": "2027-29-agency-request-235-heab",
+  "title": "2027-29 235 - Higher Educational Aids Board Budget Request",
+  "agency": "Higher Educational Aids Board",
+  "agency_num": "235",
+  "agency_code": "HEAB",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20235%20HEAB%20Budget%20Request.pdf",
+  "page_count": 41,
+  "pages_scanned": 41,
+  "parsed_at_utc": "2026-12-20T19:02:44+00:00",
+  "sha256": "8226b6e84d83e426f9a2d2428986fcc2f78ba7e1adda22270189dc28bd688d50",
+  "parse_mode": "decision_items",
+  "executive_summary": "State of Wisconsin Higher Educational Aids Board Agency Budget Request 2027 – 2029 Biennium September 15, 2026",
+  "kpis": {
+    "items_count": 3,
+    "total_fy28": 162373200.0,
+    "total_fy29": 162373200.0,
+    "total_biennial": 324746400.0,
+    "net_fte": 11.5,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 162339500.0,
+      "fy29": 162339500.0,
+      "biennial": 324679000.0,
+      "fte": 11.5,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $162,339,500 $162,339,500 11.50 11.50",
+      "page": 22
+    },
+    {
+      "id": "DIN-3003",
+      "din": "3003",
+      "title": "Full Funding of Continuing Position Salaries and Fringe",
+      "category": "Standard Budget Adjustment",
+      "fy28": 39400.0,
+      "fy29": 39400.0,
+      "biennial": 78800.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Salaries and Fringe Benefits Total $39,400 $39,400 0.00 0.00 Agency Total $39,400 $39,400 0.00 0.00",
+      "page": 28
+    },
+    {
+      "id": "DIN-3010",
+      "din": "3010",
+      "title": "Full Funding of Lease and Directed Moves Costs",
+      "category": "Standard Budget Adjustment",
+      "fy28": -5700.0,
+      "fy29": -5700.0,
+      "biennial": -11400.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Moves Costs Total ($5,700) ($5,700) 0.00 0.00 Agency Total ($5,700) ($5,700) 0.00 0.00",
+      "page": 32
+    }
+  ]
+}

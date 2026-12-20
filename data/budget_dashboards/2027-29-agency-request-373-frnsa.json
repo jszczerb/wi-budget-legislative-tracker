@@ -1,0 +1,54 @@
+{
+  "slug": "2027-29-agency-request-373-frnsa",
+  "title": "2027-29 373 - Fox River Navigational System Authority Budget Request",
+  "agency": "Fox River Navigational System Authority",
+  "agency_num": "373",
+  "agency_code": "FRNSA",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20373%20FRNSA%20Budget%20Request.pdf",
+  "page_count": 20,
+  "pages_scanned": 20,
+  "parsed_at_utc": "2026-12-20T19:03:07+00:00",
+  "sha256": "c8e4c6c8e37f5955936d9c456d5d72915c9d8335ddd7970bbf6354404e88b0f8",
+  "parse_mode": "decision_items",
+  "executive_summary": "State of Wisconsin Fox River Navigational System Authority Agency Budget Request 2027 – 2029 Biennium September 15, 2026",
+  "kpis": {
+    "items_count": 2,
+    "total_fy28": 150000.0,
+    "total_fy29": 150000.0,
+    "total_biennial": 300000.0,
+    "net_fte": 0.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 131700.0,
+      "fy29": 131700.0,
+      "biennial": 263400.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $131,700 $131,700 0.00 0.00",
+      "page": 11
+    },
+    {
+      "id": "DIN-4001",
+      "din": "4001",
+      "title": "Annual Operations & Maintenance Increase",
+      "category": "Agency Initiative",
+      "fy28": 18300.0,
+      "fy29": 18300.0,
+      "biennial": 36600.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Increase Total $18,300 $18,300 0.00 0.00 Agency Total $18,300 $18,300 0.00 0.00",
+      "page": 15
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "2027-29-agency-request-536-swib",
+  "title": "2027-29 536 - Investment Board Budget Request",
+  "agency": "Investment Board",
+  "agency_num": "536",
+  "agency_code": "SWIB",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20536%20SWIB%20Budget%20Request.pdf",
+  "page_count": 19,
+  "pages_scanned": 19,
+  "parsed_at_utc": "2026-12-20T19:03:54+00:00",
+  "sha256": "fbcac281044b538b81b1c6eb89d0275ba1a1aad2e0d02cf40b6eb8d228348fd3",
+  "parse_mode": "decision_items",
+  "executive_summary": "Page 5 of 17 AGENCY DESCRIPTION SWIB is a trusted and skilled investment organization contributing to the strong financial future of the beneficiaries of the funds entrusted to it. An independent state agency governed by Chapter 25 of state statutes, SWIB is responsible for managing the assets of the fully funded Wisconsin Retirement System (WRS), the State Investment Fund (SIF), and other separately managed funds....",
+  "kpis": {
+    "items_count": 1,
+    "total_fy28": 113260400.0,
+    "total_fy29": 113260400.0,
+    "total_biennial": 226520800.0,
+    "net_fte": 298.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 113260400.0,
+      "fy29": 113260400.0,
+      "biennial": 226520800.0,
+      "fte": 298.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $113,260,400 $113,260,400 298.00 298.00",
+      "page": 16
+    }
+  ]
+}

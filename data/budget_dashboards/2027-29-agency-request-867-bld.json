@@ -1,0 +1,40 @@
+{
+  "slug": "2027-29-agency-request-867-bld",
+  "title": "2027-29 867 - Building Commission Budget Request",
+  "agency": "Building Commission",
+  "agency_num": "867",
+  "agency_code": "BLD",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20867%20BLD%20Budget%20Request.pdf",
+  "page_count": 16,
+  "pages_scanned": 16,
+  "parsed_at_utc": "2026-12-20T19:04:12+00:00",
+  "sha256": "112fee5fcd31fcb4131a5f202000bd98459ec344818397dc7e0d9511a4323321",
+  "parse_mode": "decision_items",
+  "executive_summary": "Page 3 of 16 AGENCY DESCRIPTION The commission was created to coordinate the state building program and to establish a long-range plan for development and maintenance of the state's physical plant. It is the duty of the commission to determine projects to be incorporated into a long-range building program and recommend to the Legislature a biennial building program. The commission's capital budget recommendations to...",
+  "kpis": {
+    "items_count": 1,
+    "total_fy28": 52825800.0,
+    "total_fy29": 52825800.0,
+    "total_biennial": 105651600.0,
+    "net_fte": 0.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 52825800.0,
+      "fy29": 52825800.0,
+      "biennial": 105651600.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "$52,825,800 $52,825,800 0.00 0.00 Agency Total $52,825,800 $52,825,800 0.00 0.00",
+      "page": 14
+    }
+  ]
+}

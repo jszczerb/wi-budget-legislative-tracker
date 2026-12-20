@@ -1,0 +1,82 @@
+{
+  "slug": "2027-29-agency-request-438-bpdd",
+  "title": "2027-29 438 - Board for People with Developmental Disabilities Budget Request",
+  "agency": "Board for People with Developmental Disabilities",
+  "agency_num": "438",
+  "agency_code": "BPDD",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20438%20BPDD%20Budget%20Request.pdf",
+  "page_count": 33,
+  "pages_scanned": 33,
+  "parsed_at_utc": "2026-12-20T19:03:25+00:00",
+  "sha256": "9b7acf42b2fbab7383dd77265e62c884d50d18d65b976a375b485cab718e31c4",
+  "parse_mode": "decision_items",
+  "executive_summary": "State of Wisconsin Board for People with Developmental Disabilities Agency Budget Request 2027 – 2029 Biennium September 15, 2026",
+  "kpis": {
+    "items_count": 4,
+    "total_fy28": 1706900.0,
+    "total_fy29": 1706900.0,
+    "total_biennial": 3413800.0,
+    "net_fte": 7.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 1829900.0,
+      "fy29": 1829900.0,
+      "biennial": 3659800.0,
+      "fte": 7.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $1,829,900 $1,829,900 7.00 7.00",
+      "page": 18
+    },
+    {
+      "id": "DIN-3003",
+      "din": "3003",
+      "title": "Full Funding of Continuing Position Salaries and Fringe",
+      "category": "Standard Budget Adjustment",
+      "fy28": -60300.0,
+      "fy29": -60300.0,
+      "biennial": -120600.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Salaries and Fringe Benefits Total ($60,300) ($60,300) 0.00 0.00 Agency Total ($60,300) ($60,300) 0.00 0.00",
+      "page": 22
+    },
+    {
+      "id": "DIN-3010",
+      "din": "3010",
+      "title": "Full Funding of Lease and Directed Moves Costs",
+      "category": "Standard Budget Adjustment",
+      "fy28": -75300.0,
+      "fy29": -75300.0,
+      "biennial": -150600.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Moves Costs Total ($75,300) ($75,300) 0.00 0.00 Agency Total ($75,300) ($75,300) 0.00 0.00",
+      "page": 26
+    },
+    {
+      "id": "DIN-7910",
+      "din": "7910",
+      "title": "DOA Allocated Central Services",
+      "category": "Other / Technical",
+      "fy28": 12600.0,
+      "fy29": 12600.0,
+      "biennial": 25200.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $12,600 $12,600 0.00 0.00",
+      "page": 30
+    }
+  ]
+}

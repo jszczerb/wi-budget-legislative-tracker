@@ -1,0 +1,82 @@
+{
+  "slug": "2027-29-agency-request-360-lwsrb",
+  "title": "2027-29 360 - Lower Wisconsin State Riverway Board Budget Request",
+  "agency": "Lower Wisconsin State Riverway Board",
+  "agency_num": "360",
+  "agency_code": "LWSRB",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20360%20LWSRB%20Budget%20Request.pdf",
+  "page_count": 31,
+  "pages_scanned": 31,
+  "parsed_at_utc": "2026-12-20T19:02:57+00:00",
+  "sha256": "4f3e271bbd8cb0db26263311b47de76c78bf790131cd59b414c9b28624ad40cc",
+  "parse_mode": "decision_items",
+  "executive_summary": "State of Wisconsin Lower Wisconsin State Riverway Board Agency Budget Request 2027 – 2029 Biennium September 15, 2026",
+  "kpis": {
+    "items_count": 4,
+    "total_fy28": 299300.0,
+    "total_fy29": 299300.0,
+    "total_biennial": 598600.0,
+    "net_fte": 2.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 293100.0,
+      "fy29": 293100.0,
+      "biennial": 586200.0,
+      "fte": 2.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $293,100 $293,100 2.00 2.00",
+      "page": 14
+    },
+    {
+      "id": "DIN-3003",
+      "din": "3003",
+      "title": "Full Funding of Continuing Position Salaries and Fringe",
+      "category": "Standard Budget Adjustment",
+      "fy28": 3500.0,
+      "fy29": 3500.0,
+      "biennial": 7000.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Salaries and Fringe Benefits Total $3,500 $3,500 0.00 0.00 Agency Total $3,500 $3,500 0.00 0.00",
+      "page": 18
+    },
+    {
+      "id": "DIN-3010",
+      "din": "3010",
+      "title": "Full Funding of Lease and Directed Moves Costs",
+      "category": "Standard Budget Adjustment",
+      "fy28": 2200.0,
+      "fy29": 2200.0,
+      "biennial": 4400.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Moves Costs Total $2,200 $2,200 0.00 0.00 Agency Total $2,200 $2,200 0.00 0.00",
+      "page": 22
+    },
+    {
+      "id": "DIN-7910",
+      "din": "7910",
+      "title": "Central Services Adjustments",
+      "category": "Other / Technical",
+      "fy28": 500.0,
+      "fy29": 500.0,
+      "biennial": 1000.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $500 $500 0.00 0.00",
+      "page": 26
+    }
+  ]
+}

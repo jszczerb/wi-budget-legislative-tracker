@@ -1,0 +1,68 @@
+{
+  "slug": "2027-29-agency-request-540-agy-540",
+  "title": "2027-29 540 - Lieutenant Governor, Office of the Budget Request",
+  "agency": "Lieutenant Governor, Office of the",
+  "agency_num": "540",
+  "agency_code": "AGY-540",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20540%20Lt%20Gov%20Budget%20Request.pdf",
+  "page_count": 23,
+  "pages_scanned": 23,
+  "parsed_at_utc": "2026-12-20T19:03:53+00:00",
+  "sha256": "b6b5946f482ab688f71003a88bb3a40d5223e205b8aef51bc9701d4c5411022a",
+  "parse_mode": "decision_items",
+  "executive_summary": "State of Wisconsin Office of the Lieutenant Governor Agency Budget Request 2027 – 2029 Biennium September 15, 2026",
+  "kpis": {
+    "items_count": 3,
+    "total_fy28": 539900.0,
+    "total_fy29": 539900.0,
+    "total_biennial": 1079800.0,
+    "net_fte": 5.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 511800.0,
+      "fy29": 511800.0,
+      "biennial": 1023600.0,
+      "fte": 5.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $511,800 $511,800 5.00 5.00",
+      "page": 12
+    },
+    {
+      "id": "DIN-3003",
+      "din": "3003",
+      "title": "Full Funding of Continuing Position Salaries and Fringe",
+      "category": "Standard Budget Adjustment",
+      "fy28": 21900.0,
+      "fy29": 21900.0,
+      "biennial": 43800.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Salaries and Fringe Benefits Total $21,900 $21,900 0.00 0.00 Agency Total $21,900 $21,900 0.00 0.00",
+      "page": 16
+    },
+    {
+      "id": "DIN-7910",
+      "din": "7910",
+      "title": "DOA Central Allocated Services",
+      "category": "Other / Technical",
+      "fy28": 6200.0,
+      "fy29": 6200.0,
+      "biennial": 12400.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $6,200 $6,200 0.00 0.00",
+      "page": 20
+    }
+  ]
+}

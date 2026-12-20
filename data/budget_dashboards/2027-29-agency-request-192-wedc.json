@@ -1,0 +1,54 @@
+{
+  "slug": "2027-29-agency-request-192-wedc",
+  "title": "2027-29 192 - Wisconsin Economic Development Corporation Budget Request",
+  "agency": "Wisconsin Economic Development Corporation",
+  "agency_num": "192",
+  "agency_code": "WEDC",
+  "budget_stage": "agency_request",
+  "biennium": "2027-29",
+  "pdf_url": "https://doa.wi.gov/budget/SBO/2027-29%20192%20WEDC%20Budget%20Request.pdf",
+  "page_count": 26,
+  "pages_scanned": 26,
+  "parsed_at_utc": "2026-12-20T19:02:43+00:00",
+  "sha256": "a0c75c4f262686b861f83786d1b14c5373f51d6b5ad7365fdc1e5846ba0895fa",
+  "parse_mode": "decision_items",
+  "executive_summary": "State of Wisconsin Wisconsin Economic Development Corporation Agency Budget Request 2027 – 2029 Biennium September 15, 2026",
+  "kpis": {
+    "items_count": 2,
+    "total_fy28": 46150000.0,
+    "total_fy29": 51700000.0,
+    "total_biennial": 97850000.0,
+    "net_fte": 0.0,
+    "fund_sources": []
+  },
+  "items": [
+    {
+      "id": "DIN-2000",
+      "din": "2000",
+      "title": "Adjusted Base Funding Level",
+      "category": "Adjusted Base",
+      "fy28": 44300000.0,
+      "fy29": 44300000.0,
+      "biennial": 88600000.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Agency Total $44,300,000 $44,300,000 0.00 0.00",
+      "page": 16
+    },
+    {
+      "id": "DIN-5100",
+      "din": "5100",
+      "title": "Economic Development Surcharge Modernization",
+      "category": "Program / Policy Change",
+      "fy28": 1850000.0,
+      "fy29": 7400000.0,
+      "biennial": 9250000.0,
+      "fte": 0.0,
+      "fund_source": "",
+      "fund_sources": [],
+      "summary": "Modernization Total $1,850,000 $7,400,000 0.00 0.00 Agency Total $1,850,000 $7,400,000 0.00 0.00",
+      "page": 21
+    }
+  ]
+}
