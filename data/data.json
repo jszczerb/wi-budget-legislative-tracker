@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "7.5.3",
+    "version": "7.5.4",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,9 +9,9 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-20T00:54:25+00:00",
+    "generated_at_utc": "2026-12-20T01:28:07+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
-    "run_mode": "live",
+    "run_mode": "hybrid",
     "contains_seeded_data": true,
     "focus_agencies": [
       "DOA/DET",
@@ -65,7 +65,7 @@
         "mode": "live",
         "ok": true,
         "count": 8,
-        "checked_at_utc": "2026-12-20T00:52:54+00:00",
+        "checked_at_utc": "2026-12-20T01:27:01+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -79,7 +79,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-20T00:53:19+00:00",
+        "checked_at_utc": "2026-12-20T01:27:12+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -93,7 +93,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-20T00:53:29+00:00",
+        "checked_at_utc": "2026-12-20T01:27:22+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -107,7 +107,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T00:53:36+00:00",
+        "checked_at_utc": "2026-12-20T01:27:30+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -121,7 +121,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-20T00:53:39+00:00",
+        "checked_at_utc": "2026-12-20T01:27:32+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -135,7 +135,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T00:53:41+00:00",
+        "checked_at_utc": "2026-12-20T01:27:34+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -149,53 +149,27 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T00:53:43+00:00",
+        "checked_at_utc": "2026-12-20T01:27:36+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
       {
         "source": "Eye on Lobbying (2025REG)",
         "url": "https://lobbying.wi.gov/Who/Principals/2025REG/SearchNames",
-        "strategy": "excel_directory_download+bill_crosswalk",
-        "http_status": null,
+        "strategy": "excel_directory_cached_7d+bill_crosswalk",
+        "http_status": 200,
         "raw_links_found": 934,
         "matched_count": 934,
-        "mode": "live",
+        "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-20T00:53:50+00:00",
-        "error": "Principals: excel_pending",
-        "excel_download_ok": true,
-        "download_error": "",
-        "excel_bytes": 715264,
-        "excel_headers": [
-          "Principal Name",
-          "Principal ID",
-          "Principal Web Site Address",
-          "Principal Business Interest",
-          "Principal Area Of Interest",
-          "Principal Registration Date",
-          "Principal Cessation Date",
-          "Principal Contact Last Name",
-          "Principal Contact First Name",
-          "Principal Contact Middle Name",
-          "Principal Contact Title",
-          "Principal Mailing Address",
-          "Principal Mailing City",
-          "Principal Mailing State",
-          "Principal Mailing Zip",
-          "Principal Phone1",
-          "Principal Phone2",
-          "Principal Fax",
-          "Principal Email",
-          "Principal Number Of Members",
-          "Principal Session ID"
-        ],
-        "excel_rows_raw": 934,
-        "excel_rows_parsed": 934,
+        "checked_at_utc": "2026-12-20T01:27:43+00:00",
+        "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
-        "principals_pages_fetched": 1,
+        "principals_pages_fetched": 0,
+        "excel_download_ok": false,
+        "download_error": "cache_hit_fresh",
         "sample_unmatched_hrefs": []
       },
       {
@@ -208,7 +182,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-20T00:54:23+00:00",
+        "checked_at_utc": "2026-12-20T01:28:06+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -224,7 +198,7 @@
         "mode": "live",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-20T00:53:56+00:00",
+        "checked_at_utc": "2026-12-20T01:27:43+00:00",
         "error": ""
       },
       {
@@ -237,7 +211,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-20T00:54:07+00:00",
+        "checked_at_utc": "2026-12-20T01:27:52+00:00",
         "error": ""
       },
       {
@@ -250,7 +224,7 @@
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-20T00:54:16+00:00",
+        "checked_at_utc": "2026-12-20T01:28:00+00:00",
         "error": ""
       },
       {
@@ -263,53 +237,31 @@
         "mode": "live",
         "ok": true,
         "count": 57,
-        "checked_at_utc": "2026-12-20T00:54:21+00:00",
+        "checked_at_utc": "2026-12-20T01:28:05+00:00",
         "error": ""
       },
       {
         "source": "Eye on Lobbying - Lobbyists (2025REG)",
         "url": "https://lobbying.wi.gov/Who/Lobbyists/2025REG/SearchNames",
-        "strategy": "excel_directory_download+cache_7d",
-        "http_status": 200,
+        "strategy": "lobbyists_search+cache_7d",
+        "http_status": null,
         "raw_links_found": 820,
         "matched_count": 820,
-        "mode": "live",
+        "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-20T00:53:53+00:00",
-        "error": "",
-        "excel_download_ok": true,
-        "download_error": "",
-        "excel_bytes": 258048,
-        "excel_headers": [
-          "Lobbyist Name",
-          "Licensed Date",
-          "Title",
-          "Organization Name",
-          "Address",
-          "City, State Zip",
-          "Phone 1",
-          "Phone 2",
-          "Fax",
-          "Email",
-          "License Type",
-          "Surrendered Date"
-        ],
-        "excel_rows_raw": 820,
-        "excel_rows_parsed": 820,
-        "lobbyists_raw": 820,
-        "lobbyists_parsed": 820,
-        "lobbyists_pages_fetched": 1
+        "checked_at_utc": "2026-12-20T01:27:43+00:00",
+        "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-20T00:54:25+00:00",
+    "generated_at_utc": "2026-12-20T01:28:07+00:00",
     "date_cst": "2026-12-19",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "12:52 PM CST",
-    "last_checked_cst": "6:54 PM CST",
+    "last_checked_cst": "7:28 PM CST",
     "author_mode": "deterministic_auggie",
     "cabinet_summary": {
       "total": 15,
@@ -320,9 +272,9 @@
     },
     "notice": {
       "type": "new_items",
-      "since_cst": "6:16 PM CST",
-      "message": "New since 6:16 PM CST: 57 new item(s) led by twitter.com/widatcp",
-      "target_id": "update-6"
+      "since_cst": "6:54 PM CST",
+      "message": "New since 6:54 PM CST: 57 new item(s) led by twitter.com/DHSWI",
+      "target_id": "update-7"
     },
     "long_headline": "Madison Moves the Furniture: Skip to main content",
     "story_paragraphs": [
@@ -398,6 +350,17 @@
         "summary_1line": "57 new item(s) led by twitter.com/widatcp",
         "item_count": 57,
         "id": "update-6"
+      },
+      {
+        "timestamp_cst": "7:28 PM CST",
+        "headline": "7:28 PM CST Update: twitter.com/DHSWI",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 7:28 PM CST: twitter.com/DHSWI; Skip to main content; youtube.com/user/dhswi (plus 54 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "57 new item(s) led by twitter.com/DHSWI",
+        "item_count": 57,
+        "id": "update-7"
       }
     ],
     "featured_special": {
@@ -1415,8 +1378,8 @@
   "digest_state": {
     "date_cst": "2026-12-19",
     "first_published_cst": "12:52 PM CST",
-    "last_checked_cst": "6:54 PM CST",
-    "seen_count": 593
+    "last_checked_cst": "7:28 PM CST",
+    "seen_count": 650
   },
   "budget_requests": [
     {
@@ -46841,7 +46804,7 @@
   ],
   "governor_updates": [
     {
-      "id": "gov-22079545",
+      "id": "gov-1140040",
       "title": "Skip to main content",
       "category": "Press Release",
       "agencies": [
@@ -46856,7 +46819,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-94239433",
+      "id": "gov-87645664",
       "title": "Agency Directory",
       "category": "Press Release",
       "agencies": [
@@ -46871,7 +46834,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-20511904",
+      "id": "gov-4161617",
       "title": "Online Services",
       "category": "Press Release",
       "agencies": [
@@ -46886,7 +46849,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-89879732",
+      "id": "gov-76244247",
       "title": "Facebook Page",
       "category": "Press Release",
       "agencies": [
@@ -46901,7 +46864,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-54327032",
+      "id": "gov-52772040",
       "title": "Instagram Page",
       "category": "Press Release",
       "agencies": [
@@ -46916,7 +46879,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-69986331",
+      "id": "gov-18115202",
       "title": "Right Sidebar",
       "category": "Press Release",
       "agencies": [
@@ -46931,7 +46894,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-68530276",
+      "id": "gov-95207982",
       "title": "Left Sidebar",
       "category": "Press Release",
       "agencies": [
@@ -46946,7 +46909,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-22796988",
+      "id": "gov-31197878",
       "title": "Agency Personnel",
       "category": "Press Release",
       "agencies": [
@@ -46961,7 +46924,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-22999172",
+      "id": "gov-27645429",
       "title": "Press Releases",
       "category": "Press Release",
       "agencies": [
@@ -46976,7 +46939,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-67544267",
+      "id": "gov-67044105",
       "title": "Sample Content",
       "category": "Press Release",
       "agencies": [
@@ -46991,7 +46954,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-84178339",
+      "id": "gov-4659348",
       "title": "Learn more aboutDavid & Sarah",
       "category": "Press Release",
       "agencies": [
@@ -47006,7 +46969,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-77201325",
+      "id": "gov-7604718",
       "title": "Apply for a job",
       "category": "Press Release",
       "agencies": [
@@ -47021,7 +46984,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-57198417",
+      "id": "gov-48086804",
       "title": "Connect with the administration",
       "category": "Press Release",
       "agencies": [
@@ -47036,7 +46999,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-85844848",
+      "id": "gov-31451870",
       "title": "Apply to serve",
       "category": "Boards & Commissions",
       "agencies": [
@@ -47051,7 +47014,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-84021881",
+      "id": "gov-98601333",
       "title": "Learn more a​bout committees​",
       "category": "Press Release",
       "agencies": [
@@ -47066,7 +47029,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-91478696",
+      "id": "gov-86973294",
       "title": "View frequ​ently asked quest​ions",
       "category": "Press Release",
       "agencies": [
@@ -47081,7 +47044,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-65956186",
+      "id": "gov-80043681",
       "title": "Wisconsin.Gov",
       "category": "Initiative / Policy",
       "agencies": [
@@ -47096,7 +47059,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-60796135",
+      "id": "gov-78214567",
       "title": "Privacy Policy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -47111,7 +47074,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-2362766",
+      "id": "gov-20744852",
       "title": "www.crowleyforwi.com/privacy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -47126,7 +47089,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-50437857",
+      "id": "gov-7131215",
       "title": "Skip to main content",
       "category": "Press Release",
       "agencies": [
@@ -47141,7 +47104,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-29303482",
+      "id": "gov-18562239",
       "title": "About the Governor",
       "category": "Press Release",
       "agencies": [
@@ -47156,7 +47119,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-22273360",
+      "id": "gov-277659",
       "title": "About the Lieutenant Governor",
       "category": "Press Release",
       "agencies": [
@@ -47171,7 +47134,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-96922029",
+      "id": "gov-14987320",
       "title": "Social Media Policy",
       "category": "Initiative / Policy",
       "agencies": [
@@ -47186,7 +47149,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-30040874",
+      "id": "gov-3255129",
       "title": "Press Releases",
       "category": "Press Release",
       "agencies": [
@@ -47201,7 +47164,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-96210894",
+      "id": "gov-96516837",
       "title": "Executive Orders",
       "category": "Executive Action",
       "agencies": [
@@ -47216,7 +47179,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-33565998",
+      "id": "gov-56621925",
       "title": "Proclamations",
       "category": "Press Release",
       "agencies": [
@@ -47231,7 +47194,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-44008311",
+      "id": "gov-41187778",
       "title": "Voice an Opinion",
       "category": "Press Release",
       "agencies": [
@@ -47246,7 +47209,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-87266156",
+      "id": "gov-47681620",
       "title": "Assistance Request",
       "category": "Press Release",
       "agencies": [
@@ -47261,7 +47224,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-22918709",
+      "id": "gov-61604117",
       "title": "Scheduling Request",
       "category": "Press Release",
       "agencies": [
@@ -47276,7 +47239,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-21520811",
+      "id": "gov-87143311",
       "title": "Document Request",
       "category": "Press Release",
       "agencies": [
@@ -47291,7 +47254,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-28190256",
+      "id": "gov-164031",
       "title": "Student Inquiry",
       "category": "Press Release",
       "agencies": [
@@ -47306,7 +47269,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-74398147",
+      "id": "gov-75619936",
       "title": "Public Records Request",
       "category": "Press Release",
       "agencies": [
@@ -47321,7 +47284,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-3996372",
+      "id": "gov-76928897",
       "title": "Pardon Information",
       "category": "Press Release",
       "agencies": [
@@ -47336,7 +47299,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-79781443",
+      "id": "gov-19494543",
       "title": "Commutation Information",
       "category": "Press Release",
       "agencies": [
@@ -47351,7 +47314,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-40529256",
+      "id": "gov-99230741",
       "title": "DOC Contact Forms",
       "category": "Press Release",
       "agencies": [
@@ -47366,7 +47329,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-44115081",
+      "id": "gov-31588616",
       "title": "Apply To Serve",
       "category": "Boards & Commissions",
       "agencies": [
@@ -47381,7 +47344,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-4807847",
+      "id": "gov-88478685",
       "title": "Official Website for Wisconsin Governor Tony Evers",
       "category": "Cabinet Appointment",
       "agencies": [
@@ -47396,7 +47359,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-15062729",
+      "id": "gov-72905603",
       "title": "facebook.com/WisconsinDOA",
       "category": "Press Release",
       "agencies": [
@@ -47413,7 +47376,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-54409286",
+      "id": "gov-7118915",
       "title": "twitter.com/wisconsindoa",
       "category": "Press Release",
       "agencies": [
@@ -47430,7 +47393,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-82001358",
+      "id": "gov-17944217",
       "title": "facebook.com/WICorrections",
       "category": "Press Release",
       "agencies": [
@@ -47445,7 +47408,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-7002305",
+      "id": "gov-49234861",
       "title": "linkedin.com/company/wicorrections",
       "category": "Press Release",
       "agencies": [
@@ -47460,7 +47423,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-32484530",
+      "id": "gov-33772982",
       "title": "twitter.com/PSCWisconsin",
       "category": "Press Release",
       "agencies": [
@@ -47475,7 +47438,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-5941630",
+      "id": "gov-6295147",
       "title": "facebook.com/PSCWisconsin",
       "category": "Press Release",
       "agencies": [
@@ -47490,7 +47453,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-96696274",
+      "id": "gov-36926276",
       "title": "linkedin.com/company/public-service-commission-of-wisconsin",
       "category": "Boards & Commissions",
       "agencies": [
@@ -47505,7 +47468,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-51966586",
+      "id": "gov-47154567",
       "title": "wisconsindot.gov",
       "category": "Press Release",
       "agencies": [
@@ -47520,7 +47483,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-49157498",
+      "id": "gov-920034",
       "title": "twitter.com/WisconsinDOT",
       "category": "Press Release",
       "agencies": [
@@ -47537,7 +47500,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-42398886",
+      "id": "gov-30530990",
       "title": "youtube.com/user/wisdot",
       "category": "Press Release",
       "agencies": [
@@ -47554,7 +47517,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-6301566",
+      "id": "gov-2952196",
       "title": "facebook.com/WisDOT",
       "category": "Press Release",
       "agencies": [
@@ -47571,7 +47534,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-42653745",
+      "id": "gov-54317137",
       "title": "linkedin.com/company/wisconsin-department-of-transportation",
       "category": "Press Release",
       "agencies": [
@@ -47586,7 +47549,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-94325760",
+      "id": "gov-74174806",
       "title": "dhs.wisconsin.gov",
       "category": "Press Release",
       "agencies": [
@@ -47603,7 +47566,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-5851131",
+      "id": "gov-11040031",
       "title": "twitter.com/DHSWI",
       "category": "Press Release",
       "agencies": [
@@ -47620,7 +47583,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-90553464",
+      "id": "gov-14587702",
       "title": "youtube.com/user/dhswi",
       "category": "Press Release",
       "agencies": [
@@ -47637,7 +47600,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-56590250",
+      "id": "gov-31010248",
       "title": "facebook.com/DHSWI",
       "category": "Press Release",
       "agencies": [
@@ -47654,7 +47617,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-70971376",
+      "id": "gov-1975639",
       "title": "linkedin.com/company/wisconsin-department-of-health-services",
       "category": "Press Release",
       "agencies": [
@@ -47669,7 +47632,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-78582651",
+      "id": "gov-78594920",
       "title": "datcp.wi.gov",
       "category": "Press Release",
       "agencies": [
@@ -47684,7 +47647,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-12784781",
+      "id": "gov-28296570",
       "title": "twitter.com/widatcp",
       "category": "Press Release",
       "agencies": [
@@ -47699,7 +47662,7 @@
       "data_origin": "live"
     },
     {
-      "id": "gov-13812522",
+      "id": "gov-46604070",
       "title": "youtube.com/user/widatcp",
       "category": "Press Release",
       "agencies": [
