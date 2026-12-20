@@ -52,7 +52,7 @@ jobs:
       - name: Install Playwright Chromium (for JS-rendered portals)
         run: python -m playwright install chromium --with-deps
 
-      - name: Run tracker scraper (v7.6.1)
+      - name: Run tracker scraper (v7.6.2)
         env:
           ALLOW_SEED_FALLBACK: "true"
           PYTHONUNBUFFERED: "1"
@@ -70,7 +70,7 @@ jobs:
           fi
           python -u scraper.py $ARGS
 
-      - name: Print source diagnostics summary (v7.6.1)
+      - name: Print source diagnostics summary (v7.6.2)
         run: |
           python - << 'PY'
           import json
@@ -109,10 +109,26 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git status --porcelain data/data.json data/article_archive.json data/article_state.json | grep -q .; then
-            git add data/data.json data/article_archive.json data/article_state.json
-            git commit -m "chore(data): refresh WI budget & legislative tracker [$(date -u +'%Y-%m-%d %H:%M UTC')]"
-            git pull --rebase --autostash origin main
-            git push origin main || (sleep 3 && git pull --rebase --autostash origin main && git push origin main)
+            mkdir -p /tmp/wi_fresh_data
+            cp -f data/data.json data/article_archive.json data/article_state.json /tmp/wi_fresh_data/ 2>/dev/null || true
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git checkout -B main origin/main
+              cp -f /tmp/wi_fresh_data/*.json data/ 2>/dev/null || true
+              if git status --porcelain data/data.json data/article_archive.json data/article_state.json | grep -q .; then
+                git add data/data.json data/article_archive.json data/article_state.json
+                git commit -m "chore(data): refresh WI budget & legislative tracker [$(date -u +'%Y-%m-%d %H:%M UTC')]"
+                if git push origin main; then
+                  echo "Pushed fresh data on attempt $attempt."
+                  break
+                fi
+                echo "Push race on attempt $attempt; retrying against latest origin/main..."
+                sleep 3
+              else
+                echo "No data diff after syncing with origin/main; skipping commit."
+                break
+              fi
+            done
           else
             echo "No changes to data/data.json; skipping commit."
           fi

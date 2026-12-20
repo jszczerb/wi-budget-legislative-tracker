@@ -4968,6 +4968,8 @@ def scrape_lab_reports(
 
     for label_name, url in [("current_year", current_url), ("archive", archive_url)]:
         f_ok, f_status, f_body, f_err = fetch_url(url, timeout=25, max_retries=2)
+        if f_status is not None and (st.get("http_status") is None or f_ok):
+            st["http_status"] = f_status
         if f_ok and f_body:
             parsed = _parse_lab_index_page(f_body.decode("utf-8", errors="replace"), url, focus_agencies_cfg)
             st[f"{label_name}_count"] = len(parsed)
@@ -5026,6 +5028,7 @@ def scrape_lab_reports(
     st["ok"] = True
     st["mode"] = "live"
     st["raw_count"] = len(all_items)
+    st["raw_links_found"] = len(all_items)
     st["matched_count"] = len(all_items)
     st["count"] = len(all_items)
     st["focus_count"] = focus_count
