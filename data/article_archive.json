@@ -2,21 +2,21 @@
   "editions": [],
   "specials": [
     {
-      "slug": "governor-updates-view-frequently-asked-questions",
+      "slug": "budget-requests-2027-29-agency-budget-requests-revenue-estimat",
       "date": "2026-12-20",
-      "category": "Cabinet & Transition",
-      "subject": "View frequently asked questions",
-      "headline": "Closer Look: View frequently asked questions",
-      "subhead": "Why this cabinet & transition move matters beyond the Madison headline.",
+      "category": "Budget & Fiscal",
+      "subject": "2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
+      "headline": "Closer Look: 2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
+      "subhead": "Why this budget & fiscal move matters beyond the Madison headline.",
       "paragraphs": [
-        "Sometimes a Capitol development deserves more than a passing nod over morning coffee. At the center of today's spotlight sits View frequently asked questions, involving Executive.",
-        "The spark is straightforward: View frequ​ently asked quest​ions.",
+        "Sometimes a Capitol development deserves more than a passing nod over morning coffee. At the center of today's spotlight sits 2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026, involving DOA/DET, Statewide.",
+        "The spark is straightforward: Official 2027-29 statewide budget document published by the Wisconsin DOA State Budget Office..",
         "The follow-through is where Wisconsin government really reveals its shape. Once an item leaves the announcement lectern, agency staff, budget analysts, and committee chairs decide how fast it moves, what gets trimmed, and what lands in actual practice.",
         "Now look at the wallet and local stakes. Decisions like this ripple quietly from Madison out to Green Bay, Eau Claire, and Milwaukee through budgets, state contracts, and public services that residents rely on every week."
       ],
-      "bottom_line": "Watch how Executive translates this cabinet & transition headline into concrete dollars and deadlines over the coming weeks.",
+      "bottom_line": "Watch how DOA/DET, Statewide translates this budget & fiscal headline into concrete dollars and deadlines over the coming weeks.",
       "source_urls": [
-        "https://crowley.wi.gov/Pages/FAQs.aspx"
+        "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf"
       ],
       "generated_by": "deterministic_auggie"
     },

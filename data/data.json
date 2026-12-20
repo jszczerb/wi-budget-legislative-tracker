@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "7.6.2",
+    "version": "7.6.3",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-20T17:41:29+00:00",
+    "generated_at_utc": "2026-12-20T18:21:45+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -66,7 +66,7 @@
         "mode": "live",
         "ok": true,
         "count": 58,
-        "checked_at_utc": "2026-12-20T17:39:51+00:00",
+        "checked_at_utc": "2026-12-20T18:16:34+00:00",
         "error": "",
         "agency_count": 55,
         "focus_agency_count": 7,
@@ -88,14 +88,14 @@
         "mode": "live",
         "ok": true,
         "count": 593,
-        "checked_at_utc": "2026-12-20T17:40:01+00:00",
+        "checked_at_utc": "2026-12-20T18:16:41+00:00",
         "error": "",
         "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
         "current_year_count": 23,
         "archive_count": 570,
         "raw_count": 593,
-        "focus_count": 74,
-        "enriched_count": 25,
+        "focus_count": 71,
+        "enriched_count": 21,
         "years_covered": "2005-2026",
         "sample_unmatched_hrefs": []
       },
@@ -109,7 +109,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-20T17:40:29+00:00",
+        "checked_at_utc": "2026-12-20T18:17:53+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -123,7 +123,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-20T17:40:40+00:00",
+        "checked_at_utc": "2026-12-20T18:18:48+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -137,7 +137,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T17:40:48+00:00",
+        "checked_at_utc": "2026-12-20T18:19:38+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -151,7 +151,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-20T17:40:50+00:00",
+        "checked_at_utc": "2026-12-20T18:19:41+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -165,7 +165,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T17:40:52+00:00",
+        "checked_at_utc": "2026-12-20T18:20:29+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -179,7 +179,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T17:40:54+00:00",
+        "checked_at_utc": "2026-12-20T18:20:31+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -193,7 +193,7 @@
         "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-20T17:41:05+00:00",
+        "checked_at_utc": "2026-12-20T18:21:21+00:00",
         "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
@@ -212,7 +212,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-20T17:41:28+00:00",
+        "checked_at_utc": "2026-12-20T18:21:43+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -228,7 +228,7 @@
         "mode": "live",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-20T17:41:05+00:00",
+        "checked_at_utc": "2026-12-20T18:21:21+00:00",
         "error": ""
       },
       {
@@ -241,7 +241,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-20T17:41:14+00:00",
+        "checked_at_utc": "2026-12-20T18:21:29+00:00",
         "error": ""
       },
       {
@@ -254,7 +254,7 @@
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-20T17:41:22+00:00",
+        "checked_at_utc": "2026-12-20T18:21:37+00:00",
         "error": ""
       },
       {
@@ -262,12 +262,12 @@
         "url": "https://crowley.wi.gov/Pages/Home.aspx",
         "strategy": "crowley_transition+evers_baseline+wispolitics_rss_opt",
         "http_status": 200,
-        "raw_links_found": 7,
-        "matched_count": 7,
-        "mode": "live",
+        "raw_links_found": 0,
+        "matched_count": 0,
+        "mode": "cached",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-20T17:41:27+00:00",
+        "checked_at_utc": "2026-12-20T18:21:42+00:00",
         "error": ""
       },
       {
@@ -280,18 +280,18 @@
         "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-20T17:41:05+00:00",
+        "checked_at_utc": "2026-12-20T18:21:21+00:00",
         "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-20T17:41:29+00:00",
+    "generated_at_utc": "2026-12-20T18:21:45+00:00",
     "date_cst": "2026-12-20",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "11:41 AM CST",
+    "last_checked_cst": "12:21 PM CST",
     "author_mode": "deterministic_auggie",
     "cabinet_summary": {
       "total": 15,
@@ -301,10 +301,10 @@
       "carryover": 3
     },
     "notice": {
-      "type": "new_items",
-      "since_cst": "10:13 AM CST",
-      "message": "New since 10:13 AM CST: 7 new item(s) led by travelwisconsin.com",
-      "target_id": "update-2"
+      "type": "no_change",
+      "since_cst": "11:41 AM CST",
+      "message": "No new developments since 11:41 AM CST. Morning edition stands as written.",
+      "target_id": ""
     },
     "long_headline": "Madison Moves the Furniture: Skip to main content",
     "story_paragraphs": [
@@ -339,10 +339,10 @@
       }
     ],
     "featured_special": {
-      "slug": "governor-updates-view-frequently-asked-questions",
-      "headline": "Closer Look: View frequently asked questions",
-      "subject": "View frequently asked questions",
-      "category": "Cabinet & Transition",
+      "slug": "budget-requests-2027-29-agency-budget-requests-revenue-estimat",
+      "headline": "Closer Look: 2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
+      "subject": "2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
+      "category": "Budget & Fiscal",
       "date": "2026-12-20"
     },
     "highlights": [
@@ -602,7 +602,7 @@
     ],
     "by_agency": {
       "DOA/DET": {
-        "count": 17,
+        "count": 16,
         "top_items": [
           {
             "section": "solicitations",
@@ -694,7 +694,7 @@
         ]
       },
       "ETF": {
-        "count": 34,
+        "count": 33,
         "top_items": [
           {
             "section": "admin_rules",
@@ -740,7 +740,7 @@
         ]
       },
       "UW System": {
-        "count": 48,
+        "count": 47,
         "top_items": [
           {
             "section": "solicitations",
@@ -767,21 +767,21 @@
   "article_archive": [],
   "special_reports": [
     {
-      "slug": "governor-updates-view-frequently-asked-questions",
+      "slug": "budget-requests-2027-29-agency-budget-requests-revenue-estimat",
       "date": "2026-12-20",
-      "category": "Cabinet & Transition",
-      "subject": "View frequently asked questions",
-      "headline": "Closer Look: View frequently asked questions",
-      "subhead": "Why this cabinet & transition move matters beyond the Madison headline.",
+      "category": "Budget & Fiscal",
+      "subject": "2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
+      "headline": "Closer Look: 2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
+      "subhead": "Why this budget & fiscal move matters beyond the Madison headline.",
       "paragraphs": [
-        "Sometimes a Capitol development deserves more than a passing nod over morning coffee. At the center of today's spotlight sits View frequently asked questions, involving Executive.",
-        "The spark is straightforward: View frequ​ently asked quest​ions.",
+        "Sometimes a Capitol development deserves more than a passing nod over morning coffee. At the center of today's spotlight sits 2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026, involving DOA/DET, Statewide.",
+        "The spark is straightforward: Official 2027-29 statewide budget document published by the Wisconsin DOA State Budget Office..",
         "The follow-through is where Wisconsin government really reveals its shape. Once an item leaves the announcement lectern, agency staff, budget analysts, and committee chairs decide how fast it moves, what gets trimmed, and what lands in actual practice.",
         "Now look at the wallet and local stakes. Decisions like this ripple quietly from Madison out to Green Bay, Eau Claire, and Milwaukee through budgets, state contracts, and public services that residents rely on every week."
       ],
-      "bottom_line": "Watch how Executive translates this cabinet & transition headline into concrete dollars and deadlines over the coming weeks.",
+      "bottom_line": "Watch how DOA/DET, Statewide translates this budget & fiscal headline into concrete dollars and deadlines over the coming weeks.",
       "source_urls": [
-        "https://crowley.wi.gov/Pages/FAQs.aspx"
+        "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf"
       ],
       "generated_by": "deterministic_auggie"
     },
@@ -1372,7 +1372,7 @@
   "digest_state": {
     "date_cst": "2026-12-20",
     "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "11:41 AM CST",
+    "last_checked_cst": "12:21 PM CST",
     "seen_count": 310
   },
   "budget_requests": [
@@ -2776,18 +2776,18 @@
       "report_number": "26-20",
       "label": "Report 26-20",
       "title": "Transfer of Credit and Instructional Workload",
-      "date": "2026-12-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Program Evaluation",
-      "agency": "UW System",
+      "agency": "Other / Local",
       "agencies": [
-        "UW System"
+        "Other / Local"
       ],
-      "is_focus_agency": true,
-      "summary": "As required annually by statutes , we completed an evaluation of the Board of Regents’ compliance with requirements established in 2025 Wisconsin Act 15 pertaining to transfer of credit among University of Wisconsin (UW) institutions, and the Board of Regents’ compliance with instructional workload requirements for UW System faculty and...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-20-transfer-of-credit-and-instructional-workload/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/media/s22dh5zm/26-20full.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -2886,18 +2886,18 @@
       "report_number": "26-14",
       "label": "Report 26-14",
       "title": "Local Retiree Life Insurance Reporting for Participating Employers",
-      "date": "2026-09-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "ETF",
+      "agency": "WRS",
       "agencies": [
-        "ETF"
+        "WRS"
       ],
-      "is_focus_agency": true,
-      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-14-local-retiree-life-insurance-reporting-for-participating-employers/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -3012,8 +3012,8 @@
       "report_number": "26-07",
       "label": "Report 26-07",
       "title": "Fraud, Waste, and Mismanagement Hotline",
-      "date": "2026-07-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Hotline Report",
       "agency": "Statewide",
@@ -3021,9 +3021,9 @@
         "Statewide"
       ],
       "is_focus_agency": false,
-      "summary": "As required by s. 13.94 (1) (br) , Wis. Stats. , the Legislative Audit Bureau operates a toll-free hotline (1-877-FRAUD-17) that allows the public and individuals within state government to confidentially report alleged fraud, waste, and mismanagement . Callers may remain anonymous, and the Bureau is statutorily required to protect their...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-07-fraud-waste-and-mismanagement-hotline/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/2upkvpyx/26-07_full734458.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -3138,18 +3138,18 @@
       "report_number": "25-33",
       "label": "Report 25-33",
       "title": "State of Wisconsin FY 2024-25 Financial Statements",
-      "date": "2025-12-01",
-      "date_precision": "month",
+      "date": "2025-01-01",
+      "date_precision": "year",
       "year": 2025,
       "report_type": "Financial Audit",
-      "agency": "DOA/DET",
+      "agency": "Statewide",
       "agencies": [
-        "DOA/DET"
+        "Statewide"
       ],
-      "is_focus_agency": true,
-      "summary": "The Department of Administration (DOA) prepares the State of Wisconsin’s Annual Comprehensive Financial Report (ACFR) , which contains the State’s financial statements prepared in accordance with generally accepted accounting principles (GAAP) prescribed by the Governmental Accounting Standards Board (GASB). The ACFR includes financial...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2025-2025/report-25-33-state-of-wisconsin-fy-2024-25-financial-statements/",
-      "pdf_url": "https://doa.wi.gov/budget/FY%202025%20ACFR%20Final.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -58725,7 +58725,7 @@
       "summary": "View frequ​ently asked quest​ions",
       "url": "https://crowley.wi.gov/Pages/FAQs.aspx",
       "source_host": "crowley.wi.gov",
-      "data_origin": "live"
+      "data_origin": "cached"
     },
     {
       "id": "gov-62360962",
@@ -58740,7 +58740,7 @@
       "summary": "By providing your phone number or email, you consent to receive periodic campaign updates from Crowley for Wisconsin. Donations may be solicited. Message and data rates may apply. Message frequency may vary. Text STOP to opt out, HELP for h",
       "url": "https://www.crowleyforwi.com/privacy",
       "source_host": "www.crowleyforwi.com",
-      "data_origin": "live"
+      "data_origin": "cached"
     },
     {
       "id": "gov-49182860",
@@ -58755,7 +58755,7 @@
       "summary": "Skip Navigation Links Official Website for Wisconsin Governor Tony Evers > Cabinet",
       "url": "https://evers.wi.gov/Pages/Home.aspx",
       "source_host": "evers.wi.gov",
-      "data_origin": "live"
+      "data_origin": "cached"
     },
     {
       "id": "gov-63107393",
@@ -58770,7 +58770,7 @@
       "summary": "Website: wisconsindot.gov",
       "url": "https://wisconsindot.gov/",
       "source_host": "evers.wi.gov",
-      "data_origin": "live"
+      "data_origin": "cached"
     },
     {
       "id": "gov-69715115",
@@ -58785,7 +58785,7 @@
       "summary": "Flickr: flickr.com/photos/widatcp",
       "url": "https://www.flickr.com/photos/widatcp",
       "source_host": "evers.wi.gov",
-      "data_origin": "live"
+      "data_origin": "cached"
     },
     {
       "id": "gov-36706657",
@@ -58800,7 +58800,7 @@
       "summary": "Website: travelwisconsin.com",
       "url": "https://www.travelwisconsin.com/",
       "source_host": "evers.wi.gov",
-      "data_origin": "live"
+      "data_origin": "cached"
     },
     {
       "id": "gov-5915068",
@@ -58815,7 +58815,7 @@
       "summary": "Flickr: flickr.com/photos/146160635@N08",
       "url": "https://www.flickr.com/photos/146160635%40N08/",
       "source_host": "evers.wi.gov",
-      "data_origin": "live"
+      "data_origin": "cached"
     }
   ],
   "cabinet_tracker": [
