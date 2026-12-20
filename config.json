@@ -1,6 +1,6 @@
 {
   "project": "Wisconsin DOA Budget & Legislative Tracker",
-  "version": "7.5.6",
+  "version": "7.6.0",
   "biennium": "2027-29",
   "legislative_sessions": [
     "2027",
@@ -81,7 +81,13 @@
     "crowley_campaign_url": "https://www.crowleyforwi.com/",
     "evers_cabinet_url": "https://evers.wi.gov/Pages/about/cabinet.aspx",
     "public_meetings_url": "https://publicmeetings.wi.gov/",
-    "lobbying_lobbyists_url_template": "https://lobbying.wi.gov/Who/Lobbyists/{session}/SearchNames"
+    "lobbying_lobbyists_url_template": "https://lobbying.wi.gov/Who/Lobbyists/{session}/SearchNames",
+    "lab_reports": {
+      "home_url": "https://legis.wisconsin.gov/lab/",
+      "current_year_url": "https://legis.wisconsin.gov/lab/audit-reports/reports-by-year-2026/",
+      "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
+      "max_enrich_recent": 25
+    }
   },
   "agencies": [
     {

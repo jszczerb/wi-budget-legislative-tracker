@@ -4631,6 +4631,293 @@ def _apply_fallback(
     return seeded_data[key]
 
 
+
+
+# ==============================================================================
+# v7.6.0: Wisconsin Legislative Audit Bureau (LAB) Reports Scraper
+# ==============================================================================
+
+_LAB_MONTH_MAP = {
+    "january": 1, "february": 2, "march": 3, "april": 4,
+    "may": 5, "june": 6, "july": 7, "august": 8,
+    "september": 9, "october": 10, "november": 11, "december": 12,
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+
+_LAB_EXTRA_AGENCIES = [
+    ("SWIB", ["investment board", "state investment fund", "swib"]),
+    ("WEDC", ["economic development corporation", "wedc"]),
+    ("DPI", ["public instruction", "academic assessments", "educational entities", "opportunity schools"]),
+    ("DNR", ["natural resources", "fish and wildlife", "stewardship"]),
+    ("DATCP", ["agriculture, trade", "agricultural exports", "dairy processor", "meat processor"]),
+    ("DOC", ["corrections", "prison", "inmate"]),
+    ("DOJ", ["justice", "crime lab"]),
+    ("DOR", ["revenue", "lottery", "tax"]),
+    ("DSPS", ["safety and professional services", "licensing"]),
+    ("OCI", ["insurance commissioner", "state life insurance fund", "injured patients"]),
+    ("WRS", ["wisconsin retirement system", "retiree life insurance", "retiree health insurance", "supplemental health insurance"]),
+    ("Statewide", ["state of wisconsin", "single audit", "hotline", "biennial report", "fraud, waste"]),
+]
+
+
+def _classify_lab_report_type(title: str, label: str = "") -> str:
+    combined = f"{title} {label}".lower()
+    if "auditor's opinion" in combined or "auditors opinion" in combined:
+        return "Auditor's Opinion"
+    if "letter report" in combined:
+        return "Letter Report"
+    if "best practices" in combined:
+        return "Best Practices Review"
+    if "single audit" in combined:
+        return "Single Audit"
+    if "biennial report" in combined:
+        return "Biennial Report"
+    if "hotline" in combined or "fraud, waste, and mismanagement" in combined:
+        return "Hotline Report"
+    if "financial statements" in combined or "financial audit" in combined or "actuarial audit" in combined or "retirement system" in combined or "life insurance" in combined or "health insurance" in combined or "investment fund" in combined or "lottery" in combined:
+        return "Financial Audit"
+    if any(k in combined for k in ("grant", "program", "evaluation", "workload", "assessments", "activities", "review", "administration")):
+        return "Program Evaluation"
+    return "Audit Report"
+
+
+def _infer_lab_agencies(title: str, summary: str, focus_agencies_cfg: list[dict[str, Any]]) -> tuple[list[str], str, bool]:
+    blob = f"{title} {summary}".strip()
+    matched = match_agencies(blob, focus_agencies_cfg)
+    if matched:
+        return matched, matched[0], True
+    low = blob.lower()
+    extras: list[str] = []
+    for code, kws in _LAB_EXTRA_AGENCIES:
+        if any(kw in low for kw in kws):
+            extras.append(code)
+    if extras:
+        return extras, extras[0], False
+    return ["Other / Local"], "Other / Local", False
+
+
+def _parse_lab_index_page(html: str, base_url: str, focus_agencies_cfg: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    soup = BeautifulSoup(html, "html.parser")
+    items: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+    # Walk headings and div.row in document order so unnumbered reports inherit their exact section year
+    current_heading_year = 0
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "div"]):
+        if el.name in ("h1", "h2", "h3", "h4"):
+            htxt = el.get_text(" ", strip=True)
+            m_hy = re.search(r"\b(20\d{2})\s+Reports\b", htxt, re.I) or re.search(r"\b(20\d{2})\b", htxt)
+            if m_hy and ("report" in htxt.lower() or "20" == htxt[:2]):
+                yr_val = int(m_hy.group(1))
+                if 1990 <= yr_val <= 2035:
+                    current_heading_year = yr_val
+            continue
+        classes = el.get("class") or []
+        if "row" not in classes:
+            continue
+        divs = el.find_all("div", recursive=False)
+        if len(divs) < 2:
+            continue
+        title = divs[0].get_text(" ", strip=True)
+        link_el = divs[1].find("a", href=True)
+        if not link_el or not title:
+            continue
+        href = urljoin(base_url, link_el["href"].strip())
+        if "/lab/by-year/" not in href.lower():
+            continue
+        if href in seen_urls:
+            continue
+        seen_urls.add(href)
+        label = link_el.get_text(" ", strip=True)
+
+        # Report number (e.g., 26-23, 05-1)
+        m_num = re.search(r"(?:Report\s+)?(\d{2}-\d+[A-Za-z]?)", label, re.I) or re.search(
+            r"/report-(\d{2}-\d+[A-Za-z]?)", href, re.I
+        )
+        report_number = m_num.group(1) if m_num else ""
+
+        # Year precedence: report number prefix -> heading year -> URL biennium folder
+        year = 0
+        if report_number:
+            try:
+                yy = int(report_number.split("-")[0])
+                year = 2000 + yy if yy < 80 else 1900 + yy
+            except ValueError:
+                year = 0
+        if not year and current_heading_year:
+            year = current_heading_year
+        if not year:
+            m_yr = re.search(r"/by-year/(\d{4})", href)
+            if m_yr:
+                year = int(m_yr.group(1))
+
+        # Keep link scheme normalized to https
+        if href.startswith("http://legis.wisconsin.gov/"):
+            href = "https://" + href[len("http://"):]
+
+        report_type = _classify_lab_report_type(title, label)
+        agencies, primary_agency, is_focus = _infer_lab_agencies(title, "", focus_agencies_cfg)
+        items.append({
+            "report_number": report_number,
+            "label": label,
+            "title": title,
+            "date": f"{year}-01-01" if year else "",
+            "date_precision": "year" if year else "unknown",
+            "year": year,
+            "report_type": report_type,
+            "agency": primary_agency,
+            "agencies": agencies,
+            "is_focus_agency": is_focus,
+            "summary": "",
+            "url": href,
+            "pdf_url": "",
+            "data_origin": "live",
+        })
+    return items
+
+
+def _enrich_lab_detail_page(item: dict[str, Any], timeout: int = 12) -> bool:
+    url = item.get("url") or ""
+    if not url:
+        return False
+    ok, _status_code, body, _err = fetch_url(url, timeout=timeout, max_retries=1)
+    if not ok or not body:
+        return False
+    soup = BeautifulSoup(body.decode("utf-8", errors="replace"), "html.parser")
+    text = soup.get_text(" ", strip=True)
+    # Date e.g. "Report 26-23 | December 2026"
+    m_dt = re.search(
+        r"\|\s*(January|February|March|April|May|June|July|August|September|October|November|December)\s+(20\d{2})",
+        text,
+        re.I,
+    )
+    if m_dt:
+        month = _LAB_MONTH_MAP.get(m_dt.group(1).lower(), 1)
+        yr = int(m_dt.group(2))
+        item["date"] = f"{yr:04d}-{month:02d}-01"
+        item["date_precision"] = "month"
+        item["year"] = yr
+    # First full PDF link (strip fragment like #B1)
+    for a in soup.find_all("a", href=True):
+        href = a["href"].strip()
+        if ".pdf" in href.lower():
+            full_pdf = urljoin(url, href).split("#")[0]
+            if full_pdf.startswith("http://legis.wisconsin.gov/"):
+                full_pdf = "https://" + full_pdf[len("http://"):]
+            item["pdf_url"] = full_pdf
+            break
+    # Summary excerpt after SUMMARY heading
+    m_sum = re.search(r"\bSUMMARY\b\s+(.{40,600})", text)
+    if m_sum:
+        excerpt = re.sub(r"\s+", " ", m_sum.group(1)).strip()
+        # Cut cleanly at ~340 chars on a word boundary
+        if len(excerpt) > 340:
+            excerpt = excerpt[:340].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+        item["summary"] = excerpt
+    return True
+
+
+def scrape_lab_reports(
+    config: dict[str, Any],
+    cache_data: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    lab_cfg = (config.get("sources") or {}).get("lab_reports") or {}
+    home_url = lab_cfg.get("home_url", "https://legis.wisconsin.gov/lab/")
+    current_url = lab_cfg.get("current_year_url", "https://legis.wisconsin.gov/lab/audit-reports/reports-by-year-2026/")
+    archive_url = lab_cfg.get("archive_url", "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/")
+    max_enrich = int(lab_cfg.get("max_enrich_recent", 25))
+    focus_agencies_cfg = config.get("agencies", [])
+
+    st = make_status("Wisconsin Legislative Audit Bureau (LAB)", current_url, "index_html+recent_detail")
+    st["archive_url"] = archive_url
+
+    # Optionally discover current-year / archive links dynamically from LAB home nav
+    h_ok, _h_status, h_body, _h_err = fetch_url(home_url, timeout=15, max_retries=1)
+    if h_ok and h_body:
+        hsoup = BeautifulSoup(h_body.decode("utf-8", errors="replace"), "html.parser")
+        for a in hsoup.find_all("a", href=True):
+            href = urljoin(home_url, a["href"].strip())
+            if "/lab/audit-reports/reports-by-year-" in href.lower():
+                current_url = href
+                st["url"] = current_url
+            elif "/lab/audit-reports/archived-reports-by-year-" in href.lower():
+                archive_url = href
+                st["archive_url"] = archive_url
+
+    all_items: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+    errors: list[str] = []
+
+    for label_name, url in [("current_year", current_url), ("archive", archive_url)]:
+        f_ok, f_status, f_body, f_err = fetch_url(url, timeout=25, max_retries=2)
+        if f_ok and f_body:
+            parsed = _parse_lab_index_page(f_body.decode("utf-8", errors="replace"), url, focus_agencies_cfg)
+            st[f"{label_name}_count"] = len(parsed)
+            for row in parsed:
+                if row["url"] not in seen_urls:
+                    seen_urls.add(row["url"])
+                    all_items.append(row)
+        else:
+            errors.append(f"{label_name} HTTP {f_status}: {f_err}")
+            st[f"{label_name}_count"] = 0
+
+    if not all_items:
+        cached = (cache_data or {}).get("lab_reports") or []
+        if cached:
+            st["mode"] = "cached"
+            st["ok"] = True
+            st["count"] = len(cached)
+            st["matched_count"] = len(cached)
+            st["error"] = "; ".join(errors) if errors else "live empty; reused cache"
+            return list(cached), st
+        st["mode"] = "error"
+        st["ok"] = False
+        st["count"] = 0
+        st["error"] = "; ".join(errors) or "No LAB reports found"
+        return [], st
+
+    # Sort newest first: year desc, then report number sequence desc
+    def _sort_key(r: dict[str, Any]) -> tuple[int, int, str]:
+        seq = 0
+        rn = r.get("report_number") or ""
+        if "-" in rn:
+            m_seq = re.search(r"-(\d+)", rn)
+            if m_seq:
+                seq = int(m_seq.group(1))
+        return (int(r.get("year") or 0), seq, r.get("title") or "")
+
+    all_items.sort(key=_sort_key, reverse=True)
+
+    # Politely enrich only the newest `max_enrich` reports (current year) for date, pdf_url & summary
+    enriched = 0
+    for row in all_items[:max_enrich]:
+        try:
+            if _enrich_lab_detail_page(row, timeout=12):
+                enriched += 1
+                # Re-run agency matching now that we have the summary excerpt
+                if row.get("summary"):
+                    agencies, primary, is_focus = _infer_lab_agencies(row["title"], row["summary"], focus_agencies_cfg)
+                    row["agencies"] = agencies
+                    row["agency"] = primary
+                    row["is_focus_agency"] = is_focus
+        except Exception:
+            continue
+
+    years = sorted({int(r["year"]) for r in all_items if r.get("year")}, reverse=True)
+    focus_count = sum(1 for r in all_items if r.get("is_focus_agency"))
+    st["ok"] = True
+    st["mode"] = "live"
+    st["raw_count"] = len(all_items)
+    st["matched_count"] = len(all_items)
+    st["count"] = len(all_items)
+    st["focus_count"] = focus_count
+    st["enriched_count"] = enriched
+    st["years_covered"] = f"{years[-1]}-{years[0]}" if years else ""
+    st["error"] = "; ".join(errors) if errors else ""
+    finalize_samples(st, [{"title": r["title"], "url": r["url"]} for r in all_items[:5]])
+    return all_items, st
+
+
 def run_tracker(
     config_path: Path,
     output_path: Path,
@@ -4675,6 +4962,7 @@ def run_tracker(
             return res
 
         budget_res = _timed("DOA Budget Requests", lambda: scrape_doa_budget_requests(config, parse_pdfs=parse_pdfs))
+        lab_rows, lab_st = _timed("WI Legislative Audit Bureau Reports (2005-present)", lambda: scrape_lab_reports(config, cache_data=cache_data))
         bills_rows, bills_st = _timed("WI Legislature Bills", lambda: scrape_legis_bills(config))
         comms_res = _timed("WI Legislature Committees", lambda: scrape_legis_committees(config))
         rules_res = _timed("WI Admin Rules (HTML-first 45s)", lambda: scrape_admin_rules(config))
@@ -4700,6 +4988,7 @@ def run_tracker(
 
         jobs = [
             ("budget_requests", budget_res),
+            ("lab_reports", (lab_rows, lab_st)),
             ("bills", (bills_rows, bills_st)),
             ("committees", comms_res),
             ("admin_rules", rules_res),
