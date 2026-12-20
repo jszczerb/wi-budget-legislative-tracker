@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "7.6.3",
+    "version": "7.7.0",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-20T18:21:45+00:00",
+    "generated_at_utc": "2026-12-20T20:48:24+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -66,7 +66,7 @@
         "mode": "live",
         "ok": true,
         "count": 58,
-        "checked_at_utc": "2026-12-20T18:16:34+00:00",
+        "checked_at_utc": "2026-12-20T20:40:14+00:00",
         "error": "",
         "agency_count": 55,
         "focus_agency_count": 7,
@@ -88,14 +88,14 @@
         "mode": "live",
         "ok": true,
         "count": 593,
-        "checked_at_utc": "2026-12-20T18:16:41+00:00",
+        "checked_at_utc": "2026-12-20T20:40:38+00:00",
         "error": "",
         "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
         "current_year_count": 23,
         "archive_count": 570,
         "raw_count": 593,
-        "focus_count": 71,
-        "enriched_count": 21,
+        "focus_count": 63,
+        "enriched_count": 6,
         "years_covered": "2005-2026",
         "sample_unmatched_hrefs": []
       },
@@ -109,7 +109,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-20T18:17:53+00:00",
+        "checked_at_utc": "2026-12-20T20:44:37+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -123,7 +123,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-20T18:18:48+00:00",
+        "checked_at_utc": "2026-12-20T20:45:51+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -137,7 +137,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T18:19:38+00:00",
+        "checked_at_utc": "2026-12-20T20:46:20+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -151,7 +151,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-20T18:19:41+00:00",
+        "checked_at_utc": "2026-12-20T20:47:01+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -165,7 +165,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T18:20:29+00:00",
+        "checked_at_utc": "2026-12-20T20:47:03+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -179,7 +179,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T18:20:31+00:00",
+        "checked_at_utc": "2026-12-20T20:47:05+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -193,7 +193,7 @@
         "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-20T18:21:21+00:00",
+        "checked_at_utc": "2026-12-20T20:47:55+00:00",
         "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
@@ -212,7 +212,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-20T18:21:43+00:00",
+        "checked_at_utc": "2026-12-20T20:48:21+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -228,7 +228,7 @@
         "mode": "live",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-20T18:21:21+00:00",
+        "checked_at_utc": "2026-12-20T20:47:55+00:00",
         "error": ""
       },
       {
@@ -241,7 +241,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-20T18:21:29+00:00",
+        "checked_at_utc": "2026-12-20T20:48:05+00:00",
         "error": ""
       },
       {
@@ -254,7 +254,7 @@
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-20T18:21:37+00:00",
+        "checked_at_utc": "2026-12-20T20:48:14+00:00",
         "error": ""
       },
       {
@@ -267,7 +267,7 @@
         "mode": "cached",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-20T18:21:42+00:00",
+        "checked_at_utc": "2026-12-20T20:48:20+00:00",
         "error": ""
       },
       {
@@ -280,18 +280,18 @@
         "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-20T18:21:21+00:00",
+        "checked_at_utc": "2026-12-20T20:47:55+00:00",
         "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-20T18:21:45+00:00",
+    "generated_at_utc": "2026-12-20T20:48:24+00:00",
     "date_cst": "2026-12-20",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "12:21 PM CST",
+    "last_checked_cst": "2:48 PM CST",
     "author_mode": "deterministic_auggie",
     "cabinet_summary": {
       "total": 15,
@@ -302,8 +302,8 @@
     },
     "notice": {
       "type": "no_change",
-      "since_cst": "11:41 AM CST",
-      "message": "No new developments since 11:41 AM CST. Morning edition stands as written.",
+      "since_cst": "12:21 PM CST",
+      "message": "No new developments since 12:21 PM CST. Morning edition stands as written.",
       "target_id": ""
     },
     "long_headline": "Madison Moves the Furniture: Skip to main content",
@@ -694,7 +694,7 @@
         ]
       },
       "ETF": {
-        "count": 33,
+        "count": 25,
         "top_items": [
           {
             "section": "admin_rules",
@@ -1372,7 +1372,7 @@
   "digest_state": {
     "date_cst": "2026-12-20",
     "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "12:21 PM CST",
+    "last_checked_cst": "2:48 PM CST",
     "seen_count": 310
   },
   "budget_requests": [
@@ -2832,18 +2832,19 @@
       "report_number": "26-17",
       "label": "Report 26-17",
       "title": "State of Wisconsin Investment Board",
-      "date": "2026-11-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Audit Report",
-      "agency": "ETF",
+      "agency": "SWIB",
       "agencies": [
-        "ETF"
+        "SWIB",
+        "Statewide"
       ],
-      "is_focus_agency": true,
-      "summary": "The State of Wisconsin Investment Board (SWIB) invests assets for the Wisconsin Retirement System (WRS) and six other funds. On December 31, 2025, SWIB managed $178.2 billion in assets, including $154.7 billion in WRS assets. SWIB is governed by a nine-member Board of Trustees, which establishes SWIB’s investment, budgeting, and staffing...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-17-state-of-wisconsin-investment-board/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/crvd2rnj/26-17full.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -2868,18 +2869,18 @@
       "report_number": "26-15",
       "label": "Report 26-15",
       "title": "Supplemental Health Insurance Conversion Credit Program",
-      "date": "2026-09-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "ETF",
+      "agency": "WRS",
       "agencies": [
-        "ETF"
+        "WRS"
       ],
-      "is_focus_agency": true,
-      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-15-supplemental-health-insurance-conversion-credit-program/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -2904,98 +2905,100 @@
       "report_number": "26-13",
       "label": "Report 26-13",
       "title": "State Retiree Life Insurance Reporting for the State of Wisconsin",
-      "date": "2026-09-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "ETF",
+      "agency": "WRS",
       "agencies": [
-        "ETF"
+        "WRS",
+        "Statewide"
       ],
-      "is_focus_agency": true,
-      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
       "report_number": "26-12",
       "label": "Report 26-12",
       "title": "Retiree Life Insurance Programs",
-      "date": "2026-09-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "ETF",
+      "agency": "WRS",
       "agencies": [
-        "ETF"
+        "WRS"
       ],
-      "is_focus_agency": true,
-      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-12-retiree-life-insurance-programs/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
       "report_number": "26-11",
       "label": "Report 26-11",
       "title": "Wisconsin Retirement System Reporting for Participating Employers",
-      "date": "2026-09-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "ETF",
+      "agency": "WRS",
       "agencies": [
-        "ETF"
+        "WRS"
       ],
-      "is_focus_agency": true,
-      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-11-wisconsin-retirement-system-reporting-for-participating-employers/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
       "report_number": "26-10",
       "label": "Report 26-10",
       "title": "Wisconsin Retirement System",
-      "date": "2026-09-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "ETF",
+      "agency": "WRS",
       "agencies": [
-        "ETF"
+        "WRS"
       ],
-      "is_focus_agency": true,
-      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-10-wisconsin-retirement-system/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
       "report_number": "26-09",
       "label": "Report 26-09",
       "title": "State Retiree Health Insurance Reporting for the State of Wisconsin",
-      "date": "2026-08-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "ETF",
+      "agency": "WRS",
       "agencies": [
-        "ETF"
+        "WRS",
+        "Statewide"
       ],
-      "is_focus_agency": true,
-      "summary": "The State Retiree Health Insurance program, which is one of the other postemployment benefits (OPEB) plans offered by the State of Wisconsin to eligible retirees, is administered by the Wisconsin Department of Employee Trust Funds (ETF). OPEB refers to the benefits, other than pensions, that a state or local government employee may...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-09-state-retiree-health-insurance-reporting-for-the-state-of-wisconsin/",
-      "pdf_url": "https://doa.wi.gov/budget/FY%202026%20GASB%2075%20SRHIP%20Employer%20Allocation%20Schedule.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
       "report_number": "26-08",
       "label": "Report 26-08",
       "title": "Employes' Retirement System of the City of Milwaukee",
-      "date": "2026-07-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
       "agency": "Other / Local",
@@ -3003,9 +3006,9 @@
         "Other / Local"
       ],
       "is_focus_agency": false,
-      "summary": "The Employes’ Retirement System of the City of Milwaukee (Retirement System) was created in 1937 and is a cost-sharing, multiple-employer, defined-benefit pension plan with 28,194 members and a fiduciary net position of $6.5 billion as of December 31, 2025 . The Retirement System is administered by a staff of 51 full-time equivalent...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-08-employes-retirement-system-of-the-city-of-milwaukee/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/hxdnh242/26-08-full_763851.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -3030,8 +3033,8 @@
       "report_number": "26-06",
       "label": "Report 26-06",
       "title": "Employees’ Retirement System of the County of Milwaukee",
-      "date": "2026-07-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
       "agency": "Other / Local",
@@ -3039,35 +3042,35 @@
         "Other / Local"
       ],
       "is_focus_agency": false,
-      "summary": "The Employees’ Retirement System of the County of Milwaukee (ERS) is a single-employer, defined-benefit retirement system with 12,335 participants and a fiduciary net position of $1.9 billion as of December 31, 2025. The ERS is administered by Retirement Plan Services (RPS), which is a unit within Milwaukee County’s Department of Human...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-06-employees-retirement-system-of-the-county-of-milwaukee/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/s3vdfqnm/26-06_7521453_full.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
       "report_number": "26-05",
       "label": "Report 26-05",
       "title": "Retirement Funds Investment Activity",
-      "date": "2026-06-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Audit Report",
-      "agency": "ETF",
+      "agency": "Other / Local",
       "agencies": [
-        "ETF"
+        "Other / Local"
       ],
-      "is_focus_agency": true,
-      "summary": "The State of Wisconsin Investment Board (SWIB) invests assets for the Wisconsin Retirement System (WRS) that are held in the Core Retirement Investment Trust Fund (Core Fund) and the Variable Retirement Investment Trust Fund (Variable Fund). Together, these funds are known as the Retirement Funds. We provided unmodified opinions on the...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-05-retirement-funds-investment-activity/",
-      "pdf_url": "https://www.swib.state.wi.us/wp-content/uploads/2026/06/2025-Annual-Report.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
       "report_number": "26-04",
       "label": "Report 26-04",
       "title": "Wisconsin Lottery",
-      "date": "2026-04-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
       "agency": "DOR",
@@ -3075,17 +3078,17 @@
         "DOR"
       ],
       "is_focus_agency": false,
-      "summary": "The Wisconsin Lottery sells instant tickets and lotto tickets, and participates in the multijurisdictional Powerball and Mega Millions lotto games. The Wisconsin Constitution and Wisconsin Statutes impose certain limitations on lottery expenses. The Wisconsin Constitution also requires that net proceeds from the Wisconsin Lottery be used...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-04-wisconsin-lottery/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/qfcikemb/26-04full_25904965.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
       "report_number": "26-03",
       "label": "Report 26-03",
       "title": "State of Wisconsin FY 2024-25 Single Audit",
-      "date": "2026-03-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Single Audit",
       "agency": "Statewide",
@@ -3093,9 +3096,9 @@
         "Statewide"
       ],
       "is_focus_agency": false,
-      "summary": "As a condition of receiving federal funds, state agencies must meet the audit requirements of the federal Office of Management and Budget Uniform Administrative Requirements, Cost Principles, and Audit Requirements for Federal Awards (Uniform Guidance), and the Single Audit Act of 1984, as amended. The Single Audit Act requires there to...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-03-state-of-wisconsin-fy-2024-25-single-audit/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/vwop31gn/26-03full_83539369.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -3103,7 +3106,7 @@
       "label": "Report 26-02",
       "title": "Fraud, Waste, and Mismanagement Hotline",
       "date": "2026-01-01",
-      "date_precision": "month",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Hotline Report",
       "agency": "Statewide",
@@ -3111,9 +3114,9 @@
         "Statewide"
       ],
       "is_focus_agency": false,
-      "summary": "As required by s. 13.94 (1) (br), Wis. Stats. , the Legislative Audit Bureau operates a toll-free hotline (1-877-FRAUD-17) that allows the public and individuals within state government to confidentially report alleged fraud, waste, and mismanagement . Callers may remain anonymous, and the Bureau is statutorily required to protect their...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-02-fraud-waste-and-mismanagement-hotline/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/hjxenrw4/26-02full_58154637.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -3121,7 +3124,7 @@
       "label": "Report 26-01",
       "title": "Department of Employee Trust Funds",
       "date": "2026-01-01",
-      "date_precision": "month",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Audit Report",
       "agency": "ETF",
@@ -3129,9 +3132,9 @@
         "ETF"
       ],
       "is_focus_agency": true,
-      "summary": "We provided unmodified opinions on the financial statements for the separate funds presented in the Department of Employee Trust Funds’ (ETF’s) 2024 Annual Comprehensive Financial Report (ACFR), which can be found on ETF’s website. These financial statements account for the financial position and activity of certain benefit programs...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-01-department-of-employee-trust-funds/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/qvkfdytp/26-01full_66850803.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -3156,8 +3159,8 @@
       "report_number": "25-32",
       "label": "Report 25-32",
       "title": "University of Wisconsin System",
-      "date": "2025-12-01",
-      "date_precision": "month",
+      "date": "2025-01-01",
+      "date_precision": "year",
       "year": 2025,
       "report_type": "Audit Report",
       "agency": "UW System",
@@ -3165,9 +3168,9 @@
         "UW System"
       ],
       "is_focus_agency": true,
-      "summary": "The University of Wisconsin (UW) System , which rebranded itself as the Universities of Wisconsin, provided postsecondary academic education for approximately 164,000 students as of fall 2024. As of June 30, 2025 , UW System included 13 four-year universities, 7 two-year branch campuses associated with a university, UW System...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2025-2025/report-25-32-university-of-wisconsin-system/",
-      "pdf_url": "https://www.wisconsin.edu/financial-administration/download/university_of_wisconsin_system_annual_financial_reports/Universities-of-Wisconsin---AFR-2025-Final-(1).pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
