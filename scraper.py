@@ -3284,7 +3284,7 @@ def _inaugural_jenni_dye_special() -> dict[str, Any]:
 
 
 # ==============================================================================
-# v7.6.1: Strict Accessibility / Nav / SharePoint Boilerplate Guardrail
+# v7.6.3: Structural Content / URL Filter & Special Report Guardrail
 # ==============================================================================
 _JUNK_NAV_EXACT_OR_PHRASE_RE = re.compile(
     r"(?:"
@@ -3294,6 +3294,9 @@ _JUNK_NAV_EXACT_OR_PHRASE_RE = re.compile(
     r"|main\s+menu"
     r"|back\s+to\s+top"
     r"|jump\s+to\s+(?:main|content|nav)"
+    r"|frequently\s+asked\s+questions"
+    r"|\bfaqs?\b"
+    r"|official\s+website\s+(?:for|of)\b"
     r"|read\s+more"
     r"|learn\s+more\b"
     r"|click\s+here"
@@ -3307,56 +3310,56 @@ _JUNK_NAV_EXACT_OR_PHRASE_RE = re.compile(
     r"|agency\s+directory"
     r"|online\s+services"
     r"|agency\s+personnel"
-    r"|facebook\s+page"
-    r"|instagram\s+page"
-    r"|twitter\s+page"
-    r"|linkedin\s+page"
-    r"|youtube\s+channel"
-    r"|apply\s+to\s+serve"
-    r"|apply\s+for\s+a\s+job"
-    r"|connect\s+with\s+the\s+administration"
-    r"|contact\s+us"
-    r"|sign\s+in|log\s+in|sign\s+up|subscribe"
-    r"|^(?:menu|search|home|contact|print|share|close|open|press\s+releases|proclamations|newsroom|wisconsin\.gov|datcp\.wi\.gov|more)$"
+    r"|facebook\s+page|instagram\s+page|twitter\s+page|linkedin\s+page|youtube\s+channel"
+    r"|apply\s+to\b|apply\s+for\b"
+    r"|connect\s+with\b"
+    r"|contact\s+us|about\s+us|our\s+team"
+    r"|sign\s+in|log\s+in|sign\s+up|subscribe|register\b|donate\b|volunteer\b"
+    r"|^(?:view|explore|submit|help|services|resources|careers|jobs|menu|search|home|contact|print|share|close|open|more|press\s+releases|proclamations|newsroom)\b"
     r")",
     re.I,
 )
 
+_DOMAIN_OR_URL_TITLE_RE = re.compile(
+    r"^(?:https?://)?(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:/\S*)?$",
+    re.I,
+)
+
 _JUNK_NAV_URL_PARTS = (
-    "javascript:",
-    "mailto:",
-    "tel:",
-    "/login",
-    "/apply",
-    "facebook.com/",
-    "instagram.com/",
-    "twitter.com/",
-    "x.com/",
-    "youtube.com/",
-    "linkedin.com/",
-    "rightsidebar.aspx",
-    "leftsidebar.aspx",
-    "samplecontent.aspx",
-    "test-agency-personnel.aspx",
-    "pages/policies.aspx",
-    "pages/allagencies.aspx",
-    "pages/onlineservices.aspx",
-    "pages/learnmore.aspx",
-    "pages/news.aspx",
-    "pages/newsroom/press-releases.aspx",
-    "pages/newsroom/proclamations.aspx",
-    "pages/application_process.aspx",
-    "gov-boardsandcommissions",
-    "governor-apply",
-    "governor-schedule",
+    "javascript:", "mailto:", "tel:", "/login", "/apply", "/privacy",
+    "/faq", "faqs.aspx", "/pages/home.aspx", "/home.aspx",
+    "facebook.com/", "instagram.com/", "twitter.com/", "x.com/",
+    "youtube.com/", "linkedin.com/", "flickr.com/",
+    "rightsidebar.aspx", "leftsidebar.aspx", "samplecontent.aspx",
+    "test-agency-personnel.aspx", "pages/policies.aspx",
+    "pages/allagencies.aspx", "pages/onlineservices.aspx",
+    "pages/learnmore.aspx", "pages/news.aspx",
+    "pages/newsroom/press-releases.aspx", "pages/newsroom/proclamations.aspx",
+    "pages/application_process.aspx", "gov-boardsandcommissions",
+    "governor-apply", "governor-schedule",
+)
+
+_STORY_URL_SIGNAL_RE = re.compile(
+    r"/(?:news|newsroom|press|release|proclamation|executive[-_]order|announcement|cabinet|appoint|blog|story|article|202\d)/",
+    re.I,
+)
+
+_STORY_TITLE_SIGNAL_RE = re.compile(
+    r"\b(?:announces?|appoints?|appointed|names?|named|signs?|signed|vetoes?|vetoed|"
+    r"orders?|proclaims?|releases?|released|budget|secretary|director|commissioner|"
+    r"chief\s+of\s+staff|cabinet|agency|department|policy|committee|bill|act|grant|"
+    r"plan|initiative|transition|leadership|round\s+of)\b",
+    re.I,
 )
 
 
 def _is_junk_nav_item(title: str, raw_href: str = "", url: str = "") -> bool:
-    """Return True if a scraped link/title/slug is accessibility, nav, social, or SharePoint chrome."""
+    """Return True if a scraped link/title/URL is accessibility, nav, CTA, FAQ, social, or bare-domain chrome."""
     clean = re.sub(r"[\u200b-\u200f\ufeff]+", "", str(title or ""))
     clean = re.sub(r"\s+", " ", clean).strip()
     if len(clean) < 12:
+        return True
+    if _DOMAIN_OR_URL_TITLE_RE.match(clean):
         return True
     if _JUNK_NAV_EXACT_OR_PHRASE_RE.search(clean):
         return True
@@ -3368,25 +3371,48 @@ def _is_junk_nav_item(title: str, raw_href: str = "", url: str = "") -> bool:
     u_low = str(url or "").strip().lower()
     if any(part in u_low for part in _JUNK_NAV_URL_PARTS):
         return True
-    # Pure fragment or root-only homepage URL (e.g., https://www.wisconsin.gov/ or https://datcp.wi.gov/)
-    m_root = re.match(r"^https?://[^/]+/?$", u_low)
-    if m_root and ("wisconsin.gov" in u_low or ".wi.gov" in u_low):
+    # Reject bare root homepage URLs on any domain (e.g., https://wisconsindot.gov/)
+    if re.match(r"^https?://[^/]+/?$", u_low):
+        return True
+    return False
+
+
+def _is_credible_governor_story(title: str, url: str = "", date_str: str = "") -> bool:
+    """Require a positive newsroom/story signal before admitting a Governor Update or promoting it to a Special Report."""
+    clean = re.sub(r"[\u200b-\u200f\ufeff]+", "", str(title or ""))
+    clean = re.sub(r"\s+", " ", clean).strip()
+    if _is_junk_nav_item(clean, raw_href=url or "https://example.org/x", url=url):
+        return False
+    if _STORY_URL_SIGNAL_RE.search(str(url or "")):
+        return True
+    if date_str and re.match(r"^20\d{2}-\d{2}-\d{2}$", str(date_str).strip()):
+        return True
+    if len(clean.split()) >= 5 and _STORY_TITLE_SIGNAL_RE.search(clean):
         return True
     return False
 
 
 def _is_junk_archive_entry(entry: dict[str, Any]) -> bool:
-    """Return True if an archive Special Report or Edition is built on nav/accessibility boilerplate."""
+    """Return True if an archive Special Report or Edition is built on nav/accessibility/FAQ/CTA boilerplate."""
     if not isinstance(entry, dict):
         return True
     slug = str(entry.get("slug") or "").lower()
     subject = str(entry.get("subject") or "")
     headline = str(entry.get("headline") or entry.get("title") or "")
-    if any(tok in slug for tok in ("skip-to-main", "skip-to-content", "skip-navigation", "privacy-policy", "right-sidebar", "left-sidebar", "sample-content", "facebook-page", "instagram-page")):
+    src_urls = [str(u) for u in (entry.get("source_urls") or [])]
+    if any(tok in slug for tok in (
+        "skip-to-main", "skip-to-content", "skip-navigation",
+        "privacy-policy", "right-sidebar", "left-sidebar", "sample-content",
+        "facebook-page", "instagram-page", "frequently-asked-questions", "-faq",
+    )):
         return True
     for candidate in (subject, headline):
         c = re.sub(r"^(?:Closer Look:|Madison Moves the Furniture:)\s*", "", candidate, flags=re.I).strip()
-        if c and _JUNK_NAV_EXACT_OR_PHRASE_RE.search(c):
+        if c and (_JUNK_NAV_EXACT_OR_PHRASE_RE.search(c) or _DOMAIN_OR_URL_TITLE_RE.match(c)):
+            return True
+    # Also prune auto-generated governor-updates-* specials sourced strictly from FAQ/home/privacy URLs
+    if slug.startswith("governor-updates-") and src_urls:
+        if all(any(part in u.lower() for part in ("/faq", "faqs.aspx", "/privacy", "/pages/home.aspx", "flickr.com/")) for u in src_urls):
             return True
     return False
 
@@ -3451,7 +3477,10 @@ def pick_special_topic(
     for sec, cat_label, base_score in category_order:
         for row in _live_items_only(data.get(sec)):
             title = _strip_plumbing_terms(row.get("title") or row.get("principal_name") or row.get("name") or "")
-            if not title or len(title) < 12 or _is_junk_nav_item(title, raw_href=str(row.get("url") or "https://example.org/x"), url=str(row.get("url") or "")):
+            row_url = str(row.get("url") or "")
+            if not title or len(title) < 12 or _is_junk_nav_item(title, raw_href=row_url or "https://example.org/x", url=row_url):
+                continue
+            if sec == "governor_updates" and not _is_credible_governor_story(title, url=row_url, date_str=str(row.get("date") or "")):
                 continue
             low_t = title.lower()
             # Avoid duplicating the inaugural Jenni Dye topic under a slightly different slug
@@ -4280,10 +4309,12 @@ def parse_governor_transition_html(
         ctx = extract_row_context(a)
         if filter_keywords and not _GOV_FILTER_RE.search(f"{title} {ctx}"):
             continue
+        date_str = _extract_iso_date_str(ctx)
+        if not _is_credible_governor_story(title, url=href, date_str=date_str):
+            continue
         seen.add(href)
         cat = _classify_governor_update(f"{title} {ctx}")
         focus_ags = _detect_focus_agencies(f"{title} {ctx}")
-        date_str = _extract_iso_date_str(ctx)
         items.append({
             "id": f"gov-{abs(hash(href)) % 10**8}",
             "title": title,
