@@ -1,7 +1,7 @@
 {
   "version": "6.0.0",
-  "generated_at_utc": "2026-12-19T01:50:09+00:00",
-  "data_origin": "seeded_sample",
+  "generated_at_utc": "2026-12-21T22:44:40+00:00",
+  "data_origin": "cached",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
   "crawl_state": {
     "current_year": 2026,
@@ -14,14 +14,14 @@
     ],
     "completed_years": [],
     "total_rows": 8,
-    "status": "seeded_only",
-    "last_run_utc": "2026-12-19T01:50:09+00:00",
-    "last_note": "Seeded FY2026 sample structure (8 rows). Run live GitHub Actions workflow openbook-crawl.yml to archive OpenBook data."
+    "status": "awaiting_postback_config",
+    "last_run_utc": "2026-12-21T22:44:40+00:00",
+    "last_note": "Connected HTTP 200 (2 ASP.NET hidden fields detected); no tabular rows on initial GET \u2014 configure agency/export POSTBACK selector once verified against live form HTML."
   },
   "totals": {
     "rows": 8,
     "spend": 32740000.0,
-    "lobbying_vendor_matches": 0
+    "lobbying_vendor_matches": 4
   },
   "by_fiscal_year": [
     {
@@ -108,7 +108,12 @@
       "is_it": true,
       "tx_count": 1,
       "total_amount": 4850000.0,
-      "lobbying_principal": null
+      "lobbying_principal": {
+        "principal_name": "Microsoft Corporation",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/11451",
+        "bills": [],
+        "session": "2025REG"
+      }
     },
     {
       "vendor": "Deloitte Consulting LLP",
@@ -117,7 +122,12 @@
       "is_it": true,
       "tx_count": 1,
       "total_amount": 3920000.0,
-      "lobbying_principal": null
+      "lobbying_principal": {
+        "principal_name": "Deloitte Consulting LLP",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/11431",
+        "bills": [],
+        "session": "2025REG"
+      }
     },
     {
       "vendor": "CDW Government LLC",
@@ -135,7 +145,12 @@
       "is_it": true,
       "tx_count": 1,
       "total_amount": 2780000.0,
-      "lobbying_principal": null
+      "lobbying_principal": {
+        "principal_name": "Accenture LLP",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/11695",
+        "bills": [],
+        "session": "2025REG"
+      }
     },
     {
       "vendor": "Salesforce Inc.",
@@ -144,7 +159,12 @@
       "is_it": true,
       "tx_count": 1,
       "total_amount": 2150000.0,
-      "lobbying_principal": null
+      "lobbying_principal": {
+        "principal_name": "Salesforce, Inc.",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/13009",
+        "bills": [],
+        "session": "2025REG"
+      }
     },
     {
       "vendor": "Cisco Systems Inc.",
