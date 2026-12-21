@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-21",
   "first_published_cst": "12:54 PM CST",
-  "last_checked_cst": "2:34 PM CST",
+  "last_checked_cst": "4:47 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -240,12 +240,14 @@
     "public_notices:pn-view|air sampling tubes and analytical filter loaded cassettes and accessories",
     "public_notices:pn-view|event management software for wisconsin state fair",
     "public_notices:pn-view|fleet fuel management system w/ dispenser",
+    "public_notices:pn-view|lottery sponsorship and special events",
     "public_notices:pn-view|mckee farms park shelter",
     "public_notices:pn-view|procurement of instructional services in the field of aashto management institute (ami)",
     "public_notices:pn-view|program evaluation and training services for museum development personnel",
     "public_notices:pn-view|reposted - septic pit pumping service",
     "public_notices:pn-view|rfi naspo valuepoint office furniture and related services",
     "public_notices:pn-view|split flap display",
+    "public_notices:pn-view|state patrol motorcycle buy - fltrxp road king - total of 3",
     "public_notices:pn-view|textiles cutting machine computer and software",
     "public_notices:pn-view|youth crisis stabilization facility services",
     "solicitations:vn-2026-21|fleet fuel management system w/ dispenser",
@@ -277,18 +279,29 @@
         "summary_1line": "6 new item(s) led by Pharmacy Examining Board Virtual/Teleconference",
         "item_count": 6,
         "id": "update-1"
+      },
+      {
+        "timestamp_cst": "4:47 PM CST",
+        "headline": "4:47 PM CST Update: Lottery Sponsorship and Special Events",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 4:47 PM CST: Lottery Sponsorship and Special Events; State Patrol Motorcycle buy - FLTRXP Road King - total of 3.",
+          "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+        ],
+        "summary_1line": "2 new item(s) led by Lottery Sponsorship and Special Events",
+        "item_count": 2,
+        "id": "update-2"
       }
     ],
     "first_published_cst": "12:54 PM CST",
-    "last_checked_cst": "2:34 PM CST",
+    "last_checked_cst": "4:47 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
-      "type": "no_change",
-      "since_cst": "2:21 PM CST",
-      "message": "No new developments since 2:21 PM CST. Morning edition stands as written.",
-      "target_id": ""
+      "type": "new_items",
+      "since_cst": "2:34 PM CST",
+      "message": "New since 2:34 PM CST: 2 new item(s) led by Lottery Sponsorship and Special Events",
+      "target_id": "update-2"
     }
   }
 }
