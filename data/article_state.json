@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-21",
   "first_published_cst": "12:54 PM CST",
-  "last_checked_cst": "12:54 PM CST",
+  "last_checked_cst": "2:21 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -228,15 +228,21 @@
     "public_meetings:pm-pm-3|https://teams.microsoft.com/meet/243537241565631?p=lrkcmgjsbxpfas1vhe",
     "public_meetings:pm-pm-4|https://teams.microsoft.com/meet/216640460692209?p=bqfgdzubufzcsbbe3s",
     "public_meetings:pm-pm-5|pharmacy examining board rules committee virtual/teleconference",
+    "public_meetings:pm-pm-5|pharmacy examining board virtual/teleconference",
     "public_meetings:pm-pm-6|board of curators executive committee meeting",
+    "public_meetings:pm-pm-6|pharmacy examining board rules committee virtual/teleconference",
     "public_meetings:pm-pm-7|automatic fire sprinkler system contractors and journeymen council virtual/teleconference",
+    "public_meetings:pm-pm-7|board of curators executive committee meeting",
     "public_meetings:pm-pm-8|accounting examining board hybrid (in-person/virtual)",
+    "public_meetings:pm-pm-8|automatic fire sprinkler system contractors and journeymen council virtual/teleconference",
+    "public_meetings:pm-pm-9|accounting examining board hybrid (in-person/virtual)",
     "public_meetings:pm-pm-9|commission case discussion",
     "public_notices:pn-view|air sampling tubes and analytical filter loaded cassettes and accessories",
     "public_notices:pn-view|event management software for wisconsin state fair",
     "public_notices:pn-view|fleet fuel management system w/ dispenser",
     "public_notices:pn-view|mckee farms park shelter",
     "public_notices:pn-view|procurement of instructional services in the field of aashto management institute (ami)",
+    "public_notices:pn-view|program evaluation and training services for museum development personnel",
     "public_notices:pn-view|reposted - septic pit pumping service",
     "public_notices:pn-view|rfi naspo valuepoint office furniture and related services",
     "public_notices:pn-view|split flap display",
@@ -260,12 +266,29 @@
       "Down in Fitchburg, even the municipal ledger is getting in on the action with a public notice for the McKee Farms Park Shelter, proving that whether you are funding a statewide school safety initiative or pouring concrete for a park gazebo, somebody has to foot the bill."
     ],
     "bottom_line": "The statehouse is filling seats and drafting budgets for 2027-29 while taxpayers pick up the tab for the paperwork.",
-    "updates": [],
+    "updates": [
+      {
+        "timestamp_cst": "2:21 PM CST",
+        "headline": "2:21 PM CST Update: Pharmacy Examining Board Virtual/Teleconference",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 2:21 PM CST: Pharmacy Examining Board Virtual/Teleconference; Pharmacy Examining Board Rules Committee Virtual/Teleconference; Board of Curators Executive Committee Meeting (plus 3 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "6 new item(s) led by Pharmacy Examining Board Virtual/Teleconference",
+        "item_count": 6,
+        "id": "update-1"
+      }
+    ],
     "first_published_cst": "12:54 PM CST",
-    "last_checked_cst": "12:54 PM CST",
+    "last_checked_cst": "2:21 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "notice": null
+    "notice": {
+      "type": "new_items",
+      "since_cst": "12:54 PM CST",
+      "message": "New since 12:54 PM CST: 6 new item(s) led by Pharmacy Examining Board Virtual/Teleconference",
+      "target_id": "update-1"
+    }
   }
 }

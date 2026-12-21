@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-21T18:54:16+00:00",
+    "generated_at_utc": "2026-12-21T20:21:50+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -37,8 +37,8 @@
       "carryover": 3
     },
     "gemini_status": {
-      "daily": "ok",
-      "special": "ok (465w)"
+      "daily": "not_called",
+      "special": "not_called"
     },
     "counts": {
       "budget_requests": 58,
@@ -51,7 +51,7 @@
       "executive_actions": 30,
       "lobbying": 934,
       "officials": 158,
-      "solicitations": 7,
+      "solicitations": 6,
       "public_notices": 10,
       "public_meetings": 9,
       "governor_updates": 7,
@@ -70,7 +70,7 @@
         "mode": "live",
         "ok": true,
         "count": 58,
-        "checked_at_utc": "2026-12-21T18:52:13+00:00",
+        "checked_at_utc": "2026-12-21T20:17:18+00:00",
         "error": "",
         "agency_count": 55,
         "focus_agency_count": 7,
@@ -92,14 +92,14 @@
         "mode": "live",
         "ok": true,
         "count": 593,
-        "checked_at_utc": "2026-12-21T18:52:40+00:00",
+        "checked_at_utc": "2026-12-21T20:17:38+00:00",
         "error": "",
         "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
         "current_year_count": 23,
         "archive_count": 570,
         "raw_count": 593,
-        "focus_count": 74,
-        "enriched_count": 25,
+        "focus_count": 72,
+        "enriched_count": 21,
         "years_covered": "2005-2026",
         "sample_unmatched_hrefs": []
       },
@@ -113,7 +113,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-21T18:53:07+00:00",
+        "checked_at_utc": "2026-12-21T20:18:51+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -127,7 +127,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-21T18:53:19+00:00",
+        "checked_at_utc": "2026-12-21T20:19:26+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -141,7 +141,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-21T18:53:27+00:00",
+        "checked_at_utc": "2026-12-21T20:20:17+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -155,7 +155,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-21T18:53:29+00:00",
+        "checked_at_utc": "2026-12-21T20:20:20+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -164,12 +164,12 @@
         "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/",
         "strategy": "html_pdf_index_scan",
         "http_status": 200,
-        "raw_links_found": 266,
+        "raw_links_found": 267,
         "matched_count": 30,
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-21T18:53:32+00:00",
+        "checked_at_utc": "2026-12-21T20:20:22+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -183,7 +183,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-21T18:53:34+00:00",
+        "checked_at_utc": "2026-12-21T20:20:46+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -197,7 +197,7 @@
         "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-21T18:53:41+00:00",
+        "checked_at_utc": "2026-12-21T20:21:22+00:00",
         "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
@@ -216,7 +216,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-21T18:54:08+00:00",
+        "checked_at_utc": "2026-12-21T20:21:48+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -228,11 +228,11 @@
         "strategy": "vendornet_blazor_playwright+discover",
         "http_status": 200,
         "raw_links_found": 13,
-        "matched_count": 7,
+        "matched_count": 6,
         "mode": "live",
         "ok": true,
-        "count": 7,
-        "checked_at_utc": "2026-12-21T18:53:41+00:00",
+        "count": 6,
+        "checked_at_utc": "2026-12-21T20:21:22+00:00",
         "error": ""
       },
       {
@@ -245,7 +245,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-21T18:53:52+00:00",
+        "checked_at_utc": "2026-12-21T20:21:32+00:00",
         "error": ""
       },
       {
@@ -258,7 +258,7 @@
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-21T18:54:01+00:00",
+        "checked_at_utc": "2026-12-21T20:21:41+00:00",
         "error": ""
       },
       {
@@ -271,7 +271,7 @@
         "mode": "cached",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-21T18:54:06+00:00",
+        "checked_at_utc": "2026-12-21T20:21:47+00:00",
         "error": ""
       },
       {
@@ -284,18 +284,18 @@
         "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-21T18:53:41+00:00",
+        "checked_at_utc": "2026-12-21T20:21:22+00:00",
         "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-21T18:54:16+00:00",
+    "generated_at_utc": "2026-12-21T20:21:50+00:00",
     "date_cst": "2026-12-21",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "12:54 PM CST",
-    "last_checked_cst": "12:54 PM CST",
+    "last_checked_cst": "2:21 PM CST",
     "author_mode": "gemini_api",
     "cabinet_summary": {
       "total": 15,
@@ -304,7 +304,12 @@
       "announced": 5,
       "carryover": 3
     },
-    "notice": null,
+    "notice": {
+      "type": "new_items",
+      "since_cst": "12:54 PM CST",
+      "message": "New since 12:54 PM CST: 6 new item(s) led by Pharmacy Examining Board Virtual/Teleconference",
+      "target_id": "update-1"
+    },
     "long_headline": "The Capitol Keeps Churning While the Fish Fry Sizzles",
     "story_paragraphs": [
       "Over here in the golden halls of Madison, where the coffee is strong enough to pave Highway 51 and the suits talk in paragraphs longer than a Packers-Bears rivalry, the chess pieces are finally moving. On Monday, December 21, 2026, the statehouse machinery cranked open for the 2025-26 session with eight of fifteen cabinet chairs officially claimed, leaving seven seats still dangling in the breeze like a stale cheddar curd.",
@@ -313,7 +318,19 @@
       "Down in Fitchburg, even the municipal ledger is getting in on the action with a public notice for the McKee Farms Park Shelter, proving that whether you are funding a statewide school safety initiative or pouring concrete for a park gazebo, somebody has to foot the bill."
     ],
     "bottom_line": "The statehouse is filling seats and drafting budgets for 2027-29 while taxpayers pick up the tab for the paperwork.",
-    "updates": [],
+    "updates": [
+      {
+        "timestamp_cst": "2:21 PM CST",
+        "headline": "2:21 PM CST Update: Pharmacy Examining Board Virtual/Teleconference",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 2:21 PM CST: Pharmacy Examining Board Virtual/Teleconference; Pharmacy Examining Board Rules Committee Virtual/Teleconference; Board of Curators Executive Committee Meeting (plus 3 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "6 new item(s) led by Pharmacy Examining Board Virtual/Teleconference",
+        "item_count": 6,
+        "id": "update-1"
+      }
+    ],
     "featured_special": {
       "slug": "budget-requests-2027-29-115-agriculture-trade-and-consumer-pr",
       "headline": "Farming Agency Lays Out Its Wish List for the Next Two-Year State Budget",
@@ -601,7 +618,7 @@
         ]
       },
       "DHS": {
-        "count": 75,
+        "count": 74,
         "top_items": [
           {
             "section": "bills",
@@ -670,7 +687,7 @@
         ]
       },
       "ETF": {
-        "count": 34,
+        "count": 33,
         "top_items": [
           {
             "section": "admin_rules",
@@ -716,7 +733,7 @@
         ]
       },
       "UW System": {
-        "count": 48,
+        "count": 47,
         "top_items": [
           {
             "section": "solicitations",
@@ -740,47 +757,7 @@
       }
     }
   },
-  "article_archive": [
-    {
-      "date": "2026-12-20",
-      "headline": "Madison Moves the Furniture: Skip to main content",
-      "story_paragraphs": [
-        "Under the limestone rotunda this Sunday, December 20, 2026, the opening volley comes straight from the legislative floor: 2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registra, shadowed closely by 2025 Assembly Bill 40 A - Education Relating to: school safety grants and making an appropriation. (FE). Throw in 2025 Wisconsin Act 192 - 2026-05-28 on the executive ledger, and suddenly a sleepy morning in Madison has the unmistakable aroma of fresh ink and Friday night fish fry politics.",
-        "Across the hall, the real choreography is the follow-through. Skip to main content leads today's executive docket, with 8 of 15 cabinet chairs now spoken for. Meanwhile, administrative rule writers quietly floated CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, removal and red, which is Capitol shorthand for turning a headline into an actual Tuesday morning instruction manual.",
-        "Now follow the wallet, because rhetoric is free and Wisconsin pays for everything in real dollars from Green Bay to Eau Claire to Milwaukee: DOA's 2027-29 budget wish list puts 2027-29 115 - Agriculture, Trade and Consumer Protection, Department of Budget Request near the front of the line; the Fiscal Bureau is weighing Skip navigation; state buyers have Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories on the street. Whether that shows up as a smoother web portal or one more line item in a county clerk's binder depends entirely on who holds the red pen when the caucus doors swing shut.",
-        "Outside the marble foyer, 934 registered lobbying organizations are keeping tabs on every comma, while citizens can weigh in on public notice Procurement of Instructional Services in the field of AASHTO Management Institute (AMI) and board meeting https://www.youtube.com/c/WisconsinArtsBoard."
-      ],
-      "bottom_line": "The bottom line: Madison wrote a lot of crisp promises today, taxpayers in Green Bay and Milwaukee are keeping the receipts, and the real bargaining starts the minute the coffee cools.",
-      "updates": [
-        {
-          "timestamp_cst": "10:13 AM CST",
-          "headline": "10:13 AM CST Update: View frequently asked questions",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 10:13 AM CST: View frequently asked questions; flickr.com/photos/widatcp; travelwisconsin.com (plus 4 more).",
-            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-          ],
-          "summary_1line": "7 new item(s) led by View frequently asked questions",
-          "item_count": 7,
-          "id": "update-1"
-        },
-        {
-          "timestamp_cst": "11:41 AM CST",
-          "headline": "11:41 AM CST Update: travelwisconsin.com",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 11:41 AM CST: travelwisconsin.com; Official Website for Wisconsin Governor Tony Evers; View frequently asked questions (plus 4 more).",
-            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-          ],
-          "summary_1line": "7 new item(s) led by travelwisconsin.com",
-          "item_count": 7,
-          "id": "update-2"
-        }
-      ],
-      "first_published_cst": "6:54 AM CST",
-      "last_checked_cst": "8:15 PM CST",
-      "columnist": "Auggie Kowalski",
-      "writing_style": "Velvet Scalpel"
-    }
-  ],
+  "article_archive": [],
   "special_reports": [
     {
       "slug": "budget-requests-2027-29-115-agriculture-trade-and-consumer-pr",
@@ -1414,8 +1391,8 @@
   "digest_state": {
     "date_cst": "2026-12-21",
     "first_published_cst": "12:54 PM CST",
-    "last_checked_cst": "12:54 PM CST",
-    "seen_count": 246
+    "last_checked_cst": "2:21 PM CST",
+    "seen_count": 252
   },
   "budget_requests": [
     {
@@ -2818,18 +2795,18 @@
       "report_number": "26-20",
       "label": "Report 26-20",
       "title": "Transfer of Credit and Instructional Workload",
-      "date": "2026-12-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Program Evaluation",
-      "agency": "UW System",
+      "agency": "Other / Local",
       "agencies": [
-        "UW System"
+        "Other / Local"
       ],
-      "is_focus_agency": true,
-      "summary": "As required annually by statutes , we completed an evaluation of the Board of Regents’ compliance with requirements established in 2025 Wisconsin Act 15 pertaining to transfer of credit among University of Wisconsin (UW) institutions, and the Board of Regents’ compliance with instructional workload requirements for UW System faculty and...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-20-transfer-of-credit-and-instructional-workload/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/media/s22dh5zm/26-20full.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -2946,18 +2923,19 @@
       "report_number": "26-13",
       "label": "Report 26-13",
       "title": "State Retiree Life Insurance Reporting for the State of Wisconsin",
-      "date": "2026-09-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "ETF",
+      "agency": "WRS",
       "agencies": [
-        "ETF"
+        "WRS",
+        "Statewide"
       ],
-      "is_focus_agency": true,
-      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -3072,8 +3050,8 @@
       "report_number": "26-06",
       "label": "Report 26-06",
       "title": "Employees’ Retirement System of the County of Milwaukee",
-      "date": "2026-07-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
       "agency": "Other / Local",
@@ -3081,9 +3059,9 @@
         "Other / Local"
       ],
       "is_focus_agency": false,
-      "summary": "The Employees’ Retirement System of the County of Milwaukee (ERS) is a single-employer, defined-benefit retirement system with 12,335 participants and a fiduciary net position of $1.9 billion as of December 31, 2025. The ERS is administered by Retirement Plan Services (RPS), which is a unit within Milwaukee County’s Department of Human...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-06-employees-retirement-system-of-the-county-of-milwaukee/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/s3vdfqnm/26-06_7521453_full.pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -3198,8 +3176,8 @@
       "report_number": "25-32",
       "label": "Report 25-32",
       "title": "University of Wisconsin System",
-      "date": "2025-12-01",
-      "date_precision": "month",
+      "date": "2025-01-01",
+      "date_precision": "year",
       "year": 2025,
       "report_type": "Audit Report",
       "agency": "UW System",
@@ -3207,9 +3185,9 @@
         "UW System"
       ],
       "is_focus_agency": true,
-      "summary": "The University of Wisconsin (UW) System , which rebranded itself as the Universities of Wisconsin, provided postsecondary academic education for approximately 164,000 students as of fall 2024. As of June 30, 2025 , UW System included 13 four-year universities, 7 two-year branch campuses associated with a university, UW System...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2025-2025/report-25-32-university-of-wisconsin-system/",
-      "pdf_url": "https://www.wisconsin.edu/financial-administration/download/university_of_wisconsin_system_annual_financial_reports/Universities-of-Wisconsin---AFR-2025-Final-(1).pdf",
+      "pdf_url": "",
       "data_origin": "live"
     },
     {
@@ -58323,32 +58301,31 @@
       "url": "https://vendornet.wi.gov/Bids",
       "esupplier_url": "https://esupplier.wi.gov/",
       "data_origin": "live"
-    },
+    }
+  ],
+  "public_notices": [
     {
-      "id": "vn-bg-2027",
-      "bid_id": "BG 2027",
-      "title": "2027 Reservoir Recoating and Maintenance",
-      "type": "RFB",
-      "agency": "State of Wisconsin",
+      "id": "pn-view",
+      "notice_id": "View",
+      "title": "Program Evaluation and Training Services for Museum Development Personnel",
+      "entity": "State / Local Notice",
       "agencies": [
         "Cross-Agency"
       ],
       "focus_agencies": [],
-      "status": "Open",
-      "posted_date": "2026-12-16",
-      "due_date": "2027-01-21",
-      "due_time": "02:00 PM",
-      "date": "2027-01-21",
+      "category": "Bid/RFP",
+      "county": "Statewide",
+      "published_date": "2026-12-21",
+      "deadline_date": "",
+      "date": "2026-12-21",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
       ],
-      "url": "https://vendornet.wi.gov/Bids",
-      "esupplier_url": "https://esupplier.wi.gov/",
+      "snippet": "12/21/2026 Program Evaluation and Training Services for Museum Development Personnel VendorNet Procurement Entire State 12/18/2026 12:00:00 AM",
+      "url": "https://publicnotices.wisconsin.gov/Notice/View/2a546360-6a50-4ae3-b6b7-1e609e83d304",
       "data_origin": "live"
-    }
-  ],
-  "public_notices": [
+    },
     {
       "id": "pn-view",
       "notice_id": "View",
@@ -58552,28 +58529,6 @@
       "snippet": "12/17/2026 Reposted - Septic Pit Pumping Service VendorNet Procurement Entire State 12/17/2026 12:00:00 AM",
       "url": "https://publicnotices.wisconsin.gov/Notice/View/0e55584f-2ce4-483a-9b21-24deaf9f947b",
       "data_origin": "live"
-    },
-    {
-      "id": "pn-view",
-      "notice_id": "View",
-      "title": "Youth Crisis Stabilization Facility Services",
-      "entity": "DHS",
-      "agencies": [
-        "DHS"
-      ],
-      "focus_agencies": [
-        "DHS"
-      ],
-      "category": "Legal/Notice",
-      "county": "Statewide",
-      "published_date": "2026-12-17",
-      "deadline_date": "",
-      "date": "2026-12-17",
-      "is_it_related": false,
-      "topics": [],
-      "snippet": "12/17/2026 Youth Crisis Stabilization Facility Services Dept of Health Services (DHS) Grants Entire State 12/17/2026 3:15:28 PM",
-      "url": "https://publicnotices.wisconsin.gov/Notice/View/8710bc41-5339-4ace-b75a-661c28b5ecb2",
-      "data_origin": "live"
     }
   ],
   "public_meetings": [
@@ -58656,6 +58611,25 @@
     {
       "id": "pm-pm-5",
       "meeting_id": "PM-5",
+      "title": "Pharmacy Examining Board Virtual/Teleconference",
+      "agency": "Executive Branch",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "date": "2026-10-15",
+      "time": "11:00 AM",
+      "location": "00 AM Pharmacy Examining Board",
+      "calendar_category": "Public Meeting",
+      "status": "Scheduled",
+      "topics": [],
+      "snippet": "Recently Updated 10/15/2026 11:00 AM Pharmacy Examining Board Virtual/Teleconference 10/15/2026 09:00 AM Pharmacy Examining Board Rules Committee Virtual/Teleconference 1/7/2027 04:00 PM Board of Curators Executive Committee Meeting 10/27/2",
+      "url": "https://publicmeetings.wi.gov/view/db2d6aad-6878-4c83-9448-5b5b1f06a101",
+      "data_origin": "live"
+    },
+    {
+      "id": "pm-pm-6",
+      "meeting_id": "PM-6",
       "title": "Pharmacy Examining Board Rules Committee Virtual/Teleconference",
       "agency": "Executive Branch",
       "agencies": [
@@ -58668,13 +58642,13 @@
       "calendar_category": "Public Meeting",
       "status": "Scheduled",
       "topics": [],
-      "snippet": "Recently Updated 10/15/2026 09:00 AM Pharmacy Examining Board Rules Committee Virtual/Teleconference 1/7/2027 04:00 PM Board of Curators Executive Committee Meeting 10/27/2026 09:00 AM Automatic Fire Sprinkler System Contractors and Journey",
+      "snippet": "10/15/2026 09:00 AM Pharmacy Examining Board Rules Committee Virtual/Teleconference",
       "url": "https://publicmeetings.wi.gov/view/88469218-8a42-4ec0-9fa2-954903b619f6",
       "data_origin": "live"
     },
     {
-      "id": "pm-pm-6",
-      "meeting_id": "PM-6",
+      "id": "pm-pm-7",
+      "meeting_id": "PM-7",
       "title": "Board of Curators Executive Committee Meeting",
       "agency": "Executive Branch",
       "agencies": [
@@ -58692,8 +58666,8 @@
       "data_origin": "live"
     },
     {
-      "id": "pm-pm-7",
-      "meeting_id": "PM-7",
+      "id": "pm-pm-8",
+      "meeting_id": "PM-8",
       "title": "Automatic Fire Sprinkler System Contractors and Journeymen Council Virtual/Teleconference",
       "agency": "Executive Branch",
       "agencies": [
@@ -58711,8 +58685,8 @@
       "data_origin": "live"
     },
     {
-      "id": "pm-pm-8",
-      "meeting_id": "PM-8",
+      "id": "pm-pm-9",
+      "meeting_id": "PM-9",
       "title": "Accounting Examining Board Hybrid (In-Person/Virtual)",
       "agency": "Executive Branch",
       "agencies": [
@@ -58727,25 +58701,6 @@
       "topics": [],
       "snippet": "9/9/2026 09:00 AM Accounting Examining Board Hybrid (In-Person/Virtual)",
       "url": "https://publicmeetings.wi.gov/view/b187a48d-aadd-48f9-af40-c08241ccb6cd",
-      "data_origin": "live"
-    },
-    {
-      "id": "pm-pm-9",
-      "meeting_id": "PM-9",
-      "title": "Commission Case Discussion",
-      "agency": "Executive Branch",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "2026-12-22",
-      "time": "10:00 AM",
-      "location": "See Official Notice",
-      "calendar_category": "Public Meeting",
-      "status": "Scheduled",
-      "topics": [],
-      "snippet": "12/22/2026 10:00 AM Commission Case Discussion",
-      "url": "https://publicmeetings.wi.gov/view/b215d27c-67ea-40c2-b707-6f2ad2930ed9",
       "data_origin": "live"
     }
   ],
