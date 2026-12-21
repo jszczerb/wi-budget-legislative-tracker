@@ -1,6 +1,6 @@
 {
   "version": "6.0.0",
-  "generated_at_utc": "2026-12-20T19:35:05+00:00",
+  "generated_at_utc": "2026-12-21T11:11:06+00:00",
   "data_origin": "cached",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
   "crawl_state": {
@@ -15,8 +15,8 @@
     "completed_years": [],
     "total_rows": 8,
     "status": "endpoint_unreachable",
-    "last_run_utc": "2026-12-20T19:35:05+00:00",
-    "last_note": "HTTP=None err=HTTPSConnectionPool(host='openbook.wi.gov', port=443): Max retries exceeded with url: /ExpenditureDetailReport.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='openbook.wi.gov', port=443) at 0x7f0a0ef38bd0>, 'Connection to openbook.wi.gov timed out. (connect timeout=15)')). Preserved existing archive cleanly."
+    "last_run_utc": "2026-12-21T11:11:06+00:00",
+    "last_note": "HTTP=None err=HTTPSConnectionPool(host='openbook.wi.gov', port=443): Read timed out. (read timeout=15). Preserved existing archive cleanly."
   },
   "totals": {
     "rows": 8,
