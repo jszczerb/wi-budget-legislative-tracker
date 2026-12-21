@@ -11,9 +11,9 @@
   "agency_cursor": 0,
   "page_cursor": 1,
   "completed_years": [],
-  "last_run_utc": "2026-12-21T11:11:06+00:00",
+  "last_run_utc": "2026-12-19T01:50:09+00:00",
   "total_rows": 8,
-  "status": "endpoint_unreachable",
+  "status": "seeded_only",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "HTTP=None err=HTTPSConnectionPool(host='openbook.wi.gov', port=443): Read timed out. (read timeout=15). Preserved existing archive cleanly."
+  "last_note": "Seeded FY2026 sample structure (8 rows). Run live GitHub Actions workflow openbook-crawl.yml to archive OpenBook data."
 }
