@@ -2957,7 +2957,8 @@ def _generate_auggie_with_gemini(context_summary: str) -> dict[str, Any] | None:
     if requests is None:
         _LAST_GEMINI_STATUS["daily"] = "skipped: requests missing"
         return None
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    _gemini_model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{_gemini_model}:generateContent?key={api_key}"
     payload = {
         "contents": [{
             "parts": [{
@@ -3486,7 +3487,7 @@ def _load_archive_store(archive_path: Path | None) -> dict[str, list[dict[str, A
         except Exception:
             pass
     store["specials"] = [x for x in store["specials"] if not _is_junk_archive_entry(x) and not _is_thin_filler_special(x)]
-    # v7.7.1: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
+    # v7.7.2: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
     _rev_sp = _real_2027_29_revenue_estimates_special()
     if not any(str(s.get("slug") or "") == _rev_sp["slug"] for s in store["specials"]):
         store["specials"].insert(0, _rev_sp)
@@ -3600,7 +3601,8 @@ def _generate_special_with_gemini(topic: dict[str, Any]) -> dict[str, Any] | Non
     if requests is None:
         _LAST_GEMINI_STATUS["special"] = "skipped: requests missing"
         return None
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    _gemini_model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{_gemini_model}:generateContent?key={api_key}"
     dash_facts = _load_budget_dashboard_facts(topic)
     ctx = (
         f"Category: {topic['category']}\n"
@@ -3648,7 +3650,7 @@ def _generate_special_with_gemini(topic: dict[str, Any]) -> dict[str, Any] | Non
 
 
 def _compose_special_report(topic: dict[str, Any], today_cst: str) -> dict[str, Any] | None:
-    """v7.7.1: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
+    """v7.7.2: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
     Never publish empty Mad-Libs deterministic_auggie placeholder filler."""
     llm_out = _generate_special_with_gemini(topic)
     if not llm_out:
@@ -3686,7 +3688,8 @@ def maybe_add_daily_special(
     topic = pick_special_topic(sections, out)
     if topic:
         new_sp = _compose_special_report(topic, today_cst)
-        out.insert(0, new_sp)
+        if isinstance(new_sp, dict) and new_sp.get("slug"):
+            out.insert(0, new_sp)
     return out[:max_specials]
 
 
@@ -3942,14 +3945,14 @@ def build_digest(sections: dict[str, list[dict[str, Any]]], focus_agencies: list
         "bottom_line": edition["bottom_line"],
         "updates": edition.get("updates", []),
         "featured_special": (
-            {
-                "slug": archive["specials"][0]["slug"],
-                "headline": archive["specials"][0]["headline"],
-                "subject": archive["specials"][0]["subject"],
-                "category": archive["specials"][0]["category"],
-                "date": archive["specials"][0]["date"],
-            }
-            if isinstance(archive, dict) and archive.get("specials")
+            (lambda _sp: {
+                "slug": _sp["slug"],
+                "headline": _sp["headline"],
+                "subject": _sp["subject"],
+                "category": _sp["category"],
+                "date": _sp["date"],
+            })(next((s for s in (archive.get("specials") or []) if isinstance(s, dict) and s.get("slug")), None))
+            if isinstance(archive, dict) and any(isinstance(s, dict) and s.get("slug") for s in (archive.get("specials") or []))
             else None
         ),
         "highlights": highlights,
