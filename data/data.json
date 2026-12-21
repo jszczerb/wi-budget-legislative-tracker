@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-20T21:42:10+00:00",
+    "generated_at_utc": "2026-12-21T02:15:35+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -66,7 +66,7 @@
         "mode": "live",
         "ok": true,
         "count": 58,
-        "checked_at_utc": "2026-12-20T21:40:39+00:00",
+        "checked_at_utc": "2026-12-21T02:13:23+00:00",
         "error": "",
         "agency_count": 55,
         "focus_agency_count": 7,
@@ -88,7 +88,7 @@
         "mode": "live",
         "ok": true,
         "count": 593,
-        "checked_at_utc": "2026-12-20T21:40:48+00:00",
+        "checked_at_utc": "2026-12-21T02:13:46+00:00",
         "error": "",
         "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
         "current_year_count": 23,
@@ -109,7 +109,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-20T21:41:15+00:00",
+        "checked_at_utc": "2026-12-21T02:14:13+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -123,7 +123,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-20T21:41:25+00:00",
+        "checked_at_utc": "2026-12-21T02:14:24+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -137,7 +137,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T21:41:33+00:00",
+        "checked_at_utc": "2026-12-21T02:14:31+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -151,7 +151,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-20T21:41:35+00:00",
+        "checked_at_utc": "2026-12-21T02:14:34+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -165,7 +165,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T21:41:38+00:00",
+        "checked_at_utc": "2026-12-21T02:14:36+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -179,7 +179,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-20T21:41:40+00:00",
+        "checked_at_utc": "2026-12-21T02:14:38+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -193,7 +193,7 @@
         "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-20T21:41:47+00:00",
+        "checked_at_utc": "2026-12-21T02:15:07+00:00",
         "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
@@ -212,7 +212,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-20T21:42:09+00:00",
+        "checked_at_utc": "2026-12-21T02:15:33+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -228,7 +228,7 @@
         "mode": "live",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-20T21:41:47+00:00",
+        "checked_at_utc": "2026-12-21T02:15:07+00:00",
         "error": ""
       },
       {
@@ -241,7 +241,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-20T21:41:55+00:00",
+        "checked_at_utc": "2026-12-21T02:15:17+00:00",
         "error": ""
       },
       {
@@ -254,7 +254,7 @@
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-20T21:42:03+00:00",
+        "checked_at_utc": "2026-12-21T02:15:26+00:00",
         "error": ""
       },
       {
@@ -267,7 +267,7 @@
         "mode": "cached",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-20T21:42:08+00:00",
+        "checked_at_utc": "2026-12-21T02:15:31+00:00",
         "error": ""
       },
       {
@@ -280,18 +280,18 @@
         "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-20T21:41:47+00:00",
+        "checked_at_utc": "2026-12-21T02:15:07+00:00",
         "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-20T21:42:10+00:00",
+    "generated_at_utc": "2026-12-21T02:15:35+00:00",
     "date_cst": "2026-12-20",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "3:42 PM CST",
+    "last_checked_cst": "8:15 PM CST",
     "author_mode": "deterministic_auggie",
     "cabinet_summary": {
       "total": 15,
@@ -302,8 +302,8 @@
     },
     "notice": {
       "type": "no_change",
-      "since_cst": "2:48 PM CST",
-      "message": "No new developments since 2:48 PM CST. Morning edition stands as written.",
+      "since_cst": "3:42 PM CST",
+      "message": "No new developments since 3:42 PM CST. Morning edition stands as written.",
       "target_id": ""
     },
     "long_headline": "Madison Moves the Furniture: Skip to main content",
@@ -411,7 +411,7 @@
         "topics": [
           "IT Modernization"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab37"
@@ -425,7 +425,7 @@
         "topics": [
           "Procurement & Contracting"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab47"
@@ -439,7 +439,7 @@
         "topics": [
           "Procurement & Contracting"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab95"
@@ -453,7 +453,7 @@
         "topics": [
           "Procurement & Contracting"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab96"
@@ -467,7 +467,7 @@
         "topics": [
           "Procurement & Contracting"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab102"
@@ -481,7 +481,7 @@
         "topics": [
           "Citizen & Digital Services"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab146"
@@ -495,7 +495,7 @@
         "topics": [
           "Citizen & Digital Services"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab153"
@@ -509,7 +509,7 @@
         "topics": [
           "Citizen & Digital Services"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab164"
@@ -523,7 +523,7 @@
         "topics": [
           "Citizen & Digital Services"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab167"
@@ -537,7 +537,7 @@
         "topics": [
           "Citizen & Digital Services"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab168"
@@ -551,7 +551,7 @@
         "topics": [
           "Citizen & Digital Services"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab169"
@@ -565,7 +565,7 @@
         "topics": [
           "Citizen & Digital Services"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab180"
@@ -580,7 +580,7 @@
         "topics": [
           "Procurement & Contracting"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab232"
@@ -594,7 +594,7 @@
         "topics": [
           "Procurement & Contracting"
         ],
-        "date": "2026-12-20",
+        "date": "2026-12-21",
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab299"
@@ -620,7 +620,7 @@
             "section": "bills",
             "title": "2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registration plates. (FE)",
             "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab37",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           }
         ]
       },
@@ -631,19 +631,19 @@
             "section": "bills",
             "title": "2025 Assembly Bill 180 A - Enacted into Law Relating to: requiring the Department of Health Services to seek any necessary waiver to prohibit the purchase of candy or soft drinks with FoodShare benefi",
             "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab180",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           },
           {
             "section": "admin_rules",
             "title": "CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, removal and reduction of lead-based paint hazards and affecting small business.",
             "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_060",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           },
           {
             "section": "admin_rules",
             "title": "CR 26-057 ( Text ) Department of Health Services (DHS) Relating to trauma care.",
             "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_057",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           }
         ]
       },
@@ -654,19 +654,19 @@
             "section": "bills",
             "title": "2025 Assembly Bill 146 A - Veto Sustained Relating to: requests for information from employers about unemployment insurance claims.",
             "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab146",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           },
           {
             "section": "bills",
             "title": "2025 Assembly Bill 164 S - Available for Scheduling Relating to: various changes to the unemployment insurance law and federal Reemployment Services and Eligibility Assessment grants. (FE)",
             "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab164",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           },
           {
             "section": "bills",
             "title": "2025 Assembly Bill 167 A - Veto Sustained Relating to: various changes to the unemployment insurance law and requiring approval by the Joint Committee on Finance of certain federally authorized unempl",
             "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab167",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           }
         ]
       },
@@ -677,19 +677,19 @@
             "section": "admin_rules",
             "title": "CR 25-087 ( Text ) Department of Transportation (Trans) Relating to construction site erosion control and storm water management procedures for department actions.",
             "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_087",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           },
           {
             "section": "admin_rules",
             "title": "CR 25-049 ( Text ) Department of Transportation (Trans) Relating to vehicle odometer disclosure requirements.",
             "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_049",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           },
           {
             "section": "admin_rules",
             "title": "CR 25-022 ( Text ) Department of Transportation (Trans) Relating to standards for inspection for local bridge program.",
             "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_022",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           }
         ]
       },
@@ -700,7 +700,7 @@
             "section": "admin_rules",
             "title": "CR 26-059 ( Text ) Department of Employee Trust Funds (ETF) Relating to technical and minor substantive changes to update ETF rules.",
             "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_059",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           },
           {
             "section": "budget_requests",
@@ -723,19 +723,19 @@
             "section": "bills",
             "title": "2025 Assembly Bill 153 A - Enacted into Law Relating to: income change notifications for child support or maintenance orders.",
             "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab153",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           },
           {
             "section": "admin_rules",
             "title": "CR 26-014 ( Text ) Department of Children and Families (DCF) Relating to Wisconsin Works whole family approach to case management.",
             "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_014",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           },
           {
             "section": "admin_rules",
             "title": "CR 26-012 ( Text ) Department of Children and Families (DCF) Relating to Wisconsin Works required hours.",
             "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_012",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           }
         ]
       },
@@ -758,7 +758,7 @@
             "section": "bills",
             "title": "2025 Assembly Bill 47 A - Veterans and Military Affairs Relating to: tuition and fee remission for certain veterans and their dependents enrolled in the University of Wisconsin System or a technical c",
             "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab47",
-            "date": "2026-12-20"
+            "date": "2026-12-21"
           }
         ]
       }
@@ -1372,7 +1372,7 @@
   "digest_state": {
     "date_cst": "2026-12-20",
     "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "3:42 PM CST",
+    "last_checked_cst": "8:15 PM CST",
     "seen_count": 310
   },
   "budget_requests": [
@@ -13441,7 +13441,7 @@
       "topics": [
         "IT Modernization"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registration plates. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab37",
@@ -13459,7 +13459,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 40 A - Education Relating to: school safety grants and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab40",
@@ -13477,7 +13477,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 47 A - Veterans and Military Affairs Relating to: tuition and fee remission for certain veterans and their dependents enrolled in the University of Wisconsin System or a technical college. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab47",
@@ -13495,7 +13495,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 48 A - Education Relating to: providing state aid to reimburse public and private schools that provide free meals to all pupils for the costs of those meals and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab48",
@@ -13513,7 +13513,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 58 S - Licensing, Regulatory Reform, State and Federal Affairs Relating to: flags flown, hung, or displayed from a flagpole or the exterior of state and local buildings and eliminating a related administrative rule.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab58",
@@ -13531,7 +13531,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 62 A - Health, Aging and Long-Term Care Relating to: health care costs omnibus, granting rule-making authority, making an appropriation, and providing a penalty. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab62",
@@ -13549,7 +13549,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 84 A - Criminal Justice and Public Safety Relating to: prostitution crime surcharge and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab84",
@@ -13567,7 +13567,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 92 A - Rules Relating to: spinal cord injury research grants and symposia and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab92",
@@ -13585,7 +13585,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 95 A - Enacted into Law Relating to: ratification of the agreement negotiated between the University of Wisconsin-Madison and the Wisconsin State Building Trades Negotiating Committee, for the 2024-25 fiscal year, covering employees in the building trades crafts collective bargaining unit, and author",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab95",
@@ -13603,7 +13603,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 96 A - Enacted into Law Relating to: ratification of the agreement negotiated between the Board of Regents of the University of Wisconsin System and the Wisconsin State Building Trades Negotiating Committee, for the 2024-25 fiscal year, covering employees in the building trades crafts collective barg",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab96",
@@ -13621,7 +13621,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 102 A - Veto Sustained Relating to: designating University of Wisconsin and technical college sports and athletic teams based on the sex of the participants.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab102",
@@ -13639,7 +13639,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 117 S - Available for Scheduling Relating to: hunting of sandhill cranes, programs related to sandhill crane damage, providing an exemption from emergency rule procedures, granting rule-making authority, and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab117",
@@ -13657,7 +13657,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 118 A - Rules Relating to: a transition to grazing pilot program and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab118",
@@ -13675,7 +13675,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 141 A - Regulatory Licensing Reform Relating to: provisional social worker certificates and licenses.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab141",
@@ -13693,7 +13693,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 146 A - Veto Sustained Relating to: requests for information from employers about unemployment insurance claims.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab146",
@@ -13711,7 +13711,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 153 A - Enacted into Law Relating to: income change notifications for child support or maintenance orders.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab153",
@@ -13729,7 +13729,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 164 S - Available for Scheduling Relating to: various changes to the unemployment insurance law and federal Reemployment Services and Eligibility Assessment grants. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab164",
@@ -13747,7 +13747,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 167 A - Veto Sustained Relating to: various changes to the unemployment insurance law and requiring approval by the Joint Committee on Finance of certain federally authorized unemployment benefits. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab167",
@@ -13765,7 +13765,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 168 A - Veto Sustained Relating to: various changes to the unemployment insurance law. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab168",
@@ -13783,7 +13783,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 169 A - Veto Sustained Relating to: various changes to the unemployment insurance law. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab169",
@@ -13801,7 +13801,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 180 A - Enacted into Law Relating to: requiring the Department of Health Services to seek any necessary waiver to prohibit the purchase of candy or soft drinks with FoodShare benefits. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab180",
@@ -13819,7 +13819,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 186 A - Workforce Development, Labor, and Integrated Employment Relating to: study of guaranteed employment grant program and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab186",
@@ -13837,7 +13837,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 200 A - Transportation Relating to: applying the motor vehicle fuel tax supplier’s administrative allowance to diesel fuel, a motor vehicle fuel tax refund for evaporation losses, and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab200",
@@ -13855,7 +13855,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 204 A - Rules Relating to: creating a video game production tax credit and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab204",
@@ -13873,7 +13873,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 207 S - Licensing, Regulatory Reform, State and Federal Affairs Relating to: information provided to voters concerning proposed constitutional amendments and other statewide referenda. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab207",
@@ -13891,7 +13891,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 209 A - Rules Relating to: creating a hazard mitigation revolving loan program, creating a Great Lakes erosion control revolving loan program, providing an exemption from emergency rule procedures, granting rule-making authority, and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab209",
@@ -13909,7 +13909,7 @@
       "topics": [
         "Cybersecurity & Risk"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 215 A - Judiciary Relating to: eliminating the publication requirement for a name change petition seeking to conform an individual’s name with the individual’s gender identity.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab215",
@@ -13927,7 +13927,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 216 A - Rules Relating to: the amount and distribution of the real estate transfer fee, grants under the land information program, real property recording notification systems, and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab216",
@@ -13945,7 +13945,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 217 A - Enacted into Law Relating to: local government competitive bidding thresholds. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab217",
@@ -13963,7 +13963,7 @@
       "topics": [
         "IT Modernization"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 219 A - Enacted into Law Relating to: a tax credit for rail infrastructure modernization. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab219",
@@ -13981,7 +13981,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 231 A - Rules Relating to: creating a tax credit for expenses related to film production services and for capital investments made by a film production company, granting rule-making authority, and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab231",
@@ -14000,7 +14000,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 232 A - Enacted into Law Relating to: transferring adjudicatory functions for worker’s compensation from the Division of Hearings and Appeals in the Department of Administration to the Department of Workforce Development. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab232",
@@ -14018,7 +14018,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 250 A - Rules Relating to: funding for the War Memorial Center and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab250",
@@ -14036,7 +14036,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 275 A - Tabled Relating to: challenges to the validity of administrative rules and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab275",
@@ -14054,7 +14054,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 290 A - Transportation Relating to: special registration plates to support protecting pollinators and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab290",
@@ -14072,7 +14072,7 @@
       "topics": [
         "AI & Automation"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 292 A - Judiciary Relating to: the use of artificial intelligence or other machine assisted translation in court proceedings and of telephone or live audiovisual interpretation in criminal trials. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab292",
@@ -14090,7 +14090,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 299 A - Rules Relating to: provision of virtual mental health services for students at certain UW System institutions. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab299",
@@ -14108,7 +14108,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 301 A - Health, Aging and Long-Term Care Relating to: grants to mental health clubhouses and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab301",
@@ -14126,7 +14126,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 309 A - Tabled Relating to: immunity for 911 call centers and dispatchers that transfer callers to the national 988 Suicide and Crisis Lifeline.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab309",
@@ -14144,7 +14144,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 312 S - Licensing, Regulatory Reform, State and Federal Affairs Relating to: hours for voting by absentee ballot in person at the office of the municipal clerk or an alternate site. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab312",
@@ -14163,7 +14163,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Joint Committee",
       "summary": "Active Wisconsin Legislature joint committee page tracked for budget, IT, and agency oversight.",
       "url": "https://docs.legis.wisconsin.gov/2025/committees/joint#d_publisher_indices",
@@ -14178,7 +14178,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Joint Committee",
       "summary": "Active Wisconsin Legislature joint committee page tracked for budget, IT, and agency oversight.",
       "url": "https://docs.legis.wisconsin.gov/2025/committees/joint#d_publisher_archives",
@@ -14193,7 +14193,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Senate Committee",
       "summary": "Active Wisconsin Legislature senate committee page tracked for budget, IT, and agency oversight.",
       "url": "https://docs.legis.wisconsin.gov/2025/committees/senate#d_publisher_indices",
@@ -14208,7 +14208,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Senate Committee",
       "summary": "Active Wisconsin Legislature senate committee page tracked for budget, IT, and agency oversight.",
       "url": "https://docs.legis.wisconsin.gov/2025/committees/senate#d_publisher_archives",
@@ -14223,7 +14223,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Assembly Committee",
       "summary": "Active Wisconsin Legislature assembly committee page tracked for budget, IT, and agency oversight.",
       "url": "https://docs.legis.wisconsin.gov/2025/committees/assembly#d_publisher_indices",
@@ -14238,7 +14238,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "2025 Assembly Committee",
       "summary": "Active Wisconsin Legislature assembly committee page tracked for budget, IT, and agency oversight.",
       "url": "https://docs.legis.wisconsin.gov/2025/committees/assembly#d_publisher_archives",
@@ -14256,7 +14256,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, removal and reduction of lead-based paint hazards and affecting small business.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_060",
@@ -14274,7 +14274,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-059 ( Text ) Department of Employee Trust Funds (ETF) Relating to technical and minor substantive changes to update ETF rules.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_059",
@@ -14292,7 +14292,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-057 ( Text ) Department of Health Services (DHS) Relating to trauma care.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_057",
@@ -14311,7 +14311,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-044 ( Text ) Department of Workforce Development (DWD) Department of Administration-Division of Hearings and Appeals (HA) Relating to worker's compensation hearings and adjudicatory functions.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_044",
@@ -14329,7 +14329,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-040 ( Text ) Department of Workforce Development (DWD) Relating to mandatory training regarding human trafficking for employees who are likely to interact with the public and vulnerable individuals, and affecting small business, as defined under s. 227.114 (1).",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_040",
@@ -14347,7 +14347,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-039 ( Text ) Department of Health Services (DHS) Relating to crisis hostels.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_039",
@@ -14365,7 +14365,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-035 ( Text ) Department of Natural Resources (NR) Relating to setting numeric standards to minimize the concentration of polluting substances for certain Per- and Polyfluoroalkyl Substances (PFAS) in groundwater based on the 2025 DHS recommendations.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_035",
@@ -14383,7 +14383,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-033 ( Text ) Department of Health Services (DHS) Relating to adiation protection requirements for radiation producing machines and radioactive materials.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_033",
@@ -14401,7 +14401,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-026 ( Text ) Department of Health Services (DHS) Relating to licensed adult family homes.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_026",
@@ -14419,7 +14419,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-015 ( Text ) Department of Workforce Development (DWD) Relating to child labor and street trades.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_015",
@@ -14437,7 +14437,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-014 ( Text ) Department of Children and Families (DCF) Relating to Wisconsin Works whole family approach to case management.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_014",
@@ -14455,7 +14455,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-012 ( Text ) Department of Children and Families (DCF) Relating to Wisconsin Works required hours.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_012",
@@ -14473,7 +14473,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-011 ( Text ) Department of Children and Families (DCF) Relating to child care subsidy with federal CCDF requirements and other updates.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_011",
@@ -14491,7 +14491,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-010 ( Text ) Department of Children and Families (DCF) Relating to large family child care centers and assistant child care teachers.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_010",
@@ -14510,7 +14510,7 @@
         "Citizen & Digital Services",
         "Cybersecurity & Risk"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-009 ( Text ) Department of Children and Families (DCF) Relating to child care certification and licensing compliance with federal Child Care Development Fund (CCDF) requirements.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_009",
@@ -14528,7 +14528,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-008 ( Text ) Department of Health Services (DHS) Relating to support for persons with dementia and their caregivers.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_008",
@@ -14546,7 +14546,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 26-005 ( Text ) Department of Children and Families (DCF) Relating to group home licensing.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_005",
@@ -14564,7 +14564,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-087 ( Text ) Department of Transportation (Trans) Relating to construction site erosion control and storm water management procedures for department actions.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_087",
@@ -14582,7 +14582,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-086 ( Text ) Department of Health Services (DHS) Relating to the Wisconsin birth defect and surveillance system.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_086",
@@ -14600,7 +14600,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-078 ( Text ) Department of Health Services (DHS) Relating to school-based services and school-based service providers under Medical Assistance.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_078",
@@ -14618,7 +14618,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-072 ( Text ) Department of Health Services (DHS) Relating to redistribution of closed nursing home beds.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_072",
@@ -14636,7 +14636,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-055 ( Text ) Department of Health Services (DHS) Relating to the 2023 biennial review of rules under s. 227.29, Stats.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_055",
@@ -14654,7 +14654,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-054 ( Text ) Department of Health Services (DHS) Relating to community substance use services standards and medical assistance certification and reimbursement for certain substance use services.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_054",
@@ -14672,7 +14672,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-051 ( Text ) Department of Health Services (DHS) Relating to crisis urgent care and observation facilities.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_051",
@@ -14690,7 +14690,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-049 ( Text ) Department of Transportation (Trans) Relating to vehicle odometer disclosure requirements.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_049",
@@ -14708,7 +14708,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-046 ( Text ) Department of Workforce Development (DWD) Relating to technical education equipment.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_046",
@@ -14726,7 +14726,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-043 ( Text ) Department of Children and Families (DCF) Relating to foster home licensing.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_043",
@@ -14744,7 +14744,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-030 ( Text ) Department of Safety and Professional Services (SPS) Relating to online auctions.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_030",
@@ -14762,7 +14762,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-022 ( Text ) Department of Transportation (Trans) Relating to standards for inspection for local bridge program.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_022",
@@ -14780,7 +14780,7 @@
       "topics": [
         "Citizen & Digital Services"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Pending / Posted Rule",
       "summary": "CR 25-014 ( Text ) Department of Natural Resources (NR) Relating to water well driller, heat exchange driller, and pump installer licensing and registration; and drilling rig operator registration, and affecting small business.",
       "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_014",
@@ -14799,7 +14799,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Capitol Today",
       "summary": "Senate Home Senators Committees Session Chief Clerk Sergeant at Arms Civics Education Human Resources",
       "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate",
@@ -14816,7 +14816,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Capitol Today",
       "summary": "Senate Home Senators Committees Session Chief Clerk Sergeant at Arms Civics Education Human Resources",
       "url": "http://insession.legis.wisconsin.gov/senate",
@@ -14833,7 +14833,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Capitol Today",
       "summary": "Assembly Home Representatives Committees Session Chief Clerk Sergeant at Arms Human Resources",
       "url": "http://insession.legis.wisconsin.gov/assembly",
@@ -14850,7 +14850,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Capitol Today",
       "summary": "Schedule Joint Senate Assembly Study",
       "url": "http://committeeschedule.legis.wisconsin.gov/",
@@ -14867,7 +14867,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Capitol Today",
       "summary": "Schedule Joint Senate Assembly Study",
       "url": "https://docs.legis.wisconsin.gov/2025/committees/joint",
@@ -14884,7 +14884,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Capitol Today",
       "summary": "Schedule Joint Senate Assembly Study",
       "url": "https://docs.legis.wisconsin.gov/2025/committees/senate",
@@ -14901,7 +14901,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Capitol Today",
       "summary": "Schedule Joint Senate Assembly Study",
       "url": "https://docs.legis.wisconsin.gov/2025/committees/assembly",
@@ -14918,7 +14918,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Capitol Today",
       "summary": "Schedule Joint Senate Assembly Study",
       "url": "https://docs.legis.wisconsin.gov/misc/lc/study",
@@ -14935,7 +14935,7 @@
       "topics": [
         "Cybersecurity & Risk"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Capitol Today",
       "summary": "Legislative Audit Bureau",
       "url": "https://legis.wisconsin.gov/lab",
@@ -14952,7 +14952,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Capitol Today",
       "summary": "2025 Assembly Bill 50 - Governor's Budget",
       "url": "https://docs.legis.wisconsin.gov/2025/related/proposals/ab50.pdf",
@@ -14969,7 +14969,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Assembly",
       "summary": "Skip to main content",
       "url": "https://insession.legis.wisconsin.gov/assembly#homePgContentSect",
@@ -14986,7 +14986,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Assembly",
       "summary": "Wisconsin Assembly InSession",
       "url": "https://insession.legis.wisconsin.gov/Assembly",
@@ -15003,7 +15003,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Assembly",
       "summary": "Views Calendar | Current Item",
       "url": "https://insession.legis.wisconsin.gov/assembly",
@@ -15020,7 +15020,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Assembly",
       "summary": "Views Calendar | Current Item",
       "url": "https://insession.legis.wisconsin.gov/Assembly/CurrentItemView",
@@ -15037,7 +15037,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Assembly",
       "summary": "Views Calendar | Current Item Search Live Feed Legislators Representatives | Assembly Seating Chart | Senators Rules Assembly Rules | Senate Rules | Joint Rules Senate",
       "url": "https://insession.legis.wisconsin.gov/Assembly/GoToPropView",
@@ -15054,7 +15054,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Assembly",
       "summary": "Legislators Representatives | Assembly Seating Chart | Senators",
       "url": "https://insession.legis.wisconsin.gov/Assembly/AsmSeatingChartView?CollapsedOob=False",
@@ -15071,7 +15071,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Assembly",
       "summary": "Views Calendar | Current Item Search Live Feed Legislators Representatives | Assembly Seating Chart | Senators Rules Assembly Rules | Senate Rules | Joint Rules Senate",
       "url": "https://insession.legis.wisconsin.gov/Senate",
@@ -15088,7 +15088,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Assembly",
       "summary": "X Current Item Calendar Search Live Feed Legislators Representatives Senators Rules Assembly Senate Joint Senate",
       "url": "https://insession.legis.wisconsin.gov/Assembly/AgendaMobileView",
@@ -15105,7 +15105,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Assembly",
       "summary": "Legislators Representatives Senators",
       "url": "https://insession.legis.wisconsin.gov/assembly#mobileLegislatorsDropDownList",
@@ -15122,7 +15122,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Assembly",
       "summary": "Rules Assembly Senate Joint",
       "url": "https://insession.legis.wisconsin.gov/assembly#mobileRulesDropDownList",
@@ -15139,7 +15139,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Assembly",
       "summary": "Previous Next",
       "url": "https://insession.legis.wisconsin.gov/Assembly/CurrentItemView?agendaItemId=0&followingLive=False",
@@ -15156,7 +15156,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Assembly",
       "summary": "MY6 AB1 by Joint Committee on Finance (Detail)",
       "url": "https://insession.legis.wisconsin.gov/Home/ProposalSessionInfo?isSenateAgenda=False&legItemId=33467&agendaId=2429",
@@ -15173,7 +15173,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Senate",
       "summary": "Skip to main content",
       "url": "https://insession.legis.wisconsin.gov/senate#homePgContentSect",
@@ -15190,7 +15190,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Senate",
       "summary": "Views Calendar | Current Item",
       "url": "https://insession.legis.wisconsin.gov/senate",
@@ -15207,7 +15207,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "Senate",
       "summary": "Views Calendar | Current Item",
       "url": "https://insession.legis.wisconsin.gov/Senate/CurrentItemView",
@@ -15226,7 +15226,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Skip navigation",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/#main_content",
@@ -15243,7 +15243,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Home Senate Assembly Committees Service Agencies Docs Options Help",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/#d_senate",
@@ -15260,7 +15260,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Home Senate Assembly Committees Service Agencies Docs Options Help",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/#d_assembly",
@@ -15277,7 +15277,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Committees",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/#d_committees",
@@ -15294,7 +15294,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Service Agencies",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/#d_service_agencies",
@@ -15311,7 +15311,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Home Senate Assembly Committees Service Agencies Docs Options Help",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/#d_publisher_documents",
@@ -15328,7 +15328,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Home Senate Assembly Committees Service Agencies Docs Options Help",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/#d_publisher_options",
@@ -15345,7 +15345,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "2025 Biennium",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/#d_publisher_current",
@@ -15362,7 +15362,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "2025 Biennium Statutes Admin. Rules Indices Miscellaneous Archives Home",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/#d_publisher_indices",
@@ -15379,7 +15379,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Miscellaneous",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/#d_publisher_misc",
@@ -15396,7 +15396,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "2025 Biennium Statutes Admin. Rules Indices Miscellaneous Archives Home",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/#d_publisher_archives",
@@ -15413,7 +15413,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Feeds Preferences Show tree Hide tree Feedback Help Home",
       "url": "https://docs.legis.wisconsin.gov/frame/misc/lfb/jfcmotions/",
@@ -15430,7 +15430,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Feeds Preferences Show tree Hide tree Feedback Help Home",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions",
@@ -15447,7 +15447,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Menu » Miscellaneous Documents » Legislative Fiscal Bureau Documents » Joint Committee On Finance Budget Motions 2025 2023 2021 2019 /misc/lfb/jfcmotions",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/2025",
@@ -15464,7 +15464,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Menu » Miscellaneous Documents » Legislative Fiscal Bureau Documents » Joint Committee On Finance Budget Motions 2025 2023 2021 2019 /misc/lfb/jfcmotions",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/2023",
@@ -15481,7 +15481,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Menu » Miscellaneous Documents » Legislative Fiscal Bureau Documents » Joint Committee On Finance Budget Motions 2025 2023 2021 2019 /misc/lfb/jfcmotions",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/2021",
@@ -15498,7 +15498,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Menu » Miscellaneous Documents » Legislative Fiscal Bureau Documents » Joint Committee On Finance Budget Motions 2025 2023 2021 2019 /misc/lfb/jfcmotions",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/2019",
@@ -15515,7 +15515,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Skip navigation",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/#main_content",
@@ -15532,7 +15532,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Home Senate Assembly Committees Service Agencies Docs Options Help",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/#d_senate",
@@ -15549,7 +15549,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Home Senate Assembly Committees Service Agencies Docs Options Help",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/#d_assembly",
@@ -15566,7 +15566,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Committees",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/#d_committees",
@@ -15583,7 +15583,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Service Agencies",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/#d_service_agencies",
@@ -15600,7 +15600,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Home Senate Assembly Committees Service Agencies Docs Options Help",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/#d_publisher_documents",
@@ -15617,7 +15617,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Home Senate Assembly Committees Service Agencies Docs Options Help",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/#d_publisher_options",
@@ -15634,7 +15634,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "2025 Biennium",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/#d_publisher_current",
@@ -15651,7 +15651,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "2025 Biennium Statutes Admin. Rules Indices Miscellaneous Archives Home",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/#d_publisher_indices",
@@ -15668,7 +15668,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Miscellaneous",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/#d_publisher_misc",
@@ -15685,7 +15685,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "2025 Biennium Statutes Admin. Rules Indices Miscellaneous Archives Home",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/budget/#d_publisher_archives",
@@ -15702,7 +15702,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Feeds Preferences Show tree Hide tree Feedback Help Home",
       "url": "https://docs.legis.wisconsin.gov/frame/misc/lfb/budget/",
@@ -15719,7 +15719,7 @@
       "topics": [
         "Procurement & Contracting"
       ],
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "status": "LFB / JFC Public Doc",
       "summary": "Feeds Preferences Show tree Hide tree Feedback Help Home",
       "url": "https://docs.legis.wisconsin.gov/misc/lfb/budget",
