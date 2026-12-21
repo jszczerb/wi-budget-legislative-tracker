@@ -3487,7 +3487,7 @@ def _load_archive_store(archive_path: Path | None) -> dict[str, list[dict[str, A
         except Exception:
             pass
     store["specials"] = [x for x in store["specials"] if not _is_junk_archive_entry(x) and not _is_thin_filler_special(x)]
-    # v7.7.2: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
+    # v7.8.0: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
     _rev_sp = _real_2027_29_revenue_estimates_special()
     if not any(str(s.get("slug") or "") == _rev_sp["slug"] for s in store["specials"]):
         store["specials"].insert(0, _rev_sp)
@@ -3650,7 +3650,7 @@ def _generate_special_with_gemini(topic: dict[str, Any]) -> dict[str, Any] | Non
 
 
 def _compose_special_report(topic: dict[str, Any], today_cst: str) -> dict[str, Any] | None:
-    """v7.7.2: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
+    """v7.8.0: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
     Never publish empty Mad-Libs deterministic_auggie placeholder filler."""
     llm_out = _generate_special_with_gemini(topic)
     if not llm_out:
@@ -5082,13 +5082,44 @@ def scrape_lab_reports(
     seen_urls: set[str] = set()
     errors: list[str] = []
 
-    for label_name, url in [("current_year", current_url), ("archive", archive_url)]:
+    # v7.8.0: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
+    archive_cache_path = Path(__file__).resolve().parent / "data" / "lab_archive_cache.json"
+    archive_cached_items: list[dict[str, Any]] = []
+    archive_cache_fresh = False
+    if archive_cache_path.exists():
+        try:
+            _ac = json.loads(archive_cache_path.read_text(encoding="utf-8"))
+            _ts_raw = _ac.get("refreshed_at_utc") or ""
+            _items = _ac.get("items") or []
+            if _ts_raw and isinstance(_items, list) and _items:
+                _ts = dt.datetime.fromisoformat(str(_ts_raw).replace("Z", "+00:00"))
+                _age_days = (dt.datetime.now(dt.timezone.utc) - _ts).total_seconds() / 86400.0
+                if _age_days < 7.0:
+                    archive_cached_items = _items
+                    archive_cache_fresh = True
+        except Exception:
+            archive_cache_fresh = False
+
+    targets = [("current_year", current_url)]
+    if not archive_cache_fresh:
+        targets.append(("archive", archive_url))
+
+    for label_name, url in targets:
         f_ok, f_status, f_body, f_err = fetch_url(url, timeout=25, max_retries=2)
         if f_status is not None and (st.get("http_status") is None or f_ok):
             st["http_status"] = f_status
         if f_ok and f_body:
             parsed = _parse_lab_index_page(f_body.decode("utf-8", errors="replace"), url, focus_agencies_cfg)
             st[f"{label_name}_count"] = len(parsed)
+            if label_name == "archive" and parsed:
+                try:
+                    archive_cache_path.parent.mkdir(parents=True, exist_ok=True)
+                    archive_cache_path.write_text(
+                        json.dumps({"refreshed_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "count": len(parsed), "items": parsed}, indent=2, ensure_ascii=False),
+                        encoding="utf-8",
+                    )
+                except Exception:
+                    pass
             for row in parsed:
                 if row["url"] not in seen_urls:
                     seen_urls.add(row["url"])
@@ -5096,6 +5127,15 @@ def scrape_lab_reports(
         else:
             errors.append(f"{label_name} HTTP {f_status}: {f_err}")
             st[f"{label_name}_count"] = 0
+
+    if archive_cache_fresh and archive_cached_items:
+        _log(f"  [lab] reusing fresh 7d archive cache ({len(archive_cached_items)} reports, 2005-2025)")
+        st["archive_count"] = len(archive_cached_items)
+        st["archive_cached"] = True
+        for row in archive_cached_items:
+            if row.get("url") and row["url"] not in seen_urls:
+                seen_urls.add(row["url"])
+                all_items.append(row)
 
     if not all_items:
         cached = (cache_data or {}).get("lab_reports") or []
@@ -5192,6 +5232,24 @@ def run_tracker(
             _log(f"  [budget_dashboards] ready={dash_manifest.get('dashboards_ready')}/{dash_manifest.get('total_docs')} cached={dash_manifest.get('cached_reused')} failed={dash_manifest.get('failed')} items={dash_manifest.get('total_items_extracted')}")
         except Exception as _dash_err:
             _log(f"  [budget_dashboards] skipped due to error: {_dash_err}")
+        # v7.8.0: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
+        _lab_sum_status = "not_run"
+        try:
+            import lab_summary_builder
+            lab_sum_out = output_path.parent / "lab_summaries"
+            lab_sum_manifest = _timed(
+                "LAB One-Page Summaries (incremental, generate-once)",
+                lambda: lab_summary_builder.build_lab_summaries(
+                    data_sections.get("lab_reports") or [],
+                    out_dir=lab_sum_out,
+                    allow_deterministic_extract=False,
+                ),
+            )
+            _lab_sum_status = lab_sum_manifest.get("last_status", "ok")
+            _log(f"  [lab_summaries] ready={lab_sum_manifest.get('summaries_ready')}/{lab_sum_manifest.get('total_reports')} created={lab_sum_manifest.get('created_this_run')} reused={lab_sum_manifest.get('cached_reused')} skipped={lab_sum_manifest.get('skipped_failed')}")
+        except Exception as _lse:
+            _lab_sum_status = f"error: {type(_lse).__name__}: {_lse}"
+            _log(f"  [lab_summaries] skipped due to error: {_lse}")
         crosswalk_bills_and_lobbying(data_sections["bills"], data_sections["lobbying"], lob_session)
         data_sections.setdefault("lobbyists", [])
 
@@ -5217,6 +5275,24 @@ def run_tracker(
 
         budget_res = _timed("DOA Budget Requests", lambda: scrape_doa_budget_requests(config, parse_pdfs=parse_pdfs))
         lab_rows, lab_st = _timed("WI Legislative Audit Bureau Reports (2005-present)", lambda: scrape_lab_reports(config, cache_data=cache_data))
+        _lab_sum_status = "not_run"
+        try:
+            import lab_summary_builder
+            _ls_man = _timed(
+                "LAB One-Page Summaries (incremental, generate-once)",
+                lambda: lab_summary_builder.build_lab_summaries(
+                    lab_rows,
+                    out_dir=output_path.parent / "lab_summaries",
+                    allow_deterministic_extract=False,
+                ),
+            )
+            _lab_sum_status = _ls_man.get("last_status", "ok")
+            lab_st["summaries_ready"] = _ls_man.get("summaries_ready", 0)
+            lab_st["summaries_created"] = _ls_man.get("created_this_run", 0)
+            _log(f"  [lab_summaries] ready={_ls_man.get('summaries_ready')}/{_ls_man.get('total_reports')} created={_ls_man.get('created_this_run')} reused={_ls_man.get('cached_reused')} skipped={_ls_man.get('skipped_failed')}")
+        except Exception as _lse:
+            _lab_sum_status = f"error: {type(_lse).__name__}: {_lse}"
+            _log(f"  [lab_summaries] skipped due to error: {_lse}")
         bills_rows, bills_st = _timed("WI Legislature Bills", lambda: scrape_legis_bills(config))
         comms_res = _timed("WI Legislature Committees", lambda: scrape_legis_committees(config))
         rules_res = _timed("WI Admin Rules (HTML-first 45s)", lambda: scrape_admin_rules(config))
@@ -5309,6 +5385,7 @@ def run_tracker(
             "topic_categories": list(config["keywords"].keys()),
             "cabinet_summary": compute_cabinet_summary(data_sections.get("cabinet_tracker")),
             "gemini_status": dict(_LAST_GEMINI_STATUS),
+            "lab_summary_status": locals().get("_lab_sum_status", "not_run"),
             "counts": {k: len(v) for k, v in data_sections.items()},
             "sources_status": source_statuses,
         },

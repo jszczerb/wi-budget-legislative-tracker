@@ -1,0 +1,40 @@
+{
+  "slug": "26-19-state-investment-fund",
+  "report_number": "26-19",
+  "label": "Report 26-19",
+  "title": "State Investment Fund",
+  "date": "2026-12-01",
+  "year": 2026,
+  "report_type": "Financial Audit",
+  "agency": "SWIB",
+  "agencies": [
+    "SWIB",
+    "WRS",
+    "Statewide"
+  ],
+  "is_focus_agency": false,
+  "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-19-state-investment-fund/",
+  "pdf_url": "https://www.swib.state.wi.us/wp-content/uploads/2026/12/FY26-SIF-Annual-Financial-Report-with-Opinion-Pending-Board-Approval.pdf",
+  "generated_at_utc": "2026-12-21T19:06:30+00:00",
+  "generated_by": "official_lab_extract",
+  "headline": "State Investment Fund (LAB Report 26-19)",
+  "bottom_line": "Archived Reports by Year (2005-2025) The State of Wisconsin Investment Board (SWIB) manages the State Investment Fund. The State Investment Fund invests the excess operating cash balances of State of Wisconsin agencies, the Wisconsin Retirement System, and the Wisconsin Local Government Investment Pool (LGIP).",
+  "key_findings": [
+    "We provided an unmodified opinion on the financial statements and related notes of the State Investment Fund as of and for the year ended June 30, 2026.",
+    "Our unmodified opinion is included in SWIB’s State Investment Fund Annual Financial Report .",
+    "Participant shares held by State of Wisconsin agencies decreased from $13.7 billion as of June 30, 2025 , to $12.8 billion as of June 30, 2026 .",
+    "The net position of the State Investment Fund decreased from $23.8 billion as of June 30, 2025, to $23.7 billion as of June 30, 2026 Net position is a measure of overall financial condition and reflects the total shares of the participants in the State Investment Fund."
+  ],
+  "numbers_that_matter": [
+    "State of Wisconsin agencies held 54.0 percent of the total participant shares in the State Investment Fund as of June 30, 2026 Participants in the State Investment Fund hold shares in the pool of investments.",
+    "Total participant shares were $23.7 billion as of June 30, 2026 .",
+    "Participant shares held by State of Wisconsin agencies decreased from $13.7 billion as of June 30, 2025 , to $12.8 billion as of June 30, 2026 .",
+    "The LGIP held $7.6 billion , or 32.0 percent , of total participant shares in the State Investment Fund."
+  ],
+  "recommendations": [
+    "The risk of not detecting a material misstatement resulting from fraud is higher than one resulting from error, as fraud may involve collusion, forgery, intentional omissions, misrepresentations, or the override of internal control.",
+    "In addition, we obtained an understanding of internal control relevant to the audit in order to design audit procedures that were appropriate in the circumstances, but not for the purpose of expressing an opinion on the effectiveness of SWIB’s internal control.",
+    "We are required to communicate with those charged with governance regarding, among other matters, the planned scope and timing of the audit, significant audit findings, and certain internal control-related matters that we identified during the audit."
+  ],
+  "who_it_affects": "Affects SWIB, the Joint Legislative Audit Committee, state lawmakers overseeing program funding, and Wisconsin residents served by the audited program."
+}

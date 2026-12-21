@@ -1,0 +1,33 @@
+{
+  "slug": "26-09-state-retiree-health-insurance-reporting-for-the-state-of-wisconsin",
+  "report_number": "26-09",
+  "label": "Report 26-09",
+  "title": "State Retiree Health Insurance Reporting for the State of Wisconsin",
+  "date": "2026-01-01",
+  "year": 2026,
+  "report_type": "Financial Audit",
+  "agency": "WRS",
+  "agencies": [
+    "WRS",
+    "Statewide"
+  ],
+  "is_focus_agency": false,
+  "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-09-state-retiree-health-insurance-reporting-for-the-state-of-wisconsin/",
+  "pdf_url": "",
+  "generated_at_utc": "2026-12-21T19:06:39+00:00",
+  "generated_by": "official_lab_extract",
+  "headline": "State Retiree Health Insurance Reporting for the State of Wisconsin (LAB Report 26-09)",
+  "bottom_line": "Archived Reports by Year (2005-2025) The State Retiree Health Insurance program, which is one of the other postemployment benefits (OPEB) plans offered by the State of Wisconsin to eligible retirees, is administered by the Wisconsin Department of Employee Trust Funds (ETF). OPEB refers to the benefits, other than pensions, that a state or local government employee may receive after they have left employment, generally upon retirement.",
+  "key_findings": [
+    "We provided unmodified opinions on the Schedule of Employer Allocations of the State Retiree Health Insurance program , the total amounts in certain columns in the Schedule of OPEB Amounts by Participating Employer of the State Retiree Health Insurance program, and the related notes to these employer schedules as of and for the year ended June 30, 2025.",
+    "DOA reported a total OPEB liability of $842.1 million as of June 30, 2025, for the State Retiree Health Insurance program Although the State does not directly pay any portion of the premium for retirees who choose to participate in the program, the State does pay higher premiums for its active employees than it otherwise would if retirees were excluded.",
+    "The total OPEB liability for the State Retiree Health Insurance program increased from $838.5 million as of June 30, 2024 , to $842.1 million as of June 30, 2025 , or by 0.4 percent ."
+  ],
+  "numbers_that_matter": [
+    "The total OPEB liability for the State Retiree Health Insurance program increased from $838.5 million as of June 30, 2024 , to $842.1 million as of June 30, 2025 , or by 0.4 percent ."
+  ],
+  "recommendations": [
+    "We conducted our audit by auditing the employer schedules and related notes in accordance with applicable government auditing standards, issuing our auditor’s opinions, reviewing internal controls, and issuing our auditor’s report on internal control and compliance ."
+  ],
+  "who_it_affects": "Affects WRS, the Joint Legislative Audit Committee, state lawmakers overseeing program funding, and Wisconsin residents served by the audited program."
+}

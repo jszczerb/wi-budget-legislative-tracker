@@ -1,0 +1,39 @@
+{
+  "slug": "26-17-state-of-wisconsin-investment-board",
+  "report_number": "26-17",
+  "label": "Report 26-17",
+  "title": "State of Wisconsin Investment Board",
+  "date": "2026-01-01",
+  "year": 2026,
+  "report_type": "Audit Report",
+  "agency": "SWIB",
+  "agencies": [
+    "SWIB",
+    "Statewide"
+  ],
+  "is_focus_agency": false,
+  "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-17-state-of-wisconsin-investment-board/",
+  "pdf_url": "",
+  "generated_at_utc": "2026-12-21T19:06:33+00:00",
+  "generated_by": "official_lab_extract",
+  "headline": "State of Wisconsin Investment Board (LAB Report 26-17)",
+  "bottom_line": "Archived Reports by Year (2005-2025) The State of Wisconsin Investment Board (SWIB) invests assets for the Wisconsin Retirement System (WRS) and six other funds. On December 31, 2025, SWIB managed $178.2 billion in assets, including $154.7 billion in WRS assets.",
+  "key_findings": [
+    "As of December 2025, the Core Fund and Variable Fund exceeded their five-year benchmarks SWIB manages WRS assets in two funds.",
+    "The 20-year average annual investment return of the Core Fund exceeded the long-term expected rate-of-return from 2021 through 2025 Based on actuarial recommendations, the ETF Board approves a long-term expected rate-of-return for the annual performance of WRS investments.",
+    "The proportion of assets managed internally by SWIB has decreased from 53.3 percent as of December 31, 2021, to 52.1 percent as of December 31, 2025.",
+    "Between December 31, 2021, and December 31, 2025, the proportion of assets managed internally decreased to a low of 45.0 percent as of December 31, 2022, before increasing to 45.4 percent as of December 31, 2023, and to 46.1 percent as of December 31, 2024."
+  ],
+  "numbers_that_matter": [
+    "On December 31, 2025, SWIB managed $178.2 billion in assets, including $154.7 billion in WRS assets.",
+    "This rate was 7.2 percent from 2011 through 2018, 7.0 percent from 2019 through 2021, and 6.8 percent since 2022.",
+    "The 30-year average annual investment return, which was 8.0 percent in December 2025, remained above the assumption from 2016 through 2025.",
+    "SWIB uses a mix of internal and external management Total assets managed were $165.7 billion in 2021, $143.3 billion in 2022, $155.1 billion in 2023, $162.8 billion in 2024, and $178.2 billion in 2025."
+  ],
+  "recommendations": [
+    "SWIB should comply with statutes by providing reports of changes to investment policies to the Legislature upon adopting any change The Board of Trustees is responsible for approving changes to its WRS investment policy.",
+    "Stats., to submit a report to the Legislature summarizing the change.",
+    "We recommend SWIB comply with s. 25.17 (14r), Wis."
+  ],
+  "who_it_affects": "Affects SWIB, the Joint Legislative Audit Committee, state lawmakers overseeing program funding, and Wisconsin residents served by the audited program."
+}

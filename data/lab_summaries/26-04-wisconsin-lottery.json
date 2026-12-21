@@ -1,0 +1,35 @@
+{
+  "slug": "26-04-wisconsin-lottery",
+  "report_number": "26-04",
+  "label": "Report 26-04",
+  "title": "Wisconsin Lottery",
+  "date": "2026-01-01",
+  "year": 2026,
+  "report_type": "Financial Audit",
+  "agency": "DOR",
+  "agencies": [
+    "DOR"
+  ],
+  "is_focus_agency": false,
+  "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-04-wisconsin-lottery/",
+  "pdf_url": "",
+  "generated_at_utc": "2026-12-21T19:06:42+00:00",
+  "generated_by": "official_lab_extract",
+  "headline": "Wisconsin Lottery (LAB Report 26-04)",
+  "bottom_line": "Archived Reports by Year (2005-2025) The Wisconsin Lottery sells instant tickets and lotto tickets, and participates in the multijurisdictional Powerball and Mega Millions lotto games. The Wisconsin Constitution and Wisconsin Statutes impose certain limitations on lottery expenses.",
+  "key_findings": [
+    "We provided unmodified opinions on the Wisconsin Lottery’s financial statements as of and for the years ended June 30, 2025 , and June 30, 2024 .",
+    "The provision of GPR funding increased net lottery proceeds available for the Lottery and Gaming Tax Credit in FY 2024-25 .",
+    "However, the actual amount distributed for the Lottery and Gaming Tax Credit decreased from $365.4 million in FY 2023-24 to $315.2 million in FY 2024-25 , or by 13.7 percent , due to lower than anticipated ticket sales.",
+    "Wisconsin Lottery ticket sales decreased from $954.8 million in FY 2023-24 to $861.8 million in FY 2024-25, or by 9.7 percent Sales of instant tickets , which are scratch-off and pull-tab tickets, decreased by $4.4 million , or by 0.7 percent , from FY 2023-24 to FY 2024-25 ."
+  ],
+  "numbers_that_matter": [
+    "However, the actual amount distributed for the Lottery and Gaming Tax Credit decreased from $365.4 million in FY 2023-24 to $315.2 million in FY 2024-25 , or by 13.7 percent , due to lower than anticipated ticket sales.",
+    "The actual amount distributed was $236.3 million in FY 2020-21 , $340.2 million in FY 2021-22 , and $319.7 million in FY 2022-23 .",
+    "In October 2025 , the Wisconsin Department of Administration and the Legislature’s Joint Committee on Finance authorized the use of $292.8 million in net lottery proceeds for the FY 2025-26 Lottery and Gaming Tax Credit."
+  ],
+  "recommendations": [
+    "We conducted this financial audit by auditing the Wisconsin Lottery’s financial statements in accordance with applicable government auditing standards, issuing our auditor’s opinion, reviewing internal controls, and issuing our auditor’s report on internal control and compliance ."
+  ],
+  "who_it_affects": "Affects DOR, the Joint Legislative Audit Committee, state lawmakers overseeing program funding, and Wisconsin residents served by the audited program."
+}

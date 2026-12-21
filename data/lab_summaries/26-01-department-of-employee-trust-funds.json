@@ -1,0 +1,36 @@
+{
+  "slug": "26-01-department-of-employee-trust-funds",
+  "report_number": "26-01",
+  "label": "Report 26-01",
+  "title": "Department of Employee Trust Funds",
+  "date": "2026-01-01",
+  "year": 2026,
+  "report_type": "Audit Report",
+  "agency": "ETF",
+  "agencies": [
+    "ETF"
+  ],
+  "is_focus_agency": true,
+  "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-01-department-of-employee-trust-funds/",
+  "pdf_url": "",
+  "generated_at_utc": "2026-12-21T19:06:44+00:00",
+  "generated_by": "official_lab_extract",
+  "headline": "Department of Employee Trust Funds (LAB Report 26-01)",
+  "bottom_line": "Archived Reports by Year (2005-2025) Department of Employee Trust Funds We provided unmodified opinions on the financial statements for the separate funds presented in the Department of Employee Trust Funds’ (ETF’s) 2024 Annual Comprehensive Financial Report (ACFR), which can be found on ETF’s website. These financial statements account for the financial position and activity of certain benefit programs available to state and local public employees.",
+  "key_findings": [
+    "We audited these financial statements and employer schedules as they were prepared by ETF and provided information about these programs in the following reports we issued in September 2025 : Supplemental Health Insurance Conversion Credit Program Reporting for Participating Employers ( report 25-22 ) .",
+    "WRS Fiduciary Net Position Increased The WRS is one of the 10 largest public pension plans in the United States.",
+    "As shown in the chart, the WRS fiduciary net position , which represents the resources available to pay current and future pension benefits, increased from $127.7 billion as of December 31, 2023 , to $134.5 billion as of December 31, 2024 , or by 5.4 percent .",
+    "ETF reported a net pension liability of $1.6 billion as of December 31, 2024 ."
+  ],
+  "numbers_that_matter": [
+    "The fiduciary net position as of December 31 was $125.0 billion for 2020, $141.8 billion for 2021, and $118.4 billion for 2022.",
+    "ETF reported a net pension liability of $1.6 billion as of December 31, 2024 .",
+    "We collected information from other pension plans that were part of the WRS peer group and found that the WRS had a funded ratio of 98.8 percent , which was the highest among these plans.",
+    "As of December 31, 2024 , the fiduciary net position of the State Retiree Life Insurance program was $272.7 million and the fiduciary net position of the Local Retiree Life Insurance program was $231.8 million ."
+  ],
+  "recommendations": [
+    "We conducted this financial audit by auditing ETF’s financial statements in accordance with applicable government auditing standards, issuing our auditor’s opinions, reviewing internal controls, and issuing our auditor’s report on internal control and compliance ."
+  ],
+  "who_it_affects": "Affects ETF, the Joint Legislative Audit Committee, state lawmakers overseeing program funding, and Wisconsin residents served by the audited program."
+}
