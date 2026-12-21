@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "7.7.0",
+    "version": "7.7.2",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-21T02:15:35+00:00",
+    "generated_at_utc": "2026-12-21T18:54:16+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -35,6 +35,10 @@
       "pending": 7,
       "announced": 5,
       "carryover": 3
+    },
+    "gemini_status": {
+      "daily": "ok",
+      "special": "ok (465w)"
     },
     "counts": {
       "budget_requests": 58,
@@ -66,7 +70,7 @@
         "mode": "live",
         "ok": true,
         "count": 58,
-        "checked_at_utc": "2026-12-21T02:13:23+00:00",
+        "checked_at_utc": "2026-12-21T18:52:13+00:00",
         "error": "",
         "agency_count": 55,
         "focus_agency_count": 7,
@@ -88,7 +92,7 @@
         "mode": "live",
         "ok": true,
         "count": 593,
-        "checked_at_utc": "2026-12-21T02:13:46+00:00",
+        "checked_at_utc": "2026-12-21T18:52:40+00:00",
         "error": "",
         "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
         "current_year_count": 23,
@@ -109,7 +113,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-21T02:14:13+00:00",
+        "checked_at_utc": "2026-12-21T18:53:07+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -123,7 +127,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-21T02:14:24+00:00",
+        "checked_at_utc": "2026-12-21T18:53:19+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -137,7 +141,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-21T02:14:31+00:00",
+        "checked_at_utc": "2026-12-21T18:53:27+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -151,7 +155,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-21T02:14:34+00:00",
+        "checked_at_utc": "2026-12-21T18:53:29+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -165,7 +169,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-21T02:14:36+00:00",
+        "checked_at_utc": "2026-12-21T18:53:32+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -179,7 +183,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-21T02:14:38+00:00",
+        "checked_at_utc": "2026-12-21T18:53:34+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -193,7 +197,7 @@
         "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-21T02:15:07+00:00",
+        "checked_at_utc": "2026-12-21T18:53:41+00:00",
         "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
@@ -212,7 +216,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-21T02:15:33+00:00",
+        "checked_at_utc": "2026-12-21T18:54:08+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -228,7 +232,7 @@
         "mode": "live",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-21T02:15:07+00:00",
+        "checked_at_utc": "2026-12-21T18:53:41+00:00",
         "error": ""
       },
       {
@@ -241,7 +245,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-21T02:15:17+00:00",
+        "checked_at_utc": "2026-12-21T18:53:52+00:00",
         "error": ""
       },
       {
@@ -249,12 +253,12 @@
         "url": "https://publicmeetings.wi.gov/",
         "strategy": "publicmeetings_playwright+html",
         "http_status": 200,
-        "raw_links_found": 53,
+        "raw_links_found": 54,
         "matched_count": 9,
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-21T02:15:26+00:00",
+        "checked_at_utc": "2026-12-21T18:54:01+00:00",
         "error": ""
       },
       {
@@ -267,7 +271,7 @@
         "mode": "cached",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-21T02:15:31+00:00",
+        "checked_at_utc": "2026-12-21T18:54:06+00:00",
         "error": ""
       },
       {
@@ -280,19 +284,19 @@
         "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-21T02:15:07+00:00",
+        "checked_at_utc": "2026-12-21T18:53:41+00:00",
         "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-21T02:15:35+00:00",
-    "date_cst": "2026-12-20",
+    "generated_at_utc": "2026-12-21T18:54:16+00:00",
+    "date_cst": "2026-12-21",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "8:15 PM CST",
-    "author_mode": "deterministic_auggie",
+    "first_published_cst": "12:54 PM CST",
+    "last_checked_cst": "12:54 PM CST",
+    "author_mode": "gemini_api",
     "cabinet_summary": {
       "total": 15,
       "filled": 8,
@@ -300,50 +304,22 @@
       "announced": 5,
       "carryover": 3
     },
-    "notice": {
-      "type": "no_change",
-      "since_cst": "3:42 PM CST",
-      "message": "No new developments since 3:42 PM CST. Morning edition stands as written.",
-      "target_id": ""
-    },
-    "long_headline": "Madison Moves the Furniture: Skip to main content",
+    "notice": null,
+    "long_headline": "The Capitol Keeps Churning While the Fish Fry Sizzles",
     "story_paragraphs": [
-      "Under the limestone rotunda this Sunday, December 20, 2026, the opening volley comes straight from the legislative floor: 2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registra, shadowed closely by 2025 Assembly Bill 40 A - Education Relating to: school safety grants and making an appropriation. (FE). Throw in 2025 Wisconsin Act 192 - 2026-05-28 on the executive ledger, and suddenly a sleepy morning in Madison has the unmistakable aroma of fresh ink and Friday night fish fry politics.",
-      "Across the hall, the real choreography is the follow-through. Skip to main content leads today's executive docket, with 8 of 15 cabinet chairs now spoken for. Meanwhile, administrative rule writers quietly floated CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, removal and red, which is Capitol shorthand for turning a headline into an actual Tuesday morning instruction manual.",
-      "Now follow the wallet, because rhetoric is free and Wisconsin pays for everything in real dollars from Green Bay to Eau Claire to Milwaukee: DOA's 2027-29 budget wish list puts 2027-29 115 - Agriculture, Trade and Consumer Protection, Department of Budget Request near the front of the line; the Fiscal Bureau is weighing Skip navigation; state buyers have Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories on the street. Whether that shows up as a smoother web portal or one more line item in a county clerk's binder depends entirely on who holds the red pen when the caucus doors swing shut.",
-      "Outside the marble foyer, 934 registered lobbying organizations are keeping tabs on every comma, while citizens can weigh in on public notice Procurement of Instructional Services in the field of AASHTO Management Institute (AMI) and board meeting https://www.youtube.com/c/WisconsinArtsBoard."
+      "Over here in the golden halls of Madison, where the coffee is strong enough to pave Highway 51 and the suits talk in paragraphs longer than a Packers-Bears rivalry, the chess pieces are finally moving. On Monday, December 21, 2026, the statehouse machinery cranked open for the 2025-26 session with eight of fifteen cabinet chairs officially claimed, leaving seven seats still dangling in the breeze like a stale cheddar curd.",
+      "Take a gander at the legislative menu, where a handful of proposals tried to run the gauntlet. We saw 2025 Assembly Bill 37 A get sent straight to the legislative graveyard regarding personalized plate fees for Gold Star families, while 2025 Assembly Bill 40 A rolled up its sleeves for school safety grants with actual dollar signs attached. Meanwhile, over in the administrative corner, CR 26-060 from the Department of Health Services tackled the heavy lifting of certification for identification and removal.",
+      "Follow that paper trail down to the local checkbook and you will find state agencies staring hard at the 2027-29 piggy bank. Departments like Agriculture, Trade and Consumer Protection along with Financial Institutions and the Office of the Commissioner of Insurance are already staking their claims for the upcoming budget requests, backed by a swarm of 934 lobbying principals working the marble floors while everyone else just prays for a decent snowplow.",
+      "Down in Fitchburg, even the municipal ledger is getting in on the action with a public notice for the McKee Farms Park Shelter, proving that whether you are funding a statewide school safety initiative or pouring concrete for a park gazebo, somebody has to foot the bill."
     ],
-    "bottom_line": "The bottom line: Madison wrote a lot of crisp promises today, taxpayers in Green Bay and Milwaukee are keeping the receipts, and the real bargaining starts the minute the coffee cools.",
-    "updates": [
-      {
-        "timestamp_cst": "10:13 AM CST",
-        "headline": "10:13 AM CST Update: View frequently asked questions",
-        "paragraphs": [
-          "Fresh movement crossed the Capitol desk before 10:13 AM CST: View frequently asked questions; flickr.com/photos/widatcp; travelwisconsin.com (plus 4 more).",
-          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-        ],
-        "summary_1line": "7 new item(s) led by View frequently asked questions",
-        "item_count": 7,
-        "id": "update-1"
-      },
-      {
-        "timestamp_cst": "11:41 AM CST",
-        "headline": "11:41 AM CST Update: travelwisconsin.com",
-        "paragraphs": [
-          "Fresh movement crossed the Capitol desk before 11:41 AM CST: travelwisconsin.com; Official Website for Wisconsin Governor Tony Evers; View frequently asked questions (plus 4 more).",
-          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-        ],
-        "summary_1line": "7 new item(s) led by travelwisconsin.com",
-        "item_count": 7,
-        "id": "update-2"
-      }
-    ],
+    "bottom_line": "The statehouse is filling seats and drafting budgets for 2027-29 while taxpayers pick up the tab for the paperwork.",
+    "updates": [],
     "featured_special": {
-      "slug": "budget-requests-2027-29-agency-budget-requests-revenue-estimat",
-      "headline": "Closer Look: 2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
-      "subject": "2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
+      "slug": "budget-requests-2027-29-115-agriculture-trade-and-consumer-pr",
+      "headline": "Farming Agency Lays Out Its Wish List for the Next Two-Year State Budget",
+      "subject": "2027-29 115 - Agriculture, Trade and Consumer Protection, Department of Budget Request",
       "category": "Budget & Fiscal",
-      "date": "2026-12-20"
+      "date": "2026-12-21"
     },
     "highlights": [
       {
@@ -387,20 +363,6 @@
         "status": "Open",
         "data_origin": "live",
         "url": "https://vendornet.wi.gov/Bids"
-      },
-      {
-        "section": "public_meetings",
-        "title": "DOA Inclusion, Diversity, Equity, Awareness & Service (IDEAS) Committee Monthly Exec Team Meeting",
-        "agencies": [
-          "DOA/DET"
-        ],
-        "topics": [
-          "Citizen & Digital Services"
-        ],
-        "date": "2026-12-22",
-        "status": "Scheduled",
-        "data_origin": "live",
-        "url": "https://publicmeetings.wi.gov/view/12cc607f-7a8d-42ba-a332-6ce26edc33a5"
       },
       {
         "section": "bills",
@@ -598,11 +560,25 @@
         "status": "2025 Session (REG/ASM/BILL)",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab299"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, removal and reduction of lead-based paint hazards and affecting small business.",
+        "agencies": [
+          "DHS"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-21",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_060"
       }
     ],
     "by_agency": {
       "DOA/DET": {
-        "count": 17,
+        "count": 16,
         "top_items": [
           {
             "section": "solicitations",
@@ -611,15 +587,15 @@
             "date": "2027-01-13"
           },
           {
-            "section": "public_meetings",
-            "title": "DOA Inclusion, Diversity, Equity, Awareness & Service (IDEAS) Committee Monthly Exec Team Meeting",
-            "url": "https://publicmeetings.wi.gov/view/12cc607f-7a8d-42ba-a332-6ce26edc33a5",
-            "date": "2026-12-22"
-          },
-          {
             "section": "bills",
             "title": "2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registration plates. (FE)",
             "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab37",
+            "date": "2026-12-21"
+          },
+          {
+            "section": "bills",
+            "title": "2025 Assembly Bill 232 A - Enacted into Law Relating to: transferring adjudicatory functions for worker’s compensation from the Division of Hearings and Appeals in the Department of Administration to ",
+            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab232",
             "date": "2026-12-21"
           }
         ]
@@ -764,26 +740,92 @@
       }
     }
   },
-  "article_archive": [],
+  "article_archive": [
+    {
+      "date": "2026-12-20",
+      "headline": "Madison Moves the Furniture: Skip to main content",
+      "story_paragraphs": [
+        "Under the limestone rotunda this Sunday, December 20, 2026, the opening volley comes straight from the legislative floor: 2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registra, shadowed closely by 2025 Assembly Bill 40 A - Education Relating to: school safety grants and making an appropriation. (FE). Throw in 2025 Wisconsin Act 192 - 2026-05-28 on the executive ledger, and suddenly a sleepy morning in Madison has the unmistakable aroma of fresh ink and Friday night fish fry politics.",
+        "Across the hall, the real choreography is the follow-through. Skip to main content leads today's executive docket, with 8 of 15 cabinet chairs now spoken for. Meanwhile, administrative rule writers quietly floated CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, removal and red, which is Capitol shorthand for turning a headline into an actual Tuesday morning instruction manual.",
+        "Now follow the wallet, because rhetoric is free and Wisconsin pays for everything in real dollars from Green Bay to Eau Claire to Milwaukee: DOA's 2027-29 budget wish list puts 2027-29 115 - Agriculture, Trade and Consumer Protection, Department of Budget Request near the front of the line; the Fiscal Bureau is weighing Skip navigation; state buyers have Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories on the street. Whether that shows up as a smoother web portal or one more line item in a county clerk's binder depends entirely on who holds the red pen when the caucus doors swing shut.",
+        "Outside the marble foyer, 934 registered lobbying organizations are keeping tabs on every comma, while citizens can weigh in on public notice Procurement of Instructional Services in the field of AASHTO Management Institute (AMI) and board meeting https://www.youtube.com/c/WisconsinArtsBoard."
+      ],
+      "bottom_line": "The bottom line: Madison wrote a lot of crisp promises today, taxpayers in Green Bay and Milwaukee are keeping the receipts, and the real bargaining starts the minute the coffee cools.",
+      "updates": [
+        {
+          "timestamp_cst": "10:13 AM CST",
+          "headline": "10:13 AM CST Update: View frequently asked questions",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 10:13 AM CST: View frequently asked questions; flickr.com/photos/widatcp; travelwisconsin.com (plus 4 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "7 new item(s) led by View frequently asked questions",
+          "item_count": 7,
+          "id": "update-1"
+        },
+        {
+          "timestamp_cst": "11:41 AM CST",
+          "headline": "11:41 AM CST Update: travelwisconsin.com",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 11:41 AM CST: travelwisconsin.com; Official Website for Wisconsin Governor Tony Evers; View frequently asked questions (plus 4 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "7 new item(s) led by travelwisconsin.com",
+          "item_count": 7,
+          "id": "update-2"
+        }
+      ],
+      "first_published_cst": "6:54 AM CST",
+      "last_checked_cst": "8:15 PM CST",
+      "columnist": "Auggie Kowalski",
+      "writing_style": "Velvet Scalpel"
+    }
+  ],
   "special_reports": [
+    {
+      "slug": "budget-requests-2027-29-115-agriculture-trade-and-consumer-pr",
+      "date": "2026-12-21",
+      "category": "Budget & Fiscal",
+      "subject": "2027-29 115 - Agriculture, Trade and Consumer Protection, Department of Budget Request",
+      "headline": "Farming Agency Lays Out Its Wish List for the Next Two-Year State Budget",
+      "subhead": "The Department of Agriculture, Trade and Consumer Protection has submitted its official 2027-29 biennial budget request to the Department of Administration.",
+      "paragraphs": [
+        "State agencies in Madison are already looking past the current legislative cycle and placing their bets on the next budget. The Department of Agriculture, Trade and Consumer Protection officially filed its 2027-29 biennial budget request with the Department of Administration on September 15, 2026, opening the book on what the state's farming and consumer watchdog hopes to accomplish in the coming years.",
+        "For anyone who tracks how state tax dollars flow from the Capitol out to rural townships and dairy parlors, these agency requests serve as the starting line. DATCP operates as the state's frontline defense for food safety, agricultural development, and consumer protection. When the agency submits its official paperwork, it outlines where current programs fall short and where leadership believes additional state backing is required.",
+        "Supporters of robust funding for DATCP argue that state investment in agriculture is essentially an investment in Wisconsin's economic backbone. Dairy farms, food processors, and rural cooperatives form a multi-billion-dollar foundation that supports communities from the driftless area up to the northwoods. Proponents point out that maintaining rigorous inspection standards, supporting rural mental health initiatives, and expanding export markets for Wisconsin cheese and cranberries require steady, reliable state backing rather than patchwork funding.",
+        "On the other side of the ledger, fiscal hawks and budget watchdogs approach these initial agency submissions with a healthy dose of skepticism. From their perspective, every line-item increase proposed in a departmental request must be scrutinized against the broader backdrop of taxpayer restraint. Skeptics argue that state spending cannot simply expand to match every wish list item submitted by Madison bureaucrats, and they will demand concrete proof that past appropriations produced measurable results before signing off on new expansions.",
+        "What makes this particular 2027-29 request notable is the quiet nature of its delivery. While the official PDF sits on the state's budget portal for public inspection, the document itself represents merely the opening salvo in a long, multi-step legislative relay race. The Department of Administration must review these agency requests, fold them into the broader statewide fiscal picture, and eventually present a unified executive budget recommendation.",
+        "Once the executive branch finishes its internal calculations, the entire package lands squarely in the lap of the Joint Committee on Finance. That is where the real bargaining begins. Lawmakers will take apart the DATCP request piece by piece, holding public hearings where farmers, processors, and consumer advocates will queue up in Capitol hallways to testify either for or against specific program expansions.",
+        "For now, the document filed on September 15 gives us the raw ingredients of the debate, even if the final recipe remains unwritten. Whether lawmakers ultimately trim the agency's requests or embrace them will depend heavily on the state's tax collections and the political winds blowing through the Capitol as the budget process gains momentum."
+      ],
+      "bottom_line": "Watch for the Department of Administration to compile these agency submissions into the governor's executive budget proposal early next year, setting up the Joint Committee on Finance to begin public hearings and rewriting.",
+      "source_urls": [
+        "https://doa.wi.gov/budget/SBO/2027-29%20115%20DATCP%20Agency%20Request.pdf"
+      ],
+      "generated_by": "gemini_api"
+    },
     {
       "slug": "budget-requests-2027-29-agency-budget-requests-revenue-estimat",
       "date": "2026-12-20",
       "category": "Budget & Fiscal",
-      "subject": "2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
-      "headline": "Closer Look: 2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
-      "subhead": "Why this budget & fiscal move matters beyond the Madison headline.",
+      "subject": "2027-29 Agency Budget Requests & Revenue Estimates (Nov. 20, 2026)",
+      "headline": "A $4.18 Billion Cushion Meets a $4.00 Billion Wish-List Hole in Wisconsin's 2027-29 Budget Opener",
+      "subhead": "DOA's statutory November 20 report shows record reserves heading into 2027 — and a $5.87 billion gap in annual GPR agency requests if every department got its full wish list.",
       "paragraphs": [
-        "Sometimes a Capitol development deserves more than a passing nod over morning coffee. At the center of today's spotlight sits 2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026, involving DOA/DET, Statewide.",
-        "The spark is straightforward: Official 2027-29 statewide budget document published by the Wisconsin DOA State Budget Office..",
-        "The follow-through is where Wisconsin government really reveals its shape. Once an item leaves the announcement lectern, agency staff, budget analysts, and committee chairs decide how fast it moves, what gets trimmed, and what lands in actual practice.",
-        "Now look at the wallet and local stakes. Decisions like this ripple quietly from Madison out to Green Bay, Eau Claire, and Milwaukee through budgets, state contracts, and public services that residents rely on every week."
+        "Every two years on November 20, Wisconsin Statutes section 16.43 requires the Department of Administration (DOA) to lay the state's cards face-up on the table: what every state agency wants to spend in the next biennium, and what the Department of Revenue (DOR) expects taxpayers to send in. The November 20, 2026 edition delivered to Governor Tony Evers, Governor-elect David Crowley, and the Legislature tells a sharp two-part story. Today's balance sheet is historically strong. Tomorrow's wish list would wipe out the cushion and leave a multi-billion-dollar hole if nobody said no.",
+        "Start with the cash on hand. Wisconsin closed FY 2025-26 with a $3.31 billion gross General Fund balance and is forecasted to finish FY 2026-27 with $4.18 billion gross ($4.06 billion net after the $115.0 million statutory reserve). On top of that sits a record Budget Stabilization Fund — the state's rainy day account — of nearly $2.1 billion, more than six times its FY 2017-18 level. Together, the ending balance and rainy day fund exceed 25 percent of annual net General Purpose Revenue (GPR) appropriations. Add six consecutive years of Generally Accepted Accounting Principles (GAAP) surpluses — including $3.9 billion in FY 2024-25 after 30 straight years of GAAP deficits — a $3.0 billion reduction in total state debt from $13.0 billion, and Wisconsin's first AAA credit rating since 1982, maintained for over five years.",
+        "Now flip to Table 2, where the revenue runway narrows dramatically. Actual GPR tax collections totaled $23.13 billion in FY 2025-26. DOR projects $24.55 billion in FY 2026-27 (up $1.42 billion, or 6.1 percent), then expects growth to stall sharply to $24.76 billion in FY 2027-28 — a gain of just $211.5 million, or 0.9 percent — before rebounding to $25.84 billion in FY 2028-29 (up $1.08 billion, or 4.4 percent). The culprit sits inside corporate taxes: corporate income and franchise collections are projected to jump to $3.64 billion in FY27, then drop nearly $395 million to $3.24 billion in FY28 ($3.39 billion in FY29). Meanwhile, individual income tax rises steadily from $11.03 billion (FY27) to $11.40 billion (FY28) and $12.13 billion (FY29), while sales tax grows from $8.51 billion to $8.74 billion and $8.94 billion.",
+        "Against that nearly flat FY28 revenue curve, agencies submitted aggressive 2027-29 spending requests. Across all funding sources (GPR, federal, program, and segregated funds combined), total agency requests jump from a $55.68 billion FY27 adjusted base to $61.91 billion in FY28 (up $6.24 billion, or 11.2 percent) and $63.90 billion in FY29 (up $1.99 billion, or 3.2 percent). On the taxpayer-funded GPR ledger alone, requests surge from $23.24 billion in FY27 to $27.45 billion in FY28 (up $4.21 billion, or 18.1 percent) and $29.11 billion in FY29 (up $1.66 billion, or 6.0 percent).",
+        "Put DOR's revenue forecast next to the agencies' full GPR wish list in Table 4 and the math turns red fast. Opening FY28 with $4.18 billion in the bank and adding $24.76 billion in taxes plus departmental revenues leaves $29.45 billion available against $29.01 billion in net appropriations — shrinking the gross ending balance from $4.18 billion down to just $435.7 million ($315.7 million net). One year later, in FY29, $26.81 billion in total available funds collides with $30.81 billion in net appropriations, producing a projected gross deficit of -$4.00 billion (-$4.13 billion net after the $125.0 million statutory reserve).",
+        "Three massive budgets drive the bulk of the GPR jump. The Department of Public Instruction (DPI) requests $10.73 billion GPR in FY28 (up $2.35 billion from its $8.39 billion base) and $11.59 billion in FY29 — largely local school aids. The Department of Health Services (DHS) asks for $7.07 billion GPR in FY28 (up $783.9 million from $6.29 billion) and $7.50 billion in FY29 to cover Medical Assistance and aids, paired with $12.75 billion to $13.19 billion in federal funds. The University of Wisconsin System seeks $1.85 billion GPR in FY28 (up $367.9 million from $1.48 billion) and $1.88 billion in FY29. Beyond the big three, the Department of Children and Families (DCF) asks to jump 62.2 percent in GPR — from $536.6 million to $870.7 million in FY28 and $943.9 million in FY29 — largely offsetting federal aid declines. Corrections (DOC) requests $2.01 billion FY28 and $2.10 billion FY29 (up from $1.86 billion), Technical Colleges (TCSB) climb from $596.6 million to $638.9 million and $722.6 million, and Transportation (DOT) requests $3.12 billion in FY28 segregated funds (up from $2.75 billion) alongside $1.30 billion in federal aid.",
+        "Advocates for higher appropriations argue that these requests reflect real, unavoidable cost pressures — Medicaid enrollment and inflation, expiring federal child-care and pandemic dollars at DCF, deferred maintenance across corrections and campuses, and statutory school-aid formulas — and point out that Wisconsin's $2.1 billion rainy day fund and AAA credit rating exist precisely to weather tight years without slashing core services. Fiscal hawks counter with equal force: agencies submit wish lists knowing full well the Governor will pare them back, and baking 18.1 percent FY28 GPR growth onto a 0.9 percent tax-revenue year is mathematically unsustainable, especially before adding debt service, fuel and utilities, and compensation reserves that aren't even folded into baseline agency submissions.",
+        "DOA's own economists flag a wildcard hanging over the whole spreadsheet: Wisconsin's labor market has settled into a low-hire, low-fire stall — unemployment sits at 3.2 percent (versus 4.2 percent nationally), hiring hovers around 3.3 percent, and working-age demographics cap total job growth at 1.6 percent since September 2022. On top of that, DOA explicitly cites historic artificial-intelligence capital expenditures propping up stock markets and capital-gains tax realizations: if AI spending delivers genuine productivity gains, revenue could surprise upward; if an AI capex pullback hits, corporate and capital-gains collections could slide right as FY28 begins."
       ],
-      "bottom_line": "Watch how DOA/DET, Statewide translates this budget & fiscal headline into concrete dollars and deadlines over the coming weeks.",
+      "bottom_line": "Governor-elect Crowley's Executive Budget in early 2027 has to turn a -$4.00 billion FY29 paper gap into a balanced bill — watch which big GPR asks survive at DPI (+$2.35B), DHS (+$784M), UW System (+$368M), and DCF (+$334M) when the Governor's budget lands in February.",
       "source_urls": [
         "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf"
       ],
-      "generated_by": "deterministic_auggie"
+      "generated_by": "verified_research_dossier"
     },
     {
       "slug": "jenni-dye-doa-secretary",
@@ -1370,10 +1412,10 @@
     }
   ],
   "digest_state": {
-    "date_cst": "2026-12-20",
-    "first_published_cst": "6:54 AM CST",
-    "last_checked_cst": "8:15 PM CST",
-    "seen_count": 310
+    "date_cst": "2026-12-21",
+    "first_published_cst": "12:54 PM CST",
+    "last_checked_cst": "12:54 PM CST",
+    "seen_count": 246
   },
   "budget_requests": [
     {
@@ -58139,6 +58181,29 @@
   ],
   "solicitations": [
     {
+      "id": "vn-400-5766-266",
+      "bid_id": "400-5766-266",
+      "title": "McKee Farms Park Shelter",
+      "type": "RFB",
+      "agency": "State of Wisconsin",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "focus_agencies": [],
+      "status": "Open",
+      "posted_date": "2026-12-21",
+      "due_date": "2027-01-11",
+      "due_time": "11:00 AM",
+      "date": "2027-01-11",
+      "is_it_related": false,
+      "topics": [
+        "Procurement & Contracting"
+      ],
+      "url": "https://vendornet.wi.gov/Bids",
+      "esupplier_url": "https://esupplier.wi.gov/",
+      "data_origin": "live"
+    },
+    {
       "id": "vn-uwmsn-01568-rfb",
       "bid_id": "UWMSN-01568-RFB",
       "title": "Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories",
@@ -58281,32 +58346,31 @@
       "url": "https://vendornet.wi.gov/Bids",
       "esupplier_url": "https://esupplier.wi.gov/",
       "data_origin": "live"
-    },
+    }
+  ],
+  "public_notices": [
     {
-      "id": "vn-510699",
-      "bid_id": "510699",
-      "title": "Hearing Protection Devices RFB",
-      "type": "RFB",
-      "agency": "State of Wisconsin",
+      "id": "pn-view",
+      "notice_id": "View",
+      "title": "McKee Farms Park Shelter",
+      "entity": "State / Local Notice",
       "agencies": [
         "Cross-Agency"
       ],
       "focus_agencies": [],
-      "status": "Open",
-      "posted_date": "2026-12-15",
-      "due_date": "2027-01-05",
-      "due_time": "02:00 PM",
-      "date": "2027-01-05",
+      "category": "Bid/RFP",
+      "county": "Statewide",
+      "published_date": "2026-12-20",
+      "deadline_date": "",
+      "date": "2026-12-20",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
       ],
-      "url": "https://vendornet.wi.gov/Bids",
-      "esupplier_url": "https://esupplier.wi.gov/",
+      "snippet": "12/20/2026 McKee Farms Park Shelter VendorNet Procurement Entire State 12/21/2026 8:00:05 AM",
+      "url": "https://publicnotices.wisconsin.gov/Notice/View/ee999cf8-9f7c-4fed-acd0-d29c63e34ff4",
       "data_origin": "live"
-    }
-  ],
-  "public_notices": [
+    },
     {
       "id": "pn-view",
       "notice_id": "View",
@@ -58510,28 +58574,6 @@
       "snippet": "12/17/2026 Youth Crisis Stabilization Facility Services Dept of Health Services (DHS) Grants Entire State 12/17/2026 3:15:28 PM",
       "url": "https://publicnotices.wisconsin.gov/Notice/View/8710bc41-5339-4ace-b75a-661c28b5ecb2",
       "data_origin": "live"
-    },
-    {
-      "id": "pn-view",
-      "notice_id": "View",
-      "title": "Cross Connection Inspection RFP 2026",
-      "entity": "State / Local Notice",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "focus_agencies": [],
-      "category": "Bid/RFP",
-      "county": "Statewide",
-      "published_date": "2026-12-16",
-      "deadline_date": "",
-      "date": "2026-12-16",
-      "is_it_related": false,
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "snippet": "12/16/2026 Cross Connection Inspection RFP 2026 VendorNet Procurement Entire State 12/17/2026 10:16:19 AM",
-      "url": "https://publicnotices.wisconsin.gov/Notice/View/34544731-2ee3-4800-9a3b-085234d73772",
-      "data_origin": "live"
     }
   ],
   "public_meetings": [
@@ -58614,100 +58656,96 @@
     {
       "id": "pm-pm-5",
       "meeting_id": "PM-5",
-      "title": "DOA Inclusion, Diversity, Equity, Awareness & Service (IDEAS) Committee Monthly Exec Team Meeting",
-      "agency": "DOA/DET",
+      "title": "Pharmacy Examining Board Rules Committee Virtual/Teleconference",
+      "agency": "Executive Branch",
       "agencies": [
-        "DOA/DET"
+        "Executive"
       ],
-      "focus_agencies": [
-        "DOA/DET"
-      ],
-      "date": "2026-12-22",
-      "time": "10:00 AM",
-      "location": "00 PM SWIB Invest",
+      "focus_agencies": [],
+      "date": "2026-10-15",
+      "time": "09:00 AM",
+      "location": "00 AM Pharmacy Examining Board",
       "calendar_category": "Public Meeting",
       "status": "Scheduled",
-      "topics": [
-        "Citizen & Digital Services"
-      ],
-      "snippet": "Recently Updated 12/22/2026 10:00 AM DOA Inclusion, Diversity, Equity, Awareness & Service (IDEAS) Committee Monthly Exec Team Meeting 12/22/2026 01:00 PM SWIB Investment Committee Meeting 12/22/2026 09:00 AM Internal Loan Committee Meeting",
-      "url": "https://publicmeetings.wi.gov/view/12cc607f-7a8d-42ba-a332-6ce26edc33a5",
+      "topics": [],
+      "snippet": "Recently Updated 10/15/2026 09:00 AM Pharmacy Examining Board Rules Committee Virtual/Teleconference 1/7/2027 04:00 PM Board of Curators Executive Committee Meeting 10/27/2026 09:00 AM Automatic Fire Sprinkler System Contractors and Journey",
+      "url": "https://publicmeetings.wi.gov/view/88469218-8a42-4ec0-9fa2-954903b619f6",
       "data_origin": "live"
     },
     {
       "id": "pm-pm-6",
       "meeting_id": "PM-6",
-      "title": "SWIB Investment Committee Meeting",
+      "title": "Board of Curators Executive Committee Meeting",
       "agency": "Executive Branch",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
-      "date": "2026-12-22",
-      "time": "01:00 PM",
-      "location": "00 PM SWIB Invest",
+      "date": "2027-01-07",
+      "time": "04:00 PM",
+      "location": "00 PM Board",
       "calendar_category": "Public Meeting",
       "status": "Scheduled",
       "topics": [],
-      "snippet": "12/22/2026 01:00 PM SWIB Investment Committee Meeting",
-      "url": "https://publicmeetings.wi.gov/view/1f857429-5f49-4ead-80ed-004cc2256796",
+      "snippet": "1/7/2027 04:00 PM Board of Curators Executive Committee Meeting",
+      "url": "https://publicmeetings.wi.gov/view/d7d2aebc-8a38-44b0-a32a-ec954d9fa1d5",
       "data_origin": "live"
     },
     {
       "id": "pm-pm-7",
       "meeting_id": "PM-7",
-      "title": "Internal Loan Committee Meeting",
+      "title": "Automatic Fire Sprinkler System Contractors and Journeymen Council Virtual/Teleconference",
       "agency": "Executive Branch",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
-      "date": "2026-12-22",
+      "date": "2026-10-27",
       "time": "09:00 AM",
-      "location": "See Official Notice",
+      "location": "00 AM Automatic Fire Sprinkler Syst",
       "calendar_category": "Public Meeting",
       "status": "Scheduled",
       "topics": [],
-      "snippet": "12/22/2026 09:00 AM Internal Loan Committee Meeting",
-      "url": "https://publicmeetings.wi.gov/view/c6f4ad1c-b284-4300-abfc-6967f3fd078c",
+      "snippet": "10/27/2026 09:00 AM Automatic Fire Sprinkler System Contractors and Journeymen Council Virtual/Teleconference",
+      "url": "https://publicmeetings.wi.gov/view/619a90a6-c475-4557-9096-b7668ef2c49b",
       "data_origin": "live"
     },
     {
       "id": "pm-pm-8",
       "meeting_id": "PM-8",
-      "title": "Research Review Committee",
+      "title": "Accounting Examining Board Hybrid (In-Person/Virtual)",
+      "agency": "Executive Branch",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "date": "2026-09-09",
+      "time": "09:00 AM",
+      "location": "00 AM Accounting Examining Board",
+      "calendar_category": "Public Meeting",
+      "status": "Scheduled",
+      "topics": [],
+      "snippet": "9/9/2026 09:00 AM Accounting Examining Board Hybrid (In-Person/Virtual)",
+      "url": "https://publicmeetings.wi.gov/view/b187a48d-aadd-48f9-af40-c08241ccb6cd",
+      "data_origin": "live"
+    },
+    {
+      "id": "pm-pm-9",
+      "meeting_id": "PM-9",
+      "title": "Commission Case Discussion",
       "agency": "Executive Branch",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
       "date": "2026-12-22",
-      "time": "01:00 PM",
+      "time": "10:00 AM",
       "location": "See Official Notice",
       "calendar_category": "Public Meeting",
       "status": "Scheduled",
       "topics": [],
-      "snippet": "12/22/2026 01:00 PM Research Review Committee",
-      "url": "https://publicmeetings.wi.gov/view/328ec1d5-78eb-4ffb-abb7-6998bc31af36",
-      "data_origin": "live"
-    },
-    {
-      "id": "pm-pm-9",
-      "meeting_id": "PM-9",
-      "title": "Naturopathic Medicine Examining Board Screening Panel Teleconference",
-      "agency": "Executive Branch",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "2027-02-02",
-      "time": "08:00 AM",
-      "location": "00 AM Naturopathic Medicine Examining Board",
-      "calendar_category": "Public Meeting",
-      "status": "Scheduled",
-      "topics": [],
-      "snippet": "2/2/2027 08:00 AM Naturopathic Medicine Examining Board Screening Panel Teleconference",
-      "url": "https://publicmeetings.wi.gov/view/f11bf68b-dc8c-42c8-8f74-a89547ed9ca7",
+      "snippet": "12/22/2026 10:00 AM Commission Case Discussion",
+      "url": "https://publicmeetings.wi.gov/view/b215d27c-67ea-40c2-b707-6f2ad2930ed9",
       "data_origin": "live"
     }
   ],

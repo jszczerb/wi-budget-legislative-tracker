@@ -1,24 +1,90 @@
 {
-  "editions": [],
+  "editions": [
+    {
+      "date": "2026-12-20",
+      "headline": "Madison Moves the Furniture: Skip to main content",
+      "story_paragraphs": [
+        "Under the limestone rotunda this Sunday, December 20, 2026, the opening volley comes straight from the legislative floor: 2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registra, shadowed closely by 2025 Assembly Bill 40 A - Education Relating to: school safety grants and making an appropriation. (FE). Throw in 2025 Wisconsin Act 192 - 2026-05-28 on the executive ledger, and suddenly a sleepy morning in Madison has the unmistakable aroma of fresh ink and Friday night fish fry politics.",
+        "Across the hall, the real choreography is the follow-through. Skip to main content leads today's executive docket, with 8 of 15 cabinet chairs now spoken for. Meanwhile, administrative rule writers quietly floated CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, removal and red, which is Capitol shorthand for turning a headline into an actual Tuesday morning instruction manual.",
+        "Now follow the wallet, because rhetoric is free and Wisconsin pays for everything in real dollars from Green Bay to Eau Claire to Milwaukee: DOA's 2027-29 budget wish list puts 2027-29 115 - Agriculture, Trade and Consumer Protection, Department of Budget Request near the front of the line; the Fiscal Bureau is weighing Skip navigation; state buyers have Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories on the street. Whether that shows up as a smoother web portal or one more line item in a county clerk's binder depends entirely on who holds the red pen when the caucus doors swing shut.",
+        "Outside the marble foyer, 934 registered lobbying organizations are keeping tabs on every comma, while citizens can weigh in on public notice Procurement of Instructional Services in the field of AASHTO Management Institute (AMI) and board meeting https://www.youtube.com/c/WisconsinArtsBoard."
+      ],
+      "bottom_line": "The bottom line: Madison wrote a lot of crisp promises today, taxpayers in Green Bay and Milwaukee are keeping the receipts, and the real bargaining starts the minute the coffee cools.",
+      "updates": [
+        {
+          "timestamp_cst": "10:13 AM CST",
+          "headline": "10:13 AM CST Update: View frequently asked questions",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 10:13 AM CST: View frequently asked questions; flickr.com/photos/widatcp; travelwisconsin.com (plus 4 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "7 new item(s) led by View frequently asked questions",
+          "item_count": 7,
+          "id": "update-1"
+        },
+        {
+          "timestamp_cst": "11:41 AM CST",
+          "headline": "11:41 AM CST Update: travelwisconsin.com",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 11:41 AM CST: travelwisconsin.com; Official Website for Wisconsin Governor Tony Evers; View frequently asked questions (plus 4 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "7 new item(s) led by travelwisconsin.com",
+          "item_count": 7,
+          "id": "update-2"
+        }
+      ],
+      "first_published_cst": "6:54 AM CST",
+      "last_checked_cst": "8:15 PM CST",
+      "columnist": "Auggie Kowalski",
+      "writing_style": "Velvet Scalpel"
+    }
+  ],
   "specials": [
+    {
+      "slug": "budget-requests-2027-29-115-agriculture-trade-and-consumer-pr",
+      "date": "2026-12-21",
+      "category": "Budget & Fiscal",
+      "subject": "2027-29 115 - Agriculture, Trade and Consumer Protection, Department of Budget Request",
+      "headline": "Farming Agency Lays Out Its Wish List for the Next Two-Year State Budget",
+      "subhead": "The Department of Agriculture, Trade and Consumer Protection has submitted its official 2027-29 biennial budget request to the Department of Administration.",
+      "paragraphs": [
+        "State agencies in Madison are already looking past the current legislative cycle and placing their bets on the next budget. The Department of Agriculture, Trade and Consumer Protection officially filed its 2027-29 biennial budget request with the Department of Administration on September 15, 2026, opening the book on what the state's farming and consumer watchdog hopes to accomplish in the coming years.",
+        "For anyone who tracks how state tax dollars flow from the Capitol out to rural townships and dairy parlors, these agency requests serve as the starting line. DATCP operates as the state's frontline defense for food safety, agricultural development, and consumer protection. When the agency submits its official paperwork, it outlines where current programs fall short and where leadership believes additional state backing is required.",
+        "Supporters of robust funding for DATCP argue that state investment in agriculture is essentially an investment in Wisconsin's economic backbone. Dairy farms, food processors, and rural cooperatives form a multi-billion-dollar foundation that supports communities from the driftless area up to the northwoods. Proponents point out that maintaining rigorous inspection standards, supporting rural mental health initiatives, and expanding export markets for Wisconsin cheese and cranberries require steady, reliable state backing rather than patchwork funding.",
+        "On the other side of the ledger, fiscal hawks and budget watchdogs approach these initial agency submissions with a healthy dose of skepticism. From their perspective, every line-item increase proposed in a departmental request must be scrutinized against the broader backdrop of taxpayer restraint. Skeptics argue that state spending cannot simply expand to match every wish list item submitted by Madison bureaucrats, and they will demand concrete proof that past appropriations produced measurable results before signing off on new expansions.",
+        "What makes this particular 2027-29 request notable is the quiet nature of its delivery. While the official PDF sits on the state's budget portal for public inspection, the document itself represents merely the opening salvo in a long, multi-step legislative relay race. The Department of Administration must review these agency requests, fold them into the broader statewide fiscal picture, and eventually present a unified executive budget recommendation.",
+        "Once the executive branch finishes its internal calculations, the entire package lands squarely in the lap of the Joint Committee on Finance. That is where the real bargaining begins. Lawmakers will take apart the DATCP request piece by piece, holding public hearings where farmers, processors, and consumer advocates will queue up in Capitol hallways to testify either for or against specific program expansions.",
+        "For now, the document filed on September 15 gives us the raw ingredients of the debate, even if the final recipe remains unwritten. Whether lawmakers ultimately trim the agency's requests or embrace them will depend heavily on the state's tax collections and the political winds blowing through the Capitol as the budget process gains momentum."
+      ],
+      "bottom_line": "Watch for the Department of Administration to compile these agency submissions into the governor's executive budget proposal early next year, setting up the Joint Committee on Finance to begin public hearings and rewriting.",
+      "source_urls": [
+        "https://doa.wi.gov/budget/SBO/2027-29%20115%20DATCP%20Agency%20Request.pdf"
+      ],
+      "generated_by": "gemini_api"
+    },
     {
       "slug": "budget-requests-2027-29-agency-budget-requests-revenue-estimat",
       "date": "2026-12-20",
       "category": "Budget & Fiscal",
-      "subject": "2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
-      "headline": "Closer Look: 2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
-      "subhead": "Why this budget & fiscal move matters beyond the Madison headline.",
+      "subject": "2027-29 Agency Budget Requests & Revenue Estimates (Nov. 20, 2026)",
+      "headline": "A $4.18 Billion Cushion Meets a $4.00 Billion Wish-List Hole in Wisconsin's 2027-29 Budget Opener",
+      "subhead": "DOA's statutory November 20 report shows record reserves heading into 2027 — and a $5.87 billion gap in annual GPR agency requests if every department got its full wish list.",
       "paragraphs": [
-        "Sometimes a Capitol development deserves more than a passing nod over morning coffee. At the center of today's spotlight sits 2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026, involving DOA/DET, Statewide.",
-        "The spark is straightforward: Official 2027-29 statewide budget document published by the Wisconsin DOA State Budget Office..",
-        "The follow-through is where Wisconsin government really reveals its shape. Once an item leaves the announcement lectern, agency staff, budget analysts, and committee chairs decide how fast it moves, what gets trimmed, and what lands in actual practice.",
-        "Now look at the wallet and local stakes. Decisions like this ripple quietly from Madison out to Green Bay, Eau Claire, and Milwaukee through budgets, state contracts, and public services that residents rely on every week."
+        "Every two years on November 20, Wisconsin Statutes section 16.43 requires the Department of Administration (DOA) to lay the state's cards face-up on the table: what every state agency wants to spend in the next biennium, and what the Department of Revenue (DOR) expects taxpayers to send in. The November 20, 2026 edition delivered to Governor Tony Evers, Governor-elect David Crowley, and the Legislature tells a sharp two-part story. Today's balance sheet is historically strong. Tomorrow's wish list would wipe out the cushion and leave a multi-billion-dollar hole if nobody said no.",
+        "Start with the cash on hand. Wisconsin closed FY 2025-26 with a $3.31 billion gross General Fund balance and is forecasted to finish FY 2026-27 with $4.18 billion gross ($4.06 billion net after the $115.0 million statutory reserve). On top of that sits a record Budget Stabilization Fund — the state's rainy day account — of nearly $2.1 billion, more than six times its FY 2017-18 level. Together, the ending balance and rainy day fund exceed 25 percent of annual net General Purpose Revenue (GPR) appropriations. Add six consecutive years of Generally Accepted Accounting Principles (GAAP) surpluses — including $3.9 billion in FY 2024-25 after 30 straight years of GAAP deficits — a $3.0 billion reduction in total state debt from $13.0 billion, and Wisconsin's first AAA credit rating since 1982, maintained for over five years.",
+        "Now flip to Table 2, where the revenue runway narrows dramatically. Actual GPR tax collections totaled $23.13 billion in FY 2025-26. DOR projects $24.55 billion in FY 2026-27 (up $1.42 billion, or 6.1 percent), then expects growth to stall sharply to $24.76 billion in FY 2027-28 — a gain of just $211.5 million, or 0.9 percent — before rebounding to $25.84 billion in FY 2028-29 (up $1.08 billion, or 4.4 percent). The culprit sits inside corporate taxes: corporate income and franchise collections are projected to jump to $3.64 billion in FY27, then drop nearly $395 million to $3.24 billion in FY28 ($3.39 billion in FY29). Meanwhile, individual income tax rises steadily from $11.03 billion (FY27) to $11.40 billion (FY28) and $12.13 billion (FY29), while sales tax grows from $8.51 billion to $8.74 billion and $8.94 billion.",
+        "Against that nearly flat FY28 revenue curve, agencies submitted aggressive 2027-29 spending requests. Across all funding sources (GPR, federal, program, and segregated funds combined), total agency requests jump from a $55.68 billion FY27 adjusted base to $61.91 billion in FY28 (up $6.24 billion, or 11.2 percent) and $63.90 billion in FY29 (up $1.99 billion, or 3.2 percent). On the taxpayer-funded GPR ledger alone, requests surge from $23.24 billion in FY27 to $27.45 billion in FY28 (up $4.21 billion, or 18.1 percent) and $29.11 billion in FY29 (up $1.66 billion, or 6.0 percent).",
+        "Put DOR's revenue forecast next to the agencies' full GPR wish list in Table 4 and the math turns red fast. Opening FY28 with $4.18 billion in the bank and adding $24.76 billion in taxes plus departmental revenues leaves $29.45 billion available against $29.01 billion in net appropriations — shrinking the gross ending balance from $4.18 billion down to just $435.7 million ($315.7 million net). One year later, in FY29, $26.81 billion in total available funds collides with $30.81 billion in net appropriations, producing a projected gross deficit of -$4.00 billion (-$4.13 billion net after the $125.0 million statutory reserve).",
+        "Three massive budgets drive the bulk of the GPR jump. The Department of Public Instruction (DPI) requests $10.73 billion GPR in FY28 (up $2.35 billion from its $8.39 billion base) and $11.59 billion in FY29 — largely local school aids. The Department of Health Services (DHS) asks for $7.07 billion GPR in FY28 (up $783.9 million from $6.29 billion) and $7.50 billion in FY29 to cover Medical Assistance and aids, paired with $12.75 billion to $13.19 billion in federal funds. The University of Wisconsin System seeks $1.85 billion GPR in FY28 (up $367.9 million from $1.48 billion) and $1.88 billion in FY29. Beyond the big three, the Department of Children and Families (DCF) asks to jump 62.2 percent in GPR — from $536.6 million to $870.7 million in FY28 and $943.9 million in FY29 — largely offsetting federal aid declines. Corrections (DOC) requests $2.01 billion FY28 and $2.10 billion FY29 (up from $1.86 billion), Technical Colleges (TCSB) climb from $596.6 million to $638.9 million and $722.6 million, and Transportation (DOT) requests $3.12 billion in FY28 segregated funds (up from $2.75 billion) alongside $1.30 billion in federal aid.",
+        "Advocates for higher appropriations argue that these requests reflect real, unavoidable cost pressures — Medicaid enrollment and inflation, expiring federal child-care and pandemic dollars at DCF, deferred maintenance across corrections and campuses, and statutory school-aid formulas — and point out that Wisconsin's $2.1 billion rainy day fund and AAA credit rating exist precisely to weather tight years without slashing core services. Fiscal hawks counter with equal force: agencies submit wish lists knowing full well the Governor will pare them back, and baking 18.1 percent FY28 GPR growth onto a 0.9 percent tax-revenue year is mathematically unsustainable, especially before adding debt service, fuel and utilities, and compensation reserves that aren't even folded into baseline agency submissions.",
+        "DOA's own economists flag a wildcard hanging over the whole spreadsheet: Wisconsin's labor market has settled into a low-hire, low-fire stall — unemployment sits at 3.2 percent (versus 4.2 percent nationally), hiring hovers around 3.3 percent, and working-age demographics cap total job growth at 1.6 percent since September 2022. On top of that, DOA explicitly cites historic artificial-intelligence capital expenditures propping up stock markets and capital-gains tax realizations: if AI spending delivers genuine productivity gains, revenue could surprise upward; if an AI capex pullback hits, corporate and capital-gains collections could slide right as FY28 begins."
       ],
-      "bottom_line": "Watch how DOA/DET, Statewide translates this budget & fiscal headline into concrete dollars and deadlines over the coming weeks.",
+      "bottom_line": "Governor-elect Crowley's Executive Budget in early 2027 has to turn a -$4.00 billion FY29 paper gap into a balanced bill — watch which big GPR asks survive at DPI (+$2.35B), DHS (+$784M), UW System (+$368M), and DCF (+$334M) when the Governor's budget lands in February.",
       "source_urls": [
         "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf"
       ],
-      "generated_by": "deterministic_auggie"
+      "generated_by": "verified_research_dossier"
     },
     {
       "slug": "jenni-dye-doa-secretary",
