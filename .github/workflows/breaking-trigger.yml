@@ -33,7 +33,7 @@ jobs:
           BREAKING_SNIPPET: ${{ github.event.client_payload.snippet || '' }}
           BREAKING_COUNT: ${{ github.event.client_payload.count || '1' }}
         run: |
-          echo "=== Breaking News Trigger (v7.9.15 fast mode) ==="
+          echo "=== Breaking News Trigger (v7.9.16 fast mode) ==="
           echo "Event:   ${{ github.event_name }}"
           echo "Count:   $BREAKING_COUNT"
           echo "Subject: $BREAKING_SUBJECT"
@@ -61,7 +61,7 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         run: pip install --quiet requests beautifulsoup4
 
-      - name: Run Auggie breaking-news analyzer (v7.9.15 --breaking-only)
+      - name: Run Auggie breaking-news analyzer (v7.9.16 --breaking-only)
         if: steps.guard.outputs.skip != 'true'
         env:
           PYTHONUNBUFFERED: "1"
@@ -71,6 +71,7 @@ jobs:
           BREAKING_DATE: ${{ github.event.client_payload.date || '' }}
           BREAKING_URL: ${{ github.event.client_payload.url || '' }}
           BREAKING_SNIPPET: ${{ github.event.client_payload.snippet || '' }}
+          BREAKING_BODY: ${{ github.event.client_payload.body || '' }}
         run: |
           python -u scraper.py --breaking-only --config config.json --output data/data.json
 
