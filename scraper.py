@@ -3527,7 +3527,7 @@ def _load_archive_store(archive_path: Path | None) -> dict[str, list[dict[str, A
         except Exception:
             pass
     store["specials"] = [x for x in store["specials"] if not _is_junk_archive_entry(x) and not _is_thin_filler_special(x)]
-    # v7.9.10: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
+    # v7.9.12: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
     _rev_sp = _real_2027_29_revenue_estimates_special()
     if not any(str(s.get("slug") or "") == _rev_sp["slug"] for s in store["specials"]):
         store["specials"].insert(0, _rev_sp)
@@ -3715,7 +3715,7 @@ def _generate_special_with_gemini(topic: dict[str, Any]) -> dict[str, Any] | Non
 
 
 def _compose_special_report(topic: dict[str, Any], today_cst: str) -> dict[str, Any] | None:
-    """v7.9.10: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
+    """v7.9.12: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
     Never publish empty Mad-Libs deterministic_auggie placeholder filler."""
     llm_out = _generate_special_with_gemini(topic)
     if not llm_out:
@@ -3749,7 +3749,7 @@ def maybe_add_daily_special(
     topic = pick_special_topic(sections, out)
     if not topic:
         return out[:max_specials]
-    # v7.9.10: A verified cabinet secretary arrival/departure always triggers its own in-depth
+    # v7.9.12: A verified cabinet secretary arrival/departure always triggers its own in-depth
     # Special Report even if the daily 1-special cap was already used by a non-cabinet item.
     if already_today and not topic.get("is_cabinet_change"):
         return out[:max_specials]
@@ -3871,7 +3871,7 @@ def build_or_roll_auggie_edition(
         "edition": edition,
     }
 
-    # v7.9.10: Always upsert today's daily column directly into archive["editions"] keyed by date_cst
+    # v7.9.12: Always upsert today's daily column directly into archive["editions"] keyed by date_cst
     # (never wait for next-day rollover; updates in place on intraday refreshes, newest-first, max 120).
     today_arch_entry = {
         "date": today_cst,
@@ -4424,6 +4424,7 @@ def scrape_public_notices(config: dict[str, Any]) -> tuple[list[dict[str, Any]],
     elif err:
         err_msg = f"{err_msg}; {err}" if err_msg else err
 
+    items = _age_out_public_meetings(items)
     status["matched_count"] = status["count"] = len(items)
     status["error"] = err_msg
     return items, status
@@ -4658,7 +4659,7 @@ def _fetch_govdelivery_bulletin_text(url: str, timeout: int = 12, max_chars: int
         resp = requests.get(
             url,
             timeout=timeout,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.10)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.12)"},
         )
         if resp.status_code != 200 or not resp.text:
             return ""
@@ -4898,6 +4899,68 @@ def parse_public_meetings_html(
     return results[:60]
 
 
+def _today_cst_iso() -> str:
+    """Return today's YYYY-MM-DD date string in America/Chicago (CST/CDT)."""
+    return datetime.now(_chicago_tz()).strftime("%Y-%m-%d")
+
+
+def _extract_iso_date_str(val: Any) -> str:
+    s = str(val or "").strip()
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})", s)
+    return m.group(1) if m else ""
+
+
+def _age_out_public_meetings(rows: list[dict[str, Any]], today_cst: str | None = None) -> list[dict[str, Any]]:
+    """Keep upcoming/today (or undated) public meetings and sort ascending soonest-first."""
+    cutoff = today_cst or _today_cst_iso()
+    kept = []
+    for r in rows or []:
+        if not isinstance(r, dict):
+            continue
+        d = _extract_iso_date_str(r.get("date"))
+        if d and d < cutoff:
+            continue
+        kept.append(r)
+    kept.sort(key=lambda r: (
+        _extract_iso_date_str(r.get("date")) or "9999-99-99",
+        str(r.get("time") or ""),
+        str(r.get("title") or "").lower(),
+    ))
+    return kept
+
+
+def _age_out_solicitations(rows: list[dict[str, Any]], today_cst: str | None = None) -> list[dict[str, Any]]:
+    """Drop expired solicitations with an explicit due_date < today_cst; keep undated records."""
+    cutoff = today_cst or _today_cst_iso()
+    kept = []
+    for r in rows or []:
+        if not isinstance(r, dict):
+            continue
+        due = _extract_iso_date_str(r.get("due_date"))
+        if due and due < cutoff:
+            continue
+        kept.append(r)
+    kept.sort(key=lambda r: (
+        _extract_iso_date_str(r.get("due_date") or r.get("date")) or "9999-99-99",
+        str(r.get("title") or "").lower(),
+    ))
+    return kept
+
+
+def _age_out_public_notices(rows: list[dict[str, Any]], today_cst: str | None = None) -> list[dict[str, Any]]:
+    """Drop public notices only when an explicit deadline_date < today_cst; keep posted dates & undated records."""
+    cutoff = today_cst or _today_cst_iso()
+    kept = []
+    for r in rows or []:
+        if not isinstance(r, dict):
+            continue
+        dl = _extract_iso_date_str(r.get("deadline_date"))
+        if dl and dl < cutoff:
+            continue
+        kept.append(r)
+    return kept
+
+
 def scrape_public_meetings(config: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Fetch official Wisconsin Public Meetings portal with full HTML/form diagnostics."""
     url = config.get("sources", {}).get("public_meetings_url") or "https://publicmeetings.wi.gov/"
@@ -4912,7 +4975,7 @@ def scrape_public_meetings(config: dict[str, Any]) -> tuple[list[dict[str, Any]]
         status["ok"] = True
         p_cnt, p_samples, p_hint = _collect_html_diagnostics(pw_raw, url)
         status["raw_links_found"] = p_cnt
-        items = parse_public_meetings_html(pw_raw, url)
+        items = _age_out_public_meetings(parse_public_meetings_html(pw_raw, url))
         if items:
             status["matched_count"] = status["count"] = len(items)
             return items, status
@@ -5314,7 +5377,7 @@ def scrape_lab_reports(
     seen_urls: set[str] = set()
     errors: list[str] = []
 
-    # v7.9.10: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
+    # v7.9.12: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
     archive_cache_path = Path(__file__).resolve().parent / "data" / "lab_archive_cache.json"
     archive_cached_items: list[dict[str, Any]] = []
     archive_cache_fresh = False
@@ -5464,7 +5527,7 @@ def run_tracker(
             _log(f"  [budget_dashboards] ready={dash_manifest.get('dashboards_ready')}/{dash_manifest.get('total_docs')} cached={dash_manifest.get('cached_reused')} failed={dash_manifest.get('failed')} items={dash_manifest.get('total_items_extracted')}")
         except Exception as _dash_err:
             _log(f"  [budget_dashboards] skipped due to error: {_dash_err}")
-        # v7.9.10: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
+        # v7.9.12: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
         _lab_sum_status = "not_run"
         try:
             import lab_summary_builder
@@ -5566,8 +5629,18 @@ def run_tracker(
         ]
         data_sections = {}
         source_statuses = []
+        today_cst_merge = _today_cst_iso()
         for key, (rows, st) in jobs:
             final_rows = _apply_fallback(key, rows, st, cache_data, seeded, allow_seed_fallback)
+            if key == "public_meetings":
+                final_rows = _age_out_public_meetings(final_rows, today_cst_merge)
+                st["matched_count"] = st["count"] = len(final_rows)
+            elif key == "solicitations":
+                final_rows = _age_out_solicitations(final_rows, today_cst_merge)
+                st["matched_count"] = st["count"] = len(final_rows)
+            elif key == "public_notices":
+                final_rows = _age_out_public_notices(final_rows, today_cst_merge)
+                st["matched_count"] = st["count"] = len(final_rows)
             data_sections[key] = final_rows
             source_statuses.append(st)
 
