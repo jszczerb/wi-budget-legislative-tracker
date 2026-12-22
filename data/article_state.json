@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-22",
   "first_published_cst": "5:21 AM CST",
-  "last_checked_cst": "10:25 AM CST",
+  "last_checked_cst": "12:06 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -258,10 +258,13 @@
     "public_meetings:pm-pm-5|pharmacy examining board virtual/teleconference",
     "public_meetings:pm-pm-5|wisconsin state public defender board meeting",
     "public_meetings:pm-pm-6|pharmacy examining board rules committee virtual/teleconference",
+    "public_meetings:pm-pm-6|retail food safety advisory council",
     "public_meetings:pm-pm-7|board of curators executive committee meeting",
+    "public_meetings:pm-pm-7|wisconsin state public defender board meeting",
     "public_meetings:pm-pm-8|automatic fire sprinkler system contractors and journeymen council virtual/teleconference",
     "public_meetings:pm-pm-9|accounting examining board hybrid (in-person/virtual)",
     "public_meetings:pm-pm-9|board of curators executive committee meeting",
+    "public_notices:pn-view|alternative cooling tower fill material (uag-0042)",
     "public_notices:pn-view|electron energy filter",
     "public_notices:pn-view|event management software for wisconsin state fair",
     "public_notices:pn-view|fleet fuel management system w/ dispenser",
@@ -270,6 +273,7 @@
     "public_notices:pn-view|procurement of instructional services in the field of aashto management institute (ami)",
     "public_notices:pn-view|program evaluation and training services for museum development personnel",
     "public_notices:pn-view|r3 educational partners",
+    "public_notices:pn-view|revolution bike sharing rental service (uag-0038)",
     "public_notices:pn-view|split flap display",
     "public_notices:pn-view|state patrol motorcycle buy - fltrxp road king - total of 3",
     "public_notices:pn-view|textiles cutting machine computer and software",
@@ -301,18 +305,29 @@
         "summary_1line": "31 new item(s) led by Joint - Joint Legislative Audit Committee , Public Hearing (",
         "item_count": 31,
         "id": "update-1"
+      },
+      {
+        "timestamp_cst": "12:06 PM CST",
+        "headline": "12:06 PM CST Update: Retail Food Safety Advisory Council",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 12:06 PM CST: Retail Food Safety Advisory Council; Wisconsin State Public Defender Board Meeting; ALTERNATIVE COOLING TOWER FILL MATERIAL (UAG-0042) (plus 1 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "4 new item(s) led by Retail Food Safety Advisory Council",
+        "item_count": 4,
+        "id": "update-2"
       }
     ],
     "first_published_cst": "5:21 AM CST",
-    "last_checked_cst": "10:25 AM CST",
+    "last_checked_cst": "12:06 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "5:21 AM CST",
-      "message": "New since 5:21 AM CST: 31 new item(s) led by Joint - Joint Legislative Audit Committee , Public Hearing (",
-      "target_id": "update-1"
+      "since_cst": "10:25 AM CST",
+      "message": "New since 10:25 AM CST: 4 new item(s) led by Retail Food Safety Advisory Council",
+      "target_id": "update-2"
     }
   }
 }

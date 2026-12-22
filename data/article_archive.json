@@ -20,10 +20,21 @@
           "summary_1line": "31 new item(s) led by Joint - Joint Legislative Audit Committee , Public Hearing (",
           "item_count": 31,
           "id": "update-1"
+        },
+        {
+          "timestamp_cst": "12:06 PM CST",
+          "headline": "12:06 PM CST Update: Retail Food Safety Advisory Council",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 12:06 PM CST: Retail Food Safety Advisory Council; Wisconsin State Public Defender Board Meeting; ALTERNATIVE COOLING TOWER FILL MATERIAL (UAG-0042) (plus 1 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "4 new item(s) led by Retail Food Safety Advisory Council",
+          "item_count": 4,
+          "id": "update-2"
         }
       ],
       "first_published_cst": "5:21 AM CST",
-      "last_checked_cst": "10:25 AM CST",
+      "last_checked_cst": "12:06 PM CST",
       "author_mode": "gemini_api",
       "columnist": "Auggie Kowalski",
       "writing_style": "Velvet Scalpel"
