@@ -9,6 +9,6 @@ Static, GitHub Pages-ready tracker aggregating **only official public Wisconsin 
 - Preserves **every** v5.4.0 feature intact (`Home` newsletter + menu, sortable `Lobbying` list, sortable `Officials CRM` list with `wi_tracker_crm_v5` localStorage untouched, visual Month/Week/List `Daybook Calendar`, Admin Rules HTML-first, and `update.yml` runtime budgets).
 
 ## Legal Notice & Copyright
-© 2026 Wisconsin Dispatch / Wisconsin Budget & Legislative Tracker — All Rights Reserved.
+© 2026 Harford Capital Holdings LLC — All Rights Reserved.
 
 Original software code, scraper architecture, UI design, Auggie Kowalski commentary, custom illustrations/banners, prompts, curated briefs, and dashboard layouts are protected by copyright. Underlying Wisconsin government records, statutes, bills, and public filings remain in the public domain and are provided strictly "as is" without warranty. This project is independent and unofficial, and **Auggie Kowalski** is a fictional editorial persona whose AI-assisted columns and briefs are for informational purposes only.

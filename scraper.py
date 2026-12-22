@@ -3487,7 +3487,7 @@ def _load_archive_store(archive_path: Path | None) -> dict[str, list[dict[str, A
         except Exception:
             pass
     store["specials"] = [x for x in store["specials"] if not _is_junk_archive_entry(x) and not _is_thin_filler_special(x)]
-    # v7.9.5: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
+    # v7.9.6: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
     _rev_sp = _real_2027_29_revenue_estimates_special()
     if not any(str(s.get("slug") or "") == _rev_sp["slug"] for s in store["specials"]):
         store["specials"].insert(0, _rev_sp)
@@ -3657,7 +3657,7 @@ def _generate_special_with_gemini(topic: dict[str, Any]) -> dict[str, Any] | Non
 
 
 def _compose_special_report(topic: dict[str, Any], today_cst: str) -> dict[str, Any] | None:
-    """v7.9.5: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
+    """v7.9.6: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
     Never publish empty Mad-Libs deterministic_auggie placeholder filler."""
     llm_out = _generate_special_with_gemini(topic)
     if not llm_out:
@@ -3811,7 +3811,7 @@ def build_or_roll_auggie_edition(
         "edition": edition,
     }
 
-    # v7.9.5: Always upsert today's daily column directly into archive["editions"] keyed by date_cst
+    # v7.9.6: Always upsert today's daily column directly into archive["editions"] keyed by date_cst
     # (never wait for next-day rollover; updates in place on intraday refreshes, newest-first, max 120).
     today_arch_entry = {
         "date": today_cst,
@@ -5108,7 +5108,7 @@ def scrape_lab_reports(
     seen_urls: set[str] = set()
     errors: list[str] = []
 
-    # v7.9.5: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
+    # v7.9.6: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
     archive_cache_path = Path(__file__).resolve().parent / "data" / "lab_archive_cache.json"
     archive_cached_items: list[dict[str, Any]] = []
     archive_cache_fresh = False
@@ -5258,7 +5258,7 @@ def run_tracker(
             _log(f"  [budget_dashboards] ready={dash_manifest.get('dashboards_ready')}/{dash_manifest.get('total_docs')} cached={dash_manifest.get('cached_reused')} failed={dash_manifest.get('failed')} items={dash_manifest.get('total_items_extracted')}")
         except Exception as _dash_err:
             _log(f"  [budget_dashboards] skipped due to error: {_dash_err}")
-        # v7.9.5: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
+        # v7.9.6: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
         _lab_sum_status = "not_run"
         try:
             import lab_summary_builder

@@ -52,7 +52,7 @@ jobs:
       - name: Install Playwright Chromium (for JS-rendered portals)
         run: python -m playwright install chromium --with-deps
 
-      - name: Run tracker scraper (v7.9.5)
+      - name: Run tracker scraper (v7.9.6)
         env:
           ALLOW_SEED_FALLBACK: "true"
           PYTHONUNBUFFERED: "1"
@@ -70,7 +70,7 @@ jobs:
           fi
           python -u scraper.py $ARGS
 
-      - name: Print source diagnostics summary (v7.9.5)
+      - name: Print source diagnostics summary (v7.9.6)
         run: |
           python - << 'PY'
           import json
