@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-22T19:09:09+00:00",
+    "generated_at_utc": "2026-12-22T19:49:11+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -55,7 +55,7 @@
       "solicitations": 6,
       "public_notices": 10,
       "public_meetings": 6,
-      "governor_updates": 27,
+      "governor_updates": 29,
       "cabinet_tracker": 15,
       "lobbyists": 820,
       "governors_office": 6
@@ -272,10 +272,10 @@
         "ok": true,
         "http_status": 200,
         "raw_links_found": 25,
-        "matched_count": 27,
-        "count": 27,
+        "matched_count": 29,
+        "count": 29,
         "error": "",
-        "checked_at_utc": "2026-12-22T19:09:09+00:00"
+        "checked_at_utc": "2026-12-22T19:49:11+00:00"
       },
       {
         "source": "Eye on Lobbying - Lobbyists (2025REG)",
@@ -292,13 +292,13 @@
       }
     ],
     "breaking_refresh": {
-      "checked_at_utc": "2026-12-22T19:09:09+00:00",
-      "subject": "Press Release: Gov. Evers Bolsters Healthcare Industry, Invests in Healthier Communities, Defends Wisconsinites’ Basic Freedoms and Access to Healthcare Over Eight Years in Office",
+      "checked_at_utc": "2026-12-22T19:49:11+00:00",
+      "subject": "Press Release: Gov. Evers, Evers Administration Celebrate Vision 2030 Initiative’s Success Modernizing Statewide Workforce and Workplaces",
       "sender": "Gov Evers Press <GovPress@evers.wi.gov>",
-      "url": "https://evers.wi.gov/Pages/Newsroom/Press-Releases/040919-Promises-Kept-Wisconsin-Withdraws-from-GOP-Lawsuit-Attacking-ACA.aspx",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/3fe0028",
       "new_bulletins": 2,
       "new_cabinet_changes": 0,
-      "elapsed_s": 3.24
+      "elapsed_s": 3.13
     }
   },
   "digest": {
@@ -60217,7 +60217,7 @@
   ],
   "governor_updates": [
     {
-      "id": "gov-gd-2",
+      "id": "gov-gd-3",
       "title": "Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with a Legacy of Investing in Agriculture and Connecting the Dots between Farmers, Businesses, and Consumers",
       "category": "Cabinet Departure",
       "agencies": [
@@ -60237,7 +60237,7 @@
       "cabinet_change_type": "departure"
     },
     {
-      "id": "gov-gd-3",
+      "id": "gov-gd-4",
       "title": "Press Release: EDUCATION GOVERNOR: Gov. Evers Celebrates Administration’s Efforts to Do What’s Best for Kids Since Day One",
       "category": "Press Release",
       "agencies": [
@@ -60250,6 +60250,48 @@
       "status": "Press Release",
       "summary": "FOR IMMEDIATE RELEASE: December 22, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** EDUCATION GOVERNOR: Gov. Evers Celebrates Administration’s Efforts to Do What’s Best for Kids Since Day One Former teacher, principal, superintendent, and state superintendent, Gov. Evers highlights historic investments secured for Wisconsin’s kids at every stage and every age during his two terms as governor MAD",
       "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436f6ee",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-brk-press-release-gov-evers-evers-administra",
+      "title": "Press Release: Gov. Evers, Evers Administration Celebrate Vision 2030 Initiative’s Success Modernizing Statewide Workforce and Workplaces",
+      "category": "Initiative / Policy",
+      "agencies": [
+        "DOA/DET"
+      ],
+      "focus_agencies": [
+        "DOA/DET"
+      ],
+      "is_focus_agency": true,
+      "date": "2026-12-22",
+      "published_cst": "1:49 PM CST",
+      "status": "Press Release",
+      "summary": "Press Release: Vision 2030 Update - 1 West Wilson Building Available for Sale in Madison Press Release: Vision 2030 Update - 1 West Wilson Building Available for Sale in Madison State of Wisconsin sent this bulletin at 12/03/2025 11:00 AM CST STATE OF WISCONSIN DEPARTMENT OF ADMINISTRATION Tony Evers, Governor Kathy Blumenfeld, Secretary December 3, 2025 Contact: DOACommunications@wisconsin.gov Vision 2030 Update: 1 ",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/3fe0028",
+      "source_host": "govdelivery/wi.gov",
+      "source": "breaking_email",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-1",
+      "title": "Press Release: Gov. Evers, Evers Administration Celebrate Vision 2030 Initiative’s Success Modernizing Statewide Workforce and Workplaces",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-22",
+      "published_cst": "1:45 PM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 22, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, Evers Administration Celebrate Vision 2030 Initiative’s Success Modernizing Statewide Workforce and Workplaces Evers Administration’s “Anywhere in Wisconsin” hiring initiative saved taxpayers tens of millions of dollars and helped maintain all 72 counties representation in state’s workforce MADISON — Gov. Tony Evers and the Evers Adm",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436cd08",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60277,7 +60319,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-1",
+      "id": "gov-gd-2",
       "title": "Press Release: Gov. Evers Bolsters Healthcare Industry, Invests in Healthier Communities, Defends Wisconsinites’ Basic Freedoms and Access to Healthcare Over Eight Years in Office",
       "category": "Press Release",
       "agencies": [
@@ -60297,7 +60339,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-8",
+      "id": "gov-gd-9",
       "title": "Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his Time in Office",
       "category": "Press Release",
       "agencies": [
@@ -60319,7 +60361,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-4",
+      "id": "gov-gd-5",
       "title": "A/E Selection Opportunity Notice",
       "category": "Press Release",
       "agencies": [
@@ -60341,7 +60383,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-5",
+      "id": "gov-gd-6",
       "title": "DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin Schools and Libraries Through the TEACH Program/Tech Corner - December 2026",
       "category": "Press Release",
       "agencies": [
@@ -60363,7 +60405,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-6",
+      "id": "gov-gd-7",
       "title": "Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities Across Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -60383,7 +60425,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-7",
+      "id": "gov-gd-8",
       "title": "Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce Challenges, Bolster Statewide Economy",
       "category": "Press Release",
       "agencies": [
@@ -60403,7 +60445,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-12",
+      "id": "gov-gd-13",
       "title": "Press Release: Gov. Evers Does More to Expand High-Speed Internet Access in Wisconsin than Any Other Administration in State History",
       "category": "Press Release",
       "agencies": [
@@ -60423,7 +60465,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-9",
+      "id": "gov-gd-10",
       "title": "Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building Commission Approves $90 Million in Projects Across Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -60443,7 +60485,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-10",
+      "id": "gov-gd-11",
       "title": "Press Release: Gov. Evers Grants 135 Pardons, Bringing Total Pardons Granted to 2,653",
       "category": "Press Release",
       "agencies": [
@@ -60463,7 +60505,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-11",
+      "id": "gov-gd-12",
       "title": "Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's Long-Standing PFAS Contamination",
       "category": "Press Release",
       "agencies": [
@@ -60483,7 +60525,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-18",
+      "id": "gov-gd-19",
       "title": "Press Release: Gov. Evers Supports Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry",
       "category": "Press Release",
       "agencies": [
@@ -60503,7 +60545,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-19",
+      "id": "gov-gd-20",
       "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State",
       "category": "Press Release",
       "agencies": [
@@ -60523,7 +60565,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-20",
+      "id": "gov-gd-21",
       "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State",
       "category": "Press Release",
       "agencies": [
@@ -60543,7 +60585,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-13",
+      "id": "gov-gd-14",
       "title": "Press Release: Gov. Evers Delivers Radio Address, Celebrates Eight Years of Accomplishments",
       "category": "Press Release",
       "agencies": [
@@ -60563,7 +60605,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-14",
+      "id": "gov-gd-15",
       "title": "Press Release: Gov. Evers Recognizes WHEFA’s 2026 Impact in Expanding Affordable Capital Access for Wisconsin Nonprofits",
       "category": "Press Release",
       "agencies": [
@@ -60583,7 +60625,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-15",
+      "id": "gov-gd-16",
       "title": "Women’s Council Launches Status of Women in Wisconsin Dashboard",
       "category": "Boards & Commissions",
       "agencies": [
@@ -60603,7 +60645,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-16",
+      "id": "gov-gd-17",
       "title": "Women’s Council Launches Status of Women in Wisconsin Dashboard",
       "category": "Boards & Commissions",
       "agencies": [
@@ -60623,7 +60665,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-17",
+      "id": "gov-gd-18",
       "title": "Press Release: ICYMI: Gov. Evers, WEDC Celebrate Groundbreaking of Realta’s New Corporate Headquarters and Research and Development Facility in Madison",
       "category": "Press Release",
       "agencies": [
@@ -60643,7 +60685,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-22",
+      "id": "gov-gd-23",
       "title": "Press Release: Gov. Evers, DATCP Announce Latest Round of Grants to Help Provide Healthy, Locally Sourced, and Culturally Relevant Food to Thousands of Tribal Elders and Their Families",
       "category": "Press Release",
       "agencies": [
@@ -60663,7 +60705,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-23",
+      "id": "gov-gd-24",
       "title": "Press Release: Gov. Evers Champions Efforts to Build a Sustainable, Clean Energy Future for Wisconsin, Fight the Climate Crisis, and Protect State's Natural Resources for Future Generations",
       "category": "Press Release",
       "agencies": [
@@ -60683,7 +60725,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-24",
+      "id": "gov-gd-25",
       "title": "Press Release: Gov. Evers Highlights Eight-Year-Long Effort to Ensure Safe, Clean Water for Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -60703,7 +60745,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-21",
+      "id": "gov-gd-22",
       "title": "WHRH Chapter 468 Reasonable Accommodations",
       "category": "Press Release",
       "agencies": [
