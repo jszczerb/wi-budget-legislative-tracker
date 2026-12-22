@@ -1,21 +1,17 @@
 #!/usr/bin/env python3
+"""Resumable OpenBook Wisconsin SSRS ReportViewer crawler (v7.9.0).
+
+Fetches real expenditure records agency-by-agency from:
+    https://openbook.wi.gov/ExpenditureDetailReport.aspx
+via ASP.NET WebForms POSTBACK ("View Report") -> SSRS direct CSV export
+(Reserved.ReportViewerWebControl.axd?...&Format=CSV), stores deduplicated
+rows in per-fiscal-year SQLite archives (openbook-fy{year}.sqlite.gz),
+checkpoints progress after every agency in data/openbook_crawl_state.json,
+and emits a compact dashboard summary at data/openbook_summary.json.
+
+No Playwright required — pure requests + BeautifulSoup.
 """
-openbook_crawler.py — Slow, polite, resumable OpenBook Wisconsin crawler (v6.0.0)
 
-Targets the official public OpenBook Wisconsin portal:
-  https://openbook.wi.gov/ExpenditureDetailReport.aspx  (ASP.NET WebForms)
-
-Stores per-year records in SQLite (data/openbook/openbook-fy{year}.sqlite),
-tracks resumable progress in data/openbook_crawl_state.json, and emits a compact
-pre-aggregated data/openbook_summary.json (with automatic vendor -> lobbying
-principal crosswalk against data/data.json) for fast GitHub Pages rendering.
-
-Supports:
-  --seed-only   Generate realistic sample FY2026 summary JSON & initial state
-  --dry-run     Simulate crawl steps & verify SQLite/rollup without network calls
-  --fiscal-year Override active fiscal year (e.g. 2026, 2025, 2024)
-  --max-minutes Hard wall-clock runtime budget per run (default 8.0)
-"""
 from __future__ import annotations
 
 import argparse
@@ -31,41 +27,60 @@ import shutil
 import sqlite3
 import sys
 import time
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
 try:
     import requests
 except ImportError:  # pragma: no cover
-    requests = None
+    requests = None  # type: ignore
 
 try:
     from bs4 import BeautifulSoup
 except ImportError:  # pragma: no cover
-    BeautifulSoup = None
+    BeautifulSoup = None  # type: ignore
 
 DEFAULT_ENDPOINT = "https://openbook.wi.gov/ExpenditureDetailReport.aspx"
-DEFAULT_YEAR_ORDER = [2026, 2025, 2024, 2023, 2022]
-FOCUS_AGENCIES = ["DOA/DET", "DHS", "DWD", "DOT", "ETF", "DCF", "UW System"]
+DEFAULT_UA = (
+    "Mozilla/5.0 (compatible; WI-Budget-Legislative-Tracker/7.9.0; "
+    "+https://github.com/jszczerb/wi-budget-legislative-tracker)"
+)
+FY_SELECT_ID = "ExpReportViewer_ctl04_ctl03_ddValue"
+FY_SELECT_NAME = "ExpReportViewer$ctl04$ctl03$ddValue"
+AG_SELECT_ID = "ExpReportViewer_ctl04_ctl05_ddValue"
+AG_SELECT_NAME = "ExpReportViewer$ctl04$ctl05$ddValue"
+VIEW_REPORT_BTN = "ExpReportViewer$ctl04$ctl00"
 
-AGENCY_MATCH_RULES: list[tuple[str, tuple[str, ...]]] = [
-    ("DOA/DET", ("administration", "enterprise technology", "doa", "det")),
-    ("DHS", ("health services", "dhs", "medicaid")),
-    ("DWD", ("workforce development", "dwd")),
-    ("DOT", ("transportation", "wisdot", "dot")),
-    ("ETF", ("employee trust funds", "etf")),
-    ("DCF", ("children and families", "dcf")),
-    ("UW System", ("university of wisconsin", "universities of wisconsin", "uw system", "uw-")),
-]
+AGENCY_PREFIX_MAP = {
+    "505": "DOA/DET",
+    "435": "DHS",
+    "445": "DWD",
+    "395": "DOT",
+    "515": "ETF",
+    "437": "DCF",
+    "285": "UW System",
+    "255": "DPI",
+    "410": "DOC",
+    "370": "DNR",
+    "566": "DOR",
+    "115": "DATCP",
+    "165": "DSPS",
+    "144": "DFI",
+    "145": "OCI",
+    "155": "PSC",
+    "192": "WEDC",
+    "485": "DVA",
+    "455": "DOJ",
+}
 
 IT_VENDOR_KEYWORDS = (
-    "software", "cloud", "tech", "system", "cyber", "security", "network",
-    "consult", "data", "analytics", "microsoft", "salesforce", "oracle",
-    "ibm", "deloitte", "accenture", "aws", "amazon web", "google", "cisco",
-    "carahsoft", "shi ", "cdw", "optum", "gainwell", "kyndryl", "gartner",
+    "microsoft", "salesforce", "deloitte", "accenture", "gainwell", "cdw",
+    "gartner", "oracle", "ibm", "sap", "amazon", "aws", "google", "cisco",
+    "software", "cloud", "cyber", "network", "telecom", "technology", "systems",
+    "it ", "data", "analytics", "carahsoft", "shi international", "insight",
+    "unisys", "maximus", "optum", "cgi", "capgemini", "kpmg", "pwc", "ey ",
 )
-
-USER_AGENT = "WIBudgetLegislativeTracker/6.0 (+https://github.com/jszczerb/wi-budget-legislative-tracker; polite public-data archive)"
 
 
 def utc_now_iso() -> str:
@@ -73,14 +88,40 @@ def utc_now_iso() -> str:
 
 
 def log(msg: str) -> None:
-    print(f"[{dt.datetime.now(dt.timezone.utc).strftime('%H:%M:%S')}Z] {msg}", flush=True)
+    ts = dt.datetime.now(dt.timezone.utc).strftime("%H:%M:%SZ")
+    print(f"[{ts}] {msg}", flush=True)
 
 
 def normalize_agency_code(agency_name: str) -> str:
-    low = str(agency_name or "").lower()
-    for code, terms in AGENCY_MATCH_RULES:
-        if any(t in low for t in terms):
-            return code
+    raw = (agency_name or "").strip()
+    m = re.match(r"^(\d{3})\b", raw)
+    if m and m.group(1) in AGENCY_PREFIX_MAP:
+        return AGENCY_PREFIX_MAP[m.group(1)]
+    low = raw.lower()
+    if "administration" in low or "enterprise technology" in low:
+        return "DOA/DET"
+    if "health services" in low:
+        return "DHS"
+    if "workforce development" in low:
+        return "DWD"
+    if "transportation" in low:
+        return "DOT"
+    if "employee trust" in low:
+        return "ETF"
+    if "children and families" in low:
+        return "DCF"
+    if "university" in low or "uw system" in low or "regents" in low:
+        return "UW System"
+    if "public instruction" in low:
+        return "DPI"
+    if "corrections" in low:
+        return "DOC"
+    if "natural resources" in low:
+        return "DNR"
+    if "revenue" in low:
+        return "DOR"
+    if raw:
+        return raw[:40]
     return "Other"
 
 
@@ -90,15 +131,21 @@ def is_it_vendor(vendor: str, category: str = "", description: str = "") -> bool
 
 
 def normalize_org_name(name: str) -> str:
-    s = re.sub(r"[^a-z0-9]+", " ", str(name or "").lower())
-    for suffix in (" inc", " llc", " corp", " corporation", " ltd", " co", " company", " group", " lp"):
-        if s.endswith(suffix):
-            s = s[: -len(suffix)].strip()
+    s = re.sub(r"[^a-z0-9\s]", " ", (name or "").lower())
+    s = re.sub(r"\b(inc|llc|llp|corp|corporation|company|co|ltd|limited|group|the)\b", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
-def make_row_hash(fiscal_year: int, agency: str, vendor: str, category: str, tx_date: str, amount: float, description: str = "") -> str:
-    raw = f"{fiscal_year}|{agency.strip().lower()}|{vendor.strip().lower()}|{category.strip().lower()}|{tx_date.strip()}|{amount:.2f}|{description.strip().lower()[:120]}"
+def make_row_hash(
+    fiscal_year: int,
+    agency: str,
+    vendor: str,
+    category: str,
+    tx_date: str,
+    amount: float,
+    description: str,
+) -> str:
+    raw = f"{fiscal_year}|{agency}|{vendor}|{category}|{tx_date}|{amount:.2f}|{description}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:32]
 
 
@@ -110,68 +157,76 @@ def init_db(db_path: Path) -> sqlite3.Connection:
         CREATE TABLE IF NOT EXISTS expenditures (
             row_hash TEXT PRIMARY KEY,
             fiscal_year INTEGER NOT NULL,
-            agency TEXT NOT NULL,
-            agency_code TEXT NOT NULL,
-            vendor TEXT NOT NULL,
-            category TEXT NOT NULL,
-            description TEXT DEFAULT '',
-            tx_date TEXT DEFAULT '',
-            amount REAL NOT NULL,
+            agency_raw TEXT,
+            agency_code TEXT,
+            vendor TEXT,
+            category TEXT,
+            tx_date TEXT,
+            amount REAL DEFAULT 0.0,
+            description TEXT,
             is_it INTEGER DEFAULT 0,
-            source_url TEXT DEFAULT '',
-            ingested_at_utc TEXT NOT NULL
+            source_url TEXT,
+            data_origin TEXT DEFAULT 'live'
         )
         """
     )
-    conn.execute("CREATE INDEX IF NOT EXISTS idx_exp_agency ON expenditures(agency_code, agency)")
-    conn.execute("CREATE INDEX IF NOT EXISTS idx_exp_vendor ON expenditures(vendor)")
-    conn.execute("CREATE INDEX IF NOT EXISTS idx_exp_category ON expenditures(category)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_exp_fy ON expenditures(fiscal_year)")
-    conn.execute("CREATE INDEX IF NOT EXISTS idx_exp_date ON expenditures(tx_date)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_exp_agency ON expenditures(agency_code)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_exp_vendor ON expenditures(vendor)")
     conn.commit()
     return conn
 
 
 def insert_rows(conn: sqlite3.Connection, rows: list[dict[str, Any]]) -> int:
-    now = utc_now_iso()
-    payload = []
-    for r in rows:
-        fy = int(r["fiscal_year"])
-        agency = str(r.get("agency", "")).strip() or "Unknown Agency"
-        vendor = str(r.get("vendor", "")).strip() or "Unknown Vendor"
-        category = str(r.get("category", "")).strip() or "Uncategorized"
-        desc = str(r.get("description", "")).strip()
-        tx_date = str(r.get("tx_date", "")).strip()
-        amt = float(r.get("amount", 0.0) or 0.0)
-        rh = r.get("row_hash") or make_row_hash(fy, agency, vendor, category, tx_date, amt, desc)
-        payload.append((
-            rh, fy, agency, normalize_agency_code(agency), vendor, category,
-            desc[:400], tx_date, amt, 1 if is_it_vendor(vendor, category, desc) else 0,
-            str(r.get("source_url", DEFAULT_ENDPOINT)), now,
-        ))
+    if not rows:
+        return 0
     before = conn.total_changes
     conn.executemany(
         """
-        INSERT OR IGNORE INTO expenditures
-        (row_hash, fiscal_year, agency, agency_code, vendor, category, description, tx_date, amount, is_it, source_url, ingested_at_utc)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT OR IGNORE INTO expenditures (
+            row_hash, fiscal_year, agency_raw, agency_code, vendor,
+            category, tx_date, amount, description, is_it, source_url, data_origin
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
-        payload,
+        [
+            (
+                r["row_hash"],
+                int(r["fiscal_year"]),
+                r.get("agency_raw", ""),
+                r.get("agency_code", "Other"),
+                r.get("vendor", ""),
+                r.get("category", ""),
+                r.get("tx_date", ""),
+                float(r.get("amount", 0.0)),
+                r.get("description", ""),
+                1 if r.get("is_it") else 0,
+                r.get("source_url", DEFAULT_ENDPOINT),
+                r.get("data_origin", "live"),
+            )
+            for r in rows
+        ],
     )
     conn.commit()
     return conn.total_changes - before
 
 
+def clear_seeded_rows(conn: sqlite3.Connection) -> int:
+    cur = conn.execute("DELETE FROM expenditures WHERE data_origin = 'seeded_sample'")
+    conn.commit()
+    return cur.rowcount or 0
+
+
 def compress_db(db_path: Path, gz_path: Path | None = None) -> Path:
-    out = gz_path or db_path.with_suffix(".sqlite.gz")
-    with db_path.open("rb") as src, gzip.open(out, "wb", compresslevel=6) as dst:
+    out = gz_path or db_path.with_suffix(db_path.suffix + ".gz")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(db_path, "rb") as src, gzip.open(out, "wb", compresslevel=6) as dst:
         shutil.copyfileobj(src, dst)
     return out
 
 
 def decompress_db(gz_path: Path, db_path: Path) -> Path:
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(gz_path, "rb") as src, db_path.open("wb") as dst:
+    with gzip.open(gz_path, "rb") as src, open(db_path, "wb") as dst:
         shutil.copyfileobj(src, dst)
     return db_path
 
@@ -179,111 +234,206 @@ def decompress_db(gz_path: Path, db_path: Path) -> Path:
 def load_state(state_path: Path) -> dict[str, Any]:
     if state_path.exists():
         try:
-            return json.loads(state_path.read_text(encoding="utf-8"))
+            obj = json.loads(state_path.read_text(encoding="utf-8"))
+            if isinstance(obj, dict):
+                return obj
         except Exception:
             pass
     return {
-        "version": "6.0.0",
-        "current_year": DEFAULT_YEAR_ORDER[0],
-        "year_order": list(DEFAULT_YEAR_ORDER),
+        "version": "7.9.0",
+        "current_year": 2026,
+        "year_order": [2026, 2025, 2024, 2023, 2022],
         "agency_cursor": 0,
+        "total_agencies": 0,
         "page_cursor": 1,
         "completed_years": [],
         "last_run_utc": "",
         "total_rows": 0,
         "status": "initialized",
         "endpoint": DEFAULT_ENDPOINT,
-        "last_note": "Ready for first OpenBook Wisconsin crawl chunk.",
+        "last_note": "Initialized resumable OpenBook SSRS CSV crawler.",
     }
 
 
 def save_state(state_path: Path, state: dict[str, Any]) -> None:
     state_path.parent.mkdir(parents=True, exist_ok=True)
+    state["version"] = "7.9.0"
     state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
 
-def extract_aspnet_fields(html_bytes: bytes) -> dict[str, str]:
-    """Extract ASP.NET WebForms hidden fields (__VIEWSTATE, __EVENTVALIDATION, etc.)."""
-    fields: dict[str, str] = {}
-    if BeautifulSoup is None:
-        return fields
-    soup = BeautifulSoup(html_bytes, "html.parser")
-    for inp in soup.find_all("input", {"type": "hidden"}):
-        name = inp.get("name")
-        if name and name.startswith("__"):
-            fields[name] = inp.get("value", "")
-    return fields
-
-
 def parse_amount(raw: str) -> float:
-    cleaned = re.sub(r"[^0-9.\-]", "", str(raw or "").replace("(", "-").replace(")", ""))
+    s = (raw or "").strip()
+    if not s:
+        return 0.0
+    neg = False
+    if s.startswith("(") and s.endswith(")"):
+        neg = True
+        s = s[1:-1]
+    cleaned = re.sub(r"[^0-9.\-]", "", s)
+    if not cleaned or cleaned in ("-", ".", "-."):
+        return 0.0
     try:
-        return float(cleaned)
+        val = float(cleaned)
+        return -abs(val) if neg else val
     except ValueError:
         return 0.0
 
 
-def parse_openbook_html_rows(html_bytes: bytes, fiscal_year: int, source_url: str = DEFAULT_ENDPOINT) -> list[dict[str, Any]]:
-    """Best-effort parser for OpenBook ExpenditureDetailReport.aspx result tables."""
-    if BeautifulSoup is None:
+def _extract_hidden_inputs(soup: Any) -> dict[str, str]:
+    fields: dict[str, str] = {}
+    for inp in soup.find_all("input", {"type": "hidden"}):
+        name = inp.get("name")
+        if name:
+            fields[name] = inp.get("value") or ""
+    return fields
+
+
+def _extract_select_options(soup: Any, select_id: str) -> list[tuple[str, str]]:
+    sel = soup.find("select", {"id": select_id})
+    if not sel:
         return []
-    soup = BeautifulSoup(html_bytes, "html.parser")
+    out: list[tuple[str, str]] = []
+    for opt in sel.find_all("option"):
+        val = (opt.get("value") or "").strip()
+        txt = " ".join(opt.get_text(" ", strip=True).split())
+        if val and txt:
+            out.append((val, txt))
+    return out
+
+
+def extract_export_url(html_text: str, base_url: str = DEFAULT_ENDPOINT) -> str | None:
+    """Extract SSRS ReportViewer ExportUrlBase from POST HTML/JS and build CSV export URL."""
+    m = re.search(r'"ExportUrlBase"\s*:\s*"([^"]+)"', html_text or "")
+    if not m:
+        m = re.search(r"ExportUrlBase[^\"']*[\"']([^\"']*Reserved\.ReportViewerWebControl\.axd[^\"']*)[\"']", html_text or "")
+    if not m:
+        return None
+    raw_base = m.group(1)
+    # Unescape JSON/JS \u0026 -> &
+    unesc = raw_base.replace("\\u0026", "&").replace("\\/", "/")
+    if re.search(r"[&?]Format=[^&]+", unesc):
+        return urllib.parse.urljoin(base_url, unesc)
+    if unesc.endswith("Format="):
+        return urllib.parse.urljoin(base_url, unesc + "CSV")
+    return urllib.parse.urljoin(base_url, unesc + ("CSV" if unesc.endswith("=") else "&Format=CSV"))
+
+
+def parse_openbook_csv_rows(
+    csv_text: str,
+    fiscal_year: int,
+    agency_label_fallback: str = "",
+    source_url: str = DEFAULT_ENDPOINT,
+) -> list[dict[str, Any]]:
+    """Parse OpenBook SSRS CSV export (handles both named columns and textbox* layout)."""
+    if not csv_text or not csv_text.strip():
+        return []
+    cleaned_text = csv_text.lstrip("\ufeff")
+    reader = csv.DictReader(io.StringIO(cleaned_text))
+    if not reader.fieldnames:
+        return []
+
+    raw_rows = list(reader)
+    if not raw_rows:
+        return []
+
+    # Helper: pick first matching non-empty column by header substring
+    fnames = [str(f or "") for f in reader.fieldnames]
+    low_map = {f.lower().strip(): f for f in fnames}
+
+    def _find_col(candidates: tuple[str, ...]) -> str | None:
+        for c in candidates:
+            if c in low_map:
+                return low_map[c]
+        for c in candidates:
+            for lk, orig in low_map.items():
+                if c in lk:
+                    return orig
+        return None
+
+    col_agency = _find_col(("agency", "department"))
+    col_program = _find_col(("program", "prog"))
+    col_alpha = _find_col(("alpha",))
+    col_title = _find_col(("title", "appropriation"))
+    col_fund = _find_col(("fund_source_code", "fund", "source"))
+    col_fy = _find_col(("fiscal_year", "fy"))
+    col_qtr = _find_col(("quarter", "date", "qtr"))
+    col_vendor = _find_col(("vendor", "payee", "supplier"))
+    col_amount = _find_col(("amount", "expenditure", "total", "paid"))
+    col_cat = _find_col(("category", "object", "class", "expense_type"))
+    col_desc = _find_col(("description", "detail", "memo"))
+
+    # If SSRS exported generic textbox* columns, infer amount column (most numeric currency values)
+    textbox_cols = [f for f in fnames if f.lower().startswith("textbox")]
+    if not col_amount and textbox_cols:
+        best_col = None
+        best_hits = 0
+        for tc in textbox_cols:
+            hits = 0
+            for rr in raw_rows[:200]:
+                v = (rr.get(tc) or "").strip()
+                if v and re.match(r"^\(?-?\$?[0-9,]+\.?[0-9]*\)?$", v):
+                    if parse_amount(v) != 0.0:
+                        hits += 1
+            if hits > best_hits:
+                best_hits = hits
+                best_col = tc
+        col_amount = best_col
+
     rows_out: list[dict[str, Any]] = []
-    for table in soup.find_all("table"):
-        headers = [re.sub(r"\s+", " ", th.get_text(" ", strip=True)).lower() for th in table.find_all("th")]
-        if not headers or not any("vendor" in h or "amount" in h or "agency" in h for h in headers):
+    for rr in raw_rows:
+        # Skip empty separator rows like ",,,,,,,,,,"
+        if not any((v or "").strip() for v in rr.values() if isinstance(v, str)):
             continue
-        for tr in table.find_all("tr"):
-            tds = [re.sub(r"\s+", " ", td.get_text(" ", strip=True)) for td in tr.find_all("td")]
-            if len(tds) < 3:
-                continue
-            def _pick(*names: str) -> str:
-                for idx, h in enumerate(headers):
-                    if idx < len(tds) and any(n in h for n in names):
-                        return tds[idx]
-                return ""
-            amt_str = _pick("amount", "total", "payment", "expenditure") or tds[-1]
-            vendor = _pick("vendor", "payee", "supplier") or tds[1]
-            agency = _pick("agency", "department") or tds[0]
-            category = _pick("category", "object", "class", "account") or "General Operations"
-            tx_date = _pick("date", "voucher")
-            desc = _pick("description", "purpose", "note")
-            amt = parse_amount(amt_str)
-            if amt == 0.0 and vendor == "":
-                continue
-            rows_out.append({
-                "fiscal_year": fiscal_year,
-                "agency": agency,
-                "vendor": vendor,
-                "category": category,
-                "description": desc,
-                "tx_date": tx_date,
-                "amount": amt,
-                "source_url": source_url,
-            })
-    return rows_out
 
+        agency_raw = ((rr.get(col_agency) if col_agency else "") or agency_label_fallback).strip()
+        agency_code = normalize_agency_code(agency_raw)
+        program = (rr.get(col_program) if col_program else "") or ""
+        title = (rr.get(col_title) if col_title else "") or ""
+        alpha = (rr.get(col_alpha) if col_alpha else "") or ""
+        fund = (rr.get(col_fund) if col_fund else "") or ""
+        fy_raw = (rr.get(col_fy) if col_fy else "") or ""
+        qtr = (rr.get(col_qtr) if col_qtr else "") or ""
+        vendor = (rr.get(col_vendor) if col_vendor else "") or ""
+        category = (rr.get(col_cat) if col_cat else "") or ""
+        desc = (rr.get(col_desc) if col_desc else "") or ""
+        amount_raw = (rr.get(col_amount) if col_amount else "") or ""
+        amount = parse_amount(amount_raw)
 
-def parse_openbook_csv_rows(csv_text: str, fiscal_year: int, source_url: str = DEFAULT_ENDPOINT) -> list[dict[str, Any]]:
-    rows_out: list[dict[str, Any]] = []
-    reader = csv.DictReader(io.StringIO(csv_text))
-    for rec in reader:
-        low = {str(k or "").strip().lower(): str(v or "").strip() for k, v in rec.items()}
-        agency = low.get("agency") or low.get("department") or low.get("agency name") or "Unknown Agency"
-        vendor = low.get("vendor") or low.get("vendor name") or low.get("payee") or "Unknown Vendor"
-        category = low.get("category") or low.get("expenditure category") or low.get("object") or "General Operations"
-        tx_date = low.get("date") or low.get("tx_date") or low.get("payment date") or ""
-        desc = low.get("description") or low.get("purpose") or ""
-        amt = parse_amount(low.get("amount") or low.get("payment amount") or "0")
+        # Fallback labels from SSRS appropriation/program structure when vendor column isn't present
+        if not vendor:
+            # Look for non-numeric textbox description or fall back to Title / Program
+            other_text = " ".join(
+                (rr.get(tc) or "").strip()
+                for tc in textbox_cols
+                if tc != col_amount and (rr.get(tc) or "").strip() and not re.match(r"^\(?-?\$?[0-9,]+\.?[0-9]*\)?$", (rr.get(tc) or "").strip())
+            ).strip()
+            vendor = (other_text or title or program or agency_raw).strip()[:120]
+        if not category:
+            category = (f"Fund {fund}" if fund else (title or program or "State Expenditure")).strip()[:90]
+        if not desc:
+            parts = [p.strip() for p in (program, alpha, title, fund, qtr) if p and p.strip()]
+            desc = " | ".join(parts)[:220]
+
+        if not agency_raw and not title and amount == 0.0:
+            continue
+
+        row_fy = int(re.sub(r"[^0-9]", "", fy_raw)[:4]) if re.search(r"20\d{2}", fy_raw) else fiscal_year
+        tx_date = qtr.strip() or f"FY{row_fy}"
+
+        rh = make_row_hash(row_fy, agency_code, vendor, category, tx_date, amount, desc)
         rows_out.append({
-            "fiscal_year": fiscal_year,
-            "agency": agency,
+            "row_hash": rh,
+            "fiscal_year": row_fy,
+            "agency_raw": agency_raw,
+            "agency_code": agency_code,
             "vendor": vendor,
             "category": category,
-            "description": desc,
             "tx_date": tx_date,
-            "amount": amt,
+            "amount": amount,
+            "description": desc,
+            "is_it": is_it_vendor(vendor, category, desc),
             "source_url": source_url,
+            "data_origin": "live",
         })
     return rows_out
 
@@ -303,16 +453,12 @@ def match_vendor_to_lobbying(vendor_name: str, principals: list[dict[str, Any]])
     if len(nv) < 4:
         return None
     for p in principals:
-        pname = p.get("principal_name") or p.get("title") or ""
-        np = normalize_org_name(pname)
-        if len(np) < 4:
-            continue
-        if nv == np or (len(np) >= 6 and np in nv) or (len(nv) >= 6 and nv in np):
+        np = normalize_org_name(str(p.get("principal") or p.get("title") or ""))
+        if len(np) >= 4 and (nv == np or nv in np or np in nv):
             return {
-                "principal_name": pname,
-                "url": p.get("url", ""),
-                "bills": (p.get("bills") or [])[:6],
-                "session": p.get("session", ""),
+                "principal": p.get("principal") or p.get("title"),
+                "url": p.get("url") or "",
+                "total_spent": p.get("total_spent"),
             }
     return None
 
@@ -320,57 +466,92 @@ def match_vendor_to_lobbying(vendor_name: str, principals: list[dict[str, Any]])
 def build_summary(
     db_path: Path,
     state: dict[str, Any],
-    data_json_path: Path | None = None,
+    data_json_path: Path | None,
     data_origin: str = "live",
 ) -> dict[str, Any]:
-    conn = init_db(db_path)
+    conn = sqlite3.connect(str(db_path))
+    total_rows, total_spend = conn.execute(
+        "SELECT COUNT(*), COALESCE(SUM(amount), 0.0) FROM expenditures"
+    ).fetchone()
+
+    by_fy = [
+        {"fiscal_year": int(fy), "rows": int(cnt), "total_amount": round(float(amt or 0.0), 2)}
+        for fy, cnt, amt in conn.execute(
+            "SELECT fiscal_year, COUNT(*), SUM(amount) FROM expenditures GROUP BY fiscal_year ORDER BY fiscal_year DESC"
+        ).fetchall()
+    ]
+
+    focus_set = set(AGENCY_PREFIX_MAP.values())
+    by_agency = [
+        {
+            "agency_code": ag or "Other",
+            "rows": int(cnt),
+            "total_amount": round(float(amt or 0.0), 2),
+            "is_focus": (ag in focus_set),
+        }
+        for ag, cnt, amt in conn.execute(
+            "SELECT agency_code, COUNT(*), SUM(amount) FROM expenditures GROUP BY agency_code ORDER BY SUM(amount) DESC LIMIT 40"
+        ).fetchall()
+    ]
+
+    by_category = [
+        {"category": cat or "Uncategorized", "rows": int(cnt), "total_amount": round(float(amt or 0.0), 2)}
+        for cat, cnt, amt in conn.execute(
+            "SELECT category, COUNT(*), SUM(amount) FROM expenditures GROUP BY category ORDER BY SUM(amount) DESC LIMIT 20"
+        ).fetchall()
+    ]
+
     principals = load_lobbying_principals(data_json_path)
-
-    total_rows, total_spend = conn.execute("SELECT COUNT(*), COALESCE(SUM(amount), 0.0) FROM expenditures").fetchone()
-    by_year_rows = conn.execute(
-        "SELECT fiscal_year, COUNT(*), COALESCE(SUM(amount), 0.0) FROM expenditures GROUP BY fiscal_year ORDER BY fiscal_year DESC"
-    ).fetchall()
-    by_agency_rows = conn.execute(
-        "SELECT agency_code, COUNT(*), COALESCE(SUM(amount), 0.0) FROM expenditures GROUP BY agency_code ORDER BY SUM(amount) DESC"
-    ).fetchall()
-    by_cat_rows = conn.execute(
-        "SELECT category, COUNT(*), COALESCE(SUM(amount), 0.0) FROM expenditures GROUP BY category ORDER BY SUM(amount) DESC LIMIT 15"
-    ).fetchall()
-    top_vendor_rows = conn.execute(
-        """
-        SELECT vendor, agency_code, category, MAX(is_it), COUNT(*), COALESCE(SUM(amount), 0.0)
-        FROM expenditures
-        GROUP BY vendor
-        ORDER BY SUM(amount) DESC
-        LIMIT 40
-        """
-    ).fetchall()
-    conn.close()
-
-    top_vendors: list[dict[str, Any]] = []
+    top_vendors = []
     lobbying_matches = 0
-    for vendor, ag_code, cat, is_it_flag, cnt, amt in top_vendor_rows:
-        lmatch = match_vendor_to_lobbying(vendor, principals)
-        if lmatch:
+    for vendor, ag, cat, is_it_flag, tx_cnt, amt in conn.execute(
+        """
+        SELECT vendor, agency_code, category, MAX(is_it), COUNT(*), SUM(amount)
+        FROM expenditures
+        GROUP BY vendor, agency_code, category
+        ORDER BY SUM(amount) DESC
+        LIMIT 30
+        """
+    ).fetchall():
+        lm = match_vendor_to_lobbying(vendor or "", principals)
+        if lm:
             lobbying_matches += 1
         top_vendors.append({
-            "vendor": vendor,
-            "agency_code": ag_code,
-            "category": cat,
+            "vendor": vendor or "Unknown",
+            "agency_code": ag or "Other",
+            "category": cat or "",
             "is_it": bool(is_it_flag),
-            "tx_count": int(cnt),
-            "total_amount": round(float(amt), 2),
-            "lobbying_principal": lmatch,
+            "tx_count": int(tx_cnt),
+            "total_amount": round(float(amt or 0.0), 2),
+            "lobbying_principal": lm,
         })
 
+    sample_rows = [
+        {
+            "fiscal_year": int(fy),
+            "agency_code": ag or "Other",
+            "vendor": v or "",
+            "category": cat or "",
+            "tx_date": td or "",
+            "amount": round(float(amt or 0.0), 2),
+            "description": desc or "",
+        }
+        for fy, ag, v, cat, td, amt, desc in conn.execute(
+            "SELECT fiscal_year, agency_code, vendor, category, tx_date, amount, description FROM expenditures ORDER BY amount DESC LIMIT 25"
+        ).fetchall()
+    ]
+    conn.close()
+
     return {
-        "version": "6.0.0",
+        "version": "7.9.0",
         "generated_at_utc": utc_now_iso(),
         "data_origin": data_origin,
         "endpoint": state.get("endpoint", DEFAULT_ENDPOINT),
         "crawl_state": {
             "current_year": state.get("current_year"),
-            "year_order": state.get("year_order", DEFAULT_YEAR_ORDER),
+            "year_order": state.get("year_order", [2026, 2025, 2024, 2023, 2022]),
+            "agency_cursor": int(state.get("agency_cursor", 0)),
+            "total_agencies": int(state.get("total_agencies", 0)),
             "completed_years": state.get("completed_years", []),
             "total_rows": int(total_rows or 0),
             "status": state.get("status", "initialized"),
@@ -382,55 +563,47 @@ def build_summary(
             "spend": round(float(total_spend or 0.0), 2),
             "lobbying_vendor_matches": lobbying_matches,
         },
-        "by_fiscal_year": [
-            {"fiscal_year": int(fy), "rows": int(c), "total_amount": round(float(a), 2)}
-            for fy, c, a in by_year_rows
-        ],
-        "by_agency": [
-            {"agency_code": ac, "rows": int(c), "total_amount": round(float(a), 2), "is_focus": ac in FOCUS_AGENCIES}
-            for ac, c, a in by_agency_rows
-        ],
-        "by_category": [
-            {"category": cat, "rows": int(c), "total_amount": round(float(a), 2)}
-            for cat, c, a in by_cat_rows
-        ],
+        "by_fiscal_year": by_fy,
+        "by_agency": by_agency,
+        "by_category": by_category,
         "top_vendors": top_vendors,
+        "sample_rows": sample_rows,
     }
 
 
-def fetch_with_retry(url: str, timeout: int = 15, max_retries: int = 2, delay_sec: float = 1.5) -> tuple[bool, int | None, bytes, str]:
-    if requests is None:
-        return False, None, b"", "requests library not installed"
-    headers = {"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,text/csv,*/*;q=0.8"}
-    last_err = ""
-    last_code = None
-    for attempt in range(max_retries + 1):
-        try:
-            time.sleep(delay_sec)
-            resp = requests.get(url, headers=headers, timeout=timeout)
-            last_code = resp.status_code
-            if resp.status_code == 200:
-                return True, resp.status_code, resp.content, ""
-            last_err = f"HTTP {resp.status_code}"
-        except Exception as exc:
-            last_err = str(exc)
-        if attempt < max_retries:
-            time.sleep(1.5 * (attempt + 1))
-    return False, last_code, b"", last_err
+def _fetch_agency_csv(
+    sess: Any,
+    endpoint: str,
+    fy_val: str,
+    ag_val: str,
+    timeout_post: int = 60,
+    timeout_csv: int = 90,
+) -> tuple[bool, str, str]:
+    """Perform fresh GET -> POST View Report -> SSRS CSV download for one (fiscal_year, agency)."""
+    try:
+        r1 = sess.get(endpoint, timeout=(15, 30))
+        if r1.status_code != 200:
+            return False, "", f"GET HTTP {r1.status_code}"
+        soup = BeautifulSoup(r1.text, "html.parser")
+        form_data = _extract_hidden_inputs(soup)
+        form_data[FY_SELECT_NAME] = fy_val
+        form_data[AG_SELECT_NAME] = ag_val
+        form_data[VIEW_REPORT_BTN] = "View Report"
 
+        r2 = sess.post(endpoint, data=form_data, timeout=(15, timeout_post))
+        if r2.status_code != 200:
+            return False, "", f"POST HTTP {r2.status_code}"
 
-def seed_sample_rows(fiscal_year: int = 2026) -> list[dict[str, Any]]:
-    """Realistic structural sample rows (clearly tagged seeded_sample) for pre-crawl UI preview."""
-    return [
-        {"fiscal_year": fiscal_year, "agency": "Department of Administration - Division of Enterprise Technology", "vendor": "Microsoft Corporation", "category": "Software & Cloud Subscriptions", "description": "Enterprise M365 & Azure cloud licensing (sample record)", "tx_date": f"{fiscal_year - 1}-09-12", "amount": 4850000.00},
-        {"fiscal_year": fiscal_year, "agency": "Department of Health Services", "vendor": "Gainwell Technologies LLC", "category": "IT Consulting & Managed Services", "description": "Medicaid MMIS operations & support (sample record)", "tx_date": f"{fiscal_year - 1}-10-03", "amount": 12400000.00},
-        {"fiscal_year": fiscal_year, "agency": "Department of Workforce Development", "vendor": "Salesforce Inc.", "category": "Software & Cloud Subscriptions", "description": "Enterprise cloud CRM & case platform (sample record)", "tx_date": f"{fiscal_year - 1}-10-18", "amount": 2150000.00},
-        {"fiscal_year": fiscal_year, "agency": "Department of Transportation", "vendor": "Deloitte Consulting LLP", "category": "IT Consulting & Managed Services", "description": "Systems modernization consulting (sample record)", "tx_date": f"{fiscal_year - 1}-11-05", "amount": 3920000.00},
-        {"fiscal_year": fiscal_year, "agency": "Employee Trust Funds", "vendor": "Carahsoft Technology Corp", "category": "Software & Cloud Subscriptions", "description": "Security & SaaS procurement contract (sample record)", "tx_date": f"{fiscal_year - 1}-11-19", "amount": 1640000.00},
-        {"fiscal_year": fiscal_year, "agency": "Department of Children and Families", "vendor": "Accenture LLP", "category": "IT Consulting & Managed Services", "description": "Child welfare digital services (sample record)", "tx_date": f"{fiscal_year - 1}-12-01", "amount": 2780000.00},
-        {"fiscal_year": fiscal_year, "agency": "Universities of Wisconsin", "vendor": "CDW Government LLC", "category": "Hardware & Infrastructure", "description": "Campus network & endpoint hardware (sample record)", "tx_date": f"{fiscal_year - 1}-12-08", "amount": 3110000.00},
-        {"fiscal_year": fiscal_year, "agency": "Department of Administration - Division of Enterprise Technology", "vendor": "Cisco Systems Inc.", "category": "Hardware & Infrastructure", "description": "Core state network infrastructure (sample record)", "tx_date": f"{fiscal_year}-01-14", "amount": 1890000.00},
-    ]
+        csv_url = extract_export_url(r2.text, endpoint)
+        if not csv_url:
+            return False, "", "No SSRS ExportUrlBase found in POST response"
+
+        r3 = sess.get(csv_url, timeout=(15, timeout_csv))
+        if r3.status_code != 200:
+            return False, "", f"CSV HTTP {r3.status_code}"
+        return True, r3.text, ""
+    except Exception as exc:
+        return False, "", f"{type(exc).__name__}: {exc}"
 
 
 def run_crawler(args: argparse.Namespace) -> int:
@@ -440,6 +613,7 @@ def run_crawler(args: argparse.Namespace) -> int:
     db_dir = Path(args.db_dir)
 
     state = load_state(state_path)
+    year_order = state.get("year_order") or [2026, 2025, 2024, 2023, 2022]
     fy = int(args.fiscal_year or state.get("current_year") or 2026)
     state["current_year"] = fy
     db_path = db_dir / f"openbook-fy{fy}.sqlite"
@@ -451,21 +625,6 @@ def run_crawler(args: argparse.Namespace) -> int:
 
     conn = init_db(db_path)
 
-    if args.seed_only:
-        inserted = insert_rows(conn, seed_sample_rows(fy))
-        conn.close()
-        compress_db(db_path, gz_path)
-        state["last_run_utc"] = utc_now_iso()
-        state["status"] = "seeded_only"
-        state["total_rows"] = inserted
-        state["last_note"] = f"Seeded FY{fy} sample structure ({inserted} rows). Run live GitHub Actions workflow openbook-crawl.yml to archive OpenBook data."
-        save_state(state_path, state)
-        summary = build_summary(db_path, state, data_json_path, data_origin="seeded_sample")
-        summary_path.parent.mkdir(parents=True, exist_ok=True)
-        summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-        log(f"[OK] Seeded FY{fy}: {inserted} rows -> {summary_path} & {gz_path.name}")
-        return 0
-
     if args.dry_run:
         conn.close()
         state["last_run_utc"] = utc_now_iso()
@@ -473,42 +632,125 @@ def run_crawler(args: argparse.Namespace) -> int:
         state["last_note"] = f"Dry run completed for FY{fy}; no network requests executed."
         save_state(state_path, state)
         summary = build_summary(db_path, state, data_json_path, data_origin="dry_run")
+        summary_path.parent.mkdir(parents=True, exist_ok=True)
         summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
         log(f"[OK] Dry run FY{fy} complete")
         return 0
 
-    # Live polite chunk crawl with hard wall-clock budget
-    budget_sec = max(15.0, float(args.max_minutes) * 60.0)
-    t0 = time.monotonic()
+    if requests is None or BeautifulSoup is None:
+        log("!! Missing requests or beautifulsoup4")
+        conn.close()
+        return 1
+
     endpoint = state.get("endpoint", DEFAULT_ENDPOINT)
-    log(f"-> Starting OpenBook FY{fy} crawl (budget={args.max_minutes:.1f} min, delay={args.delay_sec}s): {endpoint}")
+    budget_sec = max(30.0, float(args.max_minutes) * 60.0)
+    max_batches = int(args.max_batches or os.environ.get("OPENBOOK_MAX_BATCHES", "12") or "12")
+    delay_sec = max(0.5, float(args.delay_sec))
+    t0 = time.monotonic()
 
-    ok, code, raw, err = fetch_with_retry(endpoint, timeout=15, max_retries=2, delay_sec=args.delay_sec)
-    inserted_total = 0
-    if not ok:
+    sess = requests.Session()
+    sess.headers.update({"User-Agent": DEFAULT_UA})
+
+    log(f"-> Discovering OpenBook FY{fy} options from {endpoint}")
+    try:
+        r0 = sess.get(endpoint, timeout=(15, 30))
+        if r0.status_code != 200:
+            raise RuntimeError(f"HTTP {r0.status_code}")
+        s0 = BeautifulSoup(r0.text, "html.parser")
+    except Exception as exc:
         state["status"] = "endpoint_unreachable"
-        state["last_note"] = f"HTTP={code} err={err}. Preserved existing archive cleanly."
-        log(f"!! OpenBook endpoint unreachable: HTTP={code} err={err}")
-    else:
-        parsed = parse_openbook_html_rows(raw, fy, endpoint)
-        aspnet_fields = extract_aspnet_fields(raw)
-        if parsed:
-            inserted_total += insert_rows(conn, parsed)
-            state["page_cursor"] = int(state.get("page_cursor", 1)) + 1
-            state["status"] = "in_progress"
-            state["last_note"] = f"Fetched {len(parsed)} rows ({inserted_total} new) from FY{fy} in {time.monotonic() - t0:.1f}s."
-        else:
-            state["status"] = "awaiting_postback_config"
-            state["last_note"] = (
-                f"Connected HTTP {code} ({len(aspnet_fields)} ASP.NET hidden fields detected); "
-                "no tabular rows on initial GET — configure agency/export POSTBACK selector once verified against live form HTML."
-            )
-        log(f"<- OpenBook FY{fy} probe done in {time.monotonic() - t0:.1f}s (parsed={len(parsed)}, new={inserted_total}, aspnet_fields={len(aspnet_fields)})")
+        state["last_note"] = f"GET failed: {type(exc).__name__}: {exc}. Preserved archive."
+        state["last_run_utc"] = utc_now_iso()
+        save_state(state_path, state)
+        conn.close()
+        log(f"!! OpenBook endpoint unreachable: {exc}")
+        return 0
 
-    if (time.monotonic() - t0) >= budget_sec:
-        log(f"Hit {args.max_minutes:.1f} min wall-clock budget; checkpointing cleanly.")
+    fy_opts = _extract_select_options(s0, FY_SELECT_ID)
+    fy_val = next((v for v, t in fy_opts if str(fy) in t), None)
+    all_ag_opts = _extract_select_options(s0, AG_SELECT_ID)
+    agencies = [
+        (v, t) for v, t in all_ag_opts
+        if v != "0" and "select a value" not in t.lower() and "all agencies" not in t.lower()
+    ]
+    state["total_agencies"] = len(agencies)
+
+    if not fy_val or not agencies:
+        state["status"] = "form_changed"
+        state["last_note"] = f"FY{fy} option={fy_val!r}, agencies={len(agencies)}. Check live SSRS form IDs."
+        state["last_run_utc"] = utc_now_iso()
+        save_state(state_path, state)
+        conn.close()
+        log(f"!! Could not resolve FY{fy} or agency dropdowns.")
+        return 0
+
+    cursor = int(state.get("agency_cursor", 0))
+    if cursor >= len(agencies):
+        cursor = 0
+
+    inserted_total = 0
+    fetched_agencies = 0
+    errors: list[str] = []
+    seeded_cleared = False
+
+    log(f"-> Resuming FY{fy} at agency {cursor + 1}/{len(agencies)} (max_batches={max_batches}, budget={args.max_minutes:.1f}m)")
+
+    while cursor < len(agencies) and fetched_agencies < max_batches:
+        elapsed = time.monotonic() - t0
+        if elapsed >= (budget_sec - 30.0):
+            log(f"Approaching {args.max_minutes:.1f}m wall-clock budget ({elapsed:.0f}s); checkpointing cleanly.")
+            break
+
+        ag_val, ag_label = agencies[cursor]
+        t_ag = time.monotonic()
+        ok, csv_text, err = _fetch_agency_csv(sess, endpoint, fy_val, ag_val)
+        if not ok:
+            errors.append(f"{ag_label}: {err}")
+            log(f"  [{cursor + 1}/{len(agencies)}] FY{fy} {ag_label} -> ERR {err}")
+        else:
+            parsed = parse_openbook_csv_rows(csv_text, fy, agency_label_fallback=ag_label, source_url=endpoint)
+            if parsed and not seeded_cleared:
+                cleared = clear_seeded_rows(conn)
+                if cleared:
+                    log(f"  [cleanup] removed {cleared} seeded_sample placeholder rows")
+                seeded_cleared = True
+            new_cnt = insert_rows(conn, parsed)
+            inserted_total += new_cnt
+            log(f"  [{cursor + 1}/{len(agencies)}] FY{fy} {ag_label} -> parsed={len(parsed)} new={new_cnt} ({time.monotonic() - t_ag:.1f}s)")
+
+        cursor += 1
+        fetched_agencies += 1
+        state["agency_cursor"] = cursor
+        state["last_run_utc"] = utc_now_iso()
+        save_state(state_path, state)
+        if cursor < len(agencies) and fetched_agencies < max_batches:
+            time.sleep(delay_sec)
+
+    # Check if this fiscal year is complete
+    completed_years = list(state.get("completed_years") or [])
+    if cursor >= len(agencies):
+        if fy not in completed_years:
+            completed_years.append(fy)
+        state["completed_years"] = completed_years
+        remaining = [y for y in year_order if y not in completed_years]
+        if remaining:
+            state["current_year"] = remaining[0]
+            state["agency_cursor"] = 0
+            state["status"] = "in_progress"
+            state["last_note"] = f"Completed FY{fy} ({len(agencies)} agencies). Next run starts FY{remaining[0]}."
+        else:
+            state["status"] = "complete"
+            state["last_note"] = f"All {len(year_order)} fiscal years archived ({completed_years})."
+    else:
+        state["status"] = "in_progress"
+        err_note = f"; {len(errors)} errors (e.g. {errors[0][:80]})" if errors else ""
+        state["last_note"] = (
+            f"FY{fy} {cursor}/{len(agencies)} agencies processed "
+            f"(+{inserted_total} new rows in {time.monotonic() - t0:.1f}s){err_note}."
+        )
 
     total_rows = conn.execute("SELECT COUNT(*) FROM expenditures").fetchone()[0]
+    live_rows = conn.execute("SELECT COUNT(*) FROM expenditures WHERE data_origin = 'live'").fetchone()[0]
     conn.close()
     compress_db(db_path, gz_path)
 
@@ -516,25 +758,25 @@ def run_crawler(args: argparse.Namespace) -> int:
     state["last_run_utc"] = utc_now_iso()
     save_state(state_path, state)
 
-    origin = "live" if inserted_total > 0 else ("cached" if total_rows > 0 else "seeded_sample")
+    origin = "live" if live_rows > 0 else ("cached" if total_rows > 0 else "seeded_sample")
     summary = build_summary(db_path, state, data_json_path, data_origin=origin)
     summary_path.parent.mkdir(parents=True, exist_ok=True)
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    log(f"[OK] Saved {gz_path.name}, {summary_path.name}, {state_path.name} (total_rows={total_rows})")
+    log(f"[OK] Saved {gz_path.name}, {summary_path.name}, {state_path.name} (total_rows={total_rows}, live_rows={live_rows}, status={state['status']})")
     return 0
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Polite resumable OpenBook Wisconsin crawler (v6.0.0)")
-    p.add_argument("--fiscal-year", type=int, default=None, help="Fiscal year override (e.g. 2026, 2025)")
-    p.add_argument("--max-minutes", type=float, default=8.0, help="Hard wall-clock budget per run (default 8.0)")
-    p.add_argument("--delay-sec", type=float, default=1.5, help="Polite delay between requests (default 1.5)")
-    p.add_argument("--db-dir", default="data/openbook", help="Directory for SQLite & .sqlite.gz archives")
+    p = argparse.ArgumentParser(description="Resumable OpenBook Wisconsin SSRS CSV crawler (v7.9.0)")
+    p.add_argument("--fiscal-year", type=int, default=0, help="Override active fiscal year (e.g. 2026)")
+    p.add_argument("--max-minutes", type=float, default=12.0, help="Hard wall-clock runtime budget (minutes)")
+    p.add_argument("--max-batches", type=int, default=12, help="Max agencies to fetch per run")
+    p.add_argument("--delay-sec", type=float, default=1.5, help="Polite delay between agency requests (seconds)")
     p.add_argument("--state", default="data/openbook_crawl_state.json", help="Resumable checkpoint JSON path")
-    p.add_argument("--summary", default="data/openbook_summary.json", help="Compact dashboard rollup JSON path")
-    p.add_argument("--data-json", default="data/data.json", help="Main tracker data.json for lobbying crosswalk")
-    p.add_argument("--seed-only", action="store_true", help="Write clearly labeled FY2026 sample rollup & state")
-    p.add_argument("--dry-run", action="store_true", help="Run without network requests")
+    p.add_argument("--summary", default="data/openbook_summary.json", help="Compact dashboard summary JSON path")
+    p.add_argument("--data-json", default="data/data.json", help="Tracker data.json for lobbying crosswalk")
+    p.add_argument("--db-dir", default="data/openbook", help="Directory for per-FY SQLite archives")
+    p.add_argument("--dry-run", action="store_true", help="No network calls; write state/summary only")
     return p.parse_args(argv)
 
 
