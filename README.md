@@ -1,4 +1,4 @@
-# King Street Desk (v7.9.9)
+# The King Street Desk (v7.9.9)
 
 Static, GitHub Pages-ready tracker aggregating **only official public Wisconsin government sources** (no The Wheeler Report, no paid/third-party news services, and no LinkedIn scraping).
 

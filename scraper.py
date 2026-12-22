@@ -1029,18 +1029,82 @@ def scrape_admin_rules(config: dict[str, Any], max_items: int = 30) -> tuple[lis
     return items, status
 
 
+def parse_legis_today_html(raw: bytes | str, base_url: str, agencies: list[dict[str, Any]], keywords: list[str]) -> list[dict[str, Any]]:
+    """Parse real structured committee hearings/sessions from https://legis.wisconsin.gov/today (zero nav chrome)."""
+    if BeautifulSoup is None or not raw:
+        return []
+    soup = BeautifulSoup(raw, "html.parser")
+    page_text = soup.get_text(" ", strip=True)
+    page_date = _extract_iso_date_str(page_text) or dt.date.today().isoformat()
+    items: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+
+    for h4 in soup.find_all("h4"):
+        comm_a = h4.find("a", href=True)
+        comm_name = re.sub(r"\s+", " ", h4.get_text(" ", strip=True)).strip()
+        if not comm_name or len(comm_name) < 5:
+            continue
+        # Only real committee/chamber entries followed by a row-fluid schedule block
+        row_div = h4.find_next_sibling("div")
+        if row_div is None or "row-fluid" not in (row_div.get("class") or []):
+            continue
+        spans = row_div.find_all("div", class_="span6")
+        meta_div = spans[0] if len(spans) >= 1 else row_div
+        items_div = spans[1] if len(spans) >= 2 else None
+
+        ev_link_el = meta_div.find("a", href=True)
+        ev_url = urljoin(base_url, ev_link_el["href"]) if ev_link_el else (urljoin(base_url, comm_a["href"]) if comm_a else base_url)
+        if ev_url in seen_urls:
+            continue
+        seen_urls.add(ev_url)
+
+        meta_txt = re.sub(r"\s+", " ", meta_div.get_text(" ", strip=True)).strip()
+        ev_type = re.sub(r"\s+", " ", ev_link_el.get_text(" ", strip=True)).strip() if ev_link_el else "Committee Hearing"
+        is_revised = bool(re.search(r"\brevised\b", meta_txt, re.I))
+        italics = [re.sub(r"\s+", " ", it.get_text(" ", strip=True)).strip() for it in meta_div.find_all("i")]
+        ev_time = next((x for x in italics if re.search(r"\d{1,2}:\d{2}\s*(?:AM|PM)", x, re.I)), "")
+        ev_room = next((x for x in italics if x != ev_time), "")
+
+        agenda_txt = re.sub(r"\s+", " ", items_div.get_text(" ", strip=True)).strip() if items_div else ""
+        blob = f"{comm_name} {meta_txt} {agenda_txt}"
+        m_ag = match_agencies(blob, agencies)
+        m_tp = match_topics(blob, keywords)
+        label = f"{ev_type} (Revised)" if is_revised and "revised" not in ev_type.lower() else ev_type
+        title = f"{comm_name} — {label}" + (f" ({ev_time}, {ev_room})" if ev_time or ev_room else "")
+
+        items.append({
+            "id": f"daybook-{len(items) + 1}",
+            "title": title[:220],
+            "committee": comm_name,
+            "calendar_category": "Committee Hearing",
+            "time": ev_time,
+            "location": ev_room,
+            "agencies": m_ag or ["Cross-Agency"],
+            "focus_agencies": m_ag,
+            "topics": m_tp or ["Oversight & Audits"],
+            "date": page_date,
+            "status": "Revised" if is_revised else "Scheduled",
+            "summary": agenda_txt[:500] or meta_txt[:300],
+            "url": ev_url,
+            "source_host": "docs.legis.wisconsin.gov",
+            "data_origin": "live",
+        })
+    return items
+
+
 def scrape_daybook(config: dict[str, Any], max_items: int = 25) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Scrape Capitol Daybook & InSession chamber pages (legis.wisconsin.gov/today, insession.*)."""
+    """Scrape structured Capitol Daybook hearings (legis.wisconsin.gov/today) without nav/chrome links."""
     sources, agencies, keywords = config["sources"], config["agencies"], config["keywords"]
     urls = sources.get("daybook_urls", ["https://legis.wisconsin.gov/today"])
     kw = _net_kwargs(config)
-    status = make_status("Capitol Daybook & Calendars", urls[0], "html_agenda_scan")
+    status = make_status("Capitol Daybook & Calendars", urls[0], "structured_daybook_today")
     items: list[dict[str, Any]] = []
-    seen: set[str] = set()
     errors: list[str] = []
-    samples: list[dict[str, str]] = []
 
     for url in urls:
+        # Skip raw insession chrome portals from injecting fake "today" nav links into the calendar
+        if "insession.legis.wisconsin.gov" in url.lower():
+            continue
         ok, code, raw, err = fetch_url(url, **kw)
         status["http_status"] = code or status["http_status"]
         if not ok:
@@ -1048,43 +1112,15 @@ def scrape_daybook(config: dict[str, Any], max_items: int = 25) -> tuple[list[di
                 errors.append(f"{url}: {err}")
             continue
         status["ok"] = True
-        if BeautifulSoup is None:
-            continue
-        soup = BeautifulSoup(raw, "html.parser")
-        anchors = soup.find_all("a", href=True)
-        status["raw_links_found"] += len(anchors)
-        chamber = "Assembly" if "assembly" in url.lower() else ("Senate" if "senate" in url.lower() else "Capitol Today")
-        for a in anchors:
-            href = urljoin(url, a["href"])
-            if href in seen or "legis.wisconsin.gov" not in href.lower():
-                continue
-            row_text = extract_row_context(a)
-            txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-            if len(txt) < 5:
-                continue
-            is_cal = any(k in (href + " " + row_text).lower() for k in ("calendar", "hearing", "agenda", "session", "floor", "notice", "schedule", "bill"))
-            m_ag, m_tp = match_agencies(row_text, agencies), match_topics(row_text, keywords)
-            if not (m_ag or m_tp or is_cal):
-                record_unmatched(samples, href, txt)
-                continue
-            seen.add(href)
-            items.append({
-                "id": f"daybook-{len(items) + 1}",
-                "title": (row_text if len(txt) < 18 else txt)[:200],
-                "agencies": m_ag or ["Cross-Agency"],
-                "topics": m_tp or ["Procurement & Contracting"],
-                "date": dt.date.today().isoformat(),
-                "status": chamber,
-                "summary": row_text[:300] or f"Official schedule item from {url}.",
-                "url": href,
-                "data_origin": "live",
-            })
-            if len(items) >= max_items:
-                break
+        parsed = parse_legis_today_html(raw, url, agencies, keywords)
+        status["raw_links_found"] += len(parsed)
+        items.extend(parsed)
+        if len(items) >= max_items:
+            items = items[:max_items]
+            break
 
     status["matched_count"] = status["count"] = len(items)
     status["error"] = "; ".join(errors[:3])
-    finalize_samples(status, samples)
     return items, status
 
 
@@ -3491,7 +3527,7 @@ def _load_archive_store(archive_path: Path | None) -> dict[str, list[dict[str, A
         except Exception:
             pass
     store["specials"] = [x for x in store["specials"] if not _is_junk_archive_entry(x) and not _is_thin_filler_special(x)]
-    # v7.9.9: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
+    # v7.9.10: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
     _rev_sp = _real_2027_29_revenue_estimates_special()
     if not any(str(s.get("slug") or "") == _rev_sp["slug"] for s in store["specials"]):
         store["specials"].insert(0, _rev_sp)
@@ -3679,7 +3715,7 @@ def _generate_special_with_gemini(topic: dict[str, Any]) -> dict[str, Any] | Non
 
 
 def _compose_special_report(topic: dict[str, Any], today_cst: str) -> dict[str, Any] | None:
-    """v7.9.9: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
+    """v7.9.10: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
     Never publish empty Mad-Libs deterministic_auggie placeholder filler."""
     llm_out = _generate_special_with_gemini(topic)
     if not llm_out:
@@ -3713,7 +3749,7 @@ def maybe_add_daily_special(
     topic = pick_special_topic(sections, out)
     if not topic:
         return out[:max_specials]
-    # v7.9.9: A verified cabinet secretary arrival/departure always triggers its own in-depth
+    # v7.9.10: A verified cabinet secretary arrival/departure always triggers its own in-depth
     # Special Report even if the daily 1-special cap was already used by a non-cabinet item.
     if already_today and not topic.get("is_cabinet_change"):
         return out[:max_specials]
@@ -3835,7 +3871,7 @@ def build_or_roll_auggie_edition(
         "edition": edition,
     }
 
-    # v7.9.9: Always upsert today's daily column directly into archive["editions"] keyed by date_cst
+    # v7.9.10: Always upsert today's daily column directly into archive["editions"] keyed by date_cst
     # (never wait for next-day rollover; updates in place on intraday refreshes, newest-first, max 120).
     today_arch_entry = {
         "date": today_cst,
@@ -4622,7 +4658,7 @@ def _fetch_govdelivery_bulletin_text(url: str, timeout: int = 12, max_chars: int
         resp = requests.get(
             url,
             timeout=timeout,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.9)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.10)"},
         )
         if resp.status_code != 200 or not resp.text:
             return ""
@@ -5278,7 +5314,7 @@ def scrape_lab_reports(
     seen_urls: set[str] = set()
     errors: list[str] = []
 
-    # v7.9.9: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
+    # v7.9.10: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
     archive_cache_path = Path(__file__).resolve().parent / "data" / "lab_archive_cache.json"
     archive_cached_items: list[dict[str, Any]] = []
     archive_cache_fresh = False
@@ -5428,7 +5464,7 @@ def run_tracker(
             _log(f"  [budget_dashboards] ready={dash_manifest.get('dashboards_ready')}/{dash_manifest.get('total_docs')} cached={dash_manifest.get('cached_reused')} failed={dash_manifest.get('failed')} items={dash_manifest.get('total_items_extracted')}")
         except Exception as _dash_err:
             _log(f"  [budget_dashboards] skipped due to error: {_dash_err}")
-        # v7.9.9: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
+        # v7.9.10: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
         _lab_sum_status = "not_run"
         try:
             import lab_summary_builder
