@@ -1,6 +1,79 @@
 {
-  "editions": [],
+  "editions": [
+    {
+      "date": "2026-12-21",
+      "headline": "The Capitol Keeps Churning While the Fish Fry Sizzles",
+      "story_paragraphs": [
+        "Over here in the golden halls of Madison, where the coffee is strong enough to pave Highway 51 and the suits talk in paragraphs longer than a Packers-Bears rivalry, the chess pieces are finally moving. On Monday, December 21, 2026, the statehouse machinery cranked open for the 2025-26 session with eight of fifteen cabinet chairs officially claimed, leaving seven seats still dangling in the breeze like a stale cheddar curd.",
+        "Take a gander at the legislative menu, where a handful of proposals tried to run the gauntlet. We saw 2025 Assembly Bill 37 A get sent straight to the legislative graveyard regarding personalized plate fees for Gold Star families, while 2025 Assembly Bill 40 A rolled up its sleeves for school safety grants with actual dollar signs attached. Meanwhile, over in the administrative corner, CR 26-060 from the Department of Health Services tackled the heavy lifting of certification for identification and removal.",
+        "Follow that paper trail down to the local checkbook and you will find state agencies staring hard at the 2027-29 piggy bank. Departments like Agriculture, Trade and Consumer Protection along with Financial Institutions and the Office of the Commissioner of Insurance are already staking their claims for the upcoming budget requests, backed by a swarm of 934 lobbying principals working the marble floors while everyone else just prays for a decent snowplow.",
+        "Down in Fitchburg, even the municipal ledger is getting in on the action with a public notice for the McKee Farms Park Shelter, proving that whether you are funding a statewide school safety initiative or pouring concrete for a park gazebo, somebody has to foot the bill."
+      ],
+      "bottom_line": "The statehouse is filling seats and drafting budgets for 2027-29 while taxpayers pick up the tab for the paperwork.",
+      "updates": [
+        {
+          "timestamp_cst": "2:21 PM CST",
+          "headline": "2:21 PM CST Update: Pharmacy Examining Board Virtual/Teleconference",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 2:21 PM CST: Pharmacy Examining Board Virtual/Teleconference; Pharmacy Examining Board Rules Committee Virtual/Teleconference; Board of Curators Executive Committee Meeting (plus 3 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "6 new item(s) led by Pharmacy Examining Board Virtual/Teleconference",
+          "item_count": 6,
+          "id": "update-1"
+        },
+        {
+          "timestamp_cst": "4:47 PM CST",
+          "headline": "4:47 PM CST Update: Lottery Sponsorship and Special Events",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 4:47 PM CST: Lottery Sponsorship and Special Events; State Patrol Motorcycle buy - FLTRXP Road King - total of 3.",
+            "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+          ],
+          "summary_1line": "2 new item(s) led by Lottery Sponsorship and Special Events",
+          "item_count": 2,
+          "id": "update-2"
+        },
+        {
+          "timestamp_cst": "9:15 PM CST",
+          "headline": "9:15 PM CST Update: R3 Educational Partners",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 9:15 PM CST: R3 Educational Partners.",
+            "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+          ],
+          "summary_1line": "1 new item(s) led by R3 Educational Partners",
+          "item_count": 1,
+          "id": "update-3"
+        }
+      ],
+      "first_published_cst": "12:54 PM CST",
+      "last_checked_cst": "9:15 PM CST",
+      "columnist": "Auggie Kowalski",
+      "writing_style": "Velvet Scalpel"
+    }
+  ],
   "specials": [
+    {
+      "slug": "budget-requests-2027-29-144-financial-institutions-department",
+      "date": "2026-12-22",
+      "category": "Budget & Fiscal",
+      "subject": "2027-29 144 - Financial Institutions, Department of Budget Request",
+      "headline": "The 2027-29 DFI Budget Request Lands in Madison Without a Price Tag",
+      "subhead": "State financial regulators submitted their 2027-29 biennial budget request to the Department of Administration on September 15, 2026, but left out the numbers.",
+      "paragraphs": [
+        "State budget season in Wisconsin always brings a familiar rhythm of heavy paperwork, coffee-stained spreadsheets, and lawmakers sharpening their pencils. On September 15, 2026, the Department of Financial Institutions officially entered the chat. The agency submitted its required 2027-29 biennial budget request to the Department of Administration, setting the paper trail in motion for the upcoming legislative cycle.",
+        "Yet anyone opening the official state submission file looking for a grand total, a staffing count, or a requested funding bump will find themselves staring at a very quiet document. The official Department of Administration items, cataloged under document 144 for Financial Institutions, lacks the concrete figures, line-item adjustments, and programmatic cost estimates that reporters, lobbyists, and Capitol observers usually dissect during budget rollouts.",
+        "For proponents of the agency's baseline operations, this procedural filing represents the routine first step of an administrative marathon. Supporters argue that submitting the baseline framework on time allows the Department of Administration to begin compiling agency requests into the overarching state budget blueprint. In their view, the nuts and bolts of regulatory oversight, protecting consumers, chartering state banks, and registering business entities, require steady bureaucratic wheels to turn without immediate partisan interference at the preliminary drafting stage.",
+        "On the flip side, fiscal hawks and budget watchdogs see the lack of upfront numbers as a frustrating exercise in opaque governance. Without specific dollar amounts or clear justifications for programmatic shifts, taxpayers and legislative committees have zero tangible data to evaluate. Critics point out that holding agencies accountable depends entirely on transparency from day one, and a placeholder-style submission makes early scrutiny nearly impossible.",
+        "The Department of Financial Institutions handles a massive portfolio touching nearly every commercial corner of the state, from corporate filings to credit unions and securities regulation. When the agency submits its financial roadmap for the next two fiscal years, the public expects to see exactly how state resources will be deployed to police markets and assist businesses. Leaving those figures out of the initial September filing pushes the real debate further down the calendar.",
+        "As it stands, the September 15 filing is simply a marker on the calendar rather than a finished blueprint. The Department of Administration will spend the upcoming months working through these agency submissions to cobble together the governor's executive budget. Only when that larger document drops will the actual numbers for the Department of Financial Institutions become public knowledge.",
+        "Until then, Capitol observers are left waiting to see what numbers eventually materialize behind the agency's formal request. The real test of the 2027-29 budget process for financial regulation will not be found in this preliminary paperwork, but in the specific spending recommendations that emerge from the executive office in the months ahead."
+      ],
+      "bottom_line": "Watch for the release of the Governor's executive budget proposal in early 2027 to see the actual spending figures and policy initiatives for the Department of Financial Institutions.",
+      "source_urls": [
+        "https://doa.wi.gov/budget/SBO/Uploaded%20to%20Website/2027-29%20144%20DFI%20Budget%20Request_JM.pdf"
+      ],
+      "generated_by": "gemini_api"
+    },
     {
       "slug": "budget-requests-2027-29-115-agriculture-trade-and-consumer-pr",
       "date": "2026-12-21",

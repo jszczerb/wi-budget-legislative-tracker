@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "7.9.0",
+    "version": "7.9.1",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-22T03:15:49+00:00",
+    "generated_at_utc": "2026-12-22T11:21:34+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -37,8 +37,8 @@
       "carryover": 3
     },
     "gemini_status": {
-      "daily": "not_called",
-      "special": "not_called"
+      "daily": "ok",
+      "special": "ok (451w)"
     },
     "lab_summary_status": "ok (created=0, reused=23)",
     "counts": {
@@ -47,7 +47,7 @@
       "bills": 40,
       "committees": 6,
       "admin_rules": 30,
-      "daybook": 25,
+      "daybook": 26,
       "lfb_motions": 30,
       "executive_actions": 30,
       "lobbying": 934,
@@ -71,7 +71,7 @@
         "mode": "live",
         "ok": true,
         "count": 58,
-        "checked_at_utc": "2026-12-22T03:07:43+00:00",
+        "checked_at_utc": "2026-12-22T11:16:23+00:00",
         "error": "",
         "agency_count": 55,
         "focus_agency_count": 7,
@@ -93,15 +93,15 @@
         "mode": "live",
         "ok": true,
         "count": 593,
-        "checked_at_utc": "2026-12-22T03:07:57+00:00",
+        "checked_at_utc": "2026-12-22T11:16:38+00:00",
         "error": "",
         "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
         "current_year_count": 23,
         "archive_count": 570,
         "archive_cached": true,
         "raw_count": 593,
-        "focus_count": 64,
-        "enriched_count": 7,
+        "focus_count": 71,
+        "enriched_count": 22,
         "years_covered": "2005-2026",
         "sample_unmatched_hrefs": [],
         "summaries_ready": 23,
@@ -117,7 +117,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-22T03:11:43+00:00",
+        "checked_at_utc": "2026-12-22T11:17:39+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -131,7 +131,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-22T03:12:59+00:00",
+        "checked_at_utc": "2026-12-22T11:19:16+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -145,7 +145,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-22T03:13:50+00:00",
+        "checked_at_utc": "2026-12-22T11:19:45+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -154,12 +154,12 @@
         "url": "https://legis.wisconsin.gov/today",
         "strategy": "html_agenda_scan",
         "http_status": 200,
-        "raw_links_found": 116,
-        "matched_count": 25,
+        "raw_links_found": 120,
+        "matched_count": 26,
         "mode": "live",
         "ok": true,
-        "count": 25,
-        "checked_at_utc": "2026-12-22T03:14:29+00:00",
+        "count": 26,
+        "checked_at_utc": "2026-12-22T11:19:48+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -173,7 +173,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-22T03:14:32+00:00",
+        "checked_at_utc": "2026-12-22T11:20:11+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -187,7 +187,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-22T03:14:34+00:00",
+        "checked_at_utc": "2026-12-22T11:20:35+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -201,7 +201,7 @@
         "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-22T03:15:24+00:00",
+        "checked_at_utc": "2026-12-22T11:21:04+00:00",
         "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
@@ -220,7 +220,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-22T03:15:47+00:00",
+        "checked_at_utc": "2026-12-22T11:21:28+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -236,7 +236,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-22T03:15:24+00:00",
+        "checked_at_utc": "2026-12-22T11:21:04+00:00",
         "error": ""
       },
       {
@@ -249,7 +249,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-22T03:15:32+00:00",
+        "checked_at_utc": "2026-12-22T11:21:13+00:00",
         "error": ""
       },
       {
@@ -257,12 +257,12 @@
         "url": "https://publicmeetings.wi.gov/",
         "strategy": "publicmeetings_playwright+html",
         "http_status": 200,
-        "raw_links_found": 54,
+        "raw_links_found": 53,
         "matched_count": 9,
         "mode": "live",
         "ok": true,
         "count": 9,
-        "checked_at_utc": "2026-12-22T03:15:41+00:00",
+        "checked_at_utc": "2026-12-22T11:21:21+00:00",
         "error": ""
       },
       {
@@ -275,7 +275,7 @@
         "mode": "cached",
         "ok": true,
         "count": 7,
-        "checked_at_utc": "2026-12-22T03:15:46+00:00",
+        "checked_at_utc": "2026-12-22T11:21:26+00:00",
         "error": ""
       },
       {
@@ -288,18 +288,18 @@
         "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-22T03:15:24+00:00",
+        "checked_at_utc": "2026-12-22T11:21:04+00:00",
         "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-22T03:15:49+00:00",
-    "date_cst": "2026-12-21",
+    "generated_at_utc": "2026-12-22T11:21:34+00:00",
+    "date_cst": "2026-12-22",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "first_published_cst": "12:54 PM CST",
-    "last_checked_cst": "9:15 PM CST",
+    "first_published_cst": "5:21 AM CST",
+    "last_checked_cst": "5:21 AM CST",
     "author_mode": "gemini_api",
     "cabinet_summary": {
       "total": 15,
@@ -308,61 +308,21 @@
       "announced": 5,
       "carryover": 3
     },
-    "notice": {
-      "type": "new_items",
-      "since_cst": "4:47 PM CST",
-      "message": "New since 4:47 PM CST: 1 new item(s) led by R3 Educational Partners",
-      "target_id": "update-3"
-    },
-    "long_headline": "The Capitol Keeps Churning While the Fish Fry Sizzles",
+    "notice": null,
+    "long_headline": "Cabinet Chairs and State Patrol Hogs: Madison Keeps the Lights On",
     "story_paragraphs": [
-      "Over here in the golden halls of Madison, where the coffee is strong enough to pave Highway 51 and the suits talk in paragraphs longer than a Packers-Bears rivalry, the chess pieces are finally moving. On Monday, December 21, 2026, the statehouse machinery cranked open for the 2025-26 session with eight of fifteen cabinet chairs officially claimed, leaving seven seats still dangling in the breeze like a stale cheddar curd.",
-      "Take a gander at the legislative menu, where a handful of proposals tried to run the gauntlet. We saw 2025 Assembly Bill 37 A get sent straight to the legislative graveyard regarding personalized plate fees for Gold Star families, while 2025 Assembly Bill 40 A rolled up its sleeves for school safety grants with actual dollar signs attached. Meanwhile, over in the administrative corner, CR 26-060 from the Department of Health Services tackled the heavy lifting of certification for identification and removal.",
-      "Follow that paper trail down to the local checkbook and you will find state agencies staring hard at the 2027-29 piggy bank. Departments like Agriculture, Trade and Consumer Protection along with Financial Institutions and the Office of the Commissioner of Insurance are already staking their claims for the upcoming budget requests, backed by a swarm of 934 lobbying principals working the marble floors while everyone else just prays for a decent snowplow.",
-      "Down in Fitchburg, even the municipal ledger is getting in on the action with a public notice for the McKee Farms Park Shelter, proving that whether you are funding a statewide school safety initiative or pouring concrete for a park gazebo, somebody has to foot the bill."
+      "It is Tuesday, December 22, 2026, and the Capitol is humming with the sort of nervous energy you only find when bureaucrats are trying to wrap things up before the tavern lights flicker. While 934 lobbying principals pace the marble hallways hoping for a miracle, the big news is that eight of fifteen cabinet chairs are finally nailed down, featuring five fresh faces and three seasoned veterans while seven seats remain up in the air.",
+      "Down on the legislative floor, the paperwork shuffle continues with plenty of items left on the chopping block. Lawmakers officially tabled 2025 Assembly Bill 37 relating to personalized registration plate fees for Gold Star families, while keeping a wary eye on 2025 Assembly Bill 40 concerning school safety grants and 2025 Assembly Bill 47 dealing with tuition and fee remissions for certain veterans.",
+      "State spending never sleeps, even if the lawmakers do. Agencies are already lining up with their begging bowls for the 2027-29 budget cycle, led by the Department of Agriculture, Trade and Consumer Protection, the Department of Financial Institutions, and the Office of the Commissioner of Insurance, all while the State Patrol quietly signs off on a shiny trio of new FLTRXP Road King motorcycles."
     ],
-    "bottom_line": "The statehouse is filling seats and drafting budgets for 2027-29 while taxpayers pick up the tab for the paperwork.",
-    "updates": [
-      {
-        "timestamp_cst": "2:21 PM CST",
-        "headline": "2:21 PM CST Update: Pharmacy Examining Board Virtual/Teleconference",
-        "paragraphs": [
-          "Fresh movement crossed the Capitol desk before 2:21 PM CST: Pharmacy Examining Board Virtual/Teleconference; Pharmacy Examining Board Rules Committee Virtual/Teleconference; Board of Curators Executive Committee Meeting (plus 3 more).",
-          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-        ],
-        "summary_1line": "6 new item(s) led by Pharmacy Examining Board Virtual/Teleconference",
-        "item_count": 6,
-        "id": "update-1"
-      },
-      {
-        "timestamp_cst": "4:47 PM CST",
-        "headline": "4:47 PM CST Update: Lottery Sponsorship and Special Events",
-        "paragraphs": [
-          "Fresh movement crossed the Capitol desk before 4:47 PM CST: Lottery Sponsorship and Special Events; State Patrol Motorcycle buy - FLTRXP Road King - total of 3.",
-          "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
-        ],
-        "summary_1line": "2 new item(s) led by Lottery Sponsorship and Special Events",
-        "item_count": 2,
-        "id": "update-2"
-      },
-      {
-        "timestamp_cst": "9:15 PM CST",
-        "headline": "9:15 PM CST Update: R3 Educational Partners",
-        "paragraphs": [
-          "Fresh movement crossed the Capitol desk before 9:15 PM CST: R3 Educational Partners.",
-          "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
-        ],
-        "summary_1line": "1 new item(s) led by R3 Educational Partners",
-        "item_count": 1,
-        "id": "update-3"
-      }
-    ],
+    "bottom_line": "Madison gets new bosses and the State Patrol gets new chrome, leaving taxpayers to foot the bill and pray the budget requests do not bite too hard come Friday night fish fry time.",
+    "updates": [],
     "featured_special": {
-      "slug": "budget-requests-2027-29-115-agriculture-trade-and-consumer-pr",
-      "headline": "Farming Agency Lays Out Its Wish List for the Next Two-Year State Budget",
-      "subject": "2027-29 115 - Agriculture, Trade and Consumer Protection, Department of Budget Request",
+      "slug": "budget-requests-2027-29-144-financial-institutions-department",
+      "headline": "The 2027-29 DFI Budget Request Lands in Madison Without a Price Tag",
+      "subject": "2027-29 144 - Financial Institutions, Department of Budget Request",
       "category": "Budget & Fiscal",
-      "date": "2026-12-21"
+      "date": "2026-12-22"
     },
     "highlights": [
       {
@@ -621,7 +581,7 @@
     ],
     "by_agency": {
       "DOA/DET": {
-        "count": 16,
+        "count": 17,
         "top_items": [
           {
             "section": "solicitations",
@@ -713,7 +673,7 @@
         ]
       },
       "ETF": {
-        "count": 25,
+        "count": 31,
         "top_items": [
           {
             "section": "admin_rules",
@@ -783,8 +743,81 @@
       }
     }
   },
-  "article_archive": [],
+  "article_archive": [
+    {
+      "date": "2026-12-21",
+      "headline": "The Capitol Keeps Churning While the Fish Fry Sizzles",
+      "story_paragraphs": [
+        "Over here in the golden halls of Madison, where the coffee is strong enough to pave Highway 51 and the suits talk in paragraphs longer than a Packers-Bears rivalry, the chess pieces are finally moving. On Monday, December 21, 2026, the statehouse machinery cranked open for the 2025-26 session with eight of fifteen cabinet chairs officially claimed, leaving seven seats still dangling in the breeze like a stale cheddar curd.",
+        "Take a gander at the legislative menu, where a handful of proposals tried to run the gauntlet. We saw 2025 Assembly Bill 37 A get sent straight to the legislative graveyard regarding personalized plate fees for Gold Star families, while 2025 Assembly Bill 40 A rolled up its sleeves for school safety grants with actual dollar signs attached. Meanwhile, over in the administrative corner, CR 26-060 from the Department of Health Services tackled the heavy lifting of certification for identification and removal.",
+        "Follow that paper trail down to the local checkbook and you will find state agencies staring hard at the 2027-29 piggy bank. Departments like Agriculture, Trade and Consumer Protection along with Financial Institutions and the Office of the Commissioner of Insurance are already staking their claims for the upcoming budget requests, backed by a swarm of 934 lobbying principals working the marble floors while everyone else just prays for a decent snowplow.",
+        "Down in Fitchburg, even the municipal ledger is getting in on the action with a public notice for the McKee Farms Park Shelter, proving that whether you are funding a statewide school safety initiative or pouring concrete for a park gazebo, somebody has to foot the bill."
+      ],
+      "bottom_line": "The statehouse is filling seats and drafting budgets for 2027-29 while taxpayers pick up the tab for the paperwork.",
+      "updates": [
+        {
+          "timestamp_cst": "2:21 PM CST",
+          "headline": "2:21 PM CST Update: Pharmacy Examining Board Virtual/Teleconference",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 2:21 PM CST: Pharmacy Examining Board Virtual/Teleconference; Pharmacy Examining Board Rules Committee Virtual/Teleconference; Board of Curators Executive Committee Meeting (plus 3 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "6 new item(s) led by Pharmacy Examining Board Virtual/Teleconference",
+          "item_count": 6,
+          "id": "update-1"
+        },
+        {
+          "timestamp_cst": "4:47 PM CST",
+          "headline": "4:47 PM CST Update: Lottery Sponsorship and Special Events",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 4:47 PM CST: Lottery Sponsorship and Special Events; State Patrol Motorcycle buy - FLTRXP Road King - total of 3.",
+            "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+          ],
+          "summary_1line": "2 new item(s) led by Lottery Sponsorship and Special Events",
+          "item_count": 2,
+          "id": "update-2"
+        },
+        {
+          "timestamp_cst": "9:15 PM CST",
+          "headline": "9:15 PM CST Update: R3 Educational Partners",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 9:15 PM CST: R3 Educational Partners.",
+            "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+          ],
+          "summary_1line": "1 new item(s) led by R3 Educational Partners",
+          "item_count": 1,
+          "id": "update-3"
+        }
+      ],
+      "first_published_cst": "12:54 PM CST",
+      "last_checked_cst": "9:15 PM CST",
+      "columnist": "Auggie Kowalski",
+      "writing_style": "Velvet Scalpel"
+    }
+  ],
   "special_reports": [
+    {
+      "slug": "budget-requests-2027-29-144-financial-institutions-department",
+      "date": "2026-12-22",
+      "category": "Budget & Fiscal",
+      "subject": "2027-29 144 - Financial Institutions, Department of Budget Request",
+      "headline": "The 2027-29 DFI Budget Request Lands in Madison Without a Price Tag",
+      "subhead": "State financial regulators submitted their 2027-29 biennial budget request to the Department of Administration on September 15, 2026, but left out the numbers.",
+      "paragraphs": [
+        "State budget season in Wisconsin always brings a familiar rhythm of heavy paperwork, coffee-stained spreadsheets, and lawmakers sharpening their pencils. On September 15, 2026, the Department of Financial Institutions officially entered the chat. The agency submitted its required 2027-29 biennial budget request to the Department of Administration, setting the paper trail in motion for the upcoming legislative cycle.",
+        "Yet anyone opening the official state submission file looking for a grand total, a staffing count, or a requested funding bump will find themselves staring at a very quiet document. The official Department of Administration items, cataloged under document 144 for Financial Institutions, lacks the concrete figures, line-item adjustments, and programmatic cost estimates that reporters, lobbyists, and Capitol observers usually dissect during budget rollouts.",
+        "For proponents of the agency's baseline operations, this procedural filing represents the routine first step of an administrative marathon. Supporters argue that submitting the baseline framework on time allows the Department of Administration to begin compiling agency requests into the overarching state budget blueprint. In their view, the nuts and bolts of regulatory oversight, protecting consumers, chartering state banks, and registering business entities, require steady bureaucratic wheels to turn without immediate partisan interference at the preliminary drafting stage.",
+        "On the flip side, fiscal hawks and budget watchdogs see the lack of upfront numbers as a frustrating exercise in opaque governance. Without specific dollar amounts or clear justifications for programmatic shifts, taxpayers and legislative committees have zero tangible data to evaluate. Critics point out that holding agencies accountable depends entirely on transparency from day one, and a placeholder-style submission makes early scrutiny nearly impossible.",
+        "The Department of Financial Institutions handles a massive portfolio touching nearly every commercial corner of the state, from corporate filings to credit unions and securities regulation. When the agency submits its financial roadmap for the next two fiscal years, the public expects to see exactly how state resources will be deployed to police markets and assist businesses. Leaving those figures out of the initial September filing pushes the real debate further down the calendar.",
+        "As it stands, the September 15 filing is simply a marker on the calendar rather than a finished blueprint. The Department of Administration will spend the upcoming months working through these agency submissions to cobble together the governor's executive budget. Only when that larger document drops will the actual numbers for the Department of Financial Institutions become public knowledge.",
+        "Until then, Capitol observers are left waiting to see what numbers eventually materialize behind the agency's formal request. The real test of the 2027-29 budget process for financial regulation will not be found in this preliminary paperwork, but in the specific spending recommendations that emerge from the executive office in the months ahead."
+      ],
+      "bottom_line": "Watch for the release of the Governor's executive budget proposal in early 2027 to see the actual spending figures and policy initiatives for the Department of Financial Institutions.",
+      "source_urls": [
+        "https://doa.wi.gov/budget/SBO/Uploaded%20to%20Website/2027-29%20144%20DFI%20Budget%20Request_JM.pdf"
+      ],
+      "generated_by": "gemini_api"
+    },
     {
       "slug": "budget-requests-2027-29-115-agriculture-trade-and-consumer-pr",
       "date": "2026-12-21",
@@ -1415,10 +1448,10 @@
     }
   ],
   "digest_state": {
-    "date_cst": "2026-12-21",
-    "first_published_cst": "12:54 PM CST",
-    "last_checked_cst": "9:15 PM CST",
-    "seen_count": 255
+    "date_cst": "2026-12-22",
+    "first_published_cst": "5:21 AM CST",
+    "last_checked_cst": "5:21 AM CST",
+    "seen_count": 246
   },
   "budget_requests": [
     {
@@ -2895,18 +2928,19 @@
       "report_number": "26-17",
       "label": "Report 26-17",
       "title": "State of Wisconsin Investment Board",
-      "date": "2026-11-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Audit Report",
-      "agency": "ETF",
+      "agency": "SWIB",
       "agencies": [
-        "ETF"
+        "SWIB",
+        "Statewide"
       ],
-      "is_focus_agency": true,
-      "summary": "The State of Wisconsin Investment Board (SWIB) invests assets for the Wisconsin Retirement System (WRS) and six other funds. On December 31, 2025, SWIB managed $178.2 billion in assets, including $154.7 billion in WRS assets. SWIB is governed by a nine-member Board of Trustees, which establishes SWIB’s investment, budgeting, and staffing...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-17-state-of-wisconsin-investment-board/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/crvd2rnj/26-17full.pdf",
+      "pdf_url": "",
       "data_origin": "live",
       "summary_slug": "26-17-state-of-wisconsin-investment-board",
       "summary_url": "#lab/summary/26-17-state-of-wisconsin-investment-board",
@@ -2916,18 +2950,18 @@
       "report_number": "26-16",
       "label": "Report 26-16",
       "title": "Supplemental Health Insurance Conversion Credit Program Reporting for Participating Employers",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-16-supplemental-health-insurance-conversion-credit-program-reporting-for-participating-employers/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-16-supplemental-health-insurance-conversion-credit-program-reporting-for",
       "summary_url": "#lab/summary/26-16-supplemental-health-insurance-conversion-credit-program-reporting-for",
@@ -2937,18 +2971,18 @@
       "report_number": "26-15",
       "label": "Report 26-15",
       "title": "Supplemental Health Insurance Conversion Credit Program",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-15-supplemental-health-insurance-conversion-credit-program/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-15-supplemental-health-insurance-conversion-credit-program",
       "summary_url": "#lab/summary/26-15-supplemental-health-insurance-conversion-credit-program",
@@ -2958,18 +2992,18 @@
       "report_number": "26-14",
       "label": "Report 26-14",
       "title": "Local Retiree Life Insurance Reporting for Participating Employers",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-14-local-retiree-life-insurance-reporting-for-participating-employers/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-14-local-retiree-life-insurance-reporting-for-participating-employers",
       "summary_url": "#lab/summary/26-14-local-retiree-life-insurance-reporting-for-participating-employers",
@@ -2979,19 +3013,18 @@
       "report_number": "26-13",
       "label": "Report 26-13",
       "title": "State Retiree Life Insurance Reporting for the State of Wisconsin",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS",
-        "Statewide"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin",
       "summary_url": "#lab/summary/26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin",
@@ -3001,18 +3034,18 @@
       "report_number": "26-12",
       "label": "Report 26-12",
       "title": "Retiree Life Insurance Programs",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-12-retiree-life-insurance-programs/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-12-retiree-life-insurance-programs",
       "summary_url": "#lab/summary/26-12-retiree-life-insurance-programs",
@@ -3043,18 +3076,18 @@
       "report_number": "26-10",
       "label": "Report 26-10",
       "title": "Wisconsin Retirement System",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-10-wisconsin-retirement-system/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-10-wisconsin-retirement-system",
       "summary_url": "#lab/summary/26-10-wisconsin-retirement-system",
@@ -3064,19 +3097,18 @@
       "report_number": "26-09",
       "label": "Report 26-09",
       "title": "State Retiree Health Insurance Reporting for the State of Wisconsin",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-08-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS",
-        "Statewide"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The State Retiree Health Insurance program, which is one of the other postemployment benefits (OPEB) plans offered by the State of Wisconsin to eligible retirees, is administered by the Wisconsin Department of Employee Trust Funds (ETF). OPEB refers to the benefits, other than pensions, that a state or local government employee may...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-09-state-retiree-health-insurance-reporting-for-the-state-of-wisconsin/",
-      "pdf_url": "",
+      "pdf_url": "https://doa.wi.gov/budget/FY%202026%20GASB%2075%20SRHIP%20Employer%20Allocation%20Schedule.pdf",
       "data_origin": "live",
       "summary_slug": "26-09-state-retiree-health-insurance-reporting-for-the-state-of-wisconsin",
       "summary_url": "#lab/summary/26-09-state-retiree-health-insurance-reporting-for-the-state-of-wisconsin",
@@ -3086,8 +3118,8 @@
       "report_number": "26-08",
       "label": "Report 26-08",
       "title": "Employes' Retirement System of the City of Milwaukee",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-07-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
       "agency": "Other / Local",
@@ -3095,9 +3127,9 @@
         "Other / Local"
       ],
       "is_focus_agency": false,
-      "summary": "",
+      "summary": "The Employes’ Retirement System of the City of Milwaukee (Retirement System) was created in 1937 and is a cost-sharing, multiple-employer, defined-benefit pension plan with 28,194 members and a fiduciary net position of $6.5 billion as of December 31, 2025 . The Retirement System is administered by a staff of 51 full-time equivalent...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-08-employes-retirement-system-of-the-city-of-milwaukee/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/hxdnh242/26-08-full_763851.pdf",
       "data_origin": "live",
       "summary_slug": "26-08-employes-retirement-system-of-the-city-of-milwaukee",
       "summary_url": "#lab/summary/26-08-employes-retirement-system-of-the-city-of-milwaukee",
@@ -3107,8 +3139,8 @@
       "report_number": "26-07",
       "label": "Report 26-07",
       "title": "Fraud, Waste, and Mismanagement Hotline",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-07-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Hotline Report",
       "agency": "Statewide",
@@ -3116,9 +3148,9 @@
         "Statewide"
       ],
       "is_focus_agency": false,
-      "summary": "",
+      "summary": "As required by s. 13.94 (1) (br) , Wis. Stats. , the Legislative Audit Bureau operates a toll-free hotline (1-877-FRAUD-17) that allows the public and individuals within state government to confidentially report alleged fraud, waste, and mismanagement . Callers may remain anonymous, and the Bureau is statutorily required to protect their...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-07-fraud-waste-and-mismanagement-hotline/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/2upkvpyx/26-07_full734458.pdf",
       "data_origin": "live",
       "summary_slug": "26-07-fraud-waste-and-mismanagement-hotline",
       "summary_url": "#lab/summary/26-07-fraud-waste-and-mismanagement-hotline",
@@ -3128,8 +3160,8 @@
       "report_number": "26-06",
       "label": "Report 26-06",
       "title": "Employees’ Retirement System of the County of Milwaukee",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-07-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
       "agency": "Other / Local",
@@ -3137,9 +3169,9 @@
         "Other / Local"
       ],
       "is_focus_agency": false,
-      "summary": "",
+      "summary": "The Employees’ Retirement System of the County of Milwaukee (ERS) is a single-employer, defined-benefit retirement system with 12,335 participants and a fiduciary net position of $1.9 billion as of December 31, 2025. The ERS is administered by Retirement Plan Services (RPS), which is a unit within Milwaukee County’s Department of Human...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-06-employees-retirement-system-of-the-county-of-milwaukee/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/s3vdfqnm/26-06_7521453_full.pdf",
       "data_origin": "live",
       "summary_slug": "26-06-employees-retirement-system-of-the-county-of-milwaukee",
       "summary_url": "#lab/summary/26-06-employees-retirement-system-of-the-county-of-milwaukee",
@@ -3170,8 +3202,8 @@
       "report_number": "26-04",
       "label": "Report 26-04",
       "title": "Wisconsin Lottery",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-04-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
       "agency": "DOR",
@@ -3179,9 +3211,9 @@
         "DOR"
       ],
       "is_focus_agency": false,
-      "summary": "",
+      "summary": "The Wisconsin Lottery sells instant tickets and lotto tickets, and participates in the multijurisdictional Powerball and Mega Millions lotto games. The Wisconsin Constitution and Wisconsin Statutes impose certain limitations on lottery expenses. The Wisconsin Constitution also requires that net proceeds from the Wisconsin Lottery be used...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-04-wisconsin-lottery/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/qfcikemb/26-04full_25904965.pdf",
       "data_origin": "live",
       "summary_slug": "26-04-wisconsin-lottery",
       "summary_url": "#lab/summary/26-04-wisconsin-lottery",
@@ -3191,8 +3223,8 @@
       "report_number": "26-03",
       "label": "Report 26-03",
       "title": "State of Wisconsin FY 2024-25 Single Audit",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-03-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Single Audit",
       "agency": "Statewide",
@@ -3200,9 +3232,9 @@
         "Statewide"
       ],
       "is_focus_agency": false,
-      "summary": "",
+      "summary": "As a condition of receiving federal funds, state agencies must meet the audit requirements of the federal Office of Management and Budget Uniform Administrative Requirements, Cost Principles, and Audit Requirements for Federal Awards (Uniform Guidance), and the Single Audit Act of 1984, as amended. The Single Audit Act requires there to...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-03-state-of-wisconsin-fy-2024-25-single-audit/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/vwop31gn/26-03full_83539369.pdf",
       "data_origin": "live",
       "summary_slug": "26-03-state-of-wisconsin-fy-2024-25-single-audit",
       "summary_url": "#lab/summary/26-03-state-of-wisconsin-fy-2024-25-single-audit",
@@ -3213,7 +3245,7 @@
       "label": "Report 26-02",
       "title": "Fraud, Waste, and Mismanagement Hotline",
       "date": "2026-01-01",
-      "date_precision": "year",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Hotline Report",
       "agency": "Statewide",
@@ -3221,9 +3253,9 @@
         "Statewide"
       ],
       "is_focus_agency": false,
-      "summary": "",
+      "summary": "As required by s. 13.94 (1) (br), Wis. Stats. , the Legislative Audit Bureau operates a toll-free hotline (1-877-FRAUD-17) that allows the public and individuals within state government to confidentially report alleged fraud, waste, and mismanagement . Callers may remain anonymous, and the Bureau is statutorily required to protect their...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-02-fraud-waste-and-mismanagement-hotline/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/hjxenrw4/26-02full_58154637.pdf",
       "data_origin": "live",
       "summary_slug": "26-02-fraud-waste-and-mismanagement-hotline",
       "summary_url": "#lab/summary/26-02-fraud-waste-and-mismanagement-hotline",
@@ -3234,7 +3266,7 @@
       "label": "Report 26-01",
       "title": "Department of Employee Trust Funds",
       "date": "2026-01-01",
-      "date_precision": "year",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Audit Report",
       "agency": "ETF",
@@ -3242,9 +3274,9 @@
         "ETF"
       ],
       "is_focus_agency": true,
-      "summary": "",
+      "summary": "We provided unmodified opinions on the financial statements for the separate funds presented in the Department of Employee Trust Funds’ (ETF’s) 2024 Annual Comprehensive Financial Report (ACFR), which can be found on ETF’s website. These financial statements account for the financial position and activity of certain benefit programs...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-01-department-of-employee-trust-funds/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/qvkfdytp/26-01full_66850803.pdf",
       "data_origin": "live",
       "summary_slug": "26-01-department-of-employee-trust-funds",
       "summary_url": "#lab/summary/26-01-department-of-employee-trust-funds",
@@ -3254,18 +3286,18 @@
       "report_number": "25-33",
       "label": "Report 25-33",
       "title": "State of Wisconsin FY 2024-25 Financial Statements",
-      "date": "2025-01-01",
-      "date_precision": "year",
+      "date": "2025-12-01",
+      "date_precision": "month",
       "year": 2025,
       "report_type": "Financial Audit",
-      "agency": "Statewide",
+      "agency": "DOA/DET",
       "agencies": [
-        "Statewide"
+        "DOA/DET"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Administration (DOA) prepares the State of Wisconsin’s Annual Comprehensive Financial Report (ACFR) , which contains the State’s financial statements prepared in accordance with generally accepted accounting principles (GAAP) prescribed by the Governmental Accounting Standards Board (GASB). The ACFR includes financial...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2025-2025/report-25-33-state-of-wisconsin-fy-2024-25-financial-statements/",
-      "pdf_url": "",
+      "pdf_url": "https://doa.wi.gov/budget/FY%202025%20ACFR%20Final.pdf",
       "data_origin": "live",
       "summary_slug": "25-33-state-of-wisconsin-fy-2024-25-financial-statements",
       "summary_url": "#lab/summary/25-33-state-of-wisconsin-fy-2024-25-financial-statements",
@@ -3275,8 +3307,8 @@
       "report_number": "25-32",
       "label": "Report 25-32",
       "title": "University of Wisconsin System",
-      "date": "2025-01-01",
-      "date_precision": "year",
+      "date": "2025-12-01",
+      "date_precision": "month",
       "year": 2025,
       "report_type": "Audit Report",
       "agency": "UW System",
@@ -3284,9 +3316,9 @@
         "UW System"
       ],
       "is_focus_agency": true,
-      "summary": "",
+      "summary": "The University of Wisconsin (UW) System , which rebranded itself as the Universities of Wisconsin, provided postsecondary academic education for approximately 164,000 students as of fall 2024. As of June 30, 2025 , UW System included 13 four-year universities, 7 two-year branch campuses associated with a university, UW System...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2025-2025/report-25-32-university-of-wisconsin-system/",
-      "pdf_url": "",
+      "pdf_url": "https://www.wisconsin.edu/financial-administration/download/university_of_wisconsin_system_annual_financial_reports/Universities-of-Wisconsin---AFR-2025-Final-(1).pdf",
       "data_origin": "live",
       "summary_slug": "25-32-university-of-wisconsin-system",
       "summary_url": "#lab/summary/25-32-university-of-wisconsin-system",
@@ -16788,6 +16820,57 @@
     },
     {
       "id": "daybook-11",
+      "title": "Joint - Joint Legislative Audit Committee",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [
+        "Cybersecurity & Risk"
+      ],
+      "date": "2026-12-22",
+      "status": "Capitol Today",
+      "summary": "Joint - Joint Legislative Audit Committee",
+      "url": "https://docs.legis.wisconsin.gov/document/committee/2926",
+      "data_origin": "live",
+      "time": "",
+      "calendar_category": "Committee Hearing"
+    },
+    {
+      "id": "daybook-12",
+      "title": "Public Hearing (Revised) 9:00 AM 411 South",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [
+        "Procurement & Contracting"
+      ],
+      "date": "2026-12-22",
+      "status": "Capitol Today",
+      "summary": "Public Hearing (Revised) 9:00 AM 411 South",
+      "url": "https://docs.legis.wisconsin.gov/raw/cid/2020177",
+      "data_origin": "live",
+      "time": "9:00 AM",
+      "calendar_category": "Committee Hearing"
+    },
+    {
+      "id": "daybook-13",
+      "title": "Executive Session (Revised) 9:01 AM 411 South",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "topics": [
+        "Procurement & Contracting"
+      ],
+      "date": "2026-12-22",
+      "status": "Capitol Today",
+      "summary": "Executive Session (Revised) 9:01 AM 411 South",
+      "url": "https://docs.legis.wisconsin.gov/raw/cid/2020178",
+      "data_origin": "live",
+      "time": "9:01 AM",
+      "calendar_category": "Committee Hearing"
+    },
+    {
+      "id": "daybook-14",
       "title": "Skip to main content",
       "agencies": [
         "Cross-Agency"
@@ -16804,7 +16887,7 @@
       "calendar_category": "Committee Hearing"
     },
     {
-      "id": "daybook-12",
+      "id": "daybook-15",
       "title": "Wisconsin Assembly InSession",
       "agencies": [
         "Cross-Agency"
@@ -16821,7 +16904,7 @@
       "calendar_category": "Floor Session"
     },
     {
-      "id": "daybook-13",
+      "id": "daybook-16",
       "title": "Views Calendar | Current Item",
       "agencies": [
         "Cross-Agency"
@@ -16838,7 +16921,7 @@
       "calendar_category": "Committee Hearing"
     },
     {
-      "id": "daybook-14",
+      "id": "daybook-17",
       "title": "Views Calendar | Current Item",
       "agencies": [
         "Cross-Agency"
@@ -16855,7 +16938,7 @@
       "calendar_category": "Committee Hearing"
     },
     {
-      "id": "daybook-15",
+      "id": "daybook-18",
       "title": "Views Calendar | Current Item Search Live Feed Legislators Representatives | Assembly Seating Chart | Senators Rules Assembly Rules | Senate Rules | Joint Rules Senate",
       "agencies": [
         "Cross-Agency"
@@ -16872,7 +16955,7 @@
       "calendar_category": "Committee Hearing"
     },
     {
-      "id": "daybook-16",
+      "id": "daybook-19",
       "title": "Assembly Seating Chart",
       "agencies": [
         "Cross-Agency"
@@ -16889,7 +16972,7 @@
       "calendar_category": "Committee Hearing"
     },
     {
-      "id": "daybook-17",
+      "id": "daybook-20",
       "title": "Views Calendar | Current Item Search Live Feed Legislators Representatives | Assembly Seating Chart | Senators Rules Assembly Rules | Senate Rules | Joint Rules Senate",
       "agencies": [
         "Cross-Agency"
@@ -16906,7 +16989,7 @@
       "calendar_category": "Committee Hearing"
     },
     {
-      "id": "daybook-18",
+      "id": "daybook-21",
       "title": "X Current Item Calendar Search Live Feed Legislators Representatives Senators Rules Assembly Senate Joint Senate",
       "agencies": [
         "Cross-Agency"
@@ -16923,7 +17006,7 @@
       "calendar_category": "Committee Hearing"
     },
     {
-      "id": "daybook-19",
+      "id": "daybook-22",
       "title": "Legislators Representatives Senators",
       "agencies": [
         "Cross-Agency"
@@ -16940,7 +17023,7 @@
       "calendar_category": "Committee Hearing"
     },
     {
-      "id": "daybook-20",
+      "id": "daybook-23",
       "title": "Rules Assembly Senate Joint",
       "agencies": [
         "Cross-Agency"
@@ -16957,7 +17040,7 @@
       "calendar_category": "Committee Hearing"
     },
     {
-      "id": "daybook-21",
+      "id": "daybook-24",
       "title": "Previous Next",
       "agencies": [
         "Cross-Agency"
@@ -16974,7 +17057,7 @@
       "calendar_category": "Committee Hearing"
     },
     {
-      "id": "daybook-22",
+      "id": "daybook-25",
       "title": "MY6 AB1 by Joint Committee on Finance (Detail)",
       "agencies": [
         "Cross-Agency"
@@ -16991,7 +17074,7 @@
       "calendar_category": "JFC / Budget"
     },
     {
-      "id": "daybook-23",
+      "id": "daybook-26",
       "title": "Skip to main content",
       "agencies": [
         "Cross-Agency"
@@ -17003,40 +17086,6 @@
       "status": "Senate",
       "summary": "Skip to main content",
       "url": "https://insession.legis.wisconsin.gov/senate#homePgContentSect",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-24",
-      "title": "Views Calendar | Current Item",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Senate",
-      "summary": "Views Calendar | Current Item",
-      "url": "https://insession.legis.wisconsin.gov/senate",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-25",
-      "title": "Views Calendar | Current Item",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Senate",
-      "summary": "Views Calendar | Current Item",
-      "url": "https://insession.legis.wisconsin.gov/Senate/CurrentItemView",
       "data_origin": "live",
       "time": "",
       "calendar_category": "Committee Hearing"
