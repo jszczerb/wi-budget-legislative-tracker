@@ -3527,7 +3527,7 @@ def _load_archive_store(archive_path: Path | None) -> dict[str, list[dict[str, A
         except Exception:
             pass
     store["specials"] = [x for x in store["specials"] if not _is_junk_archive_entry(x) and not _is_thin_filler_special(x)]
-    # v7.9.14: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
+    # v7.9.15: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
     _rev_sp = _real_2027_29_revenue_estimates_special()
     if not any(str(s.get("slug") or "") == _rev_sp["slug"] for s in store["specials"]):
         store["specials"].insert(0, _rev_sp)
@@ -3715,7 +3715,7 @@ def _generate_special_with_gemini(topic: dict[str, Any]) -> dict[str, Any] | Non
 
 
 def _compose_special_report(topic: dict[str, Any], today_cst: str) -> dict[str, Any] | None:
-    """v7.9.14: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
+    """v7.9.15: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
     Never publish empty Mad-Libs deterministic_auggie placeholder filler."""
     llm_out = _generate_special_with_gemini(topic)
     if not llm_out:
@@ -3749,7 +3749,7 @@ def maybe_add_daily_special(
     topic = pick_special_topic(sections, out)
     if not topic:
         return out[:max_specials]
-    # v7.9.14: A verified cabinet secretary arrival/departure always triggers its own in-depth
+    # v7.9.15: A verified cabinet secretary arrival/departure always triggers its own in-depth
     # Special Report even if the daily 1-special cap was already used by a non-cabinet item.
     if already_today and not topic.get("is_cabinet_change"):
         return out[:max_specials]
@@ -3871,7 +3871,7 @@ def build_or_roll_auggie_edition(
         "edition": edition,
     }
 
-    # v7.9.14: Always upsert today's daily column directly into archive["editions"] keyed by date_cst
+    # v7.9.15: Always upsert today's daily column directly into archive["editions"] keyed by date_cst
     # (never wait for next-day rollover; updates in place on intraday refreshes, newest-first, max 120).
     today_arch_entry = {
         "date": today_cst,
@@ -4659,7 +4659,7 @@ def _fetch_govdelivery_bulletin_text(url: str, timeout: int = 12, max_chars: int
         resp = requests.get(
             url,
             timeout=timeout,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.14)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.15)"},
         )
         if resp.status_code != 200 or not resp.text:
             return ""
@@ -5377,7 +5377,7 @@ def scrape_lab_reports(
     seen_urls: set[str] = set()
     errors: list[str] = []
 
-    # v7.9.14: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
+    # v7.9.15: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
     archive_cache_path = Path(__file__).resolve().parent / "data" / "lab_archive_cache.json"
     archive_cached_items: list[dict[str, Any]] = []
     archive_cache_fresh = False
@@ -5527,7 +5527,7 @@ def run_tracker(
             _log(f"  [budget_dashboards] ready={dash_manifest.get('dashboards_ready')}/{dash_manifest.get('total_docs')} cached={dash_manifest.get('cached_reused')} failed={dash_manifest.get('failed')} items={dash_manifest.get('total_items_extracted')}")
         except Exception as _dash_err:
             _log(f"  [budget_dashboards] skipped due to error: {_dash_err}")
-        # v7.9.14: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
+        # v7.9.15: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
         _lab_sum_status = "not_run"
         try:
             import lab_summary_builder
@@ -5707,6 +5707,276 @@ def run_tracker(
     return payload
 
 
+_BREAKING_NOISE_RE = re.compile(
+    r"\b(subscription\s+change\s+confirmation|welcome\s+to|confirm\s+your\s+subscription|verify\s+your\s+email|unsubscribe)\b",
+    re.IGNORECASE,
+)
+
+
+def _is_valid_breaking_url(url: str) -> bool:
+    """Allow only official GovDelivery/WI bulletin URLs, never /subscriber/ signup pages."""
+    u = str(url or "").strip()
+    if not u.lower().startswith(("http://", "https://")):
+        return False
+    ul = u.lower()
+    if "/subscriber/" in ul or "subscriber/new" in ul or "unsubscribe" in ul:
+        return False
+    from urllib.parse import urlparse
+    host = (urlparse(u).hostname or "").lower()
+    return (
+        host == "content.govdelivery.com"
+        or host.endswith(".wi.gov")
+        or host == "wi.gov"
+        or host.endswith(".wisconsin.gov")
+        or host == "wisconsin.gov"
+    )
+
+
+def _fetch_breaking_bulletin_text(url: str, timeout: int = 12, max_chars: int = 6000) -> str:
+    """Fetch plain text from a validated GovDelivery or .wi.gov/.wisconsin.gov bulletin URL."""
+    if not _is_valid_breaking_url(url) or requests is None:
+        return ""
+    if "govdelivery.com" in url.lower():
+        return _fetch_govdelivery_bulletin_text(url, timeout=timeout, max_chars=max_chars)
+    try:
+        resp = requests.get(
+            url,
+            timeout=timeout,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.15)"},
+        )
+        if resp.status_code != 200 or not resp.text:
+            return ""
+        return _strip_html_plain(resp.text)[:max_chars]
+    except Exception:
+        return ""
+
+
+def run_breaking_only(
+    config_path: Path,
+    output_path: Path,
+    subject: str = "",
+    url: str = "",
+    sender: str = "",
+    date_str: str = "",
+    snippet: str = "",
+) -> dict[str, Any]:
+    """Fast news-only refresh: GovDelivery RSS + validated bulletin -> Auggie Special Report.
+    Preserves all non-news sections of data.json verbatim. Zero Playwright, zero PDF parsing.
+    """
+    t0 = time.monotonic()
+    subj_clean = str(subject or "").strip()
+    url_clean = str(url or "").strip()
+    sender_clean = str(sender or "").strip()
+    date_clean = str(date_str or "").strip()
+    snip_clean = str(snippet or "").strip()
+
+    if subj_clean and _BREAKING_NOISE_RE.search(subj_clean):
+        _log(f"[breaking-only] skipping subscription noise email: {subj_clean!r}")
+        return {"skipped": True, "reason": "subscription_noise", "subject": subj_clean}
+
+    config = load_config(config_path)
+    if not output_path.exists():
+        raise FileNotFoundError(f"Existing data file required for --breaking-only: {output_path}")
+    payload = json.loads(output_path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        raise ValueError(f"Invalid JSON payload in {output_path}")
+
+    existing_gov = list(payload.get("governor_updates") or [])
+    seen_urls = {str(r.get("url") or "").strip().lower() for r in existing_gov if r.get("url")}
+    seen_titles = {str(r.get("title") or "").strip().lower() for r in existing_gov if r.get("title")}
+
+    rss_url = (config.get("sources") or {}).get("govdelivery_rss_url") or "https://content.govdelivery.com/accounts/WIGOV/feed.rss"
+    rss_items: list[dict[str, Any]] = []
+    rss_http: int | None = None
+    rss_err = ""
+    if requests is not None:
+        try:
+            resp = requests.get(
+                rss_url,
+                timeout=12,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.15)"},
+            )
+            rss_http = resp.status_code
+            if resp.status_code == 200 and resp.content:
+                rss_items = _parse_govdelivery_rss(resp.content)
+                _log(f"[breaking-only] GovDelivery RSS parsed {len(rss_items)} bulletins")
+            else:
+                rss_err = f"HTTP {resp.status_code}"
+        except Exception as exc:
+            rss_err = f"{type(exc).__name__}: {str(exc)[:140]}"
+            _log(f"[breaking-only] GovDelivery RSS error: {rss_err}")
+
+    candidates = list(rss_items)
+    if _is_valid_breaking_url(url_clean) and url_clean.lower() not in {str(c.get("url") or "").strip().lower() for c in candidates}:
+        b_txt = _fetch_breaking_bulletin_text(url_clean)
+        b_title = subj_clean or "Wisconsin Official Announcement"
+        b_summary = (b_txt[:420] if b_txt else snip_clean[:420] or b_title)[:420]
+        is_cab, cab_type = _detect_cabinet_change(b_title, b_summary)
+        agencies = _detect_focus_agencies(f"{b_title} {b_summary}") or ["Executive"]
+        focus = _detect_focus_agencies(f"{b_title} {b_summary}")
+        iso_d = _extract_iso_date_str(date_clean) or _today_cst_iso()
+        candidates.insert(0, {
+            "id": f"gov-brk-{re.sub(r'[^a-z0-9]+', '-', b_title.lower()).strip('-')[:40] or 'item'}",
+            "title": b_title[:220],
+            "category": "Cabinet Departure" if cab_type == "departure" else ("Cabinet Appointment" if cab_type == "appointment" else _classify_governor_update(b_title)),
+            "agencies": agencies,
+            "focus_agencies": focus,
+            "is_focus_agency": bool(focus),
+            "date": iso_d,
+            "published_cst": _fmt_chicago_time(dt.datetime.now(dt.timezone.utc)),
+            "status": "Cabinet Departure" if cab_type == "departure" else ("Cabinet Appointment" if cab_type == "appointment" else "Press Release"),
+            "summary": b_summary,
+            "url": url_clean,
+            "source_host": "govdelivery/wi.gov",
+            "source": "breaking_email",
+            "data_origin": "live",
+            "is_cabinet_change": is_cab,
+            "cabinet_change_type": cab_type,
+        })
+
+    new_items: list[dict[str, Any]] = []
+    merged_gov: list[dict[str, Any]] = []
+    merged_keys: set[str] = set()
+    for it in candidates + existing_gov:
+        u_key = str(it.get("url") or "").strip().lower()
+        t_key = str(it.get("title") or "").strip().lower()
+        dedup = u_key or t_key
+        if not dedup or dedup in merged_keys:
+            continue
+        merged_keys.add(dedup)
+        # Re-evaluate cabinet-change flags cleanly in case rules evolved
+        is_cab, cab_type = _detect_cabinet_change(str(it.get("title") or ""), str(it.get("summary") or ""))
+        if is_cab:
+            it["is_cabinet_change"] = True
+            it["cabinet_change_type"] = cab_type
+        if it in candidates and (not u_key or u_key not in seen_urls) and (not t_key or t_key not in seen_titles):
+            new_items.append(it)
+        merged_gov.append(it)
+
+    merged_gov.sort(key=lambda r: (str(r.get("date") or ""), str(r.get("published_cst") or "")), reverse=True)
+    payload["governor_updates"] = merged_gov[:120]
+
+    cab_changes = [r for r in new_items if r.get("is_cabinet_change")]
+    _log(f"[breaking-only] merged governor_updates: total={len(payload['governor_updates'])}, new={len(new_items)}, new_cabinet_changes={len(cab_changes)}")
+
+    # Update ONLY Governor Transition & Cabinet status entry inside metadata.sources_status
+    meta = payload.setdefault("metadata", {})
+    meta["generated_at_utc"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+    meta["breaking_refresh"] = {
+        "checked_at_utc": meta["generated_at_utc"],
+        "subject": subj_clean,
+        "sender": sender_clean,
+        "url": url_clean if _is_valid_breaking_url(url_clean) else "",
+        "new_bulletins": len(new_items),
+        "new_cabinet_changes": len(cab_changes),
+        "elapsed_s": round(time.monotonic() - t0, 2),
+    }
+    statuses = list(meta.get("sources_status") or [])
+    gov_status = {
+        "source": "Governor Transition & Cabinet",
+        "url": rss_url,
+        "parser": "govdelivery_rss_breaking_only",
+        "mode": "live" if rss_items else ("cached" if merged_gov else "error"),
+        "ok": bool(rss_items),
+        "http_status": rss_http,
+        "raw_links_found": len(rss_items),
+        "matched_count": len(payload["governor_updates"]),
+        "count": len(payload["governor_updates"]),
+        "error": rss_err,
+        "checked_at_utc": meta["generated_at_utc"],
+    }
+    replaced = False
+    for i, s in enumerate(statuses):
+        if s.get("source") == "Governor Transition & Cabinet":
+            statuses[i] = gov_status
+            replaced = True
+            break
+    if not replaced:
+        statuses.append(gov_status)
+    meta["sources_status"] = statuses
+
+    # Run Auggie Special Report analysis (overrides 1/day cap for breaking/cabinet news)
+    data_dir = output_path.parent
+    state_path = data_dir / "article_state.json"
+    archive_path = data_dir / "article_archive.json"
+    today_cst = _today_cst_iso()
+
+    existing_archive: Any = {}
+    if archive_path.exists():
+        try:
+            existing_archive = json.loads(archive_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing_archive = {}
+    if isinstance(existing_archive, dict):
+        editions = list(existing_archive.get("editions") or [])
+        specials = list(existing_archive.get("specials") or payload.get("special_reports") or [])
+    elif isinstance(existing_archive, list):
+        editions = list(existing_archive)
+        specials = list(payload.get("special_reports") or [])
+    else:
+        editions = list(payload.get("article_archive") or [])
+        specials = list(payload.get("special_reports") or [])
+
+    prev_special_slugs = {str(s.get("slug") or "") for s in specials}
+    sections_view = {
+        "governor_updates": payload.get("governor_updates") or [],
+        "budget_requests": payload.get("budget_requests") or [],
+        "lab_reports": payload.get("lab_reports") or [],
+        "bills": payload.get("bills") or [],
+        "committees": payload.get("committees") or [],
+        "admin_rules": payload.get("admin_rules") or [],
+        "daybook": payload.get("daybook") or [],
+        "lfb_motions": payload.get("lfb_motions") or [],
+        "executive_actions": payload.get("executive_actions") or [],
+        "solicitations": payload.get("solicitations") or [],
+        "public_notices": payload.get("public_notices") or [],
+        "public_meetings": payload.get("public_meetings") or [],
+    }
+    updated_specials = maybe_add_daily_special(sections_view, specials, today_cst, allow_auto_generate=True)
+    added_special = any(str(s.get("slug") or "") not in prev_special_slugs for s in updated_specials)
+
+    if added_special or cab_changes:
+        digest, editions, digest_state = build_or_roll_auggie_edition(
+            sections_view,
+            state_path=state_path,
+            archive_path=archive_path,
+        )
+        payload["digest"] = digest
+        payload["article_archive"] = editions
+        payload["digest_state"] = {
+            "date_cst": digest_state.get("date_cst"),
+            "first_published_cst": digest_state.get("first_published_cst"),
+            "last_checked_cst": digest_state.get("last_checked_cst"),
+            "seen_count": len(digest_state.get("seen_fingerprints") or []),
+        }
+
+    # Always persist updated specials in both archive & data.json
+    payload["special_reports"] = updated_specials
+    if isinstance(existing_archive, dict):
+        archive_out = {"editions": editions, "specials": updated_specials}
+    else:
+        archive_out = {"editions": editions, "specials": updated_specials}
+    archive_path.write_text(json.dumps(archive_out, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    meta["gemini_status"] = dict(_LAST_GEMINI_STATUS)
+    counts = dict(meta.get("counts") or {})
+    counts["governor_updates"] = len(payload.get("governor_updates") or [])
+    meta["counts"] = counts
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    elapsed = round(time.monotonic() - t0, 2)
+    _log(f"[OK] breaking-only finished in {elapsed}s | new={len(new_items)} | cabinet_changes={len(cab_changes)} | added_special={added_special} | gemini={_LAST_GEMINI_STATUS}")
+    return {
+        "skipped": False,
+        "new_bulletins": len(new_items),
+        "new_cabinet_changes": len(cab_changes),
+        "added_special": added_special,
+        "governor_updates_total": len(payload.get("governor_updates") or []),
+        "elapsed_s": elapsed,
+    }
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Wisconsin DOA Budget & Legislative Tracker v5 scraper")
     p.add_argument("--config", type=Path, default=Path("config.json"))
@@ -5716,11 +5986,29 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--parse-pdfs", action="store_true")
     p.add_argument("--no-profiles", action="store_true", help="Skip fetching individual legislator profile pages")
     p.add_argument("--refresh-officials", action="store_true", help="Force re-scraping all 132 legislator profiles even if cache is <7d old")
+    p.add_argument("--breaking-only", action="store_true", help="Fast news-only refresh (GovDelivery RSS + Auggie Special Report); preserves all non-news sections")
+    p.add_argument("--breaking-subject", default="", help="Incoming breaking email subject (falls back to BREAKING_SUBJECT env var)")
+    p.add_argument("--breaking-url", default="", help="Incoming breaking email URL (falls back to BREAKING_URL env var)")
+    p.add_argument("--breaking-sender", default="", help="Incoming breaking email sender (falls back to BREAKING_SENDER env var)")
+    p.add_argument("--breaking-date", default="", help="Incoming breaking email date (falls back to BREAKING_DATE env var)")
+    p.add_argument("--breaking-snippet", default="", help="Incoming breaking email snippet (falls back to BREAKING_SNIPPET env var)")
     return p.parse_args(argv)
 
 
 def main() -> int:
     args = parse_args()
+    if args.breaking_only:
+        res = run_breaking_only(
+            config_path=args.config,
+            output_path=args.output,
+            subject=args.breaking_subject or os.environ.get("BREAKING_SUBJECT", ""),
+            url=args.breaking_url or os.environ.get("BREAKING_URL", ""),
+            sender=args.breaking_sender or os.environ.get("BREAKING_SENDER", ""),
+            date_str=args.breaking_date or os.environ.get("BREAKING_DATE", ""),
+            snippet=args.breaking_snippet or os.environ.get("BREAKING_SNIPPET", ""),
+        )
+        print(f"[OK] breaking-only result: {res}")
+        return 0
     allow_seed = os.environ.get("ALLOW_SEED_FALLBACK", "true").lower() in ("1", "true", "yes")
     payload = run_tracker(
         config_path=args.config,

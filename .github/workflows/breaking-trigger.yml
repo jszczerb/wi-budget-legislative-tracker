@@ -21,75 +21,74 @@ concurrency:
 jobs:
   breaking-refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
     steps:
-      - name: Log incoming breaking-news payload
+      - name: Log incoming payload & skip subscription noise
+        id: guard
         env:
-          PAYLOAD_SUBJECT: ${{ github.event.client_payload.subject || github.event.inputs.reason || 'manual_dispatch' }}
-          PAYLOAD_SENDER: ${{ github.event.client_payload.sender || 'n/a' }}
-          PAYLOAD_DATE: ${{ github.event.client_payload.date || 'n/a' }}
-          PAYLOAD_URL: ${{ github.event.client_payload.url || 'n/a' }}
-          PAYLOAD_BATCH_COUNT: ${{ github.event.client_payload.count || '1' }}
+          BREAKING_SUBJECT: ${{ github.event.client_payload.subject || github.event.inputs.reason || 'manual_dispatch' }}
+          BREAKING_SENDER: ${{ github.event.client_payload.sender || 'n/a' }}
+          BREAKING_DATE: ${{ github.event.client_payload.date || 'n/a' }}
+          BREAKING_URL: ${{ github.event.client_payload.url || '' }}
+          BREAKING_SNIPPET: ${{ github.event.client_payload.snippet || '' }}
+          BREAKING_COUNT: ${{ github.event.client_payload.count || '1' }}
         run: |
-          echo "=== Breaking News Trigger ==="
+          echo "=== Breaking News Trigger (v7.9.15 fast mode) ==="
           echo "Event:   ${{ github.event_name }}"
-          echo "Count:   $PAYLOAD_BATCH_COUNT"
-          echo "Subject: $PAYLOAD_SUBJECT"
-          echo "Sender:  $PAYLOAD_SENDER"
-          echo "Date:    $PAYLOAD_DATE"
-          echo "URL:     $PAYLOAD_URL"
+          echo "Count:   $BREAKING_COUNT"
+          echo "Subject: $BREAKING_SUBJECT"
+          echo "Sender:  $BREAKING_SENDER"
+          echo "Date:    $BREAKING_DATE"
+          echo "URL:     $BREAKING_URL"
+          if echo "$BREAKING_SUBJECT" | grep -Eiq 'subscription[[:space:]]+change[[:space:]]+confirmation|welcome[[:space:]]+to|confirm[[:space:]]+your[[:space:]]+subscription|verify[[:space:]]+your[[:space:]]+email|unsubscribe'; then
+            echo "Skipping non-news subscription email."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Check out repository
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/checkout@v5
 
       - name: Set up Python
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/setup-python@v6
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+      - name: Install lightweight dependencies (no Playwright, no PDF tools)
+        if: steps.guard.outputs.skip != 'true'
+        run: pip install --quiet requests beautifulsoup4
 
-      - name: Cache Playwright Chromium
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
-
-      - name: Install Playwright Chromium (for JS-rendered portals)
-        run: python -m playwright install chromium --with-deps
-
-      - name: Run tracker scraper (v7.9.14 breaking news refresh)
+      - name: Run Auggie breaking-news analyzer (v7.9.15 --breaking-only)
+        if: steps.guard.outputs.skip != 'true'
         env:
-          ALLOW_SEED_FALLBACK: "true"
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BREAKING_SUBJECT: ${{ github.event.client_payload.subject || github.event.inputs.reason || '' }}
+          BREAKING_SENDER: ${{ github.event.client_payload.sender || '' }}
+          BREAKING_DATE: ${{ github.event.client_payload.date || '' }}
+          BREAKING_URL: ${{ github.event.client_payload.url || '' }}
+          BREAKING_SNIPPET: ${{ github.event.client_payload.snippet || '' }}
         run: |
-          python -u scraper.py --config config.json --output data/data.json --cache-from data/data.json --parse-pdfs
+          python -u scraper.py --breaking-only --config config.json --output data/data.json
 
-      - name: Commit and push updated data if changed (conflict-proof 3-attempt sync)
+      - name: Commit and push updated news JSONs (conflict-proof 3-attempt sync)
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git status --porcelain data/data.json data/article_archive.json data/article_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries | grep -q .; then
-            mkdir -p /tmp/wi_fresh_data
-            cp -f data/data.json data/article_archive.json data/article_state.json data/lab_archive_cache.json /tmp/wi_fresh_data/ 2>/dev/null || true
-            rm -rf /tmp/wi_fresh_dash && mkdir -p /tmp/wi_fresh_dash
-            cp -rf data/budget_dashboards/. /tmp/wi_fresh_dash/ 2>/dev/null || true
-            rm -rf /tmp/wi_fresh_lab && mkdir -p /tmp/wi_fresh_lab
-            cp -rf data/lab_summaries/. /tmp/wi_fresh_lab/ 2>/dev/null || true
+          if git status --porcelain data/data.json data/article_archive.json data/article_state.json | grep -q .; then
+            mkdir -p /tmp/wi_breaking_data
+            cp -f data/data.json data/article_archive.json data/article_state.json /tmp/wi_breaking_data/ 2>/dev/null || true
             for attempt in 1 2 3; do
               git fetch origin main
               git checkout -f -B main origin/main
-              cp -f /tmp/wi_fresh_data/*.json data/ 2>/dev/null || true
-              mkdir -p data/budget_dashboards data/lab_summaries
-              cp -rf /tmp/wi_fresh_dash/. data/budget_dashboards/ 2>/dev/null || true
-              cp -rf /tmp/wi_fresh_lab/. data/lab_summaries/ 2>/dev/null || true
-              if git status --porcelain data/data.json data/article_archive.json data/article_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries | grep -q .; then
-                git add data/data.json data/article_archive.json data/article_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries
-                git commit -m "chore(breaking): refresh The King Street Desk [$(date -u +'%Y-%m-%d %H:%M UTC')]"
+              cp -f /tmp/wi_breaking_data/*.json data/ 2>/dev/null || true
+              if git status --porcelain data/data.json data/article_archive.json data/article_state.json | grep -q .; then
+                git add data/data.json data/article_archive.json data/article_state.json
+                git commit -m "chore(breaking): refresh Auggie news [$(date -u +'%Y-%m-%d %H:%M UTC')]"
                 if git push origin main; then
                   echo "Pushed breaking-news update on attempt $attempt."
                   break
@@ -97,10 +96,10 @@ jobs:
                 echo "Push race on attempt $attempt; retrying against latest origin/main..."
                 sleep 3
               else
-                echo "No data diff after syncing with origin/main; skipping commit."
+                echo "No news diff after syncing with origin/main; skipping commit."
                 break
               fi
             done
           else
-            echo "No changes to live JSON data; skipping commit."
+            echo "No changes to news JSONs; skipping commit."
           fi

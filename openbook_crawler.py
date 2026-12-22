@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resumable OpenBook Wisconsin SSRS ReportViewer crawler (v7.9.14).
+"""Resumable OpenBook Wisconsin SSRS ReportViewer crawler (v7.9.15).
 
 Fetches real expenditure records agency-by-agency from:
     https://openbook.wi.gov/ExpenditureDetailReport.aspx
@@ -43,7 +43,7 @@ except ImportError:  # pragma: no cover
 
 DEFAULT_ENDPOINT = "https://openbook.wi.gov/ExpenditureDetailReport.aspx"
 DEFAULT_UA = (
-    "Mozilla/5.0 (compatible; WI-Budget-Legislative-Tracker/7.9.14; "
+    "Mozilla/5.0 (compatible; WI-Budget-Legislative-Tracker/7.9.15; "
     "+https://github.com/jszczerb/wi-budget-legislative-tracker)"
 )
 FY_SELECT_ID = "ExpReportViewer_ctl04_ctl03_ddValue"
@@ -240,7 +240,7 @@ def load_state(state_path: Path) -> dict[str, Any]:
         except Exception:
             pass
     return {
-        "version": "7.9.14",
+        "version": "7.9.15",
         "current_year": 2026,
         "year_order": [2026, 2025, 2024, 2023, 2022],
         "agency_cursor": 0,
@@ -257,7 +257,7 @@ def load_state(state_path: Path) -> dict[str, Any]:
 
 def save_state(state_path: Path, state: dict[str, Any]) -> None:
     state_path.parent.mkdir(parents=True, exist_ok=True)
-    state["version"] = "7.9.14"
+    state["version"] = "7.9.15"
     state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
 
@@ -543,7 +543,7 @@ def build_summary(
     conn.close()
 
     return {
-        "version": "7.9.14",
+        "version": "7.9.15",
         "generated_at_utc": utc_now_iso(),
         "data_origin": data_origin,
         "endpoint": state.get("endpoint", DEFAULT_ENDPOINT),
@@ -767,7 +767,7 @@ def run_crawler(args: argparse.Namespace) -> int:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Resumable OpenBook Wisconsin SSRS CSV crawler (v7.9.14)")
+    p = argparse.ArgumentParser(description="Resumable OpenBook Wisconsin SSRS CSV crawler (v7.9.15)")
     p.add_argument("--fiscal-year", type=int, default=0, help="Override active fiscal year (e.g. 2026)")
     p.add_argument("--max-minutes", type=float, default=12.0, help="Hard wall-clock runtime budget (minutes)")
     p.add_argument("--max-batches", type=int, default=12, help="Max agencies to fetch per run")
