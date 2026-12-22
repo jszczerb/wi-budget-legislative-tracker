@@ -92,7 +92,7 @@ jobs:
             cp -f data/openbook_summary.json data/openbook_crawl_state.json /tmp/wi_ob_fresh/ 2>/dev/null || true
             for attempt in 1 2 3; do
               git fetch origin main
-              git checkout -B main origin/main
+              git checkout -f -B main origin/main
               cp -f /tmp/wi_ob_fresh/*.json data/ 2>/dev/null || true
               if git status --porcelain data/openbook_summary.json data/openbook_crawl_state.json | grep -q .; then
                 git add data/openbook_summary.json data/openbook_crawl_state.json
