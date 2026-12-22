@@ -1,6 +1,6 @@
 {
   "project": "Wisconsin DOA Budget & Legislative Tracker",
-  "version": "7.9.1",
+  "version": "7.9.5",
   "biennium": "2027-29",
   "legislative_sessions": [
     "2027",
@@ -345,5 +345,11 @@
       "administrative rules",
       "review of administrative rules"
     ]
+  },
+  "feedback": {
+    "enabled": true,
+    "provider": "formsubmit",
+    "endpoint": "https://formsubmit.co/ajax/jszczerb@gmail.com",
+    "fallback_email": "jszczerb@gmail.com"
   }
 }
