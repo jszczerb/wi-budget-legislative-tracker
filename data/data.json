@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "The King Street Desk",
-    "version": "7.9.14",
+    "version": "7.9.15",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-22T18:10:43+00:00",
+    "generated_at_utc": "2026-12-22T18:18:54+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -71,7 +71,7 @@
         "mode": "live",
         "ok": true,
         "count": 58,
-        "checked_at_utc": "2026-12-22T18:02:17+00:00",
+        "checked_at_utc": "2026-12-22T18:12:33+00:00",
         "error": "",
         "agency_count": 55,
         "focus_agency_count": 7,
@@ -93,15 +93,15 @@
         "mode": "live",
         "ok": true,
         "count": 593,
-        "checked_at_utc": "2026-12-22T18:02:37+00:00",
+        "checked_at_utc": "2026-12-22T18:12:46+00:00",
         "error": "",
         "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
         "current_year_count": 23,
         "archive_count": 570,
         "archive_cached": true,
         "raw_count": 593,
-        "focus_count": 72,
-        "enriched_count": 22,
+        "focus_count": 73,
+        "enriched_count": 21,
         "years_covered": "2005-2026",
         "sample_unmatched_hrefs": [],
         "summaries_ready": 23,
@@ -117,7 +117,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-22T18:03:37+00:00",
+        "checked_at_utc": "2026-12-22T18:13:57+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -131,7 +131,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-22T18:04:33+00:00",
+        "checked_at_utc": "2026-12-22T18:14:52+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -145,7 +145,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-22T18:05:02+00:00",
+        "checked_at_utc": "2026-12-22T18:15:43+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -159,7 +159,7 @@
         "mode": "live",
         "ok": true,
         "count": 2,
-        "checked_at_utc": "2026-12-22T18:05:05+00:00",
+        "checked_at_utc": "2026-12-22T18:16:06+00:00",
         "error": ""
       },
       {
@@ -172,7 +172,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-22T18:05:05+00:00",
+        "checked_at_utc": "2026-12-22T18:16:06+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -186,7 +186,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-22T18:05:07+00:00",
+        "checked_at_utc": "2026-12-22T18:16:08+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -200,7 +200,7 @@
         "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-22T18:05:36+00:00",
+        "checked_at_utc": "2026-12-22T18:18:20+00:00",
         "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
@@ -219,7 +219,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-22T18:06:05+00:00",
+        "checked_at_utc": "2026-12-22T18:18:45+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -235,7 +235,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-22T18:05:36+00:00",
+        "checked_at_utc": "2026-12-22T18:18:20+00:00",
         "error": ""
       },
       {
@@ -248,7 +248,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-22T18:05:46+00:00",
+        "checked_at_utc": "2026-12-22T18:18:28+00:00",
         "error": ""
       },
       {
@@ -261,21 +261,21 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-22T18:05:55+00:00",
+        "checked_at_utc": "2026-12-22T18:18:36+00:00",
         "error": ""
       },
       {
         "source": "Governor Transition & Cabinet",
         "url": "https://content.govdelivery.com/accounts/WIGOV/feed.rss",
-        "parser": "govdelivery_rss_breaking_only",
-        "mode": "live",
-        "ok": true,
+        "strategy": "govdelivery_rss+crowley_transition+evers_baseline",
         "http_status": 200,
         "raw_links_found": 25,
         "matched_count": 25,
+        "mode": "live",
+        "ok": true,
         "count": 25,
-        "error": "",
-        "checked_at_utc": "2026-12-22T18:10:43+00:00"
+        "checked_at_utc": "2026-12-22T18:18:41+00:00",
+        "error": ""
       },
       {
         "source": "Eye on Lobbying - Lobbyists (2025REG)",
@@ -287,27 +287,18 @@
         "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-22T18:05:36+00:00",
+        "checked_at_utc": "2026-12-22T18:18:20+00:00",
         "error": ""
       }
-    ],
-    "breaking_refresh": {
-      "checked_at_utc": "2026-12-22T18:10:43+00:00",
-      "subject": "manual test",
-      "sender": "",
-      "url": "",
-      "new_bulletins": 0,
-      "new_cabinet_changes": 0,
-      "elapsed_s": 2.68
-    }
+    ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-22T18:06:07+00:00",
+    "generated_at_utc": "2026-12-22T18:18:54+00:00",
     "date_cst": "2026-12-22",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "5:21 AM CST",
-    "last_checked_cst": "12:06 PM CST",
+    "last_checked_cst": "12:18 PM CST",
     "author_mode": "gemini_api",
     "cabinet_summary": {
       "total": 15,
@@ -317,10 +308,10 @@
       "carryover": 3
     },
     "notice": {
-      "type": "new_items",
-      "since_cst": "10:25 AM CST",
-      "message": "New since 10:25 AM CST: 4 new item(s) led by Retail Food Safety Advisory Council",
-      "target_id": "update-2"
+      "type": "no_change",
+      "since_cst": "12:06 PM CST",
+      "message": "No new developments since 12:06 PM CST. Morning edition stands as written.",
+      "target_id": ""
     },
     "long_headline": "Cabinet Chairs and State Patrol Hogs: Madison Keeps the Lights On",
     "story_paragraphs": [
@@ -710,7 +701,7 @@
         ]
       },
       "ETF": {
-        "count": 32,
+        "count": 33,
         "top_items": [
           {
             "section": "admin_rules",
@@ -815,7 +806,7 @@
         }
       ],
       "first_published_cst": "5:21 AM CST",
-      "last_checked_cst": "12:06 PM CST",
+      "last_checked_cst": "12:18 PM CST",
       "author_mode": "gemini_api",
       "columnist": "Auggie Kowalski",
       "writing_style": "Velvet Scalpel"
@@ -1548,7 +1539,7 @@
   "digest_state": {
     "date_cst": "2026-12-22",
     "first_published_cst": "5:21 AM CST",
-    "last_checked_cst": "12:06 PM CST",
+    "last_checked_cst": "12:18 PM CST",
     "seen_count": 281
   },
   "budget_requests": [
@@ -3108,6 +3099,28 @@
       "report_number": "26-13",
       "label": "Report 26-13",
       "title": "State Retiree Life Insurance Reporting for the State of Wisconsin",
+      "date": "2026-01-01",
+      "date_precision": "year",
+      "year": 2026,
+      "report_type": "Financial Audit",
+      "agency": "WRS",
+      "agencies": [
+        "WRS",
+        "Statewide"
+      ],
+      "is_focus_agency": false,
+      "summary": "",
+      "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin/",
+      "pdf_url": "",
+      "data_origin": "live",
+      "summary_slug": "26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin",
+      "summary_url": "#lab/summary/26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin",
+      "summary_ready": true
+    },
+    {
+      "report_number": "26-12",
+      "label": "Report 26-12",
+      "title": "Retiree Life Insurance Programs",
       "date": "2026-09-01",
       "date_precision": "month",
       "year": 2026,
@@ -3118,29 +3131,8 @@
       ],
       "is_focus_agency": true,
       "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
-      "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
-      "data_origin": "live",
-      "summary_slug": "26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin",
-      "summary_url": "#lab/summary/26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin",
-      "summary_ready": true
-    },
-    {
-      "report_number": "26-12",
-      "label": "Report 26-12",
-      "title": "Retiree Life Insurance Programs",
-      "date": "2026-01-01",
-      "date_precision": "year",
-      "year": 2026,
-      "report_type": "Financial Audit",
-      "agency": "WRS",
-      "agencies": [
-        "WRS"
-      ],
-      "is_focus_agency": false,
-      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-12-retiree-life-insurance-programs/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-12-retiree-life-insurance-programs",
       "summary_url": "#lab/summary/26-12-retiree-life-insurance-programs",
@@ -3234,8 +3226,8 @@
       "report_number": "26-07",
       "label": "Report 26-07",
       "title": "Fraud, Waste, and Mismanagement Hotline",
-      "date": "2026-07-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Hotline Report",
       "agency": "Statewide",
@@ -3243,9 +3235,9 @@
         "Statewide"
       ],
       "is_focus_agency": false,
-      "summary": "As required by s. 13.94 (1) (br) , Wis. Stats. , the Legislative Audit Bureau operates a toll-free hotline (1-877-FRAUD-17) that allows the public and individuals within state government to confidentially report alleged fraud, waste, and mismanagement . Callers may remain anonymous, and the Bureau is statutorily required to protect their...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-07-fraud-waste-and-mismanagement-hotline/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/2upkvpyx/26-07_full734458.pdf",
+      "pdf_url": "",
       "data_origin": "live",
       "summary_slug": "26-07-fraud-waste-and-mismanagement-hotline",
       "summary_url": "#lab/summary/26-07-fraud-waste-and-mismanagement-hotline",
@@ -3276,18 +3268,18 @@
       "report_number": "26-05",
       "label": "Report 26-05",
       "title": "Retirement Funds Investment Activity",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-06-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Audit Report",
-      "agency": "Other / Local",
+      "agency": "ETF",
       "agencies": [
-        "Other / Local"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The State of Wisconsin Investment Board (SWIB) invests assets for the Wisconsin Retirement System (WRS) that are held in the Core Retirement Investment Trust Fund (Core Fund) and the Variable Retirement Investment Trust Fund (Variable Fund). Together, these funds are known as the Retirement Funds. We provided unmodified opinions on the...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-05-retirement-funds-investment-activity/",
-      "pdf_url": "",
+      "pdf_url": "https://www.swib.state.wi.us/wp-content/uploads/2026/06/2025-Annual-Report.pdf",
       "data_origin": "live",
       "summary_slug": "26-05-retirement-funds-investment-activity",
       "summary_url": "#lab/summary/26-05-retirement-funds-investment-activity",
@@ -3361,7 +3353,7 @@
       "label": "Report 26-01",
       "title": "Department of Employee Trust Funds",
       "date": "2026-01-01",
-      "date_precision": "month",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Audit Report",
       "agency": "ETF",
@@ -3369,9 +3361,9 @@
         "ETF"
       ],
       "is_focus_agency": true,
-      "summary": "We provided unmodified opinions on the financial statements for the separate funds presented in the Department of Employee Trust Funds’ (ETF’s) 2024 Annual Comprehensive Financial Report (ACFR), which can be found on ETF’s website. These financial statements account for the financial position and activity of certain benefit programs...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-01-department-of-employee-trust-funds/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/qvkfdytp/26-01full_66850803.pdf",
+      "pdf_url": "",
       "data_origin": "live",
       "summary_slug": "26-01-department-of-employee-trust-funds",
       "summary_url": "#lab/summary/26-01-department-of-employee-trust-funds",
@@ -60256,28 +60248,6 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-7",
-      "title": "Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his Time in Office",
-      "category": "Press Release",
-      "agencies": [
-        "DOT"
-      ],
-      "focus_agencies": [
-        "DOT"
-      ],
-      "is_focus_agency": true,
-      "date": "2026-12-21",
-      "published_cst": "5:00 AM CST",
-      "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 21, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Improves Over 11,000 Miles of Roads, Highways, and Local Infrastructure During his Time in Office Under Gov. Evers’ leadership, improved over 11,6 00 miles of roads and more than 2, 77 0 bridges statewide , enacted bipartisan efforts to reduce reckless driving and enhance road safety , launched the fir",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ef67",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
-      "data_origin": "live",
-      "is_cabinet_change": false,
-      "cabinet_change_type": ""
-    },
-    {
       "id": "gov-gd-3",
       "title": "A/E Selection Opportunity Notice",
       "category": "Press Release",
@@ -60362,19 +60332,21 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-11",
-      "title": "Press Release: Gov. Evers Does More to Expand High-Speed Internet Access in Wisconsin than Any Other Administration in State History",
+      "id": "gov-gd-7",
+      "title": "Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his Time in Office",
       "category": "Press Release",
       "agencies": [
-        "Executive"
+        "DOT"
       ],
-      "focus_agencies": [],
-      "is_focus_agency": false,
-      "date": "2026-12-18",
+      "focus_agencies": [
+        "DOT"
+      ],
+      "is_focus_agency": true,
+      "date": "2026-12-21",
       "published_cst": "5:00 AM CST",
       "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Does More to E xpand High-Speed Internet Access in Wisconsin t han Any Other Administration in State History Under Gov. Evers ’ leadership, more than 428,000 Wisconsin homes and businesses across the state will have new or improved high-speed internet services MADISON — Gov. Evers and the Evers Adminis",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436af20",
+      "summary": "FOR IMMEDIATE RELEASE: December 21, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Improves Over 11,000 Miles of Roads, Highways, and Local Infrastructure During his Time in Office Under Gov. Evers’ leadership, improved over 11,6 00 miles of roads and more than 2, 77 0 bridges statewide , enacted bipartisan efforts to reduce reckless driving and enhance road safety , launched the fir",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ef67",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60442,59 +60414,19 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-17",
-      "title": "Press Release: Gov. Evers Supports Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry",
+      "id": "gov-gd-11",
+      "title": "Press Release: Gov. Evers Does More to Expand High-Speed Internet Access in Wisconsin than Any Other Administration in State History",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
       "is_focus_agency": false,
-      "date": "2026-12-17",
-      "published_cst": "9:44 AM CST",
-      "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Support s Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry Under Gov. Evers leadership, Wisconsin has become 10th-largest exporter of agricultural products in the United States MADISON — Gov.",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436aeda",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
-      "data_origin": "live",
-      "is_cabinet_change": false,
-      "cabinet_change_type": ""
-    },
-    {
-      "id": "gov-gd-18",
-      "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "is_focus_agency": false,
-      "date": "2026-12-17",
-      "published_cst": "7:00 AM CST",
-      "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State MADISON — Gov. Tony Evers, together with the Wisconsin Department of Agriculture, Trade and Consumer Protection (DATCP), today announced that 16 Wisconsin meat processors will receive grants through the 2027 Meat Processor Infrastructure Grant Program . Created by Gov.",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436876f",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
-      "data_origin": "live",
-      "is_cabinet_change": false,
-      "cabinet_change_type": ""
-    },
-    {
-      "id": "gov-gd-19",
-      "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "is_focus_agency": false,
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "published_cst": "5:00 AM CST",
       "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State MADISON — Gov. Tony Evers, along with the Wisconsin Department of Agriculture, Trade and Consumer Protection (DATCP), today announced five Wisconsin dairy companies will receive a 2027 Dairy Processor Grant . These grants help local dairy processors with innovative pr",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4368754",
+      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Does More to E xpand High-Speed Internet Access in Wisconsin t han Any Other Administration in State History Under Gov. Evers ’ leadership, more than 428,000 Wisconsin homes and businesses across the state will have new or improved high-speed internet services MADISON — Gov. Evers and the Evers Adminis",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436af20",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60602,6 +60534,86 @@
       "cabinet_change_type": ""
     },
     {
+      "id": "gov-gd-17",
+      "title": "Press Release: Gov. Evers Supports Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "9:44 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Support s Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry Under Gov. Evers leadership, Wisconsin has become 10th-largest exporter of agricultural products in the United States MADISON — Gov.",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436aeda",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-18",
+      "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "7:00 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State MADISON — Gov. Tony Evers, together with the Wisconsin Department of Agriculture, Trade and Consumer Protection (DATCP), today announced that 16 Wisconsin meat processors will receive grants through the 2027 Meat Processor Infrastructure Grant Program . Created by Gov.",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436876f",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-19",
+      "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "5:00 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State MADISON — Gov. Tony Evers, along with the Wisconsin Department of Agriculture, Trade and Consumer Protection (DATCP), today announced five Wisconsin dairy companies will receive a 2027 Dairy Processor Grant . These grants help local dairy processors with innovative pr",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4368754",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-20",
+      "title": "WHRH Chapter 468 Reasonable Accommodations",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-16",
+      "published_cst": "3:04 PM CST",
+      "status": "Press Release",
+      "summary": "Good afternoon, Wisconsin Human Resources Handbook Chapter 468 Reasonable Accommodations has been published on the Division of Personnel Management website. WHRHC 468 Reasonable Accommodations provides enterprise guidance and instructions for the reasonable accommodation process. Please share this information with appropriate staff. Staff may subscribe to future policy notifications by clicking the link below.",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ac42",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
       "id": "gov-gd-21",
       "title": "Press Release: Gov. Evers, DATCP Announce Latest Round of Grants to Help Provide Healthy, Locally Sourced, and Culturally Relevant Food to Thousands of Tribal Elders and Their Families",
       "category": "Press Release",
@@ -60655,26 +60667,6 @@
       "status": "Press Release",
       "summary": "FOR IMMEDIATE RELEASE: December 16, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Highlights Eight - Year -Long Effort to Ensure Safe, Clean Water for Wisconsin MADISON — Gov. Evers has long maintained that whether it’s kids in the classroom, families at home, or Wisconsin’s farmers and agricultural industries, Wisconsinites’ health and well-being depend on access to clean, safe wat",
       "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4367b95",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
-      "data_origin": "live",
-      "is_cabinet_change": false,
-      "cabinet_change_type": ""
-    },
-    {
-      "id": "gov-gd-20",
-      "title": "WHRH Chapter 468 Reasonable Accommodations",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "is_focus_agency": false,
-      "date": "2026-12-16",
-      "published_cst": "3:04 PM CST",
-      "status": "Press Release",
-      "summary": "Good afternoon, Wisconsin Human Resources Handbook Chapter 468 Reasonable Accommodations has been published on the Division of Personnel Management website. WHRHC 468 Reasonable Accommodations provides enterprise guidance and instructions for the reasonable accommodation process. Please share this information with appropriate staff. Staff may subscribe to future policy notifications by clicking the link below.",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ac42",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
