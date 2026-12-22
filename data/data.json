@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "project": "Wisconsin DOA Budget & Legislative Tracker",
-    "version": "7.9.1",
+    "project": "The King Street Desk",
+    "version": "7.9.13",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-22T11:21:34+00:00",
+    "generated_at_utc": "2026-12-22T16:25:41+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -37,8 +37,8 @@
       "carryover": 3
     },
     "gemini_status": {
-      "daily": "ok",
-      "special": "ok (451w)"
+      "daily": "not_called",
+      "special": "ok (671w)"
     },
     "lab_summary_status": "ok (created=0, reused=23)",
     "counts": {
@@ -47,15 +47,15 @@
       "bills": 40,
       "committees": 6,
       "admin_rules": 30,
-      "daybook": 26,
+      "daybook": 2,
       "lfb_motions": 30,
       "executive_actions": 30,
       "lobbying": 934,
       "officials": 158,
       "solicitations": 6,
       "public_notices": 10,
-      "public_meetings": 9,
-      "governor_updates": 7,
+      "public_meetings": 6,
+      "governor_updates": 25,
       "cabinet_tracker": 15,
       "lobbyists": 820,
       "governors_office": 6
@@ -71,7 +71,7 @@
         "mode": "live",
         "ok": true,
         "count": 58,
-        "checked_at_utc": "2026-12-22T11:16:23+00:00",
+        "checked_at_utc": "2026-12-22T16:13:08+00:00",
         "error": "",
         "agency_count": 55,
         "focus_agency_count": 7,
@@ -93,7 +93,7 @@
         "mode": "live",
         "ok": true,
         "count": 593,
-        "checked_at_utc": "2026-12-22T11:16:38+00:00",
+        "checked_at_utc": "2026-12-22T16:13:35+00:00",
         "error": "",
         "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
         "current_year_count": 23,
@@ -101,7 +101,7 @@
         "archive_cached": true,
         "raw_count": 593,
         "focus_count": 71,
-        "enriched_count": 22,
+        "enriched_count": 17,
         "years_covered": "2005-2026",
         "sample_unmatched_hrefs": [],
         "summaries_ready": 23,
@@ -117,7 +117,7 @@
         "mode": "live",
         "ok": true,
         "count": 40,
-        "checked_at_utc": "2026-12-22T11:17:39+00:00",
+        "checked_at_utc": "2026-12-22T16:15:30+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -131,7 +131,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-22T11:19:16+00:00",
+        "checked_at_utc": "2026-12-22T16:19:06+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -145,23 +145,22 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-22T11:19:45+00:00",
+        "checked_at_utc": "2026-12-22T16:22:02+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
       {
         "source": "Capitol Daybook & Calendars",
         "url": "https://legis.wisconsin.gov/today",
-        "strategy": "html_agenda_scan",
+        "strategy": "structured_daybook_today",
         "http_status": 200,
-        "raw_links_found": 120,
-        "matched_count": 26,
+        "raw_links_found": 2,
+        "matched_count": 2,
         "mode": "live",
         "ok": true,
-        "count": 26,
-        "checked_at_utc": "2026-12-22T11:19:48+00:00",
-        "error": "",
-        "sample_unmatched_hrefs": []
+        "count": 2,
+        "checked_at_utc": "2026-12-22T16:23:03+00:00",
+        "error": ""
       },
       {
         "source": "JFC & LFB Motions & Papers",
@@ -173,7 +172,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-22T11:20:11+00:00",
+        "checked_at_utc": "2026-12-22T16:23:20+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -187,7 +186,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-22T11:20:35+00:00",
+        "checked_at_utc": "2026-12-22T16:23:41+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -201,7 +200,7 @@
         "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-22T11:21:04+00:00",
+        "checked_at_utc": "2026-12-22T16:25:03+00:00",
         "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
@@ -220,7 +219,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-22T11:21:28+00:00",
+        "checked_at_utc": "2026-12-22T16:25:33+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -236,7 +235,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-22T11:21:04+00:00",
+        "checked_at_utc": "2026-12-22T16:25:03+00:00",
         "error": ""
       },
       {
@@ -249,7 +248,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-22T11:21:13+00:00",
+        "checked_at_utc": "2026-12-22T16:25:13+00:00",
         "error": ""
       },
       {
@@ -258,24 +257,24 @@
         "strategy": "publicmeetings_playwright+html",
         "http_status": 200,
         "raw_links_found": 53,
-        "matched_count": 9,
+        "matched_count": 6,
         "mode": "live",
         "ok": true,
-        "count": 9,
-        "checked_at_utc": "2026-12-22T11:21:21+00:00",
+        "count": 6,
+        "checked_at_utc": "2026-12-22T16:25:22+00:00",
         "error": ""
       },
       {
         "source": "Governor Transition & Cabinet",
-        "url": "https://crowley.wi.gov/Pages/Home.aspx",
-        "strategy": "crowley_transition+evers_baseline+wispolitics_rss_opt",
+        "url": "https://content.govdelivery.com/accounts/WIGOV/feed.rss",
+        "strategy": "govdelivery_rss+crowley_transition+evers_baseline",
         "http_status": 200,
-        "raw_links_found": 0,
-        "matched_count": 0,
-        "mode": "cached",
+        "raw_links_found": 25,
+        "matched_count": 25,
+        "mode": "live",
         "ok": true,
-        "count": 7,
-        "checked_at_utc": "2026-12-22T11:21:26+00:00",
+        "count": 25,
+        "checked_at_utc": "2026-12-22T16:25:28+00:00",
         "error": ""
       },
       {
@@ -288,18 +287,18 @@
         "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-22T11:21:04+00:00",
+        "checked_at_utc": "2026-12-22T16:25:03+00:00",
         "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-22T11:21:34+00:00",
+    "generated_at_utc": "2026-12-22T16:25:41+00:00",
     "date_cst": "2026-12-22",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "5:21 AM CST",
-    "last_checked_cst": "5:21 AM CST",
+    "last_checked_cst": "10:25 AM CST",
     "author_mode": "gemini_api",
     "cabinet_summary": {
       "total": 15,
@@ -308,7 +307,12 @@
       "announced": 5,
       "carryover": 3
     },
-    "notice": null,
+    "notice": {
+      "type": "new_items",
+      "since_cst": "5:21 AM CST",
+      "message": "New since 5:21 AM CST: 31 new item(s) led by Joint - Joint Legislative Audit Committee , Public Hearing (",
+      "target_id": "update-1"
+    },
     "long_headline": "Cabinet Chairs and State Patrol Hogs: Madison Keeps the Lights On",
     "story_paragraphs": [
       "It is Tuesday, December 22, 2026, and the Capitol is humming with the sort of nervous energy you only find when bureaucrats are trying to wrap things up before the tavern lights flicker. While 934 lobbying principals pace the marble hallways hoping for a miracle, the big news is that eight of fifteen cabinet chairs are finally nailed down, featuring five fresh faces and three seasoned veterans while seven seats remain up in the air.",
@@ -316,57 +320,27 @@
       "State spending never sleeps, even if the lawmakers do. Agencies are already lining up with their begging bowls for the 2027-29 budget cycle, led by the Department of Agriculture, Trade and Consumer Protection, the Department of Financial Institutions, and the Office of the Commissioner of Insurance, all while the State Patrol quietly signs off on a shiny trio of new FLTRXP Road King motorcycles."
     ],
     "bottom_line": "Madison gets new bosses and the State Patrol gets new chrome, leaving taxpayers to foot the bill and pray the budget requests do not bite too hard come Friday night fish fry time.",
-    "updates": [],
+    "updates": [
+      {
+        "timestamp_cst": "10:25 AM CST",
+        "headline": "10:25 AM CST Update: Joint - Joint Legislative Audit Committee , Public Hearing (Revised)",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 10:25 AM CST: Joint - Joint Legislative Audit Committee , Public Hearing (Revised) (9:00 AM, 411 South); Joint - Joint Legislative Audit Committee , Executive Session (Revised) (9:01 AM, 411 South); Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's (plus 28 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "31 new item(s) led by Joint - Joint Legislative Audit Committee , Public Hearing (",
+        "item_count": 31,
+        "id": "update-1"
+      }
+    ],
     "featured_special": {
-      "slug": "budget-requests-2027-29-144-financial-institutions-department",
-      "headline": "The 2027-29 DFI Budget Request Lands in Madison Without a Price Tag",
-      "subject": "2027-29 144 - Financial Institutions, Department of Budget Request",
-      "category": "Budget & Fiscal",
+      "slug": "governor-updates-press-release-datcp-secretary-romanski-conclude",
+      "headline": "Randy Romanski Hangs Up 36-Year State Badge as DATCP Secretary",
+      "subject": "Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with a Legacy of Investing in Agri",
+      "category": "Cabinet Departure",
       "date": "2026-12-22"
     },
     "highlights": [
-      {
-        "section": "solicitations",
-        "title": "RFI NASPO ValuePoint Office Furniture and Related Services",
-        "agencies": [
-          "DOA/DET"
-        ],
-        "topics": [
-          "Procurement & Contracting"
-        ],
-        "date": "2027-01-13",
-        "status": "Open",
-        "data_origin": "live",
-        "url": "https://vendornet.wi.gov/Bids"
-      },
-      {
-        "section": "solicitations",
-        "title": "University of Wisconsin Madison",
-        "agencies": [
-          "UW System"
-        ],
-        "topics": [
-          "Procurement & Contracting"
-        ],
-        "date": "2027-01-08",
-        "status": "Open",
-        "data_origin": "live",
-        "url": "https://vendornet.wi.gov/Bids"
-      },
-      {
-        "section": "solicitations",
-        "title": "Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories",
-        "agencies": [
-          "UW System"
-        ],
-        "topics": [
-          "Procurement & Contracting"
-        ],
-        "date": "2027-01-06",
-        "status": "Open",
-        "data_origin": "live",
-        "url": "https://vendornet.wi.gov/Bids"
-      },
       {
         "section": "bills",
         "title": "2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registration plates. (FE)",
@@ -577,18 +551,55 @@
         "status": "Pending / Posted Rule",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_060"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-059 ( Text ) Department of Employee Trust Funds (ETF) Relating to technical and minor substantive changes to update ETF rules.",
+        "agencies": [
+          "ETF"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-22",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_059"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-057 ( Text ) Department of Health Services (DHS) Relating to trauma care.",
+        "agencies": [
+          "DHS"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-22",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_057"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-044 ( Text ) Department of Workforce Development (DWD) Department of Administration-Division of Hearings and Appeals (HA) Relating to worker's compensation hearings and adjudicatory functions.",
+        "agencies": [
+          "DOA/DET",
+          "DWD"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-22",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_044"
       }
     ],
     "by_agency": {
       "DOA/DET": {
-        "count": 17,
+        "count": 21,
         "top_items": [
-          {
-            "section": "solicitations",
-            "title": "RFI NASPO ValuePoint Office Furniture and Related Services",
-            "url": "https://vendornet.wi.gov/Bids",
-            "date": "2027-01-13"
-          },
           {
             "section": "bills",
             "title": "2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registration plates. (FE)",
@@ -600,11 +611,17 @@
             "title": "2025 Assembly Bill 232 A - Enacted into Law Relating to: transferring adjudicatory functions for worker’s compensation from the Division of Hearings and Appeals in the Department of Administration to ",
             "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab232",
             "date": "2026-12-22"
+          },
+          {
+            "section": "admin_rules",
+            "title": "CR 26-044 ( Text ) Department of Workforce Development (DWD) Department of Administration-Division of Hearings and Appeals (HA) Relating to worker's compensation hearings and adjudicatory functions.",
+            "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_044",
+            "date": "2026-12-22"
           }
         ]
       },
       "DHS": {
-        "count": 74,
+        "count": 76,
         "top_items": [
           {
             "section": "bills",
@@ -650,7 +667,7 @@
         ]
       },
       "DOT": {
-        "count": 13,
+        "count": 14,
         "top_items": [
           {
             "section": "admin_rules",
@@ -673,7 +690,7 @@
         ]
       },
       "ETF": {
-        "count": 31,
+        "count": 32,
         "top_items": [
           {
             "section": "admin_rules",
@@ -719,24 +736,24 @@
         ]
       },
       "UW System": {
-        "count": 48,
+        "count": 51,
         "top_items": [
-          {
-            "section": "solicitations",
-            "title": "University of Wisconsin Madison",
-            "url": "https://vendornet.wi.gov/Bids",
-            "date": "2027-01-08"
-          },
-          {
-            "section": "solicitations",
-            "title": "Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories",
-            "url": "https://vendornet.wi.gov/Bids",
-            "date": "2027-01-06"
-          },
           {
             "section": "bills",
             "title": "2025 Assembly Bill 47 A - Veterans and Military Affairs Relating to: tuition and fee remission for certain veterans and their dependents enrolled in the University of Wisconsin System or a technical c",
             "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab47",
+            "date": "2026-12-22"
+          },
+          {
+            "section": "bills",
+            "title": "2025 Assembly Bill 95 A - Enacted into Law Relating to: ratification of the agreement negotiated between the University of Wisconsin-Madison and the Wisconsin State Building Trades Negotiating Committ",
+            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab95",
+            "date": "2026-12-22"
+          },
+          {
+            "section": "bills",
+            "title": "2025 Assembly Bill 96 A - Enacted into Law Relating to: ratification of the agreement negotiated between the Board of Regents of the University of Wisconsin System and the Wisconsin State Building Tra",
+            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab96",
             "date": "2026-12-22"
           }
         ]
@@ -744,6 +761,34 @@
     }
   },
   "article_archive": [
+    {
+      "date": "2026-12-22",
+      "headline": "Cabinet Chairs and State Patrol Hogs: Madison Keeps the Lights On",
+      "story_paragraphs": [
+        "It is Tuesday, December 22, 2026, and the Capitol is humming with the sort of nervous energy you only find when bureaucrats are trying to wrap things up before the tavern lights flicker. While 934 lobbying principals pace the marble hallways hoping for a miracle, the big news is that eight of fifteen cabinet chairs are finally nailed down, featuring five fresh faces and three seasoned veterans while seven seats remain up in the air.",
+        "Down on the legislative floor, the paperwork shuffle continues with plenty of items left on the chopping block. Lawmakers officially tabled 2025 Assembly Bill 37 relating to personalized registration plate fees for Gold Star families, while keeping a wary eye on 2025 Assembly Bill 40 concerning school safety grants and 2025 Assembly Bill 47 dealing with tuition and fee remissions for certain veterans.",
+        "State spending never sleeps, even if the lawmakers do. Agencies are already lining up with their begging bowls for the 2027-29 budget cycle, led by the Department of Agriculture, Trade and Consumer Protection, the Department of Financial Institutions, and the Office of the Commissioner of Insurance, all while the State Patrol quietly signs off on a shiny trio of new FLTRXP Road King motorcycles."
+      ],
+      "bottom_line": "Madison gets new bosses and the State Patrol gets new chrome, leaving taxpayers to foot the bill and pray the budget requests do not bite too hard come Friday night fish fry time.",
+      "updates": [
+        {
+          "timestamp_cst": "10:25 AM CST",
+          "headline": "10:25 AM CST Update: Joint - Joint Legislative Audit Committee , Public Hearing (Revised)",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 10:25 AM CST: Joint - Joint Legislative Audit Committee , Public Hearing (Revised) (9:00 AM, 411 South); Joint - Joint Legislative Audit Committee , Executive Session (Revised) (9:01 AM, 411 South); Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's (plus 28 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "31 new item(s) led by Joint - Joint Legislative Audit Committee , Public Hearing (",
+          "item_count": 31,
+          "id": "update-1"
+        }
+      ],
+      "first_published_cst": "5:21 AM CST",
+      "last_checked_cst": "10:25 AM CST",
+      "author_mode": "gemini_api",
+      "columnist": "Auggie Kowalski",
+      "writing_style": "Velvet Scalpel"
+    },
     {
       "date": "2026-12-21",
       "headline": "The Capitol Keeps Churning While the Fish Fry Sizzles",
@@ -796,6 +841,28 @@
     }
   ],
   "special_reports": [
+    {
+      "slug": "governor-updates-press-release-datcp-secretary-romanski-conclude",
+      "date": "2026-12-22",
+      "category": "Cabinet Departure",
+      "subject": "Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with a Legacy of Investing in Agri",
+      "headline": "Randy Romanski Hangs Up 36-Year State Badge as DATCP Secretary",
+      "subhead": "After seven years leading the state's agriculture department through export booms and workforce crunches, Randy Romanski is retiring from public service.",
+      "paragraphs": [
+        "State agricultural regulators do not typically become household names over the supper club table, but Randy Romanski spent nearly four decades quietly running the engine rooms of Wisconsin government. On December 22, Gov. Tony Evers announced that Romanski is stepping down after 36 years in state service, wrapping up a run that included serving as secretary of the Department of Agriculture, Trade, and Consumer Protection since 2019. For anyone tracking how food gets from a rural pasture to a grocery store aisle in Madison, Green Bay, or anywhere in between, his departure marks the end of a very long administrative shift.",
+        "Romanski's tenure at DATCP coincided with a major pivot toward global markets. Under his leadership, the agency's Wisconsin Initiative on Agriculture Exports helped drive the highest five-year stretch of agricultural exports on items for the state. By 2025, Wisconsin products reached 148 countries, pushing the state into the top ten nationwide for agricultural exports. Supporters point to these numbers as proof that targeted state backing and export promotion can pry open foreign markets for dairy, meat, and forestry products that local producers rely on to stay profitable when domestic prices fluctuate.",
+        "Beyond foreign trade, Romanski's supporters give him high marks for tackling stubborn supply chain and labor gaps closer to home. When pandemic-era bottlenecks scrambled food distribution, Romanski leaned on a mix of state and federal funds to build out programs like the Food Security program and the Tribal Elder Food Box program, keeping local food moving to families and tribal partners who needed it most. Proponents also praise his work with the Legislature to secure additional meat inspector positions, helping local slaughterhouses keep pace with demand while maintaining consumer safety standards without bogging down small businesses in red tape.",
+        "Fiscal hawks and industry skeptics, however, have long watched the agency's expanding grant-making footprint with a more jaundiced eye. Programs like the Meat Processor Infrastructure Grants and the Meat and Poultry Supply Chain Resiliency Programs distributed nearly 200 grants over a six-year period to help processors modernize and expand. While industry groups cheered the financial lifeline, cautious observers in the Capitol frequently asked whether state government should be picking winners and losers in private markets or handing out subsidies rather than relying strictly on broad-based tax relief to let businesses sort out their own supply chains.",
+        "Workforce development was another defining piece of Romanski's playbook, though results there are harder to measure on a simple spreadsheet. He championed the creation of the Meat Talent Development program to train hundreds of workers for processing floors, and launched the Wisconsin Agriculture Youth Council, now in its seventh year, to keep teenagers interested in farming careers. Fans argue these initiatives are vital investments against a looming demographic cliff in rural counties. Critics counter that state-run youth councils and targeted training grants are often well-intentioned window dressing that do little to offset the heavy property tax burdens and high equipment costs chasing young families away from small family farms.",
+        "Before taking the cabinet reins under Evers, Romanski logged time in leadership roles across three other state agencies, served under former Gov. Jim Doyle, and worked staff jobs in the Wisconsin State Legislature. That deep institutional memory made him a rare commodity in modern Madison politics: a bureaucrat who knew how to translate agency priorities into bipartisan votes in a chronically divided Capitol. Even lawmakers who disagreed with the administration on broader tax and regulatory policies often found Romanski straightforward to deal with when it came to everyday agricultural nuts and bolts.",
+        "As Romanski exits state service, the $116 billion Wisconsin agricultural industry he leaves behind faces familiar pressures. Commodity prices remain volatile, finding reliable labor is an ongoing headache for processors and dairy producers alike, and consumer demands keep shifting. The official announcement from the governor's office on December 22 did not name an interim successor or a timeline for filling the secretary chair, leaving a significant leadership vacancy at the top of an agency that touches nearly every acre of the state's economy."
+      ],
+      "bottom_line": "Watch for Gov. Tony Evers to name an interim DATCP secretary or a permanent nominee in the coming weeks, and monitor whether legislative Republicans push for stricter oversight of agency grant programs during the next budget cycle.",
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/WIGOV/bulletins/43749ac"
+      ],
+      "generated_by": "gemini_api"
+    },
     {
       "slug": "budget-requests-2027-29-144-financial-institutions-department",
       "date": "2026-12-22",
@@ -1450,8 +1517,8 @@
   "digest_state": {
     "date_cst": "2026-12-22",
     "first_published_cst": "5:21 AM CST",
-    "last_checked_cst": "5:21 AM CST",
-    "seen_count": 246
+    "last_checked_cst": "10:25 AM CST",
+    "seen_count": 277
   },
   "budget_requests": [
     {
@@ -3181,18 +3248,18 @@
       "report_number": "26-05",
       "label": "Report 26-05",
       "title": "Retirement Funds Investment Activity",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-06-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Audit Report",
-      "agency": "Other / Local",
+      "agency": "ETF",
       "agencies": [
-        "Other / Local"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The State of Wisconsin Investment Board (SWIB) invests assets for the Wisconsin Retirement System (WRS) that are held in the Core Retirement Investment Trust Fund (Core Fund) and the Variable Retirement Investment Trust Fund (Variable Fund). Together, these funds are known as the Retirement Funds. We provided unmodified opinions on the...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-05-retirement-funds-investment-activity/",
-      "pdf_url": "",
+      "pdf_url": "https://www.swib.state.wi.us/wp-content/uploads/2026/06/2025-Annual-Report.pdf",
       "data_origin": "live",
       "summary_slug": "26-05-retirement-funds-investment-activity",
       "summary_url": "#lab/summary/26-05-retirement-funds-investment-activity",
@@ -3202,8 +3269,8 @@
       "report_number": "26-04",
       "label": "Report 26-04",
       "title": "Wisconsin Lottery",
-      "date": "2026-04-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Financial Audit",
       "agency": "DOR",
@@ -3211,9 +3278,9 @@
         "DOR"
       ],
       "is_focus_agency": false,
-      "summary": "The Wisconsin Lottery sells instant tickets and lotto tickets, and participates in the multijurisdictional Powerball and Mega Millions lotto games. The Wisconsin Constitution and Wisconsin Statutes impose certain limitations on lottery expenses. The Wisconsin Constitution also requires that net proceeds from the Wisconsin Lottery be used...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-04-wisconsin-lottery/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/qfcikemb/26-04full_25904965.pdf",
+      "pdf_url": "",
       "data_origin": "live",
       "summary_slug": "26-04-wisconsin-lottery",
       "summary_url": "#lab/summary/26-04-wisconsin-lottery",
@@ -3223,8 +3290,8 @@
       "report_number": "26-03",
       "label": "Report 26-03",
       "title": "State of Wisconsin FY 2024-25 Single Audit",
-      "date": "2026-03-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Single Audit",
       "agency": "Statewide",
@@ -3232,9 +3299,9 @@
         "Statewide"
       ],
       "is_focus_agency": false,
-      "summary": "As a condition of receiving federal funds, state agencies must meet the audit requirements of the federal Office of Management and Budget Uniform Administrative Requirements, Cost Principles, and Audit Requirements for Federal Awards (Uniform Guidance), and the Single Audit Act of 1984, as amended. The Single Audit Act requires there to...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-03-state-of-wisconsin-fy-2024-25-single-audit/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/vwop31gn/26-03full_83539369.pdf",
+      "pdf_url": "",
       "data_origin": "live",
       "summary_slug": "26-03-state-of-wisconsin-fy-2024-25-single-audit",
       "summary_url": "#lab/summary/26-03-state-of-wisconsin-fy-2024-25-single-audit",
@@ -3245,7 +3312,7 @@
       "label": "Report 26-02",
       "title": "Fraud, Waste, and Mismanagement Hotline",
       "date": "2026-01-01",
-      "date_precision": "month",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Hotline Report",
       "agency": "Statewide",
@@ -3253,9 +3320,9 @@
         "Statewide"
       ],
       "is_focus_agency": false,
-      "summary": "As required by s. 13.94 (1) (br), Wis. Stats. , the Legislative Audit Bureau operates a toll-free hotline (1-877-FRAUD-17) that allows the public and individuals within state government to confidentially report alleged fraud, waste, and mismanagement . Callers may remain anonymous, and the Bureau is statutorily required to protect their...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-02-fraud-waste-and-mismanagement-hotline/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/hjxenrw4/26-02full_58154637.pdf",
+      "pdf_url": "",
       "data_origin": "live",
       "summary_slug": "26-02-fraud-waste-and-mismanagement-hotline",
       "summary_url": "#lab/summary/26-02-fraud-waste-and-mismanagement-hotline",
@@ -3266,7 +3333,7 @@
       "label": "Report 26-01",
       "title": "Department of Employee Trust Funds",
       "date": "2026-01-01",
-      "date_precision": "month",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Audit Report",
       "agency": "ETF",
@@ -3274,9 +3341,9 @@
         "ETF"
       ],
       "is_focus_agency": true,
-      "summary": "We provided unmodified opinions on the financial statements for the separate funds presented in the Department of Employee Trust Funds’ (ETF’s) 2024 Annual Comprehensive Financial Report (ACFR), which can be found on ETF’s website. These financial statements account for the financial position and activity of certain benefit programs...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-01-department-of-employee-trust-funds/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/qvkfdytp/26-01full_66850803.pdf",
+      "pdf_url": "",
       "data_origin": "live",
       "summary_slug": "26-01-department-of-employee-trust-funds",
       "summary_url": "#lab/summary/26-01-department-of-employee-trust-funds",
@@ -3286,18 +3353,18 @@
       "report_number": "25-33",
       "label": "Report 25-33",
       "title": "State of Wisconsin FY 2024-25 Financial Statements",
-      "date": "2025-12-01",
-      "date_precision": "month",
+      "date": "2025-01-01",
+      "date_precision": "year",
       "year": 2025,
       "report_type": "Financial Audit",
-      "agency": "DOA/DET",
+      "agency": "Statewide",
       "agencies": [
-        "DOA/DET"
+        "Statewide"
       ],
-      "is_focus_agency": true,
-      "summary": "The Department of Administration (DOA) prepares the State of Wisconsin’s Annual Comprehensive Financial Report (ACFR) , which contains the State’s financial statements prepared in accordance with generally accepted accounting principles (GAAP) prescribed by the Governmental Accounting Standards Board (GASB). The ACFR includes financial...",
+      "is_focus_agency": false,
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2025-2025/report-25-33-state-of-wisconsin-fy-2024-25-financial-statements/",
-      "pdf_url": "https://doa.wi.gov/budget/FY%202025%20ACFR%20Final.pdf",
+      "pdf_url": "",
       "data_origin": "live",
       "summary_slug": "25-33-state-of-wisconsin-fy-2024-25-financial-statements",
       "summary_url": "#lab/summary/25-33-state-of-wisconsin-fy-2024-25-financial-statements",
@@ -3307,8 +3374,8 @@
       "report_number": "25-32",
       "label": "Report 25-32",
       "title": "University of Wisconsin System",
-      "date": "2025-12-01",
-      "date_precision": "month",
+      "date": "2025-01-01",
+      "date_precision": "year",
       "year": 2025,
       "report_type": "Audit Report",
       "agency": "UW System",
@@ -3316,9 +3383,9 @@
         "UW System"
       ],
       "is_focus_agency": true,
-      "summary": "The University of Wisconsin (UW) System , which rebranded itself as the Universities of Wisconsin, provided postsecondary academic education for approximately 164,000 students as of fall 2024. As of June 30, 2025 , UW System included 13 four-year universities, 7 two-year branch campuses associated with a university, UW System...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2025-2025/report-25-32-university-of-wisconsin-system/",
-      "pdf_url": "https://www.wisconsin.edu/financial-administration/download/university_of_wisconsin_system_annual_financial_reports/Universities-of-Wisconsin---AFR-2025-Final-(1).pdf",
+      "pdf_url": "",
       "data_origin": "live",
       "summary_slug": "25-32-university-of-wisconsin-system",
       "summary_url": "#lab/summary/25-32-university-of-wisconsin-system",
@@ -16650,445 +16717,57 @@
   "daybook": [
     {
       "id": "daybook-1",
-      "title": "Senate Home Senators Committees Session Chief Clerk Sergeant at Arms Civics Education Human Resources",
+      "title": "Joint - Joint Legislative Audit Committee — Public Hearing (Revised) (9:00 AM, 411 South)",
+      "committee": "Joint - Joint Legislative Audit Committee",
+      "calendar_category": "Executive Action",
+      "time": "9:00 AM",
+      "location": "411 South",
       "agencies": [
-        "Cross-Agency"
+        "DHS",
+        "DOA/DET",
+        "UW System"
+      ],
+      "focus_agencies": [
+        "DHS",
+        "DOA/DET",
+        "UW System"
       ],
       "topics": [
-        "Procurement & Contracting"
+        "Cybersecurity & Risk"
       ],
       "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "Senate Home Senators Committees Session Chief Clerk Sergeant at Arms Civics Education Human Resources",
-      "url": "https://docs.legis.wisconsin.gov/2025/legislators/senate",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
+      "status": "Revised",
+      "summary": "Items: Audit Report 26-18, Certain Academic Assessments and Accountability Reports, DPI; Proposed Audit: State Vehicle and Air Fleet, DOA; Proposed Audit: Inter-Agency Charges, DOA; Proposed Audit: Opioid Litigation Settlement Funds, DHS; Proposed Audit: Conditional Release Program, DHS; Proposed Audit: Medical Assistance Program Eligibility, DHS; Proposed Audit: Implementation of 2023 Wisconsin Act 20, DPI; Proposed Audit: Oversight and Use of Contracting, University of Wisconsin System; Propos",
+      "url": "https://docs.legis.wisconsin.gov/raw/cid/2020177",
+      "source_host": "docs.legis.wisconsin.gov",
+      "data_origin": "live"
     },
     {
       "id": "daybook-2",
-      "title": "Senate Home Senators Committees Session Chief Clerk Sergeant at Arms Civics Education Human Resources",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "Senate Home Senators Committees Session Chief Clerk Sergeant at Arms Civics Education Human Resources",
-      "url": "http://insession.legis.wisconsin.gov/senate",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-3",
-      "title": "Assembly Home Representatives Committees Session Chief Clerk Sergeant at Arms Human Resources",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "Assembly Home Representatives Committees Session Chief Clerk Sergeant at Arms Human Resources",
-      "url": "http://insession.legis.wisconsin.gov/assembly",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-4",
-      "title": "Schedule Joint Senate Assembly Study",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "Schedule Joint Senate Assembly Study",
-      "url": "http://committeeschedule.legis.wisconsin.gov/",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-5",
-      "title": "Schedule Joint Senate Assembly Study",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "Schedule Joint Senate Assembly Study",
-      "url": "https://docs.legis.wisconsin.gov/2025/committees/joint",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-6",
-      "title": "Schedule Joint Senate Assembly Study",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "Schedule Joint Senate Assembly Study",
-      "url": "https://docs.legis.wisconsin.gov/2025/committees/senate",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-7",
-      "title": "Schedule Joint Senate Assembly Study",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "Schedule Joint Senate Assembly Study",
-      "url": "https://docs.legis.wisconsin.gov/2025/committees/assembly",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-8",
-      "title": "Schedule Joint Senate Assembly Study",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "Schedule Joint Senate Assembly Study",
-      "url": "https://docs.legis.wisconsin.gov/misc/lc/study",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-9",
-      "title": "Legislative Audit Bureau",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Cybersecurity & Risk"
-      ],
-      "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "Legislative Audit Bureau",
-      "url": "https://legis.wisconsin.gov/lab",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-10",
-      "title": "2025 Assembly Bill 50 - Governor's Budget",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "2025 Assembly Bill 50 - Governor's Budget",
-      "url": "https://docs.legis.wisconsin.gov/2025/related/proposals/ab50.pdf",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Executive Action"
-    },
-    {
-      "id": "daybook-11",
-      "title": "Joint - Joint Legislative Audit Committee",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Cybersecurity & Risk"
-      ],
-      "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "Joint - Joint Legislative Audit Committee",
-      "url": "https://docs.legis.wisconsin.gov/document/committee/2926",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-12",
-      "title": "Public Hearing (Revised) 9:00 AM 411 South",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "Public Hearing (Revised) 9:00 AM 411 South",
-      "url": "https://docs.legis.wisconsin.gov/raw/cid/2020177",
-      "data_origin": "live",
-      "time": "9:00 AM",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-13",
-      "title": "Executive Session (Revised) 9:01 AM 411 South",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Capitol Today",
-      "summary": "Executive Session (Revised) 9:01 AM 411 South",
-      "url": "https://docs.legis.wisconsin.gov/raw/cid/2020178",
-      "data_origin": "live",
+      "title": "Joint - Joint Legislative Audit Committee — Executive Session (Revised) (9:01 AM, 411 South)",
+      "committee": "Joint - Joint Legislative Audit Committee",
+      "calendar_category": "Executive Action",
       "time": "9:01 AM",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-14",
-      "title": "Skip to main content",
+      "location": "411 South",
       "agencies": [
-        "Cross-Agency"
+        "DHS",
+        "DOA/DET",
+        "UW System"
+      ],
+      "focus_agencies": [
+        "DHS",
+        "DOA/DET",
+        "UW System"
       ],
       "topics": [
-        "Procurement & Contracting"
+        "Cybersecurity & Risk"
       ],
       "date": "2026-12-22",
-      "status": "Assembly",
-      "summary": "Skip to main content",
-      "url": "https://insession.legis.wisconsin.gov/assembly#homePgContentSect",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-15",
-      "title": "Wisconsin Assembly InSession",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Assembly",
-      "summary": "Wisconsin Assembly InSession",
-      "url": "https://insession.legis.wisconsin.gov/Assembly",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Floor Session"
-    },
-    {
-      "id": "daybook-16",
-      "title": "Views Calendar | Current Item",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Assembly",
-      "summary": "Views Calendar | Current Item",
-      "url": "https://insession.legis.wisconsin.gov/assembly",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-17",
-      "title": "Views Calendar | Current Item",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Assembly",
-      "summary": "Views Calendar | Current Item",
-      "url": "https://insession.legis.wisconsin.gov/Assembly/CurrentItemView",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-18",
-      "title": "Views Calendar | Current Item Search Live Feed Legislators Representatives | Assembly Seating Chart | Senators Rules Assembly Rules | Senate Rules | Joint Rules Senate",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Assembly",
-      "summary": "Views Calendar | Current Item Search Live Feed Legislators Representatives | Assembly Seating Chart | Senators Rules Assembly Rules | Senate Rules | Joint Rules Senate",
-      "url": "https://insession.legis.wisconsin.gov/Assembly/GoToPropView",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-19",
-      "title": "Assembly Seating Chart",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Assembly",
-      "summary": "Legislators Representatives | Assembly Seating Chart | Senators",
-      "url": "https://insession.legis.wisconsin.gov/Assembly/AsmSeatingChartView?CollapsedOob=False",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-20",
-      "title": "Views Calendar | Current Item Search Live Feed Legislators Representatives | Assembly Seating Chart | Senators Rules Assembly Rules | Senate Rules | Joint Rules Senate",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Assembly",
-      "summary": "Views Calendar | Current Item Search Live Feed Legislators Representatives | Assembly Seating Chart | Senators Rules Assembly Rules | Senate Rules | Joint Rules Senate",
-      "url": "https://insession.legis.wisconsin.gov/Senate",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-21",
-      "title": "X Current Item Calendar Search Live Feed Legislators Representatives Senators Rules Assembly Senate Joint Senate",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Assembly",
-      "summary": "X Current Item Calendar Search Live Feed Legislators Representatives Senators Rules Assembly Senate Joint Senate",
-      "url": "https://insession.legis.wisconsin.gov/Assembly/AgendaMobileView",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-22",
-      "title": "Legislators Representatives Senators",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Assembly",
-      "summary": "Legislators Representatives Senators",
-      "url": "https://insession.legis.wisconsin.gov/assembly#mobileLegislatorsDropDownList",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-23",
-      "title": "Rules Assembly Senate Joint",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Assembly",
-      "summary": "Rules Assembly Senate Joint",
-      "url": "https://insession.legis.wisconsin.gov/assembly#mobileRulesDropDownList",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-24",
-      "title": "Previous Next",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Assembly",
-      "summary": "Previous Next",
-      "url": "https://insession.legis.wisconsin.gov/Assembly/CurrentItemView?agendaItemId=0&followingLive=False",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
-    },
-    {
-      "id": "daybook-25",
-      "title": "MY6 AB1 by Joint Committee on Finance (Detail)",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Assembly",
-      "summary": "MY6 AB1 by Joint Committee on Finance (Detail)",
-      "url": "https://insession.legis.wisconsin.gov/Home/ProposalSessionInfo?isSenateAgenda=False&legItemId=33467&agendaId=2429",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "JFC / Budget"
-    },
-    {
-      "id": "daybook-26",
-      "title": "Skip to main content",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "date": "2026-12-22",
-      "status": "Senate",
-      "summary": "Skip to main content",
-      "url": "https://insession.legis.wisconsin.gov/senate#homePgContentSect",
-      "data_origin": "live",
-      "time": "",
-      "calendar_category": "Committee Hearing"
+      "status": "Revised",
+      "summary": "Items: Proposed Audit: State Vehicle and Air Fleet, DOA; Proposed Audit: Inter-Agency Charges, DOA; Proposed Audit: Opioid Litigation Settlement Funds, DHS; Proposed Audit: Conditional Release Program, DHS; Proposed Audit: Medical Assistance Program Eligibility, DHS; Proposed Audit: Implementation of 2023 Wisconsin Act 20, DPI; Proposed Audit: Oversight and Use of Contracting, University of Wisconsin System; Proposed Audit: Green Bay/Brown County Professional Football Stadium District",
+      "url": "https://docs.legis.wisconsin.gov/raw/cid/2020178",
+      "source_host": "docs.legis.wisconsin.gov",
+      "data_origin": "live"
     }
   ],
   "lfb_motions": [
@@ -60014,29 +59693,6 @@
   ],
   "solicitations": [
     {
-      "id": "vn-400-5766-266",
-      "bid_id": "400-5766-266",
-      "title": "McKee Farms Park Shelter",
-      "type": "RFB",
-      "agency": "State of Wisconsin",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "focus_agencies": [],
-      "status": "Open",
-      "posted_date": "2026-12-21",
-      "due_date": "2027-01-11",
-      "due_time": "11:00 AM",
-      "date": "2027-01-11",
-      "is_it_related": false,
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "url": "https://vendornet.wi.gov/Bids",
-      "esupplier_url": "https://esupplier.wi.gov/",
-      "data_origin": "live"
-    },
-    {
       "id": "vn-uwmsn-01568-rfb",
       "bid_id": "UWMSN-01568-RFB",
       "title": "Air Sampling Tubes and Analytical Filter Loaded Cassettes and Accessories",
@@ -60049,35 +59705,10 @@
         "UW System"
       ],
       "status": "Open",
-      "posted_date": "2026-12-18",
-      "due_date": "2027-01-06",
+      "posted_date": "",
+      "due_date": "",
       "due_time": "02:00 PM",
-      "date": "2027-01-06",
-      "is_it_related": false,
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "url": "https://vendornet.wi.gov/Bids",
-      "esupplier_url": "https://esupplier.wi.gov/",
-      "data_origin": "live"
-    },
-    {
-      "id": "vn-uwmsn-01546-rfb",
-      "bid_id": "UWMSN-01546-RFB",
-      "title": "University of Wisconsin Madison",
-      "type": "RFB",
-      "agency": "University of Wisconsin Madison",
-      "agencies": [
-        "UW System"
-      ],
-      "focus_agencies": [
-        "UW System"
-      ],
-      "status": "Open",
-      "posted_date": "2026-12-18",
-      "due_date": "2027-01-08",
-      "due_time": "02:00 PM",
-      "date": "2027-01-08",
+      "date": "",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
@@ -60097,10 +59728,33 @@
       ],
       "focus_agencies": [],
       "status": "Open",
-      "posted_date": "2026-12-18",
-      "due_date": "2027-01-26",
+      "posted_date": "",
+      "due_date": "",
       "due_time": "02:00 PM",
-      "date": "2027-01-26",
+      "date": "",
+      "is_it_related": false,
+      "topics": [
+        "Procurement & Contracting"
+      ],
+      "url": "https://vendornet.wi.gov/Bids",
+      "esupplier_url": "https://esupplier.wi.gov/",
+      "data_origin": "live"
+    },
+    {
+      "id": "vn-400-5766-266",
+      "bid_id": "400-5766-266",
+      "title": "McKee Farms Park Shelter",
+      "type": "RFB",
+      "agency": "State of Wisconsin",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "focus_agencies": [],
+      "status": "Open",
+      "posted_date": "",
+      "due_date": "",
+      "due_time": "11:00 AM",
+      "date": "",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
@@ -60122,10 +59776,10 @@
         "DOA/DET"
       ],
       "status": "Open",
-      "posted_date": "2026-12-17",
-      "due_date": "2027-01-13",
+      "posted_date": "",
+      "due_date": "",
       "due_time": "12:00 PM",
-      "date": "2027-01-13",
+      "date": "",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
@@ -60135,20 +59789,47 @@
       "data_origin": "live"
     },
     {
-      "id": "vn-bd01-27",
-      "bid_id": "BD01-27",
-      "title": "Cross Connection Inspection RFP 2026",
-      "type": "RFP",
-      "agency": "State of Wisconsin",
+      "id": "vn-uwmsn-01569-rfb",
+      "bid_id": "UWMSN-01569-RFB",
+      "title": "University of Wisconsin Madison",
+      "type": "RFB",
+      "agency": "University of Wisconsin Madison",
       "agencies": [
-        "Cross-Agency"
+        "UW System"
       ],
-      "focus_agencies": [],
+      "focus_agencies": [
+        "UW System"
+      ],
       "status": "Open",
-      "posted_date": "2026-12-17",
-      "due_date": "2027-01-12",
-      "due_time": "04:00 PM",
-      "date": "2027-01-12",
+      "posted_date": "",
+      "due_date": "",
+      "due_time": "02:00 PM",
+      "date": "",
+      "is_it_related": false,
+      "topics": [
+        "Procurement & Contracting"
+      ],
+      "url": "https://vendornet.wi.gov/Bids",
+      "esupplier_url": "https://esupplier.wi.gov/",
+      "data_origin": "live"
+    },
+    {
+      "id": "vn-uwmsn-01546-rfb",
+      "bid_id": "UWMSN-01546-RFB",
+      "title": "University of Wisconsin Madison",
+      "type": "RFB",
+      "agency": "University of Wisconsin Madison",
+      "agencies": [
+        "UW System"
+      ],
+      "focus_agencies": [
+        "UW System"
+      ],
+      "status": "Open",
+      "posted_date": "",
+      "due_date": "",
+      "due_time": "02:00 PM",
+      "date": "",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
@@ -60162,6 +59843,28 @@
     {
       "id": "pn-view",
       "notice_id": "View",
+      "title": "Electron Energy Filter",
+      "entity": "State / Local Notice",
+      "agencies": [
+        "Cross-Agency"
+      ],
+      "focus_agencies": [],
+      "category": "Bid/RFP",
+      "county": "Statewide",
+      "published_date": "",
+      "deadline_date": "",
+      "date": "",
+      "is_it_related": false,
+      "topics": [
+        "Procurement & Contracting"
+      ],
+      "snippet": "12/21/2026 Electron Energy Filter VendorNet Procurement Entire State 12/22/2026 9:55:36 AM",
+      "url": "https://publicnotices.wisconsin.gov/Notice/View/6e31289a-619f-44d4-91a6-c866875325a5",
+      "data_origin": "live"
+    },
+    {
+      "id": "pn-view",
+      "notice_id": "View",
       "title": "State Patrol Motorcycle buy - FLTRXP Road King - total of 3",
       "entity": "State / Local Notice",
       "agencies": [
@@ -60170,9 +59873,9 @@
       "focus_agencies": [],
       "category": "Bid/RFP",
       "county": "Statewide",
-      "published_date": "2026-12-21",
+      "published_date": "",
       "deadline_date": "",
-      "date": "2026-12-21",
+      "date": "",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
@@ -60192,9 +59895,9 @@
       "focus_agencies": [],
       "category": "Bid/RFP",
       "county": "Statewide",
-      "published_date": "2026-12-21",
+      "published_date": "",
       "deadline_date": "",
-      "date": "2026-12-21",
+      "date": "",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
@@ -60214,9 +59917,9 @@
       "focus_agencies": [],
       "category": "Bid/RFP",
       "county": "Statewide",
-      "published_date": "2026-12-21",
+      "published_date": "",
       "deadline_date": "",
-      "date": "2026-12-21",
+      "date": "",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
@@ -60238,9 +59941,9 @@
       ],
       "category": "Bid/RFP",
       "county": "Statewide",
-      "published_date": "2026-12-21",
+      "published_date": "",
       "deadline_date": "",
-      "date": "2026-12-21",
+      "date": "",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
@@ -60260,9 +59963,9 @@
       "focus_agencies": [],
       "category": "Bid/RFP",
       "county": "Statewide",
-      "published_date": "2026-12-20",
+      "published_date": "",
       "deadline_date": "",
-      "date": "2026-12-20",
+      "date": "",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
@@ -60284,9 +59987,9 @@
       ],
       "category": "Bid/RFP",
       "county": "Statewide",
-      "published_date": "2026-12-18",
+      "published_date": "",
       "deadline_date": "",
-      "date": "2026-12-18",
+      "date": "",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
@@ -60306,9 +60009,9 @@
       "focus_agencies": [],
       "category": "Bid/RFP",
       "county": "Statewide",
-      "published_date": "2026-12-18",
+      "published_date": "",
       "deadline_date": "",
-      "date": "2026-12-18",
+      "date": "",
       "is_it_related": true,
       "topics": [
         "IT Modernization",
@@ -60331,9 +60034,9 @@
       ],
       "category": "Bid/RFP",
       "county": "Statewide",
-      "published_date": "2026-12-18",
+      "published_date": "",
       "deadline_date": "",
-      "date": "2026-12-18",
+      "date": "",
       "is_it_related": true,
       "topics": [
         "IT Modernization",
@@ -60341,28 +60044,6 @@
       ],
       "snippet": "12/18/2026 Event Management Software for Wisconsin State Fair Dept of Administration (DOA) Procurement Entire State 12/18/2026 10:46:56 AM",
       "url": "https://publicnotices.wisconsin.gov/Notice/View/74a5de4d-464a-4b6f-9f7d-fa4c9f981974",
-      "data_origin": "live"
-    },
-    {
-      "id": "pn-view",
-      "notice_id": "View",
-      "title": "Split Flap Display",
-      "entity": "State / Local Notice",
-      "agencies": [
-        "Cross-Agency"
-      ],
-      "focus_agencies": [],
-      "category": "Bid/RFP",
-      "county": "Statewide",
-      "published_date": "2026-12-17",
-      "deadline_date": "",
-      "date": "2026-12-17",
-      "is_it_related": false,
-      "topics": [
-        "Procurement & Contracting"
-      ],
-      "snippet": "12/17/2026 Split Flap Display VendorNet Procurement Entire State 12/18/2026 10:51:24 AM",
-      "url": "https://publicnotices.wisconsin.gov/Notice/View/d867b4db-241c-41e3-9d36-00322865fadf",
       "data_origin": "live"
     },
     {
@@ -60376,9 +60057,9 @@
       "focus_agencies": [],
       "category": "Bid/RFP",
       "county": "Statewide",
-      "published_date": "2026-12-17",
+      "published_date": "",
       "deadline_date": "",
-      "date": "2026-12-17",
+      "date": "",
       "is_it_related": false,
       "topics": [
         "Procurement & Contracting"
@@ -60390,60 +60071,41 @@
   ],
   "public_meetings": [
     {
-      "id": "pm-pm-1",
-      "meeting_id": "PM-1",
-      "title": "https://www.youtube.com/c/WisconsinArtsBoard",
+      "id": "pm-pm-9",
+      "meeting_id": "PM-9",
+      "title": "Board of Curators Executive Committee Meeting",
       "agency": "Executive Branch",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
-      "date": "2027-12-10",
-      "time": "12:00 AM",
-      "location": "00 AM Wisconsin Arts Board Quarterly Board",
+      "date": "2027-01-07",
+      "time": "04:00 PM",
+      "location": "00 PM Board",
       "calendar_category": "Public Meeting",
       "status": "Scheduled",
       "topics": [],
-      "snippet": "12/10/2027 12:00 AM Wisconsin Arts Board Quarterly Board Meeting Virtual Milwaukee, WI https://www.youtube.com/c/WisconsinArtsBoard (Other) Vivienne Timchenko vivienne.timchenko@wisconsin.gov (608) 266-8045 View",
-      "url": "https://www.youtube.com/c/WisconsinArtsBoard",
+      "snippet": "1/7/2027 04:00 PM Board of Curators Executive Committee Meeting",
+      "url": "https://publicmeetings.wi.gov/view/d7d2aebc-8a38-44b0-a32a-ec954d9fa1d5",
       "data_origin": "live"
     },
     {
-      "id": "pm-pm-2",
-      "meeting_id": "PM-2",
-      "title": "https://teams.microsoft.com/meet/266698949936740?p=xA0HNLmUXpkWnAWpbP",
+      "id": "pm-pm-5",
+      "meeting_id": "PM-5",
+      "title": "Wisconsin State Public Defender Board Meeting",
       "agency": "Executive Branch",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
-      "date": "2027-07-28",
-      "time": "01:00 PM",
-      "location": "00 PM Higher Educational Aids Board Higher Educational Aids Board Quarterly Boar",
-      "calendar_category": "Public Meeting",
-      "status": "Scheduled",
-      "topics": [],
-      "snippet": "07/28/2027 01:00 PM Higher Educational Aids Board Higher Educational Aids Board Quarterly Board Meeting Virtual Teams WI https://teams.microsoft.com/meet/266698949936740?p=xA0HNLmUXpkWnAWpbP (Microsoft Teams) Elizabeth Misel elizabeth.misel",
-      "url": "https://teams.microsoft.com/meet/266698949936740?p=xA0HNLmUXpkWnAWpbP ",
-      "data_origin": "live"
-    },
-    {
-      "id": "pm-pm-3",
-      "meeting_id": "PM-3",
-      "title": "https://teams.microsoft.com/meet/243537241565631?p=LRKCMgjsBxpfAS1Vhe",
-      "agency": "Executive Branch",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "2027-04-23",
+      "date": "2027-01-08",
       "time": "09:00 AM",
-      "location": "00 AM Higher Educational Aids Board Higher Educational Aids Board Quarterly Boar",
+      "location": "00 AM Wisconsin State Public Defender Board",
       "calendar_category": "Public Meeting",
       "status": "Scheduled",
       "topics": [],
-      "snippet": "04/23/2027 09:00 AM Higher Educational Aids Board Higher Educational Aids Board Quarterly Board Meeting Virtual Teams WI https://teams.microsoft.com/meet/243537241565631?p=LRKCMgjsBxpfAS1Vhe (Microsoft Teams) Elizabeth Misel elizabeth.misel",
-      "url": "https://teams.microsoft.com/meet/243537241565631?p=LRKCMgjsBxpfAS1Vhe ",
+      "snippet": "Recently Updated 1/8/2027 09:00 AM Wisconsin State Public Defender Board Meeting 12/4/2026 10:00 AM State Claims Board Meeting 10/15/2026 11:00 AM Pharmacy Examining Board Virtual/Teleconference 10/15/2026 09:00 AM Pharmacy Examining Board ",
+      "url": "https://publicmeetings.wi.gov/view/f80558bc-52a7-4409-9537-aef2dca06886",
       "data_origin": "live"
     },
     {
@@ -60466,206 +60128,571 @@
       "data_origin": "live"
     },
     {
-      "id": "pm-pm-5",
-      "meeting_id": "PM-5",
-      "title": "Pharmacy Examining Board Virtual/Teleconference",
+      "id": "pm-pm-3",
+      "meeting_id": "PM-3",
+      "title": "https://teams.microsoft.com/meet/243537241565631?p=LRKCMgjsBxpfAS1Vhe",
       "agency": "Executive Branch",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
-      "date": "2026-10-15",
-      "time": "11:00 AM",
-      "location": "00 AM Pharmacy Examining Board",
-      "calendar_category": "Public Meeting",
-      "status": "Scheduled",
-      "topics": [],
-      "snippet": "Recently Updated 10/15/2026 11:00 AM Pharmacy Examining Board Virtual/Teleconference 10/15/2026 09:00 AM Pharmacy Examining Board Rules Committee Virtual/Teleconference 1/7/2027 04:00 PM Board of Curators Executive Committee Meeting 10/27/2",
-      "url": "https://publicmeetings.wi.gov/view/db2d6aad-6878-4c83-9448-5b5b1f06a101",
-      "data_origin": "live"
-    },
-    {
-      "id": "pm-pm-6",
-      "meeting_id": "PM-6",
-      "title": "Pharmacy Examining Board Rules Committee Virtual/Teleconference",
-      "agency": "Executive Branch",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "2026-10-15",
+      "date": "2027-04-23",
       "time": "09:00 AM",
-      "location": "00 AM Pharmacy Examining Board",
+      "location": "00 AM Higher Educational Aids Board Higher Educational Aids Board Quarterly Boar",
       "calendar_category": "Public Meeting",
       "status": "Scheduled",
       "topics": [],
-      "snippet": "10/15/2026 09:00 AM Pharmacy Examining Board Rules Committee Virtual/Teleconference",
-      "url": "https://publicmeetings.wi.gov/view/88469218-8a42-4ec0-9fa2-954903b619f6",
+      "snippet": "04/23/2027 09:00 AM Higher Educational Aids Board Higher Educational Aids Board Quarterly Board Meeting Virtual Teams WI https://teams.microsoft.com/meet/243537241565631?p=LRKCMgjsBxpfAS1Vhe (Microsoft Teams) Elizabeth Misel elizabeth.misel",
+      "url": "https://teams.microsoft.com/meet/243537241565631?p=LRKCMgjsBxpfAS1Vhe ",
       "data_origin": "live"
     },
     {
-      "id": "pm-pm-7",
-      "meeting_id": "PM-7",
-      "title": "Board of Curators Executive Committee Meeting",
+      "id": "pm-pm-2",
+      "meeting_id": "PM-2",
+      "title": "https://teams.microsoft.com/meet/266698949936740?p=xA0HNLmUXpkWnAWpbP",
       "agency": "Executive Branch",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
-      "date": "2027-01-07",
-      "time": "04:00 PM",
-      "location": "00 PM Board",
+      "date": "2027-07-28",
+      "time": "01:00 PM",
+      "location": "00 PM Higher Educational Aids Board Higher Educational Aids Board Quarterly Boar",
       "calendar_category": "Public Meeting",
       "status": "Scheduled",
       "topics": [],
-      "snippet": "1/7/2027 04:00 PM Board of Curators Executive Committee Meeting",
-      "url": "https://publicmeetings.wi.gov/view/d7d2aebc-8a38-44b0-a32a-ec954d9fa1d5",
+      "snippet": "07/28/2027 01:00 PM Higher Educational Aids Board Higher Educational Aids Board Quarterly Board Meeting Virtual Teams WI https://teams.microsoft.com/meet/266698949936740?p=xA0HNLmUXpkWnAWpbP (Microsoft Teams) Elizabeth Misel elizabeth.misel",
+      "url": "https://teams.microsoft.com/meet/266698949936740?p=xA0HNLmUXpkWnAWpbP ",
       "data_origin": "live"
     },
     {
-      "id": "pm-pm-8",
-      "meeting_id": "PM-8",
-      "title": "Automatic Fire Sprinkler System Contractors and Journeymen Council Virtual/Teleconference",
+      "id": "pm-pm-1",
+      "meeting_id": "PM-1",
+      "title": "https://www.youtube.com/c/WisconsinArtsBoard",
       "agency": "Executive Branch",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
-      "date": "2026-10-27",
-      "time": "09:00 AM",
-      "location": "00 AM Automatic Fire Sprinkler Syst",
+      "date": "2027-12-10",
+      "time": "12:00 AM",
+      "location": "00 AM Wisconsin Arts Board Quarterly Board",
       "calendar_category": "Public Meeting",
       "status": "Scheduled",
       "topics": [],
-      "snippet": "10/27/2026 09:00 AM Automatic Fire Sprinkler System Contractors and Journeymen Council Virtual/Teleconference",
-      "url": "https://publicmeetings.wi.gov/view/619a90a6-c475-4557-9096-b7668ef2c49b",
-      "data_origin": "live"
-    },
-    {
-      "id": "pm-pm-9",
-      "meeting_id": "PM-9",
-      "title": "Accounting Examining Board Hybrid (In-Person/Virtual)",
-      "agency": "Executive Branch",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "date": "2026-09-09",
-      "time": "09:00 AM",
-      "location": "00 AM Accounting Examining Board",
-      "calendar_category": "Public Meeting",
-      "status": "Scheduled",
-      "topics": [],
-      "snippet": "9/9/2026 09:00 AM Accounting Examining Board Hybrid (In-Person/Virtual)",
-      "url": "https://publicmeetings.wi.gov/view/b187a48d-aadd-48f9-af40-c08241ccb6cd",
+      "snippet": "12/10/2027 12:00 AM Wisconsin Arts Board Quarterly Board Meeting Virtual Milwaukee, WI https://www.youtube.com/c/WisconsinArtsBoard (Other) Vivienne Timchenko vivienne.timchenko@wisconsin.gov (608) 266-8045 View",
+      "url": "https://www.youtube.com/c/WisconsinArtsBoard",
       "data_origin": "live"
     }
   ],
   "governor_updates": [
     {
-      "id": "gov-50239315",
-      "title": "View frequently asked questions",
+      "id": "gov-gd-1",
+      "title": "Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with a Legacy of Investing in Agriculture and Connecting the Dots between Farmers, Businesses, and Consumers",
+      "category": "Cabinet Departure",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-22",
+      "published_cst": "6:00 AM CST",
+      "status": "Cabinet Departure",
+      "summary": "FOR IMMEDIATE RELEASE: December 22, 2026 Contact: GovPress@wisconsin.gov DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with a Legacy of Investing in Agriculture and Connecting the Dots between Farmers, Businesses, and Consumers Romanski’s tenure under Evers Administration marked by record growth in agriculture exports, strengthening agency services, and creating innovative",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/43749ac",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": true,
+      "cabinet_change_type": "departure"
+    },
+    {
+      "id": "gov-gd-2",
+      "title": "Press Release: EDUCATION GOVERNOR: Gov. Evers Celebrates Administration’s Efforts to Do What’s Best for Kids Since Day One",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
-      "date": "",
+      "is_focus_agency": false,
+      "date": "2026-12-22",
+      "published_cst": "5:00 AM CST",
       "status": "Press Release",
-      "summary": "View frequ​ently asked quest​ions",
-      "url": "https://crowley.wi.gov/Pages/FAQs.aspx",
-      "source_host": "crowley.wi.gov",
-      "data_origin": "cached"
+      "summary": "FOR IMMEDIATE RELEASE: December 22, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** EDUCATION GOVERNOR: Gov. Evers Celebrates Administration’s Efforts to Do What’s Best for Kids Since Day One Former teacher, principal, superintendent, and state superintendent, Gov. Evers highlights historic investments secured for Wisconsin’s kids at every stage and every age during his two terms as governor MAD",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436f6ee",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
     },
     {
-      "id": "gov-62360962",
-      "title": "www.crowleyforwi.com/privacy",
-      "category": "Initiative / Policy",
+      "id": "gov-gd-3",
+      "title": "A/E Selection Opportunity Notice",
+      "category": "Press Release",
       "agencies": [
-        "Executive"
+        "DOA/DET"
       ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Initiative / Policy",
-      "summary": "By providing your phone number or email, you consent to receive periodic campaign updates from Crowley for Wisconsin. Donations may be solicited. Message and data rates may apply. Message frequency may vary. Text STOP to opt out, HELP for h",
-      "url": "https://www.crowleyforwi.com/privacy",
-      "source_host": "www.crowleyforwi.com",
-      "data_origin": "cached"
+      "focus_agencies": [
+        "DOA/DET"
+      ],
+      "is_focus_agency": true,
+      "date": "2026-12-21",
+      "published_cst": "3:06 PM CST",
+      "status": "Press Release",
+      "summary": "A/E Selection Opportunities December 21, 2026 The Division of Facilities Development: A/E Selection Monthly Projects (23) have been advertised for solicitation: https://doa.wi.gov/Pages/DoingBusiness/AE_Selection.aspx Please include your firm name and the DFD Project Number in the file naming convention when uploading your Letter of Interest. Please review the “Instructions for Uploading Solicitations in eBuilder” do",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4373f53",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
     },
     {
-      "id": "gov-49182860",
-      "title": "Official Website for Wisconsin Governor Tony Evers",
-      "category": "Cabinet Appointment",
+      "id": "gov-gd-4",
+      "title": "DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin Schools and Libraries Through the TEACH Program/Tech Corner - December 2026",
+      "category": "Press Release",
       "agencies": [
-        "Executive"
+        "DOA/DET"
       ],
-      "focus_agencies": [],
-      "date": "",
-      "status": "Cabinet Appointment",
-      "summary": "Skip Navigation Links Official Website for Wisconsin Governor Tony Evers > Cabinet",
-      "url": "https://evers.wi.gov/Pages/Home.aspx",
-      "source_host": "evers.wi.gov",
-      "data_origin": "cached"
+      "focus_agencies": [
+        "DOA/DET"
+      ],
+      "is_focus_agency": true,
+      "date": "2026-12-21",
+      "published_cst": "1:30 PM CST",
+      "status": "Press Release",
+      "summary": "December 21, 2026 Registration is now open for the 2027 Wisconsin Governor’s Cybersecurity Summit , to be held on March 30-31 in the Wisconsin Dells. This important event shapes the entire state’s cyber strategy. For more than a decade, Wisconsin has led with a proactive, collaborative approach to protecting its digital infrastructure. This Summit offers focused, practical content built around real incidents, lessons",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436035a",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
     },
     {
-      "id": "gov-63107393",
-      "title": "wisconsindot.gov",
+      "id": "gov-gd-5",
+      "title": "Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities Across Wisconsin",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
-      "date": "",
+      "is_focus_agency": false,
+      "date": "2026-12-21",
+      "published_cst": "1:00 PM CST",
       "status": "Press Release",
-      "summary": "Website: wisconsindot.gov",
-      "url": "https://wisconsindot.gov/",
-      "source_host": "evers.wi.gov",
-      "data_origin": "cached"
+      "summary": "FOR IMMEDIATE RELEASE: December 21, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities Across Wisconsin A wards to support more than 1,500 beds for v ulnerable populations in 25 counties statewide , including communities recovering from disaster MADISON — Gov. Tony Evers, together with the Wisconsin Housing and Economic Development Auth",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436e88c",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
     },
     {
-      "id": "gov-69715115",
-      "title": "flickr.com/photos/widatcp",
+      "id": "gov-gd-6",
+      "title": "Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce Challenges, Bolster Statewide Economy",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
-      "date": "",
+      "is_focus_agency": false,
+      "date": "2026-12-21",
+      "published_cst": "11:48 AM CST",
       "status": "Press Release",
-      "summary": "Flickr: flickr.com/photos/widatcp",
-      "url": "https://www.flickr.com/photos/widatcp",
-      "source_host": "evers.wi.gov",
-      "data_origin": "cached"
+      "summary": "FOR IMMEDIATE RELEASE: December 21, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce Challenges, Bolster Statewide Economy Under Gov. Evers leadership, Wisconsin has seen record-low unemployment, record-high employment and jobs, record-high participation in apprenticeship programs, and historic investme",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4372ca5",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
     },
     {
-      "id": "gov-36706657",
-      "title": "travelwisconsin.com",
+      "id": "gov-gd-7",
+      "title": "Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his Time in Office",
+      "category": "Press Release",
+      "agencies": [
+        "DOT"
+      ],
+      "focus_agencies": [
+        "DOT"
+      ],
+      "is_focus_agency": true,
+      "date": "2026-12-21",
+      "published_cst": "5:00 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 21, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Improves Over 11,000 Miles of Roads, Highways, and Local Infrastructure During his Time in Office Under Gov. Evers’ leadership, improved over 11,6 00 miles of roads and more than 2, 77 0 bridges statewide , enacted bipartisan efforts to reduce reckless driving and enhance road safety , launched the fir",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ef67",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-8",
+      "title": "Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building Commission Approves $90 Million in Projects Across Wisconsin",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
-      "date": "",
+      "is_focus_agency": false,
+      "date": "2026-12-18",
+      "published_cst": "2:18 PM CST",
       "status": "Press Release",
-      "summary": "Website: travelwisconsin.com",
-      "url": "https://www.travelwisconsin.com/",
-      "source_host": "evers.wi.gov",
-      "data_origin": "cached"
+      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building Commission Approves $90 Million in Projects Across Wisconsin MADISON — Gov. Tony Evers today announced that the Wisconsin State Building Commission met to approve a total of approximately $90 million in key building projects at state-owned facilities",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436cda6",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
     },
     {
-      "id": "gov-5915068",
-      "title": "flickr.com/photos/146160635@N08",
+      "id": "gov-gd-9",
+      "title": "Press Release: Gov. Evers Grants 135 Pardons, Bringing Total Pardons Granted to 2,653",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
-      "date": "",
+      "is_focus_agency": false,
+      "date": "2026-12-18",
+      "published_cst": "12:30 PM CST",
       "status": "Press Release",
-      "summary": "Flickr: flickr.com/photos/146160635@N08",
-      "url": "https://www.flickr.com/photos/146160635%40N08/",
-      "source_host": "evers.wi.gov",
-      "data_origin": "cached"
+      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Gran ts 13 5 Pardons, Bringing Total Pardons Granted to 2, 65 3 MADISON — Gov. Tony Evers announced today that he has granted another 135 pardons, bringing his total number of pardons granted during his time in office to 2,653. “Every pardon granted is another door opened, new beginnings started, and a message that individuals are so",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4360a95",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-10",
+      "title": "Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's Long-Standing PFAS Contamination",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-18",
+      "published_cst": "11:19 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community’s Long-Standing PFAS Contamination Achievement builds on the Evers Administration’s efforts to ensure clean, safe drinking water for Wisconsinites across the state MADISON — Gov. Tony Evers, together with the Public Service Commission of Wisconsin (PSC),",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436e6d6",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-11",
+      "title": "Press Release: Gov. Evers Does More to Expand High-Speed Internet Access in Wisconsin than Any Other Administration in State History",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-18",
+      "published_cst": "5:00 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Does More to E xpand High-Speed Internet Access in Wisconsin t han Any Other Administration in State History Under Gov. Evers ’ leadership, more than 428,000 Wisconsin homes and businesses across the state will have new or improved high-speed internet services MADISON — Gov. Evers and the Evers Adminis",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436af20",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-12",
+      "title": "Press Release: Gov. Evers Delivers Radio Address, Celebrates Eight Years of Accomplishments",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "4:00 PM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Delivers Radio Address, Celebrates Eight Years of Accomplishments Audio File of Radio Address . MADISON — Gov. Tony Evers today delivered his weekly radio address, reflecting on and celebrating eight years of accomplishments, highlights of which include: Securing fair legislative maps , undoing more than a decade of Wisconsinites livi",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436c279",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-13",
+      "title": "Press Release: Gov. Evers Recognizes WHEFA’s 2026 Impact in Expanding Affordable Capital Access for Wisconsin Nonprofits",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "3:00 PM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Recognizes WHEFA’s 2026 Impact in Expanding Affordable Capital Access for Wisconsin Nonprofits MADISON — Gov. Tony Evers today commended the Wisconsin Health and Educational Facilities Authority (WHEFA) for another successful year assisting Wisconsin nonprofit organizations that benefit communities across the state. “ For more than 40",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4331f9f",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-14",
+      "title": "Women’s Council Launches Status of Women in Wisconsin Dashboard",
+      "category": "Boards & Commissions",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "2:03 PM CST",
+      "status": "Press Release",
+      "summary": "Wisconsin Women’s Council Launches Status of Women in Wisconsin Dashboard New interactive resource provides county-level data on the well-being of women across Wisconsin. The Wisconsin Women’s Council is pleased to announce the launch of its Status of Women in Wisconsin Dashboard , an interactive online resource to provide accessible data on the well-being of women across the state. The dashboard features key indicat",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436cf77",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-15",
+      "title": "Women’s Council Launches Status of Women in Wisconsin Dashboard",
+      "category": "Boards & Commissions",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "1:57 PM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE December 17, 2026 Contact: Jeanne Duffy, Executive Director Wisconsin Women’s Council Jeanne.Duffy1@wisconsin.gov (608) 266-2219 Wisconsin Women’s Council Launches Status of Women in Wisconsin Dashboard New interactive resource provides county-level data on the well-being of women across Wisconsin. MADISON, Wis. – The Wisconsin Women’s Council is pleased to announce the launch of its Status of W",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ce53",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-16",
+      "title": "Press Release: ICYMI: Gov. Evers, WEDC Celebrate Groundbreaking of Realta’s New Corporate Headquarters and Research and Development Facility in Madison",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "12:00 PM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov ICYMI: Gov. Evers, WEDC Celebrate Groundbreaking of Realta ’ s New Corporate Headquarters and Research and Development Facility in Madison Evers Administration support for “The Realta Forge” will create more than 500 jobs, representing the Administration’s largest investment in fusion energy to date MADISON — Gov. Tony Evers, together with the W",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4364e92",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-17",
+      "title": "Press Release: Gov. Evers Supports Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "9:44 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Support s Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry Under Gov. Evers leadership, Wisconsin has become 10th-largest exporter of agricultural products in the United States MADISON — Gov.",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436aeda",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-18",
+      "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "7:00 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State MADISON — Gov. Tony Evers, together with the Wisconsin Department of Agriculture, Trade and Consumer Protection (DATCP), today announced that 16 Wisconsin meat processors will receive grants through the 2027 Meat Processor Infrastructure Grant Program . Created by Gov.",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436876f",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-19",
+      "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "5:00 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State MADISON — Gov. Tony Evers, along with the Wisconsin Department of Agriculture, Trade and Consumer Protection (DATCP), today announced five Wisconsin dairy companies will receive a 2027 Dairy Processor Grant . These grants help local dairy processors with innovative pr",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4368754",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-20",
+      "title": "WHRH Chapter 468 Reasonable Accommodations",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-16",
+      "published_cst": "3:04 PM CST",
+      "status": "Press Release",
+      "summary": "Good afternoon, Wisconsin Human Resources Handbook Chapter 468 Reasonable Accommodations has been published on the Division of Personnel Management website. WHRHC 468 Reasonable Accommodations provides enterprise guidance and instructions for the reasonable accommodation process. Please share this information with appropriate staff. Staff may subscribe to future policy notifications by clicking the link below.",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ac42",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-21",
+      "title": "Press Release: Gov. Evers, DATCP Announce Latest Round of Grants to Help Provide Healthy, Locally Sourced, and Culturally Relevant Food to Thousands of Tribal Elders and Their Families",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-16",
+      "published_cst": "7:00 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 16, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, DATCP Announce Latest Round of Grants to Help Provide Healthy, Locally Sourced, and Culturally Relevant Food to Thousands of Tribal Elders and Their Families Amidst rising costs, funding secured by Gov. Evers in the 2025-27 Biennial Budget will support Tribal food security , uplift Tribal food producers across the state MADISON — Gov",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/435e207",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-22",
+      "title": "Press Release: Gov. Evers Champions Efforts to Build a Sustainable, Clean Energy Future for Wisconsin, Fight the Climate Crisis, and Protect State's Natural Resources for Future Generations",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-16",
+      "published_cst": "6:00 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 16, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Champions Efforts to Build a Sustainable, Clean Energy Future for Wisconsin, Fight the Climate Crisis, and Protect State’s Natural Resources for Future Generations MADISON — Gov. Tony Evers today highlighted his efforts over the past eight years to advance a clean energy future in Wisconsin, fight the",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436814d",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-23",
+      "title": "Press Release: Gov. Evers Highlights Eight-Year-Long Effort to Ensure Safe, Clean Water for Wisconsin",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-16",
+      "published_cst": "5:00 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 16, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Highlights Eight - Year -Long Effort to Ensure Safe, Clean Water for Wisconsin MADISON — Gov. Evers has long maintained that whether it’s kids in the classroom, families at home, or Wisconsin’s farmers and agricultural industries, Wisconsinites’ health and well-being depend on access to clean, safe wat",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4367b95",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-24",
+      "title": "Press Release: Gov. Evers, Wisconsin Office of Sustainability and Clean Energy Announce Analysis of Wisconsin Clean and Renewable Energy Workforce",
+      "category": "Press Release",
+      "agencies": [
+        "DOA/DET"
+      ],
+      "focus_agencies": [
+        "DOA/DET"
+      ],
+      "is_focus_agency": true,
+      "date": "2026-12-15",
+      "published_cst": "2:44 PM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 15, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, Wisconsin Office of Sustainability and Clean Energy Announce Analysis of Wisconsin Clean and Renewable Energy Workforce MADISON — Gov. Tony Evers, together with the Wisconsin Department of Administration (DOA) and the Office of Sustainability and Clean Energy (OSCE), today announced the release of the “ Working for a Sustainable Wisc",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4364bb4",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-25",
+      "title": "Press Release: Gov. Evers, DNR Announce New Opportunities Available Through Expanded PFAS Well Compensation Grant Program to Ensure Safe, Clean Drinking Water Statewide",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-15",
+      "published_cst": "10:45 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 15, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, DNR Announce New Opportunities Available Through Expanded PFAS Well Compensation Grant Program to Ensure Safe, Clean Drinking Water Statewide Funded by $125 million PFAS Trust Fund unlocked by Gov. Evers earlier this year, new ly expanded program to help communities address PFAS contamination in drinking water wells MADISON — Gov. To",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4364e0f",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
     }
   ],
   "cabinet_tracker": [

@@ -1,6 +1,34 @@
 {
   "editions": [
     {
+      "date": "2026-12-22",
+      "headline": "Cabinet Chairs and State Patrol Hogs: Madison Keeps the Lights On",
+      "story_paragraphs": [
+        "It is Tuesday, December 22, 2026, and the Capitol is humming with the sort of nervous energy you only find when bureaucrats are trying to wrap things up before the tavern lights flicker. While 934 lobbying principals pace the marble hallways hoping for a miracle, the big news is that eight of fifteen cabinet chairs are finally nailed down, featuring five fresh faces and three seasoned veterans while seven seats remain up in the air.",
+        "Down on the legislative floor, the paperwork shuffle continues with plenty of items left on the chopping block. Lawmakers officially tabled 2025 Assembly Bill 37 relating to personalized registration plate fees for Gold Star families, while keeping a wary eye on 2025 Assembly Bill 40 concerning school safety grants and 2025 Assembly Bill 47 dealing with tuition and fee remissions for certain veterans.",
+        "State spending never sleeps, even if the lawmakers do. Agencies are already lining up with their begging bowls for the 2027-29 budget cycle, led by the Department of Agriculture, Trade and Consumer Protection, the Department of Financial Institutions, and the Office of the Commissioner of Insurance, all while the State Patrol quietly signs off on a shiny trio of new FLTRXP Road King motorcycles."
+      ],
+      "bottom_line": "Madison gets new bosses and the State Patrol gets new chrome, leaving taxpayers to foot the bill and pray the budget requests do not bite too hard come Friday night fish fry time.",
+      "updates": [
+        {
+          "timestamp_cst": "10:25 AM CST",
+          "headline": "10:25 AM CST Update: Joint - Joint Legislative Audit Committee , Public Hearing (Revised)",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 10:25 AM CST: Joint - Joint Legislative Audit Committee , Public Hearing (Revised) (9:00 AM, 411 South); Joint - Joint Legislative Audit Committee , Executive Session (Revised) (9:01 AM, 411 South); Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's (plus 28 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "31 new item(s) led by Joint - Joint Legislative Audit Committee , Public Hearing (",
+          "item_count": 31,
+          "id": "update-1"
+        }
+      ],
+      "first_published_cst": "5:21 AM CST",
+      "last_checked_cst": "10:25 AM CST",
+      "author_mode": "gemini_api",
+      "columnist": "Auggie Kowalski",
+      "writing_style": "Velvet Scalpel"
+    },
+    {
       "date": "2026-12-21",
       "headline": "The Capitol Keeps Churning While the Fish Fry Sizzles",
       "story_paragraphs": [
@@ -52,6 +80,28 @@
     }
   ],
   "specials": [
+    {
+      "slug": "governor-updates-press-release-datcp-secretary-romanski-conclude",
+      "date": "2026-12-22",
+      "category": "Cabinet Departure",
+      "subject": "Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with a Legacy of Investing in Agri",
+      "headline": "Randy Romanski Hangs Up 36-Year State Badge as DATCP Secretary",
+      "subhead": "After seven years leading the state's agriculture department through export booms and workforce crunches, Randy Romanski is retiring from public service.",
+      "paragraphs": [
+        "State agricultural regulators do not typically become household names over the supper club table, but Randy Romanski spent nearly four decades quietly running the engine rooms of Wisconsin government. On December 22, Gov. Tony Evers announced that Romanski is stepping down after 36 years in state service, wrapping up a run that included serving as secretary of the Department of Agriculture, Trade, and Consumer Protection since 2019. For anyone tracking how food gets from a rural pasture to a grocery store aisle in Madison, Green Bay, or anywhere in between, his departure marks the end of a very long administrative shift.",
+        "Romanski's tenure at DATCP coincided with a major pivot toward global markets. Under his leadership, the agency's Wisconsin Initiative on Agriculture Exports helped drive the highest five-year stretch of agricultural exports on items for the state. By 2025, Wisconsin products reached 148 countries, pushing the state into the top ten nationwide for agricultural exports. Supporters point to these numbers as proof that targeted state backing and export promotion can pry open foreign markets for dairy, meat, and forestry products that local producers rely on to stay profitable when domestic prices fluctuate.",
+        "Beyond foreign trade, Romanski's supporters give him high marks for tackling stubborn supply chain and labor gaps closer to home. When pandemic-era bottlenecks scrambled food distribution, Romanski leaned on a mix of state and federal funds to build out programs like the Food Security program and the Tribal Elder Food Box program, keeping local food moving to families and tribal partners who needed it most. Proponents also praise his work with the Legislature to secure additional meat inspector positions, helping local slaughterhouses keep pace with demand while maintaining consumer safety standards without bogging down small businesses in red tape.",
+        "Fiscal hawks and industry skeptics, however, have long watched the agency's expanding grant-making footprint with a more jaundiced eye. Programs like the Meat Processor Infrastructure Grants and the Meat and Poultry Supply Chain Resiliency Programs distributed nearly 200 grants over a six-year period to help processors modernize and expand. While industry groups cheered the financial lifeline, cautious observers in the Capitol frequently asked whether state government should be picking winners and losers in private markets or handing out subsidies rather than relying strictly on broad-based tax relief to let businesses sort out their own supply chains.",
+        "Workforce development was another defining piece of Romanski's playbook, though results there are harder to measure on a simple spreadsheet. He championed the creation of the Meat Talent Development program to train hundreds of workers for processing floors, and launched the Wisconsin Agriculture Youth Council, now in its seventh year, to keep teenagers interested in farming careers. Fans argue these initiatives are vital investments against a looming demographic cliff in rural counties. Critics counter that state-run youth councils and targeted training grants are often well-intentioned window dressing that do little to offset the heavy property tax burdens and high equipment costs chasing young families away from small family farms.",
+        "Before taking the cabinet reins under Evers, Romanski logged time in leadership roles across three other state agencies, served under former Gov. Jim Doyle, and worked staff jobs in the Wisconsin State Legislature. That deep institutional memory made him a rare commodity in modern Madison politics: a bureaucrat who knew how to translate agency priorities into bipartisan votes in a chronically divided Capitol. Even lawmakers who disagreed with the administration on broader tax and regulatory policies often found Romanski straightforward to deal with when it came to everyday agricultural nuts and bolts.",
+        "As Romanski exits state service, the $116 billion Wisconsin agricultural industry he leaves behind faces familiar pressures. Commodity prices remain volatile, finding reliable labor is an ongoing headache for processors and dairy producers alike, and consumer demands keep shifting. The official announcement from the governor's office on December 22 did not name an interim successor or a timeline for filling the secretary chair, leaving a significant leadership vacancy at the top of an agency that touches nearly every acre of the state's economy."
+      ],
+      "bottom_line": "Watch for Gov. Tony Evers to name an interim DATCP secretary or a permanent nominee in the coming weeks, and monitor whether legislative Republicans push for stricter oversight of agency grant programs during the next budget cycle.",
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/WIGOV/bulletins/43749ac"
+      ],
+      "generated_by": "gemini_api"
+    },
     {
       "slug": "budget-requests-2027-29-144-financial-institutions-department",
       "date": "2026-12-22",
