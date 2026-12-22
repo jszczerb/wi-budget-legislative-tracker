@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-22T18:18:54+00:00",
+    "generated_at_utc": "2026-12-22T19:09:09+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -55,7 +55,7 @@
       "solicitations": 6,
       "public_notices": 10,
       "public_meetings": 6,
-      "governor_updates": 25,
+      "governor_updates": 27,
       "cabinet_tracker": 15,
       "lobbyists": 820,
       "governors_office": 6
@@ -267,15 +267,15 @@
       {
         "source": "Governor Transition & Cabinet",
         "url": "https://content.govdelivery.com/accounts/WIGOV/feed.rss",
-        "strategy": "govdelivery_rss+crowley_transition+evers_baseline",
-        "http_status": 200,
-        "raw_links_found": 25,
-        "matched_count": 25,
+        "parser": "govdelivery_rss_breaking_only",
         "mode": "live",
         "ok": true,
-        "count": 25,
-        "checked_at_utc": "2026-12-22T18:18:41+00:00",
-        "error": ""
+        "http_status": 200,
+        "raw_links_found": 25,
+        "matched_count": 27,
+        "count": 27,
+        "error": "",
+        "checked_at_utc": "2026-12-22T19:09:09+00:00"
       },
       {
         "source": "Eye on Lobbying - Lobbyists (2025REG)",
@@ -290,7 +290,16 @@
         "checked_at_utc": "2026-12-22T18:18:20+00:00",
         "error": ""
       }
-    ]
+    ],
+    "breaking_refresh": {
+      "checked_at_utc": "2026-12-22T19:09:09+00:00",
+      "subject": "Press Release: Gov. Evers Bolsters Healthcare Industry, Invests in Healthier Communities, Defends Wisconsinites’ Basic Freedoms and Access to Healthcare Over Eight Years in Office",
+      "sender": "Gov Evers Press <GovPress@evers.wi.gov>",
+      "url": "https://evers.wi.gov/Pages/Newsroom/Press-Releases/040919-Promises-Kept-Wisconsin-Withdraws-from-GOP-Lawsuit-Attacking-ACA.aspx",
+      "new_bulletins": 2,
+      "new_cabinet_changes": 0,
+      "elapsed_s": 3.24
+    }
   },
   "digest": {
     "generated_at_utc": "2026-12-22T18:18:54+00:00",
@@ -60208,7 +60217,7 @@
   ],
   "governor_updates": [
     {
-      "id": "gov-gd-1",
+      "id": "gov-gd-2",
       "title": "Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with a Legacy of Investing in Agriculture and Connecting the Dots between Farmers, Businesses, and Consumers",
       "category": "Cabinet Departure",
       "agencies": [
@@ -60228,7 +60237,7 @@
       "cabinet_change_type": "departure"
     },
     {
-      "id": "gov-gd-2",
+      "id": "gov-gd-3",
       "title": "Press Release: EDUCATION GOVERNOR: Gov. Evers Celebrates Administration’s Efforts to Do What’s Best for Kids Since Day One",
       "category": "Press Release",
       "agencies": [
@@ -60248,83 +60257,39 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-3",
-      "title": "A/E Selection Opportunity Notice",
-      "category": "Press Release",
-      "agencies": [
-        "DOA/DET"
-      ],
-      "focus_agencies": [
-        "DOA/DET"
-      ],
-      "is_focus_agency": true,
-      "date": "2026-12-21",
-      "published_cst": "3:06 PM CST",
-      "status": "Press Release",
-      "summary": "A/E Selection Opportunities December 21, 2026 The Division of Facilities Development: A/E Selection Monthly Projects (23) have been advertised for solicitation: https://doa.wi.gov/Pages/DoingBusiness/AE_Selection.aspx Please include your firm name and the DFD Project Number in the file naming convention when uploading your Letter of Interest. Please review the “Instructions for Uploading Solicitations in eBuilder” do",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4373f53",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
-      "data_origin": "live",
-      "is_cabinet_change": false,
-      "cabinet_change_type": ""
-    },
-    {
-      "id": "gov-gd-4",
-      "title": "DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin Schools and Libraries Through the TEACH Program/Tech Corner - December 2026",
-      "category": "Press Release",
-      "agencies": [
-        "DOA/DET"
-      ],
-      "focus_agencies": [
-        "DOA/DET"
-      ],
-      "is_focus_agency": true,
-      "date": "2026-12-21",
-      "published_cst": "1:30 PM CST",
-      "status": "Press Release",
-      "summary": "December 21, 2026 Registration is now open for the 2027 Wisconsin Governor’s Cybersecurity Summit , to be held on March 30-31 in the Wisconsin Dells. This important event shapes the entire state’s cyber strategy. For more than a decade, Wisconsin has led with a proactive, collaborative approach to protecting its digital infrastructure. This Summit offers focused, practical content built around real incidents, lessons",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436035a",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
-      "data_origin": "live",
-      "is_cabinet_change": false,
-      "cabinet_change_type": ""
-    },
-    {
-      "id": "gov-gd-5",
-      "title": "Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities Across Wisconsin",
+      "id": "gov-brk-press-release-gov-evers-bolsters-healthc",
+      "title": "Press Release: Gov. Evers Bolsters Healthcare Industry, Invests in Healthier Communities, Defends Wisconsinites’ Basic Freedoms and Access to Healthcare Over Eight Years in Office",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
       "is_focus_agency": false,
-      "date": "2026-12-21",
-      "published_cst": "1:00 PM CST",
+      "date": "2026-12-22",
+      "published_cst": "1:09 PM CST",
       "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 21, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities Across Wisconsin A wards to support more than 1,500 beds for v ulnerable populations in 25 counties statewide , including communities recovering from disaster MADISON — Gov. Tony Evers, together with the Wisconsin Housing and Economic Development Auth",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436e88c",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
+      "summary": "Official Website for Wisconsin Governor Tony Evers Promises Kept: Wisconsin Withdraws from GOP Lawsuit Attacking ACA Skip to main content Wisconsin.Gov Agency Directory Online Services MENU About About the Governor About the Lieutenant Governor Cabinet Social Media Policy Newsroom Press Releases Executive Orders Speeches Proclamations Press Kit Connect Voice an Opinion Assistance Request Scheduling Request Document R",
+      "url": "https://evers.wi.gov/Pages/Newsroom/Press-Releases/040919-Promises-Kept-Wisconsin-Withdraws-from-GOP-Lawsuit-Attacking-ACA.aspx",
+      "source_host": "govdelivery/wi.gov",
+      "source": "breaking_email",
       "data_origin": "live",
       "is_cabinet_change": false,
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-6",
-      "title": "Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce Challenges, Bolster Statewide Economy",
+      "id": "gov-gd-1",
+      "title": "Press Release: Gov. Evers Bolsters Healthcare Industry, Invests in Healthier Communities, Defends Wisconsinites’ Basic Freedoms and Access to Healthcare Over Eight Years in Office",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
       "is_focus_agency": false,
-      "date": "2026-12-21",
-      "published_cst": "11:48 AM CST",
+      "date": "2026-12-22",
+      "published_cst": "1:05 PM CST",
       "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 21, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce Challenges, Bolster Statewide Economy Under Gov. Evers leadership, Wisconsin has seen record-low unemployment, record-high employment and jobs, record-high participation in apprenticeship programs, and historic investme",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4372ca5",
+      "summary": "FOR IMMEDIATE RELEASE: December 22, 2026 Contact: GovPress@wisconsin.gov ** Promises Made, Promises Kept ** Gov. Evers Bolster s Healthcare Industry, Invests in Healthier Communities, Defends Wisconsinites’ Ba sic Freedoms and Access to Healthcare Over Eight Years in Office Governor and Evers Administration challenged state and federal attacks on healthcare , invested in ensuring Wisconsinites can live healthier live",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4375d46",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60332,7 +60297,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-7",
+      "id": "gov-gd-8",
       "title": "Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his Time in Office",
       "category": "Press Release",
       "agencies": [
@@ -60354,19 +60319,21 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-8",
-      "title": "Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building Commission Approves $90 Million in Projects Across Wisconsin",
+      "id": "gov-gd-4",
+      "title": "A/E Selection Opportunity Notice",
       "category": "Press Release",
       "agencies": [
-        "Executive"
+        "DOA/DET"
       ],
-      "focus_agencies": [],
-      "is_focus_agency": false,
-      "date": "2026-12-18",
-      "published_cst": "2:18 PM CST",
+      "focus_agencies": [
+        "DOA/DET"
+      ],
+      "is_focus_agency": true,
+      "date": "2026-12-21",
+      "published_cst": "3:06 PM CST",
       "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building Commission Approves $90 Million in Projects Across Wisconsin MADISON — Gov. Tony Evers today announced that the Wisconsin State Building Commission met to approve a total of approximately $90 million in key building projects at state-owned facilities",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436cda6",
+      "summary": "A/E Selection Opportunities December 21, 2026 The Division of Facilities Development: A/E Selection Monthly Projects (23) have been advertised for solicitation: https://doa.wi.gov/Pages/DoingBusiness/AE_Selection.aspx Please include your firm name and the DFD Project Number in the file naming convention when uploading your Letter of Interest. Please review the “Instructions for Uploading Solicitations in eBuilder” do",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4373f53",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60374,19 +60341,21 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-9",
-      "title": "Press Release: Gov. Evers Grants 135 Pardons, Bringing Total Pardons Granted to 2,653",
+      "id": "gov-gd-5",
+      "title": "DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin Schools and Libraries Through the TEACH Program/Tech Corner - December 2026",
       "category": "Press Release",
       "agencies": [
-        "Executive"
+        "DOA/DET"
       ],
-      "focus_agencies": [],
-      "is_focus_agency": false,
-      "date": "2026-12-18",
-      "published_cst": "12:30 PM CST",
+      "focus_agencies": [
+        "DOA/DET"
+      ],
+      "is_focus_agency": true,
+      "date": "2026-12-21",
+      "published_cst": "1:30 PM CST",
       "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Gran ts 13 5 Pardons, Bringing Total Pardons Granted to 2, 65 3 MADISON — Gov. Tony Evers announced today that he has granted another 135 pardons, bringing his total number of pardons granted during his time in office to 2,653. “Every pardon granted is another door opened, new beginnings started, and a message that individuals are so",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4360a95",
+      "summary": "December 21, 2026 Registration is now open for the 2027 Wisconsin Governor’s Cybersecurity Summit , to be held on March 30-31 in the Wisconsin Dells. This important event shapes the entire state’s cyber strategy. For more than a decade, Wisconsin has led with a proactive, collaborative approach to protecting its digital infrastructure. This Summit offers focused, practical content built around real incidents, lessons",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436035a",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60394,19 +60363,19 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-10",
-      "title": "Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's Long-Standing PFAS Contamination",
+      "id": "gov-gd-6",
+      "title": "Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities Across Wisconsin",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
       "is_focus_agency": false,
-      "date": "2026-12-18",
-      "published_cst": "11:19 AM CST",
+      "date": "2026-12-21",
+      "published_cst": "1:00 PM CST",
       "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community’s Long-Standing PFAS Contamination Achievement builds on the Evers Administration’s efforts to ensure clean, safe drinking water for Wisconsinites across the state MADISON — Gov. Tony Evers, together with the Public Service Commission of Wisconsin (PSC),",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436e6d6",
+      "summary": "FOR IMMEDIATE RELEASE: December 21, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities Across Wisconsin A wards to support more than 1,500 beds for v ulnerable populations in 25 counties statewide , including communities recovering from disaster MADISON — Gov. Tony Evers, together with the Wisconsin Housing and Economic Development Auth",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436e88c",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60414,7 +60383,27 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-11",
+      "id": "gov-gd-7",
+      "title": "Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce Challenges, Bolster Statewide Economy",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-21",
+      "published_cst": "11:48 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 21, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce Challenges, Bolster Statewide Economy Under Gov. Evers leadership, Wisconsin has seen record-low unemployment, record-high employment and jobs, record-high participation in apprenticeship programs, and historic investme",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4372ca5",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-12",
       "title": "Press Release: Gov. Evers Does More to Expand High-Speed Internet Access in Wisconsin than Any Other Administration in State History",
       "category": "Press Release",
       "agencies": [
@@ -60434,19 +60423,19 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-12",
-      "title": "Press Release: Gov. Evers Delivers Radio Address, Celebrates Eight Years of Accomplishments",
+      "id": "gov-gd-9",
+      "title": "Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building Commission Approves $90 Million in Projects Across Wisconsin",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
       "is_focus_agency": false,
-      "date": "2026-12-17",
-      "published_cst": "4:00 PM CST",
+      "date": "2026-12-18",
+      "published_cst": "2:18 PM CST",
       "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Delivers Radio Address, Celebrates Eight Years of Accomplishments Audio File of Radio Address . MADISON — Gov. Tony Evers today delivered his weekly radio address, reflecting on and celebrating eight years of accomplishments, highlights of which include: Securing fair legislative maps , undoing more than a decade of Wisconsinites livi",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436c279",
+      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building Commission Approves $90 Million in Projects Across Wisconsin MADISON — Gov. Tony Evers today announced that the Wisconsin State Building Commission met to approve a total of approximately $90 million in key building projects at state-owned facilities",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436cda6",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60454,19 +60443,19 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-13",
-      "title": "Press Release: Gov. Evers Recognizes WHEFA’s 2026 Impact in Expanding Affordable Capital Access for Wisconsin Nonprofits",
+      "id": "gov-gd-10",
+      "title": "Press Release: Gov. Evers Grants 135 Pardons, Bringing Total Pardons Granted to 2,653",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
       "is_focus_agency": false,
-      "date": "2026-12-17",
-      "published_cst": "3:00 PM CST",
+      "date": "2026-12-18",
+      "published_cst": "12:30 PM CST",
       "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Recognizes WHEFA’s 2026 Impact in Expanding Affordable Capital Access for Wisconsin Nonprofits MADISON — Gov. Tony Evers today commended the Wisconsin Health and Educational Facilities Authority (WHEFA) for another successful year assisting Wisconsin nonprofit organizations that benefit communities across the state. “ For more than 40",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4331f9f",
+      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Gran ts 13 5 Pardons, Bringing Total Pardons Granted to 2, 65 3 MADISON — Gov. Tony Evers announced today that he has granted another 135 pardons, bringing his total number of pardons granted during his time in office to 2,653. “Every pardon granted is another door opened, new beginnings started, and a message that individuals are so",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4360a95",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60474,59 +60463,19 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-14",
-      "title": "Women’s Council Launches Status of Women in Wisconsin Dashboard",
-      "category": "Boards & Commissions",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "is_focus_agency": false,
-      "date": "2026-12-17",
-      "published_cst": "2:03 PM CST",
-      "status": "Press Release",
-      "summary": "Wisconsin Women’s Council Launches Status of Women in Wisconsin Dashboard New interactive resource provides county-level data on the well-being of women across Wisconsin. The Wisconsin Women’s Council is pleased to announce the launch of its Status of Women in Wisconsin Dashboard , an interactive online resource to provide accessible data on the well-being of women across the state. The dashboard features key indicat",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436cf77",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
-      "data_origin": "live",
-      "is_cabinet_change": false,
-      "cabinet_change_type": ""
-    },
-    {
-      "id": "gov-gd-15",
-      "title": "Women’s Council Launches Status of Women in Wisconsin Dashboard",
-      "category": "Boards & Commissions",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "is_focus_agency": false,
-      "date": "2026-12-17",
-      "published_cst": "1:57 PM CST",
-      "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE December 17, 2026 Contact: Jeanne Duffy, Executive Director Wisconsin Women’s Council Jeanne.Duffy1@wisconsin.gov (608) 266-2219 Wisconsin Women’s Council Launches Status of Women in Wisconsin Dashboard New interactive resource provides county-level data on the well-being of women across Wisconsin. MADISON, Wis. – The Wisconsin Women’s Council is pleased to announce the launch of its Status of W",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ce53",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
-      "data_origin": "live",
-      "is_cabinet_change": false,
-      "cabinet_change_type": ""
-    },
-    {
-      "id": "gov-gd-16",
-      "title": "Press Release: ICYMI: Gov. Evers, WEDC Celebrate Groundbreaking of Realta’s New Corporate Headquarters and Research and Development Facility in Madison",
+      "id": "gov-gd-11",
+      "title": "Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's Long-Standing PFAS Contamination",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
       "is_focus_agency": false,
-      "date": "2026-12-17",
-      "published_cst": "12:00 PM CST",
+      "date": "2026-12-18",
+      "published_cst": "11:19 AM CST",
       "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov ICYMI: Gov. Evers, WEDC Celebrate Groundbreaking of Realta ’ s New Corporate Headquarters and Research and Development Facility in Madison Evers Administration support for “The Realta Forge” will create more than 500 jobs, representing the Administration’s largest investment in fusion energy to date MADISON — Gov. Tony Evers, together with the W",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4364e92",
+      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community’s Long-Standing PFAS Contamination Achievement builds on the Evers Administration’s efforts to ensure clean, safe drinking water for Wisconsinites across the state MADISON — Gov. Tony Evers, together with the Public Service Commission of Wisconsin (PSC),",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436e6d6",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60534,7 +60483,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-17",
+      "id": "gov-gd-18",
       "title": "Press Release: Gov. Evers Supports Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry",
       "category": "Press Release",
       "agencies": [
@@ -60554,7 +60503,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-18",
+      "id": "gov-gd-19",
       "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State",
       "category": "Press Release",
       "agencies": [
@@ -60574,7 +60523,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-19",
+      "id": "gov-gd-20",
       "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State",
       "category": "Press Release",
       "agencies": [
@@ -60594,19 +60543,19 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-20",
-      "title": "WHRH Chapter 468 Reasonable Accommodations",
+      "id": "gov-gd-13",
+      "title": "Press Release: Gov. Evers Delivers Radio Address, Celebrates Eight Years of Accomplishments",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
       "is_focus_agency": false,
-      "date": "2026-12-16",
-      "published_cst": "3:04 PM CST",
+      "date": "2026-12-17",
+      "published_cst": "4:00 PM CST",
       "status": "Press Release",
-      "summary": "Good afternoon, Wisconsin Human Resources Handbook Chapter 468 Reasonable Accommodations has been published on the Division of Personnel Management website. WHRHC 468 Reasonable Accommodations provides enterprise guidance and instructions for the reasonable accommodation process. Please share this information with appropriate staff. Staff may subscribe to future policy notifications by clicking the link below.",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ac42",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Delivers Radio Address, Celebrates Eight Years of Accomplishments Audio File of Radio Address . MADISON — Gov. Tony Evers today delivered his weekly radio address, reflecting on and celebrating eight years of accomplishments, highlights of which include: Securing fair legislative maps , undoing more than a decade of Wisconsinites livi",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436c279",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60614,7 +60563,87 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-21",
+      "id": "gov-gd-14",
+      "title": "Press Release: Gov. Evers Recognizes WHEFA’s 2026 Impact in Expanding Affordable Capital Access for Wisconsin Nonprofits",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "3:00 PM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Recognizes WHEFA’s 2026 Impact in Expanding Affordable Capital Access for Wisconsin Nonprofits MADISON — Gov. Tony Evers today commended the Wisconsin Health and Educational Facilities Authority (WHEFA) for another successful year assisting Wisconsin nonprofit organizations that benefit communities across the state. “ For more than 40",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4331f9f",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-15",
+      "title": "Women’s Council Launches Status of Women in Wisconsin Dashboard",
+      "category": "Boards & Commissions",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "2:03 PM CST",
+      "status": "Press Release",
+      "summary": "Wisconsin Women’s Council Launches Status of Women in Wisconsin Dashboard New interactive resource provides county-level data on the well-being of women across Wisconsin. The Wisconsin Women’s Council is pleased to announce the launch of its Status of Women in Wisconsin Dashboard , an interactive online resource to provide accessible data on the well-being of women across the state. The dashboard features key indicat",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436cf77",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-16",
+      "title": "Women’s Council Launches Status of Women in Wisconsin Dashboard",
+      "category": "Boards & Commissions",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "1:57 PM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE December 17, 2026 Contact: Jeanne Duffy, Executive Director Wisconsin Women’s Council Jeanne.Duffy1@wisconsin.gov (608) 266-2219 Wisconsin Women’s Council Launches Status of Women in Wisconsin Dashboard New interactive resource provides county-level data on the well-being of women across Wisconsin. MADISON, Wis. – The Wisconsin Women’s Council is pleased to announce the launch of its Status of W",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ce53",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-17",
+      "title": "Press Release: ICYMI: Gov. Evers, WEDC Celebrate Groundbreaking of Realta’s New Corporate Headquarters and Research and Development Facility in Madison",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "12:00 PM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov ICYMI: Gov. Evers, WEDC Celebrate Groundbreaking of Realta ’ s New Corporate Headquarters and Research and Development Facility in Madison Evers Administration support for “The Realta Forge” will create more than 500 jobs, representing the Administration’s largest investment in fusion energy to date MADISON — Gov. Tony Evers, together with the W",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4364e92",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-22",
       "title": "Press Release: Gov. Evers, DATCP Announce Latest Round of Grants to Help Provide Healthy, Locally Sourced, and Culturally Relevant Food to Thousands of Tribal Elders and Their Families",
       "category": "Press Release",
       "agencies": [
@@ -60634,7 +60663,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-22",
+      "id": "gov-gd-23",
       "title": "Press Release: Gov. Evers Champions Efforts to Build a Sustainable, Clean Energy Future for Wisconsin, Fight the Climate Crisis, and Protect State's Natural Resources for Future Generations",
       "category": "Press Release",
       "agencies": [
@@ -60654,7 +60683,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-23",
+      "id": "gov-gd-24",
       "title": "Press Release: Gov. Evers Highlights Eight-Year-Long Effort to Ensure Safe, Clean Water for Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -60674,7 +60703,27 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-24",
+      "id": "gov-gd-21",
+      "title": "WHRH Chapter 468 Reasonable Accommodations",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-16",
+      "published_cst": "3:04 PM CST",
+      "status": "Press Release",
+      "summary": "Good afternoon, Wisconsin Human Resources Handbook Chapter 468 Reasonable Accommodations has been published on the Division of Personnel Management website. WHRHC 468 Reasonable Accommodations provides enterprise guidance and instructions for the reasonable accommodation process. Please share this information with appropriate staff. Staff may subscribe to future policy notifications by clicking the link below.",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ac42",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-25",
       "title": "Press Release: Gov. Evers, Wisconsin Office of Sustainability and Clean Energy Announce Analysis of Wisconsin Clean and Renewable Energy Workforce",
       "category": "Press Release",
       "agencies": [
