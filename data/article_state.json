@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-21",
   "first_published_cst": "12:54 PM CST",
-  "last_checked_cst": "4:47 PM CST",
+  "last_checked_cst": "9:15 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -244,6 +244,7 @@
     "public_notices:pn-view|mckee farms park shelter",
     "public_notices:pn-view|procurement of instructional services in the field of aashto management institute (ami)",
     "public_notices:pn-view|program evaluation and training services for museum development personnel",
+    "public_notices:pn-view|r3 educational partners",
     "public_notices:pn-view|reposted - septic pit pumping service",
     "public_notices:pn-view|rfi naspo valuepoint office furniture and related services",
     "public_notices:pn-view|split flap display",
@@ -290,18 +291,29 @@
         "summary_1line": "2 new item(s) led by Lottery Sponsorship and Special Events",
         "item_count": 2,
         "id": "update-2"
+      },
+      {
+        "timestamp_cst": "9:15 PM CST",
+        "headline": "9:15 PM CST Update: R3 Educational Partners",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 9:15 PM CST: R3 Educational Partners.",
+          "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+        ],
+        "summary_1line": "1 new item(s) led by R3 Educational Partners",
+        "item_count": 1,
+        "id": "update-3"
       }
     ],
     "first_published_cst": "12:54 PM CST",
-    "last_checked_cst": "4:47 PM CST",
+    "last_checked_cst": "9:15 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "2:34 PM CST",
-      "message": "New since 2:34 PM CST: 2 new item(s) led by Lottery Sponsorship and Special Events",
-      "target_id": "update-2"
+      "since_cst": "4:47 PM CST",
+      "message": "New since 4:47 PM CST: 1 new item(s) led by R3 Educational Partners",
+      "target_id": "update-3"
     }
   }
 }
