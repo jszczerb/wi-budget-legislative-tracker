@@ -1,6 +1,6 @@
 {
-  "project": "Wisconsin DOA Budget & Legislative Tracker",
-  "version": "7.9.6",
+  "project": "King Street Desk",
+  "version": "7.9.9",
   "biennium": "2027-29",
   "legislative_sessions": [
     "2027",
@@ -87,7 +87,8 @@
       "current_year_url": "https://legis.wisconsin.gov/lab/audit-reports/reports-by-year-2026/",
       "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
       "max_enrich_recent": 25
-    }
+    },
+    "govdelivery_rss_url": "https://content.govdelivery.com/accounts/WIGOV/feed.rss"
   },
   "agencies": [
     {
