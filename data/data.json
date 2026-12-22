@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-22T18:06:07+00:00",
+    "generated_at_utc": "2026-12-22T18:10:43+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -267,15 +267,15 @@
       {
         "source": "Governor Transition & Cabinet",
         "url": "https://content.govdelivery.com/accounts/WIGOV/feed.rss",
-        "strategy": "govdelivery_rss+crowley_transition+evers_baseline",
+        "parser": "govdelivery_rss_breaking_only",
+        "mode": "live",
+        "ok": true,
         "http_status": 200,
         "raw_links_found": 25,
         "matched_count": 25,
-        "mode": "live",
-        "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-22T18:06:00+00:00",
-        "error": ""
+        "error": "",
+        "checked_at_utc": "2026-12-22T18:10:43+00:00"
       },
       {
         "source": "Eye on Lobbying - Lobbyists (2025REG)",
@@ -290,7 +290,16 @@
         "checked_at_utc": "2026-12-22T18:05:36+00:00",
         "error": ""
       }
-    ]
+    ],
+    "breaking_refresh": {
+      "checked_at_utc": "2026-12-22T18:10:43+00:00",
+      "subject": "manual test",
+      "sender": "",
+      "url": "",
+      "new_bulletins": 0,
+      "new_cabinet_changes": 0,
+      "elapsed_s": 2.68
+    }
   },
   "digest": {
     "generated_at_utc": "2026-12-22T18:06:07+00:00",
@@ -60247,6 +60256,28 @@
       "cabinet_change_type": ""
     },
     {
+      "id": "gov-gd-7",
+      "title": "Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his Time in Office",
+      "category": "Press Release",
+      "agencies": [
+        "DOT"
+      ],
+      "focus_agencies": [
+        "DOT"
+      ],
+      "is_focus_agency": true,
+      "date": "2026-12-21",
+      "published_cst": "5:00 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 21, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Improves Over 11,000 Miles of Roads, Highways, and Local Infrastructure During his Time in Office Under Gov. Evers’ leadership, improved over 11,6 00 miles of roads and more than 2, 77 0 bridges statewide , enacted bipartisan efforts to reduce reckless driving and enhance road safety , launched the fir",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ef67",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
       "id": "gov-gd-3",
       "title": "A/E Selection Opportunity Notice",
       "category": "Press Release",
@@ -60331,21 +60362,19 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-7",
-      "title": "Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his Time in Office",
+      "id": "gov-gd-11",
+      "title": "Press Release: Gov. Evers Does More to Expand High-Speed Internet Access in Wisconsin than Any Other Administration in State History",
       "category": "Press Release",
       "agencies": [
-        "DOT"
+        "Executive"
       ],
-      "focus_agencies": [
-        "DOT"
-      ],
-      "is_focus_agency": true,
-      "date": "2026-12-21",
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-18",
       "published_cst": "5:00 AM CST",
       "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 21, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Improves Over 11,000 Miles of Roads, Highways, and Local Infrastructure During his Time in Office Under Gov. Evers’ leadership, improved over 11,6 00 miles of roads and more than 2, 77 0 bridges statewide , enacted bipartisan efforts to reduce reckless driving and enhance road safety , launched the fir",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ef67",
+      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Does More to E xpand High-Speed Internet Access in Wisconsin t han Any Other Administration in State History Under Gov. Evers ’ leadership, more than 428,000 Wisconsin homes and businesses across the state will have new or improved high-speed internet services MADISON — Gov. Evers and the Evers Adminis",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436af20",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60413,19 +60442,59 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-11",
-      "title": "Press Release: Gov. Evers Does More to Expand High-Speed Internet Access in Wisconsin than Any Other Administration in State History",
+      "id": "gov-gd-17",
+      "title": "Press Release: Gov. Evers Supports Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry",
       "category": "Press Release",
       "agencies": [
         "Executive"
       ],
       "focus_agencies": [],
       "is_focus_agency": false,
-      "date": "2026-12-18",
+      "date": "2026-12-17",
+      "published_cst": "9:44 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Support s Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry Under Gov. Evers leadership, Wisconsin has become 10th-largest exporter of agricultural products in the United States MADISON — Gov.",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436aeda",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-18",
+      "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
+      "published_cst": "7:00 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State MADISON — Gov. Tony Evers, together with the Wisconsin Department of Agriculture, Trade and Consumer Protection (DATCP), today announced that 16 Wisconsin meat processors will receive grants through the 2027 Meat Processor Infrastructure Grant Program . Created by Gov.",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436876f",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-19",
+      "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-17",
       "published_cst": "5:00 AM CST",
       "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 18, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Does More to E xpand High-Speed Internet Access in Wisconsin t han Any Other Administration in State History Under Gov. Evers ’ leadership, more than 428,000 Wisconsin homes and businesses across the state will have new or improved high-speed internet services MADISON — Gov. Evers and the Evers Adminis",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436af20",
+      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State MADISON — Gov. Tony Evers, along with the Wisconsin Department of Agriculture, Trade and Consumer Protection (DATCP), today announced five Wisconsin dairy companies will receive a 2027 Dairy Processor Grant . These grants help local dairy processors with innovative pr",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4368754",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
@@ -60533,86 +60602,6 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-17",
-      "title": "Press Release: Gov. Evers Supports Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "is_focus_agency": false,
-      "date": "2026-12-17",
-      "published_cst": "9:44 AM CST",
-      "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Support s Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry Under Gov. Evers leadership, Wisconsin has become 10th-largest exporter of agricultural products in the United States MADISON — Gov.",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436aeda",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
-      "data_origin": "live",
-      "is_cabinet_change": false,
-      "cabinet_change_type": ""
-    },
-    {
-      "id": "gov-gd-18",
-      "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "is_focus_agency": false,
-      "date": "2026-12-17",
-      "published_cst": "7:00 AM CST",
-      "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State MADISON — Gov. Tony Evers, together with the Wisconsin Department of Agriculture, Trade and Consumer Protection (DATCP), today announced that 16 Wisconsin meat processors will receive grants through the 2027 Meat Processor Infrastructure Grant Program . Created by Gov.",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436876f",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
-      "data_origin": "live",
-      "is_cabinet_change": false,
-      "cabinet_change_type": ""
-    },
-    {
-      "id": "gov-gd-19",
-      "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "is_focus_agency": false,
-      "date": "2026-12-17",
-      "published_cst": "5:00 AM CST",
-      "status": "Press Release",
-      "summary": "FOR IMMEDIATE RELEASE: December 17, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State MADISON — Gov. Tony Evers, along with the Wisconsin Department of Agriculture, Trade and Consumer Protection (DATCP), today announced five Wisconsin dairy companies will receive a 2027 Dairy Processor Grant . These grants help local dairy processors with innovative pr",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4368754",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
-      "data_origin": "live",
-      "is_cabinet_change": false,
-      "cabinet_change_type": ""
-    },
-    {
-      "id": "gov-gd-20",
-      "title": "WHRH Chapter 468 Reasonable Accommodations",
-      "category": "Press Release",
-      "agencies": [
-        "Executive"
-      ],
-      "focus_agencies": [],
-      "is_focus_agency": false,
-      "date": "2026-12-16",
-      "published_cst": "3:04 PM CST",
-      "status": "Press Release",
-      "summary": "Good afternoon, Wisconsin Human Resources Handbook Chapter 468 Reasonable Accommodations has been published on the Division of Personnel Management website. WHRHC 468 Reasonable Accommodations provides enterprise guidance and instructions for the reasonable accommodation process. Please share this information with appropriate staff. Staff may subscribe to future policy notifications by clicking the link below.",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ac42",
-      "source_host": "content.govdelivery.com",
-      "source": "govdelivery_rss",
-      "data_origin": "live",
-      "is_cabinet_change": false,
-      "cabinet_change_type": ""
-    },
-    {
       "id": "gov-gd-21",
       "title": "Press Release: Gov. Evers, DATCP Announce Latest Round of Grants to Help Provide Healthy, Locally Sourced, and Culturally Relevant Food to Thousands of Tribal Elders and Their Families",
       "category": "Press Release",
@@ -60666,6 +60655,26 @@
       "status": "Press Release",
       "summary": "FOR IMMEDIATE RELEASE: December 16, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Highlights Eight - Year -Long Effort to Ensure Safe, Clean Water for Wisconsin MADISON — Gov. Evers has long maintained that whether it’s kids in the classroom, families at home, or Wisconsin’s farmers and agricultural industries, Wisconsinites’ health and well-being depend on access to clean, safe wat",
       "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4367b95",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-20",
+      "title": "WHRH Chapter 468 Reasonable Accommodations",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-16",
+      "published_cst": "3:04 PM CST",
+      "status": "Press Release",
+      "summary": "Good afternoon, Wisconsin Human Resources Handbook Chapter 468 Reasonable Accommodations has been published on the Division of Personnel Management website. WHRHC 468 Reasonable Accommodations provides enterprise guidance and instructions for the reasonable accommodation process. Please share this information with appropriate staff. Staff may subscribe to future policy notifications by clicking the link below.",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ac42",
       "source_host": "content.govdelivery.com",
       "source": "govdelivery_rss",
       "data_origin": "live",
