@@ -61,7 +61,7 @@ jobs:
       - name: Install Playwright Chromium (for JS-rendered portals)
         run: python -m playwright install chromium --with-deps
 
-      - name: Run tracker scraper (v7.9.12 breaking news refresh)
+      - name: Run tracker scraper (v7.9.13 breaking news refresh)
         env:
           ALLOW_SEED_FALLBACK: "true"
           PYTHONUNBUFFERED: "1"
