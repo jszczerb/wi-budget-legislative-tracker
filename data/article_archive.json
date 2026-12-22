@@ -31,10 +31,21 @@
           "summary_1line": "4 new item(s) led by Retail Food Safety Advisory Council",
           "item_count": 4,
           "id": "update-2"
+        },
+        {
+          "timestamp_cst": "5:17 PM CST",
+          "headline": "5:17 PM CST Update: Press Release: Gov. Evers Concludes Final State Building Commission ",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 5:17 PM CST: Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building; Press Release: Gov. Evers Grants 135 Pardons, Bringing Total Pardons Granted to 2,653; Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's (plus 24 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "27 new item(s) led by Press Release: Gov. Evers Concludes Final State Building Com",
+          "item_count": 27,
+          "id": "update-3"
         }
       ],
       "first_published_cst": "5:21 AM CST",
-      "last_checked_cst": "12:18 PM CST",
+      "last_checked_cst": "5:17 PM CST",
       "author_mode": "gemini_api",
       "columnist": "Auggie Kowalski",
       "writing_style": "Velvet Scalpel"
