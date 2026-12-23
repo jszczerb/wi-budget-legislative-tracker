@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-23",
   "first_published_cst": "5:04 AM CST",
-  "last_checked_cst": "9:39 AM CST",
+  "last_checked_cst": "11:59 AM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -183,6 +183,7 @@
     "governor_updates:gov-gd-17|women’s council launches status of women in wisconsin dashboard",
     "governor_updates:gov-gd-18|women’s council launches status of women in wisconsin dashboard",
     "governor_updates:gov-gd-19|press release: icymi: gov. evers, wedc celebrate groundbreaking of realta’s new corporate ",
+    "governor_updates:gov-gd-19|women’s council launches status of women in wisconsin dashboard",
     "governor_updates:gov-gd-1|press release: gov. evers delivers over $12 billion in real, meaningful tax relief for wis",
     "governor_updates:gov-gd-1|press release: read: gov. evers sends letter to trump administration demanding usda withdr",
     "governor_updates:gov-gd-20|press release: gov. evers supports farmers, farm families, producers, and processors throu",
@@ -263,9 +264,14 @@
     "solicitations:vn-2026-21|fleet fuel management system w/ dispenser",
     "solicitations:vn-28487-jb|rfi naspo valuepoint office furniture and related services",
     "solicitations:vn-400-5766-266|mckee farms park shelter",
+    "solicitations:vn-bd01-27|cross connection inspection rfp 2026",
+    "solicitations:vn-bg-2027|2027 reservoir recoating and maintenance",
     "solicitations:vn-uwmsn-01546-rfb|university of wisconsin madison",
+    "solicitations:vn-uwmsn-01565-rfb|high-speed slms for atom rearrangement",
+    "solicitations:vn-uwmsn-01566-rfb|super-speed cnc vertical machining centers",
     "solicitations:vn-uwmsn-01568-rfb|air sampling tubes and analytical filter loaded cassettes and accessories",
-    "solicitations:vn-uwmsn-01569-rfb|university of wisconsin madison"
+    "solicitations:vn-uwmsn-01569-rfb|university of wisconsin madison",
+    "solicitations:vn-uwpks-01567-rfb|university of wisconsin shared services"
   ],
   "edition": {
     "date": "2026-12-23",
@@ -299,18 +305,29 @@
         "summary_1line": "24 new item(s) led by Press Release: Gov. Evers Celebrates Eight Years of Evers Ad",
         "item_count": 24,
         "id": "update-2"
+      },
+      {
+        "timestamp_cst": "11:59 AM CST",
+        "headline": "11:59 AM CST Update: Women’s Council Launches Status of Women in Wisconsin Dashboard",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 11:59 AM CST: Women’s Council Launches Status of Women in Wisconsin Dashboard; Cross Connection Inspection RFP 2026; 2027 Reservoir Recoating and Maintenance (plus 3 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "6 new item(s) led by Women’s Council Launches Status of Women in Wisconsin Dashbo",
+        "item_count": 6,
+        "id": "update-3"
       }
     ],
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "9:39 AM CST",
+    "last_checked_cst": "11:59 AM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "8:54 AM CST",
-      "message": "New since 8:54 AM CST: 24 new item(s) led by Press Release: Gov. Evers Celebrates Eight Years of Evers Ad",
-      "target_id": "update-2"
+      "since_cst": "9:39 AM CST",
+      "message": "New since 9:39 AM CST: 6 new item(s) led by Women’s Council Launches Status of Women in Wisconsin Dashbo",
+      "target_id": "update-3"
     }
   }
 }
