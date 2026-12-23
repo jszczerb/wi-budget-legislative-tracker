@@ -38,7 +38,7 @@ except ImportError:  # pragma: no cover
     PdfReader = None  # type: ignore
 
 DEFAULT_UA = (
-    "Mozilla/5.0 (compatible; WI-Budget-Legislative-Tracker/7.9.17; "
+    "Mozilla/5.0 (compatible; WI-Budget-Legislative-Tracker/7.9.18; "
     "+https://github.com/jszczerb/wi-budget-legislative-tracker)"
 )
 MAX_PDF_BYTES = 18 * 1024 * 1024  # 18 MB safety cap per report PDF

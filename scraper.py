@@ -3528,7 +3528,7 @@ def _load_archive_store(archive_path: Path | None) -> dict[str, list[dict[str, A
         except Exception:
             pass
     store["specials"] = [x for x in store["specials"] if not _is_junk_archive_entry(x) and not _is_thin_filler_special(x)]
-    # v7.9.17: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
+    # v7.9.18: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
     _rev_sp = _real_2027_29_revenue_estimates_special()
     if not any(str(s.get("slug") or "") == _rev_sp["slug"] for s in store["specials"]):
         store["specials"].insert(0, _rev_sp)
@@ -3717,7 +3717,7 @@ def _generate_special_with_gemini(topic: dict[str, Any]) -> dict[str, Any] | Non
 
 
 def _compose_special_report(topic: dict[str, Any], today_cst: str) -> dict[str, Any] | None:
-    """v7.9.17: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
+    """v7.9.18: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
     Never publish empty Mad-Libs deterministic_auggie placeholder filler."""
     llm_out = _generate_special_with_gemini(topic)
     if not llm_out:
@@ -3751,7 +3751,7 @@ def maybe_add_daily_special(
     topic = pick_special_topic(sections, out)
     if not topic:
         return out[:max_specials]
-    # v7.9.17: A verified cabinet secretary arrival/departure always triggers its own in-depth
+    # v7.9.18: A verified cabinet secretary arrival/departure always triggers its own in-depth
     # Special Report even if the daily 1-special cap was already used by a non-cabinet item.
     if already_today and not topic.get("is_cabinet_change"):
         return out[:max_specials]
@@ -3873,7 +3873,7 @@ def build_or_roll_auggie_edition(
         "edition": edition,
     }
 
-    # v7.9.17: Always upsert today's daily column directly into archive["editions"] keyed by date_cst
+    # v7.9.18: Always upsert today's daily column directly into archive["editions"] keyed by date_cst
     # (never wait for next-day rollover; updates in place on intraday refreshes, newest-first, max 120).
     today_arch_entry = {
         "date": today_cst,
@@ -4663,7 +4663,7 @@ def _fetch_govdelivery_bulletin_text(url: str, timeout: int = 12, max_chars: int
         resp = requests.get(
             url,
             timeout=timeout,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.17)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.18)"},
         )
         if resp.status_code != 200 or not resp.text:
             return ""
@@ -5381,7 +5381,7 @@ def scrape_lab_reports(
     seen_urls: set[str] = set()
     errors: list[str] = []
 
-    # v7.9.17: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
+    # v7.9.18: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
     archive_cache_path = Path(__file__).resolve().parent / "data" / "lab_archive_cache.json"
     archive_cached_items: list[dict[str, Any]] = []
     archive_cache_fresh = False
@@ -5531,7 +5531,7 @@ def run_tracker(
             _log(f"  [budget_dashboards] ready={dash_manifest.get('dashboards_ready')}/{dash_manifest.get('total_docs')} cached={dash_manifest.get('cached_reused')} failed={dash_manifest.get('failed')} items={dash_manifest.get('total_items_extracted')}")
         except Exception as _dash_err:
             _log(f"  [budget_dashboards] skipped due to error: {_dash_err}")
-        # v7.9.17: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
+        # v7.9.18: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
         _lab_sum_status = "not_run"
         try:
             import lab_summary_builder
@@ -5747,7 +5747,7 @@ def _fetch_breaking_bulletin_text(url: str, timeout: int = 12, max_chars: int = 
         resp = requests.get(
             url,
             timeout=timeout,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.17)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.18)"},
         )
         if resp.status_code != 200 or not resp.text:
             return ""
@@ -5980,6 +5980,16 @@ def _preserve_breaking_and_cabinet_state(
                 seen_tk.add(tk)
         current_gov.sort(key=lambda r: (str(r.get("date") or ""), str(r.get("published_cst") or "")), reverse=True)
         data_sections["governor_updates"] = current_gov[:120]
+    # 1b. Preserve cabinet_extracted flag on matching governor_updates rows so update.yml never re-extracts them
+    extracted_tks = {
+        _norm_title_key(r.get("title") or "")
+        for r in (cache_data.get("governor_updates") or [])
+        if isinstance(r, dict) and r.get("cabinet_extracted")
+    }
+    if extracted_tks:
+        for r in (data_sections.get("governor_updates") or []):
+            if isinstance(r, dict) and _norm_title_key(r.get("title") or "") in extracted_tks:
+                r["cabinet_extracted"] = True
     # 2. Preserve auto_extracted cabinet_tracker entries across scheduled refreshes
     cached_auto_cab = [
         dict(r) for r in (cache_data.get("cabinet_tracker") or [])
@@ -6093,7 +6103,7 @@ def run_breaking_only(
             resp = requests.get(
                 rss_url,
                 timeout=12,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.17)"},
+                headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.18)"},
             )
             rss_http = resp.status_code
             if resp.status_code == 200 and resp.content:
@@ -6260,12 +6270,19 @@ def run_breaking_only(
         "public_notices": payload.get("public_notices") or [],
         "public_meetings": payload.get("public_meetings") or [],
     }
-    # v7.9.17: For new cabinet-change announcements, extract structured people, upsert cabinet_tracker,
+    # v7.9.18: For new cabinet-change announcements, extract structured people, upsert cabinet_tracker,
     # and generate one deduped in-depth Special Report per newly named person (up to 8 per run).
     cab_updated_count = 0
     person_profiles_created = 0
     cur_specials = list(specials)
-    for cab_item in cab_changes:
+    # v7.9.18: Process ANY governor_updates row with is_cabinet_change=True that hasn't been extracted yet
+    # (backfills already-saved announcements like Crowley round 3 & Romanski departure), and mark
+    # cabinet_extracted=True ONLY after extraction + upsert succeeds so it never repeats.
+    pending_cab = [
+        r for r in (payload.get("governor_updates") or [])
+        if isinstance(r, dict) and r.get("is_cabinet_change") and not r.get("cabinet_extracted")
+    ]
+    for cab_item in pending_cab:
         c_title = str(cab_item.get("title") or "")
         c_full = str(cab_item.get("full_text") or cab_item.get("summary") or "")
         c_date = str(cab_item.get("date") or today_cst)
@@ -6280,6 +6297,7 @@ def run_breaking_only(
                 people, c_title, c_full, c_date, c_url, cur_specials, max_profiles_per_run=8
             )
             person_profiles_created += p_cnt
+            cab_item["cabinet_extracted"] = True
     meta["cabinet_summary"] = compute_cabinet_summary(payload.get("cabinet_tracker"))
     if person_profiles_created == 0:
         updated_specials = maybe_add_daily_special(sections_view, cur_specials, today_cst, allow_auto_generate=True)
@@ -6287,7 +6305,7 @@ def run_breaking_only(
         updated_specials = cur_specials
     added_special = any(str(s.get("slug") or "") not in prev_special_slugs for s in updated_specials)
 
-    if new_items or added_special or cab_changes:
+    if new_items or added_special or cab_changes or cab_updated_count > 0 or person_profiles_created > 0:
         digest, editions, digest_state = build_or_roll_auggie_edition(
             sections_view,
             state_path=state_path,
