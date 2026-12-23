@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-23T14:54:12+00:00",
+    "generated_at_utc": "2026-12-23T15:39:07+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -38,7 +38,7 @@
     },
     "gemini_status": {
       "daily": "not_called",
-      "special": "ok (709w)"
+      "special": "ok (688w)"
     },
     "lab_summary_status": "ok (created=0, reused=23)",
     "counts": {
@@ -55,7 +55,7 @@
       "solicitations": 6,
       "public_notices": 10,
       "public_meetings": 6,
-      "governor_updates": 27,
+      "governor_updates": 28,
       "cabinet_tracker": 18,
       "lobbyists": 820,
       "governors_office": 6
@@ -272,10 +272,10 @@
         "ok": true,
         "http_status": 200,
         "raw_links_found": 25,
-        "matched_count": 27,
-        "count": 27,
+        "matched_count": 28,
+        "count": 28,
         "error": "",
-        "checked_at_utc": "2026-12-23T14:54:12+00:00"
+        "checked_at_utc": "2026-12-23T15:39:07+00:00"
       },
       {
         "source": "Eye on Lobbying - Lobbyists (2025REG)",
@@ -292,13 +292,13 @@
       }
     ],
     "breaking_refresh": {
-      "checked_at_utc": "2026-12-23T14:54:12+00:00",
-      "subject": "Fwd: December 2026 WDVA eNews",
-      "sender": "Jeff Szczerbinski <jszczerbinski@salesforce.com>",
-      "url": "",
+      "checked_at_utc": "2026-12-23T15:39:07+00:00",
+      "subject": "Press Release: Gov. Evers Delivers Over $12 Billion in Real, Meaningful Tax Relief for Wisconsinites During His Time in Office",
+      "sender": "Gov Evers Press <GovPress@evers.wi.gov>",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/24f3a2d",
       "new_bulletins": 1,
-      "new_cabinet_changes": 1,
-      "elapsed_s": 2.4
+      "new_cabinet_changes": 0,
+      "elapsed_s": 2.03
     }
   },
   "digest": {
@@ -322,18 +322,29 @@
         "summary_1line": "1 new item(s) led by December 2026 WDVA eNews",
         "item_count": 1,
         "id": "update-1"
+      },
+      {
+        "timestamp_cst": "9:39 AM CST",
+        "headline": "9:39 AM CST Update: Press Release: Gov. Evers Celebrates Eight Years of Evers Administra",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 9:39 AM CST: Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce ; Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his ; Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building (plus 21 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "24 new item(s) led by Press Release: Gov. Evers Celebrates Eight Years of Evers Ad",
+        "item_count": 24,
+        "id": "update-2"
       }
     ],
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "8:54 AM CST",
+    "last_checked_cst": "9:39 AM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "5:04 AM CST",
-      "message": "New since 5:04 AM CST: 1 new item(s) led by December 2026 WDVA eNews",
-      "target_id": "update-1"
+      "since_cst": "8:54 AM CST",
+      "message": "New since 8:54 AM CST: 24 new item(s) led by Press Release: Gov. Evers Celebrates Eight Years of Evers Ad",
+      "target_id": "update-2"
     }
   },
   "article_archive": {
@@ -359,10 +370,21 @@
             "summary_1line": "1 new item(s) led by December 2026 WDVA eNews",
             "item_count": 1,
             "id": "update-1"
+          },
+          {
+            "timestamp_cst": "9:39 AM CST",
+            "headline": "9:39 AM CST Update: Press Release: Gov. Evers Celebrates Eight Years of Evers Administra",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 9:39 AM CST: Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce ; Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his ; Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building (plus 21 more).",
+              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+            ],
+            "summary_1line": "24 new item(s) led by Press Release: Gov. Evers Celebrates Eight Years of Evers Ad",
+            "item_count": 24,
+            "id": "update-2"
           }
         ],
         "first_published_cst": "5:04 AM CST",
-        "last_checked_cst": "8:54 AM CST",
+        "last_checked_cst": "9:39 AM CST",
         "author_mode": "gemini_api",
         "columnist": "Auggie Kowalski",
         "writing_style": "Velvet Scalpel"
@@ -374,18 +396,82 @@
         "date": "2026-12-23",
         "category": "Cabinet Departure",
         "subject": "December 2026 WDVA eNews",
-        "headline": "A Shift in Command at Wisconsin's Veterans Affairs",
-        "subhead": "As Secretary James Bond steps down after four years, incoming leadership inherits a transformed agency processing benefits in under a day.",
+        "headline": "A Leadership Handover at the Department of Veterans Affairs",
+        "subhead": "As Secretary James Bond steps down after four years, state officials point to slashed benefit wait times and rising nursing home satisfaction scores.",
         "paragraphs": [
-          "Transitions in Madison state agencies rarely come without a stack of performance metrics to argue over, but the departure of Wisconsin Department of Veterans Affairs Secretary James Bond offers a distinct set of numbers to chew on. Announcing his retirement after four years at the helm, Bond leaves behind an agency that looks fundamentally different from the one he took over in January 2023 under Governor Tony Evers. Back then, getting a state veterans benefit application processed felt like waiting out a harsh northern winter, taking anywhere from 17 to 20 business days. Today, according to department figures, that turnaround time has dropped to a single day or less, with the Division of Veterans Benefits handling 114,984 veterans and churning through 86,033 applications.",
-          "Supporters of the outgoing administration point to these operational turnarounds as proof of effective governance and targeted investment. Beyond the speed of benefit approvals, the agency's Milwaukee Claims Office successfully helped file 10,175 federal disability claims. Meanwhile, the Veteran Outreach and Recovery Program touched the lives of 9,510 veterans, offering mental health care, substance use treatment, and crisis support through 22,688 individual case management services. For the state's veteran community, these figures represent tangible relief, keeping vulnerable individuals housed through the Veteran Housing and Recovery Program, which successfully graduated 727 participants to stable living situations.",
-          "Yet, fiscal hawks and skeptical lawmakers across the aisle traditionally eye large administrative claims with a healthy dose of Wisconsin caution. While the raw output numbers are undeniably impressive, watchdogs always ask whether these funding levels and staffing expansions are sustainable over long budget cycles, particularly as state revenues face future headwinds. The debate over agency management rarely centers on whether veterans deserve support, unanimous agreement exists on that front, but rather on how efficiently taxpayer dollars are deployed to maintain these specialized services across sprawling regional campuses.",
-          "Quality of care at the state's three veterans homes, located in Chippewa Falls, King, and Union Grove, formed another focal point of Bond's tenure. Satisfaction surveys released in December 2026 for the King and Union Grove facilities showed notable gains, with 96.8% of surveyed family members and 96.4% of residents stating they would recommend the nursing home care to others. The proportion of respondents who said they would 'definitely' recommend the homes jumped significantly compared to 2023 baselines. Improved hiring, better orientation, and sturdier staff retention efforts finally pushed resident census numbers back up after years of pandemic-era strain.",
-          "Bond was quick to share the credit, tipping his hat to his predecessor, former Secretary Mary Kolar. Kolar steered the department through the turbulent waters of COVID-19, establishing a steady baseline that allowed Bond to focus heavily on repairing frayed stakeholder relationships. Alongside institutional milestones, such as the Wisconsin Veterans Museum earning re-accreditation from the American Alliance of Museums in 2024 and an Award of Excellence from the American Association for State and Local History, the agency worked to integrate veterans back into local economies, highlighted by Secretary Bond's November visit to Air Force veteran Tim Woller and his wife Cathy at Gentle Breeze Honey Inc. in Mount Horeb.",
-          "Looking ahead, Governor-elect David Crowley has named Deborah McGrath to take over the reins at WDVA. McGrath brings a robust resume to the table as a U.S. Army veteran with 25 years of federal service, including senior leadership posts with the CIA and the U.S. Department of State. Her background also features a stint as an Army captain in South Korea, alongside degrees earned from UW-Whitewater, the U.S. Army War College, the University of Kansas, and the University of Virginia. Taking over an agency that also manages three state veterans cemeteries, which recently interred 6,669 veterans and eligible dependents while participating in Wreaths Across America, McGrath will step into a well-oiled machine that nevertheless demands constant vigilance.",
-          "As Bond heads into retirement to spend time with family, the mechanics of state government keep spinning without missing a beat. WDVA continues active recruitment for specialized staff, offering incentives like a $3,000 sign-on bonus for registered dietitians at the Union Grove home. Whether the incoming secretary can maintain these high satisfaction rates and rapid benefit processing times while navigating shifting legislative priorities remains the central question for the Capitol press corps as the new calendar year approaches."
+          "State government transitions rarely happen without a mountain of paperwork, but in the case of the Wisconsin Department of Veterans Affairs, the outgoing leadership is leaving behind a set of metrics that will frame the agency's baseline for years to come. Retiring Secretary James Bond, who took the helm in January 2023 under an appointment by Governor Tony Evers, used his final department eNews dispatch in December 2026 to catalog four years of operational overhauls, thanking veteran service organizations, county veterans service officers, and community nonprofits for pulling together to reshape how the agency runs.",
+          "Supporters of Bond’s tenure point to dramatic efficiency gains inside the Division of Veterans Benefits as his defining legacy. When Bond first took office, processing an application for state benefits took anywhere from 17 to 20 business days, a three-week bottleneck for veterans seeking financial assistance. By the close of 2026, the department reports that turnaround time has plummeted to a single business day or less, with the division serving 114,984 Wisconsin veterans and processing 86,033 applications over the span.",
+          "On the residential and healthcare front, proponents emphasize similar upward trends across the state's three veterans homes located in Chippewa Falls, King, and Union Grove. Satisfaction surveys released in December 2026 show that among families surveyed at King and Union Grove, 96.8 percent would recommend the facilities to others, while the share of respondents who said they would \"definitely\" recommend the homes jumped significantly compared to 2023 baseline figures. Agency officials attribute these high marks to targeted improvements in hiring, staff orientation, and employee retention, which in turn have allowed both facilities to steadily grow their resident census.",
+          "Fiscal hawks and cautious budget watchers, however, typically look past the celebratory survey results to examine long-term sustainability and the persistent challenges of running state-operated healthcare facilities. While census numbers are rising at King and Union Grove, nursing homes across the upper Midwest continue to grapple with severe labor market pressures, requiring ongoing sign-on bonuses, such as the $3,000 incentive offered for registered dietitians at Union Grove, and competitive pay structures that place a permanent strain on the state ledger. Skeptics note that maintaining high staff-to-resident ratios without inflating operating deficits remains a perpetual balancing act for any incoming administration.",
+          "Beyond institutional healthcare, the department’s outreach footprint expanded visibly during Bond’s tenure. The Veteran Outreach and Recovery Program handled 9,510 veterans dealing with mental health needs, substance use treatment, crisis support, and case management, logging a total of 22,688 individual case management services. Meanwhile, the Veteran Housing and Recovery Program helped 727 participants transition out of homelessness into stable housing, and the Milwaukee Claims Office assisted in filing 10,175 federal disability and benefits claims.",
+          "Bond’s exit also brings full circle a period of steady leadership that followed his predecessor, former Secretary Mary Kolar. Bond served as deputy under Kolar, helping steer the agency through the acute phases of the COVID-19 pandemic before stepping up to the top job in 2023. In his farewell remarks, Bond credited Kolar as a steadfast leader and thanked Governor Evers for prioritizing funding and giving a legislative voice to veterans who had previously felt overlooked.",
+          "Stepping into this vacancy is Governor-elect David Crowley’s designated choice, Deborah McGrath. McGrath brings a distinct resume to the post, featuring 25 years of federal service, senior leadership roles with the Central Intelligence Agency and the U.S. Department of State, and a background as a U.S. Army captain who served in South Korea. Her academic credentials include degrees from UW-Whitewater, the U.S. Army War College, the University of Kansas, and the University of Virginia, setting up a leadership handoff from an internal state agency veteran to a nationally experienced security and administrative leader.",
+          "As the calendar turns, the immediate focus shifts to the legislative confirmation process for McGrath and whether the incoming leadership team can maintain the accelerated benefit turnaround times and high resident satisfaction scores established over the last four years. With veteran advocates watching closely to see if the momentum holds, the Department of Veterans Affairs enters 2026 with a new captain at the helm and a high bar set by her predecessor."
         ],
-        "bottom_line": "Watch for Deborah McGrath's formal confirmation hearings and initial budget proposals when the Wisconsin Legislature gavels back into session in January 2027.",
+        "bottom_line": "Watch for the state Senate confirmation hearings in early 2027, where incoming WDVA Secretary-Designate Deborah McGrath will face lawmakers to outline her operational priorities and budget expectations for the agency.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-deborah-mcgrath-dva",
+        "date": "2026-12-23",
+        "category": "Cabinet Appointment",
+        "subject": "Deborah McGrath — Secretary",
+        "headline": "A New Guard at Wisconsin's Department of Veterans Affairs",
+        "subhead": "As Secretary James Bond steps down after four years, incoming Governor-elect David Crowley taps veteran Deborah McGrath to helm an agency handling thousands of state claims and care facilities.",
+        "paragraphs": [
+          "Transitions in Madison rarely lack for moving parts, but the shifting of the guard at the Wisconsin Department of Veterans Affairs carries a particularly heavy roster of operational baggage. Outgoing Secretary James Bond is closing the book on a four-year run that began in January 2023 under Governor Tony Evers. Bond's tenure was defined by a heavy push to stabilize the agency's regional relationships and slash application backlogs. When Bond took the reins, veterans looking to tap state benefits routinely found themselves staring down a sluggish 17-to-20-day wait. By the time his farewell notice hit inboxes in late December 2026, that processing window had compressed down to a single day or less.",
+          "Stepping into that cleared runway is Deborah McGrath, whose appointment was announced on December 17, 2026, by Governor-elect David Crowley. McGrath arrives in Madison with a dense federal resume spanning a quarter-century of public service. A U.S. Army veteran who once served as an Army captain stationed in South Korea, McGrath's background includes high-level intelligence and diplomatic postings with both the Central Intelligence Agency and the U.S. Department of State. Her academic credentials are similarly sprawling, featuring degrees earned from UW-Whitewater, the U.S. Army War College, the University of Kansas, and the University of Virginia.",
+          "For supporters of the incoming administration, McGrath's sprawling intelligence and diplomatic background represents a major operational coup. Fiscal hawks and veteran advocates who watch the department closely will note that administrative pedigree is one thing, but managing brick-and-mortar care facilities across Wisconsin is entirely another. Bond leaves behind a department that recently posted strong numbers on its 2026 satisfaction surveys, boasting high marks at the state veterans homes in King and Union Grove, alongside a third facility in Chippewa Falls. Family recommendation rates at those nursing care facilities climbed significantly, hovering near 97 percent in the most recent reporting cycle, which helped push census numbers back up after years of pandemic-era strain.",
+          "Yet the incoming secretary will immediately inherit a sprawling operational footprint that goes far beyond nursing care. The agency's Division of Veterans Benefits processed more than 86,000 applications over recent years while serving nearly 115,000 individuals. Meanwhile, the Milwaukee Claims Office ground through more than 10,000 federal disability filings, and specialized support outfits like the Veteran Outreach and Recovery Program managed thousands of mental health and crisis cases. Keeping those intake pipelines moving at a sub-24-hour clip will be an immediate test for an administrator whose career was forged in the quieter corridors of the federal security apparatus rather than state-level social services.",
+          "Supporters argue that McGrath's deep institutional familiarity with complex federal bureaucracies makes her uniquely qualified to wrestle with the U.S. Department of Veterans Affairs on behalf of Wisconsin service members. Navigating the labyrinth of federal healthcare and pension systems has historically been one of the steepest hurdles for local veterans, and having a leader with direct CIA and State Department experience could give the state added leverage in Washington. Furthermore, her background as a former Army captain means she speaks the language of the rank-and-file veterans the agency is statutorily bound to serve.",
+          "Skeptics, however, point out that managing an agency deeply rooted in local communities requires a distinct touch compared to handling overseas intelligence or diplomatic briefs. Wisconsin's veteran network relies heavily on grassroots collaboration with County Veterans Service Officers, local non-profits, and small business owners like Air Force veteran Tim Woller, who runs Gentle Breeze Honey in Mount Horeb. Ensuring that a high-flying federal appointee remains deeply tethered to rural CVSOs in northern counties and local VFW halls will be a vital metric for lawmakers keeping an eye on the transition.",
+          "Bond's departure also marks the end of a continuous line of leadership stretching back through former Secretary Mary Kolar, who steered the agency through the roughest waters of the COVID-19 pandemic. Kolar was a tough act to follow, according to departing officials, and Bond successfully maintained that steady hand while bolstering staffing at the state's veteran homes and driving up morale. McGrath will inherit a department that is undeniably healthier financially and operationally than it was four years ago, but maintaining that momentum requires warding off complacency.",
+          "As the calendar turns to January 2027 and the Crowley administration takes full control of the state apparatus, all eyes will shift to how quickly McGrath can transition from national security briefings to the nitty-gritty realities of state agency budgeting and nursing home staffing ratios. The systems are running smoothly for now, but in Madison, a well-oiled machine can throw a gasket the moment new leadership stops watching the gauges."
+        ],
+        "bottom_line": "Watch for Deborah McGrath's confirmation hearings and early policy rollouts when the Wisconsin Legislature reconvenes in January 2027, where lawmakers will press the incoming secretary on maintaining sub-day benefit processing times and nursing home staffing levels.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-mary-kolar-dva",
+        "date": "2026-12-23",
+        "category": "Cabinet Departure",
+        "subject": "Mary Kolar — Secretary",
+        "headline": "Leadership Handover at Wisconsin Department of Veterans Affairs Brings New Faces and Big Backlogs to Clear",
+        "subhead": "As outgoing Secretary James Bond steps down, Governor-elect David Crowley taps Army veteran Deborah McGrath to lead an agency managing over 114,000 state veterans.",
+        "paragraphs": [
+          "Transitions in Madison rarely happen quietly, and the end of 2026 brings a major leadership shift at the Wisconsin Department of Veterans Affairs. Outgoing Secretary James Bond is hanging up his hat after a four-year tenure marked by significant administrative cleanup, paving the way for incoming Secretary-Designate Deborah McGrath. For an agency that touches the lives of tens of thousands of former service members through housing, mental health programs, and state-run nursing homes, the handoff sets a critical benchmark for state government operations.",
+          "Looking back at his tenure starting in January 2023, Bond pointed to substantial operational gains, particularly in shrinking application wait times. According to department data, the Division of Veterans Benefits processed 86,033 applications with an average turnaround of one to two business days, a massive improvement from the 17 to 20 days it took when Bond first took office. Supporters and fiscal watchdogs alike note that getting benefits into the hands of veterans in under 48 hours instead of nearly three weeks represents a stark, measurable efficiency gain for state bureaucracy.",
+          "Beyond fast-tracking paperwork, the department's footprint expanded across multiple specialized fronts. The Milwaukee Claims Office assisted in filing 10,175 federal claims, while the Veteran Outreach and Recovery Program delivered 22,688 case management services to 9,510 individuals dealing with mental health or substance use challenges. Additionally, the Veteran Housing and Recovery Program helped 727 veterans transition into stable housing, and state veterans cemeteries interred 6,669 veterans and eligible dependents while logging 4,835 pre-registrations for the future.",
+          "Supporters of the outgoing administration argue that these numbers prove targeted state spending directly combats veteran homelessness and suicide risks. They point to the 2026 satisfaction surveys at the state veterans homes in King and Union Grove, where 96.4 percent of members and 96.8 percent of families said they would recommend the facilities, as proof that years of struggling with hiring, orientation, and staff retention have turned a decisive corner. For advocates, steady leadership under Bond and his predecessor, former Secretary Mary Kolar, successfully steered the massive agency through the brutal operational constraints of the COVID-19 pandemic.",
+          "Skeptics and fiscal hawks, however, urge caution against viewing state-run veteran services through rose-colored glasses. While census numbers are indeed rising at the King and Union Grove facilities, independent budget watchers point out that maintaining high-acuity nursing care for an aging veteran population remains a permanent financial balancing act. State legislators routinely grill agency heads over long-term structural costs, inflationary pressures on medical supplies, and the perpetual struggle to recruit specialized healthcare workers, such as the registered dietitians currently being recruited with three-thousand-dollar sign-on bonuses at Union Grove.",
+          "Stepping into this complex operational arena is Secretary-Designate Deborah McGrath, whose appointment was announced by Governor-elect David Crowley. McGrath brings a heavy resume to the table as a U.S. Army veteran with 25 years of federal service, including senior leadership roles with the CIA and the U.S. Department of State. A former Army captain in South Korea, McGrath holds degrees from UW-Whitewater, the U.S. Army War College, the University of Kansas, and the University of Virginia, giving her deep administrative experience in handling massive bureaucratic structures.",
+          "McGrath will inherit not only Bond's successes but also the ongoing challenges of managing three sprawling veterans homes at Chippewa Falls, King, and Union Grove, alongside regional offices in Milwaukee and Madison. While her federal intelligence and diplomatic background guarantees she understands large-scale organizational management, lawmakers from both sides of the aisle will be watching closely to see how her national security pedigree translates to frontline constituent services for local farmers, small business owners like Mount Horeb honey producer Tim Woller, and elderly veterans needing daily nursing care.",
+          "As James Bond departs to enjoy retirement and spend time with family, the mechanics of Wisconsin veterans affairs shift to a new command structure. The transition occurs against a backdrop of national recognition, including the American Alliance of Museums re-accrediting the Wisconsin Veterans Museum in 2024, but the true test for McGrath will be sustaining those high marks while keeping the budget balanced. Capitol observers will watch how the state senate handles her confirmation process and whether the agency can maintain its breakneck one-day application processing speed under new leadership."
+        ],
+        "bottom_line": "Watch for the Wisconsin State Senate committee hearings on Deborah McGrath's confirmation in early 2027, where lawmakers will press the incoming secretary on nursing home staffing budgets and maintenance backlogs across the Chippewa Falls, King, and Union Grove facilities.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-james-bond-dva",
+        "date": "2026-12-23",
+        "category": "Cabinet Departure",
+        "subject": "James Bond — Secretary",
+        "headline": "A Shift in Command: James Bond Departs Wisconsin Veterans Affairs as Deborah McGrath Steps In",
+        "subhead": "Outgoing Secretary James Bond points to dramatic cuts in benefit processing times over four years, while Governor-elect David Crowley tees up a 25-year federal veteran to take the helm.",
+        "paragraphs": [
+          "When James Bond took over the Wisconsin Department of Veterans Affairs in January 2023, state benefit applications sat on desks for nearly three weeks. By the time Bond announced his retirement in December 2026, those same filings cleared in a day or less. Over a four-year tenure that prioritized repairing stakeholder trust and tightening operational efficiency, Bond's Division of Veterans Benefits processed 86,033 applications and served 114,984 state veterans, marking a radical drop from the 17-to-20-day turnaround he inherited from his predecessor, former Secretary Mary Kolar.",
+          "Bond's departure closes a chapter defined by measurable output across a sprawling agency. Beyond standard paperwork, the department's Milwaukee Claims Office helped file 10,175 federal disability and benefits claims, while the Veteran Outreach and Recovery Program delivered 22,688 case management services to 9,510 individuals. On the housing front, the Veteran Housing and Recovery Program transitioned 727 veterans into stable housing, offering a concrete path away from homelessness. Meanwhile, the state's three veterans cemeteries at King, Spooner, and Union Grove interred 6,669 veterans and eligible dependents.",
+          "Supporters of Bond’s administration point to the sweeping turnaround at the state's three veterans homes in Chippewa Falls, King, and Union Grove as his signature achievement. Nursing home placement is notoriously stressful for families, yet the 2026 satisfaction surveys at King and Union Grove showed that 96.8% of families and 96.4% of members would recommend the facilities. More crucially, the percentage of respondents who said they would \"definitely\" recommend the homes jumped significantly since 2023, climbing from 75.8% to 85.7% for families and from 47.8% to 76.4% for members. Improved hiring, orientation, and retention directly fueled rising censuses at King and Union Grove.",
+          "Fiscal hawks and perpetual critics of state administration, however, routinely scrutinize whether these high-level metrics mask deeper structural staffing shortages across Wisconsin institutions. While Bond credited enhanced oversight surveys and targeted investments supported by Governor Tony Evers for stabilizing the homes, legislative watchdogs often press state agencies on long-term sustainability costs, especially as sign-on bonuses like the $3,000 incentive offered for registered dieticians at Union Grove become standard practice to combat chronic caregiver shortages. Maintaining high standards of care while managing state payroll growth remains a delicate balancing act for any incoming administration.",
+          "Looking outward, Bond also used his final weeks in office to spotlight local commerce, touring Gentle Breeze Honey Inc. in Mount Horeb with Air Force veteran Tim Woller and his wife, Cathy. The visit underscored the economic engine of veteran entrepreneurship, tying state agency outreach directly to civilian transition support. Woller, who served 20 years in the Air Force before taking over the family business started by his father Eugene in 1991, represents the exact type of local integration the department aims to foster.",
+          "With Bond stepping down to spend time with family and enjoy retirement, the leadership baton is set to pass to Deborah McGrath. Governor-elect David Crowley announced that McGrath will take over as the next Secretary of the Wisconsin Department of Veterans Affairs. McGrath brings a formidable resume to the post, featuring 25 years of federal service as a U.S. Army veteran, senior leadership roles with the Central Intelligence Agency and the U.S. Department of State, and service as an Army captain in South Korea. Her academic credentials include degrees from UW-Whitewater, the U.S. Army War College, the University of Kansas, and the University of Virginia.",
+          "McGrath inherits an agency that has regained considerable operational momentum but faces permanent oversight challenges regarding nursing home care, regional claims processing, and outreach funding. Kolar provided a steady hand through the COVID-19 pandemic, Bond pared down application backlogs to mere hours, and now McGrath must prove her national security and diplomatic background translates effectively to managing Wisconsin's sprawling network of veteran services.",
+          "As the calendar turns to January 2027, the transition places a seasoned federal operative at the center of state-level veteran advocacy. Whether McGrath can maintain the soaring satisfaction ratings at the state veterans homes while continuing the rapid benefit processing rates established under Bond will define the opening act of Crowley's incoming administration."
+        ],
+        "bottom_line": "Watch for Deborah McGrath's formal confirmation hearings and policy priorities when she takes office in January 2027, alongside any early legislative budget adjustments for state veterans homes.",
         "source_urls": [],
         "generated_by": "gemini_api"
       },
@@ -1257,6 +1343,26 @@
     ]
   },
   "special_reports": [
+    {
+      "slug": "governor-updates-december-2026-wdva-enews",
+      "date": "2026-12-23",
+      "category": "Cabinet Departure",
+      "subject": "December 2026 WDVA eNews",
+      "headline": "Secretary James Bond Departs Wisconsin Department of Veterans Affairs After Four-Year Tenure",
+      "subhead": "As Secretary James Bond steps down into retirement, incoming leader Deborah McGrath prepares to take the helm of an agency reporting dramatic shifts in application turnaround times and rising facility occupancy.",
+      "paragraphs": [
+        "State government in Wisconsin moves at its own steady pace, but leadership changes at the top of the Department of Veterans Affairs always command attention from the Capitol press corps to the local VFW hall. After leading the agency since January 2023, Secretary James Bond is stepping down to spend time with his family and enjoy retirement. His departure closes out a four-year chapter marked by sweeping administrative overhauls, major reductions in benefit application backlogs, and high-profile recognition for the state's veterans homes and museum.",
+        "Looking back at his tenure, Bond pointed to the transformation of the Division of Veterans Benefits as a primary milestone. When he first took office under Governor Tony Evers, veterans submitting state benefit applications faced a frustrating wait of 17 to 20 days. By the end of his term, that processing time dropped to a day or less, with the division serving 114,984 Wisconsin veterans and processing 86,033 applications. Fiscal hawks and oversight watchdogs generally praise such efficiency gains, noting that administrative backlogs previously left veterans waiting nearly three weeks for vital support.",
+        "Supporters of Bond's tenure also highlight the tangible impacts on housing, mental health, and memorial services across the state. The Milwaukee Claims Office helped file 10,175 federal disability and benefits claims, while the Veteran Outreach and Recovery Program delivered mental health care, substance use treatment, and crisis support to 9,510 veterans, logging 22,688 case management services. Additionally, the Veteran Housing and Recovery Program helped 727 veterans transition to stable housing, and the state's three veterans cemeteries interred 6,669 veterans and their eligible dependents while pre-registering another 4,835.",
+        "Yet, despite broad support from veterans service organizations and community stakeholders, fiscal conservatives and legislative budget writers frequently scrutinize the long-term sustainability of state-run care facilities. Operating skilled nursing facilities at King, Union Grove, and Chippewa Falls demands constant vigilance over staffing, retention, and state subsidies. During Bond's watch, however, the administration reported positive metrics, noting that all three veterans homes received strong oversight surveys, improved hiring practices, and rising census numbers at King and Union Grove.",
+        "Those operational improvements were underscored by the 2026 satisfaction surveys released in mid-December. Among family members surveyed at the King and Union Grove homes, 96.8 percent stated they would definitely or probably recommend the facility to another veteran in need, up sharply from previous years. Bond, reflecting on his time in public service, credited the collaborative spirit of the wider Wisconsin veteran community, local veterans service officers, and former Secretary Mary Kolar, whom Bond served under as deputy before succeeding her.",
+        "Looking ahead, Governor-elect David Crowley has named Deborah McGrath as the incoming Secretary-Designate of the Wisconsin Department of Veterans Affairs. McGrath brings a robust resume to the post, featuring 25 years of federal service as a U.S. Army veteran, senior leadership roles with the Central Intelligence Agency and the U.S. Department of State, and service as an Army captain in South Korea. Her academic credentials include degrees from UW-Whitewater, the U.S. Army War College, the University of Kansas, and the University of Virginia.",
+        "As McGrath prepares to take over the agency, lawmakers and veterans advocates will be watching closely to see how the department maintains its rapid benefit turnaround times while managing ongoing care facility operations. With complex federal coordination needs and rising community expectations, the incoming secretary steps into a role where administrative execution directly dictates the daily well-being of thousands of Wisconsin families who answered the nation's call."
+      ],
+      "bottom_line": "Watch for the formal legislative confirmation hearings and transition timeline as Secretary-Designate Deborah McGrath assumes leadership of WDVA following James Bond's retirement.",
+      "source_urls": [],
+      "generated_by": "gemini_api"
+    },
     {
       "slug": "cabinet-profile-deborah-mcgrath-dva",
       "date": "2026-12-23",
@@ -2189,8 +2295,8 @@
   "digest_state": {
     "date_cst": "2026-12-23",
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "8:54 AM CST",
-    "seen_count": 239
+    "last_checked_cst": "9:39 AM CST",
+    "seen_count": 263
   },
   "budget_requests": [
     {
@@ -61007,6 +61113,26 @@
   ],
   "governor_updates": [
     {
+      "id": "gov-gd-1",
+      "title": "Press Release: Gov. Evers Delivers Over $12 Billion in Real, Meaningful Tax Relief for Wisconsinites During His Time in Office",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-23",
+      "published_cst": "9:37 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 23, 2026 Contact: GovPress@wisconsin.gov **Promises Made, Promises Kept** Gov. Evers Delivers Over $12 Billion in Real, Meaningful Tax R elief for Wisconsin ites During His Time in Office Governor celebrates delivering about $12.7 billion in tax relief for individuals and businesses and over $2.5 billion in ongoing relief for taxpayers every year going forward MADISON — Gov. Tony Evers",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ecdd",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
       "id": "gov-brk-december-2026-wdva-enews",
       "title": "December 2026 WDVA eNews",
       "category": "Cabinet Departure",
@@ -61031,7 +61157,7 @@
       "cabinet_extracted": true
     },
     {
-      "id": "gov-gd-1",
+      "id": "gov-gd-2",
       "title": "Press Release: READ: Gov. Evers Sends Letter to Trump Administration Demanding USDA Withdraw New Rule that Will Kick Millions of Families, Kids, and Seniors Off Critical Food Assistance",
       "category": "Press Release",
       "agencies": [
@@ -61079,7 +61205,7 @@
       "cabinet_extracted": true
     },
     {
-      "id": "gov-gd-4",
+      "id": "gov-gd-5",
       "title": "Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with a Legacy of Investing in Agriculture and Connecting the Dots between Farmers, Businesses, and Consumers",
       "category": "Cabinet Departure",
       "agencies": [
@@ -61100,7 +61226,7 @@
       "cabinet_extracted": true
     },
     {
-      "id": "gov-gd-5",
+      "id": "gov-gd-6",
       "title": "Press Release: EDUCATION GOVERNOR: Gov. Evers Celebrates Administration’s Efforts to Do What’s Best for Kids Since Day One",
       "category": "Press Release",
       "agencies": [
@@ -61120,7 +61246,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-2",
+      "id": "gov-gd-3",
       "title": "Press Release: Gov. Evers, Evers Administration Celebrate Vision 2030 Initiative’s Success Modernizing Statewide Workforce and Workplaces",
       "category": "Press Release",
       "agencies": [
@@ -61140,7 +61266,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-3",
+      "id": "gov-gd-4",
       "title": "Press Release: Gov. Evers Bolsters Healthcare Industry, Invests in Healthier Communities, Defends Wisconsinites’ Basic Freedoms and Access to Healthcare Over Eight Years in Office",
       "category": "Press Release",
       "agencies": [
@@ -61160,7 +61286,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-10",
+      "id": "gov-gd-11",
       "title": "Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his Time in Office",
       "category": "Press Release",
       "agencies": [
@@ -61182,7 +61308,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-6",
+      "id": "gov-gd-7",
       "title": "A/E Selection Opportunity Notice",
       "category": "Press Release",
       "agencies": [
@@ -61204,7 +61330,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-7",
+      "id": "gov-gd-8",
       "title": "DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin Schools and Libraries Through the TEACH Program/Tech Corner - December 2026",
       "category": "Press Release",
       "agencies": [
@@ -61226,7 +61352,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-8",
+      "id": "gov-gd-9",
       "title": "Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities Across Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -61246,7 +61372,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-9",
+      "id": "gov-gd-10",
       "title": "Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce Challenges, Bolster Statewide Economy",
       "category": "Press Release",
       "agencies": [
@@ -61266,7 +61392,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-14",
+      "id": "gov-gd-15",
       "title": "Press Release: Gov. Evers Does More to Expand High-Speed Internet Access in Wisconsin than Any Other Administration in State History",
       "category": "Press Release",
       "agencies": [
@@ -61286,7 +61412,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-11",
+      "id": "gov-gd-12",
       "title": "Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building Commission Approves $90 Million in Projects Across Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -61306,7 +61432,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-12",
+      "id": "gov-gd-13",
       "title": "Press Release: Gov. Evers Grants 135 Pardons, Bringing Total Pardons Granted to 2,653",
       "category": "Press Release",
       "agencies": [
@@ -61326,7 +61452,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-13",
+      "id": "gov-gd-14",
       "title": "Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's Long-Standing PFAS Contamination",
       "category": "Press Release",
       "agencies": [
@@ -61346,7 +61472,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-20",
+      "id": "gov-gd-21",
       "title": "Press Release: Gov. Evers Supports Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry",
       "category": "Press Release",
       "agencies": [
@@ -61366,7 +61492,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-21",
+      "id": "gov-gd-22",
       "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State",
       "category": "Press Release",
       "agencies": [
@@ -61386,7 +61512,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-22",
+      "id": "gov-gd-23",
       "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State",
       "category": "Press Release",
       "agencies": [
@@ -61406,7 +61532,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-15",
+      "id": "gov-gd-16",
       "title": "Press Release: Gov. Evers Delivers Radio Address, Celebrates Eight Years of Accomplishments",
       "category": "Press Release",
       "agencies": [
@@ -61426,7 +61552,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-16",
+      "id": "gov-gd-17",
       "title": "Press Release: Gov. Evers Recognizes WHEFA’s 2026 Impact in Expanding Affordable Capital Access for Wisconsin Nonprofits",
       "category": "Press Release",
       "agencies": [
@@ -61446,7 +61572,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-17",
+      "id": "gov-gd-18",
       "title": "Women’s Council Launches Status of Women in Wisconsin Dashboard",
       "category": "Boards & Commissions",
       "agencies": [
@@ -61466,7 +61592,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-19",
+      "id": "gov-gd-20",
       "title": "Press Release: ICYMI: Gov. Evers, WEDC Celebrate Groundbreaking of Realta’s New Corporate Headquarters and Research and Development Facility in Madison",
       "category": "Press Release",
       "agencies": [
@@ -61486,7 +61612,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-24",
+      "id": "gov-gd-25",
       "title": "Press Release: Gov. Evers, DATCP Announce Latest Round of Grants to Help Provide Healthy, Locally Sourced, and Culturally Relevant Food to Thousands of Tribal Elders and Their Families",
       "category": "Press Release",
       "agencies": [
@@ -61546,7 +61672,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-23",
+      "id": "gov-gd-24",
       "title": "WHRH Chapter 468 Reasonable Accommodations",
       "category": "Press Release",
       "agencies": [
