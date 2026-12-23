@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-23T18:34:12+00:00",
+    "generated_at_utc": "2026-12-23T19:54:12+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -55,7 +55,7 @@
       "solicitations": 10,
       "public_notices": 10,
       "public_meetings": 6,
-      "governor_updates": 28,
+      "governor_updates": 29,
       "cabinet_tracker": 18,
       "lobbyists": 820,
       "governors_office": 6
@@ -272,10 +272,10 @@
         "ok": true,
         "http_status": 200,
         "raw_links_found": 25,
-        "matched_count": 28,
-        "count": 28,
+        "matched_count": 29,
+        "count": 29,
         "error": "",
-        "checked_at_utc": "2026-12-23T18:34:12+00:00"
+        "checked_at_utc": "2026-12-23T19:54:12+00:00"
       },
       {
         "source": "Eye on Lobbying - Lobbyists (2025REG)",
@@ -292,13 +292,13 @@
       }
     ],
     "breaking_refresh": {
-      "checked_at_utc": "2026-12-23T18:34:12+00:00",
-      "subject": "Press Release: Gov. Evers, First Lady Welcome Wisconsinites for a Virtual Tour of 2026 Holiday Decorations at the Wisconsin Executive Residence",
-      "sender": "Gov Evers Press <GovPress@evers.wi.gov>",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/40a7c64",
+      "checked_at_utc": "2026-12-23T19:54:12+00:00",
+      "subject": "[WisconsinEye] Login Details",
+      "sender": "info@wiseye.org",
+      "url": "",
       "new_bulletins": 1,
       "new_cabinet_changes": 0,
-      "elapsed_s": 3.01
+      "elapsed_s": 2.33
     }
   },
   "digest": {
@@ -366,18 +366,29 @@
         "summary_1line": "24 new item(s) led by DET Connections - 2027 Governor's Cybersecurity Summit/Gover",
         "item_count": 24,
         "id": "update-5"
+      },
+      {
+        "timestamp_cst": "1:54 PM CST",
+        "headline": "1:54 PM CST Update: [WisconsinEye] Login Details",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 1:54 PM CST: [WisconsinEye] Login Details.",
+          "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+        ],
+        "summary_1line": "1 new item(s) led by [WisconsinEye] Login Details",
+        "item_count": 1,
+        "id": "update-6"
       }
     ],
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "12:34 PM CST",
+    "last_checked_cst": "1:54 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "12:04 PM CST",
-      "message": "New since 12:04 PM CST: 24 new item(s) led by DET Connections - 2027 Governor's Cybersecurity Summit/Gover",
-      "target_id": "update-5"
+      "since_cst": "12:34 PM CST",
+      "message": "New since 12:34 PM CST: 1 new item(s) led by [WisconsinEye] Login Details",
+      "target_id": "update-6"
     }
   },
   "article_archive": {
@@ -447,10 +458,21 @@
             "summary_1line": "24 new item(s) led by DET Connections - 2027 Governor's Cybersecurity Summit/Gover",
             "item_count": 24,
             "id": "update-5"
+          },
+          {
+            "timestamp_cst": "1:54 PM CST",
+            "headline": "1:54 PM CST Update: [WisconsinEye] Login Details",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 1:54 PM CST: [WisconsinEye] Login Details.",
+              "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+            ],
+            "summary_1line": "1 new item(s) led by [WisconsinEye] Login Details",
+            "item_count": 1,
+            "id": "update-6"
           }
         ],
         "first_published_cst": "5:04 AM CST",
-        "last_checked_cst": "12:34 PM CST",
+        "last_checked_cst": "1:54 PM CST",
         "author_mode": "gemini_api",
         "columnist": "Auggie Kowalski",
         "writing_style": "Velvet Scalpel"
@@ -2360,8 +2382,8 @@
   "digest_state": {
     "date_cst": "2026-12-23",
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "12:34 PM CST",
-    "seen_count": 316
+    "last_checked_cst": "1:54 PM CST",
+    "seen_count": 317
   },
   "budget_requests": [
     {
@@ -61336,6 +61358,27 @@
       "cabinet_change_type": ""
     },
     {
+      "id": "gov-brk-wisconsineye-login-details",
+      "title": "[WisconsinEye] Login Details",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-23",
+      "published_cst": "1:54 PM CST",
+      "status": "Press Release",
+      "summary": "Username: jszczerb+ksd@gmail.com Use the password you set at registration to login. https://track.pstmrk.it/3ts/wiseye.org%2Fsign-in%2F/uIcjAQ/B0LKAQ/AQ/a5aae89b-9aed-42ca-aa73-bf155d908424/1/lXo5oSZf4C Forgot your password? Visit the following address to reset your password: https://track.pstmrk.it/3ts/wiseye.org%2Fwp-login.php%3Faction%3Drp%26key%3DibCGOwJgH340tWXLqnNf%26login%3Djszczerb%252Bksd%2540gmail.com/uIcjA",
+      "full_text": "Username: jszczerb+ksd@gmail.com\nUse the password you set at registration to login.\nhttps://track.pstmrk.it/3ts/wiseye.org%2Fsign-in%2F/uIcjAQ/B0LKAQ/AQ/a5aae89b-9aed-42ca-aa73-bf155d908424/1/lXo5oSZf4C\nForgot your password? Visit the following address to reset your password:\nhttps://track.pstmrk.it/3ts/wiseye.org%2Fwp-login.php%3Faction%3Drp%26key%3DibCGOwJgH340tWXLqnNf%26login%3Djszczerb%252Bksd%2540gmail.com/uIcjAQ/B0LKAQ/AQ/a5aae89b-9aed-42ca-aa73-bf155d908424/2/PLgogKj-Kp",
+      "url": "",
+      "source_host": "forwarded_email",
+      "source": "breaking_email",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
       "id": "gov-gd-1",
       "title": "Press Release: Gov. Evers, First Lady Welcome Wisconsinites for a Virtual Tour of 2026 Holiday Decorations at the Wisconsin Executive Residence",
       "category": "Press Release",
@@ -62042,7 +62085,7 @@
       "status": "Announced",
       "announced_date": "2026-12-22",
       "source_url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/43749ac",
-      "background": "DATCP Secretary who concluded decades of public service leaving the Evers Administration with a legacy of investing in agriculture and connecting farmers, businesses, and consumers.",
+      "background": "DATCP Secretary whose tenure under the Evers Administration was marked by record growth in agriculture exports, strengthening agency services, and creating innovative programs while concluding decades of public service.",
       "data_origin": "auto_extracted"
     },
     {

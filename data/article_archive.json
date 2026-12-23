@@ -66,10 +66,21 @@
             "summary_1line": "24 new item(s) led by DET Connections - 2027 Governor's Cybersecurity Summit/Gover",
             "item_count": 24,
             "id": "update-5"
+          },
+          {
+            "timestamp_cst": "1:54 PM CST",
+            "headline": "1:54 PM CST Update: [WisconsinEye] Login Details",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 1:54 PM CST: [WisconsinEye] Login Details.",
+              "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+            ],
+            "summary_1line": "1 new item(s) led by [WisconsinEye] Login Details",
+            "item_count": 1,
+            "id": "update-6"
           }
         ],
         "first_published_cst": "5:04 AM CST",
-        "last_checked_cst": "12:34 PM CST",
+        "last_checked_cst": "1:54 PM CST",
         "author_mode": "gemini_api",
         "columnist": "Auggie Kowalski",
         "writing_style": "Velvet Scalpel"

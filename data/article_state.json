@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-23",
   "first_published_cst": "5:04 AM CST",
-  "last_checked_cst": "12:34 PM CST",
+  "last_checked_cst": "1:54 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -165,6 +165,7 @@
     "executive_actions:exec-2025-9|2025 wisconsin act 240 - 2026-04-10",
     "governor_updates:gov-brk-december-2026-wdva-enews|december 2026 wdva enews",
     "governor_updates:gov-brk-gov-elect-crowley-announces-third-round-|gov.-elect crowley: announces third round of key cabinet appointments",
+    "governor_updates:gov-brk-wisconsineye-login-details|[wisconsineye] login details",
     "governor_updates:gov-gd-10|det connections - 2027 governor's cybersecurity summit/government experience award winner/",
     "governor_updates:gov-gd-10|press release: gov. evers celebrates eight years of evers administration efforts to addres",
     "governor_updates:gov-gd-10|press release: gov. evers improves thousands of miles of roads, highways, and local infras",
@@ -385,18 +386,29 @@
         "summary_1line": "24 new item(s) led by DET Connections - 2027 Governor's Cybersecurity Summit/Gover",
         "item_count": 24,
         "id": "update-5"
+      },
+      {
+        "timestamp_cst": "1:54 PM CST",
+        "headline": "1:54 PM CST Update: [WisconsinEye] Login Details",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 1:54 PM CST: [WisconsinEye] Login Details.",
+          "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+        ],
+        "summary_1line": "1 new item(s) led by [WisconsinEye] Login Details",
+        "item_count": 1,
+        "id": "update-6"
       }
     ],
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "12:34 PM CST",
+    "last_checked_cst": "1:54 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "12:04 PM CST",
-      "message": "New since 12:04 PM CST: 24 new item(s) led by DET Connections - 2027 Governor's Cybersecurity Summit/Gover",
-      "target_id": "update-5"
+      "since_cst": "12:34 PM CST",
+      "message": "New since 12:34 PM CST: 1 new item(s) led by [WisconsinEye] Login Details",
+      "target_id": "update-6"
     }
   }
 }
