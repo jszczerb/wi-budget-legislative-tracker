@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-22",
   "first_published_cst": "5:21 AM CST",
-  "last_checked_cst": "5:17 PM CST",
+  "last_checked_cst": "7:43 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -196,6 +196,7 @@
     "governor_updates:gov-62360962|www.crowleyforwi.com/privacy",
     "governor_updates:gov-63107393|wisconsindot.gov",
     "governor_updates:gov-69715115|flickr.com/photos/widatcp",
+    "governor_updates:gov-brk-gov-elect-crowley-announces-third-round-|gov.-elect crowley: announces third round of key cabinet appointments",
     "governor_updates:gov-gd-10|press release: gov. evers concludes final state building commission meeting as chair, anno",
     "governor_updates:gov-gd-10|press release: gov. evers, psc announce establishment of new french island water utility t",
     "governor_updates:gov-gd-11|press release: gov. evers does more to expand high-speed internet access in wisconsin than",
@@ -354,18 +355,29 @@
         "summary_1line": "27 new item(s) led by Press Release: Gov. Evers Concludes Final State Building Com",
         "item_count": 27,
         "id": "update-3"
+      },
+      {
+        "timestamp_cst": "7:43 PM CST",
+        "headline": "7:43 PM CST Update: Gov.-elect Crowley: Announces third round of key cabinet appointment",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 7:43 PM CST: Gov.-elect Crowley: Announces third round of key cabinet appointments.",
+          "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+        ],
+        "summary_1line": "1 new item(s) led by Gov.-elect Crowley: Announces third round of key cabinet app",
+        "item_count": 1,
+        "id": "update-4"
       }
     ],
     "first_published_cst": "5:21 AM CST",
-    "last_checked_cst": "5:17 PM CST",
+    "last_checked_cst": "7:43 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "12:18 PM CST",
-      "message": "New since 12:18 PM CST: 27 new item(s) led by Press Release: Gov. Evers Concludes Final State Building Com",
-      "target_id": "update-3"
+      "since_cst": "5:17 PM CST",
+      "message": "New since 5:17 PM CST: 1 new item(s) led by Gov.-elect Crowley: Announces third round of key cabinet app",
+      "target_id": "update-4"
     }
   }
 }
