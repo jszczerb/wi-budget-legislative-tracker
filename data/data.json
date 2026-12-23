@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-23T18:04:11+00:00",
+    "generated_at_utc": "2026-12-23T18:34:12+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -55,7 +55,7 @@
       "solicitations": 10,
       "public_notices": 10,
       "public_meetings": 6,
-      "governor_updates": 27,
+      "governor_updates": 28,
       "cabinet_tracker": 18,
       "lobbyists": 820,
       "governors_office": 6
@@ -272,10 +272,10 @@
         "ok": true,
         "http_status": 200,
         "raw_links_found": 25,
-        "matched_count": 27,
-        "count": 27,
+        "matched_count": 28,
+        "count": 28,
         "error": "",
-        "checked_at_utc": "2026-12-23T18:04:11+00:00"
+        "checked_at_utc": "2026-12-23T18:34:12+00:00"
       },
       {
         "source": "Eye on Lobbying - Lobbyists (2025REG)",
@@ -292,13 +292,13 @@
       }
     ],
     "breaking_refresh": {
-      "checked_at_utc": "2026-12-23T18:04:11+00:00",
-      "subject": "Press Release: Gov. Evers, First Lady Celebrate Christmas in Wisconsin",
+      "checked_at_utc": "2026-12-23T18:34:12+00:00",
+      "subject": "Press Release: Gov. Evers, First Lady Welcome Wisconsinites for a Virtual Tour of 2026 Holiday Decorations at the Wisconsin Executive Residence",
       "sender": "Gov Evers Press <GovPress@evers.wi.gov>",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436a0b0",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/40a7c64",
       "new_bulletins": 1,
       "new_cabinet_changes": 0,
-      "elapsed_s": 2.56
+      "elapsed_s": 3.01
     }
   },
   "digest": {
@@ -355,18 +355,29 @@
         "summary_1line": "23 new item(s) led by Press Release: Gov. Evers, WHEDA Announce $2 Million in Gran",
         "item_count": 23,
         "id": "update-4"
+      },
+      {
+        "timestamp_cst": "12:34 PM CST",
+        "headline": "12:34 PM CST Update: DET Connections - 2027 Governor's Cybersecurity Summit/Government Ex",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 12:34 PM CST: DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin; Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities; Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce (plus 21 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "24 new item(s) led by DET Connections - 2027 Governor's Cybersecurity Summit/Gover",
+        "item_count": 24,
+        "id": "update-5"
       }
     ],
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "12:04 PM CST",
+    "last_checked_cst": "12:34 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "11:59 AM CST",
-      "message": "New since 11:59 AM CST: 23 new item(s) led by Press Release: Gov. Evers, WHEDA Announce $2 Million in Gran",
-      "target_id": "update-4"
+      "since_cst": "12:04 PM CST",
+      "message": "New since 12:04 PM CST: 24 new item(s) led by DET Connections - 2027 Governor's Cybersecurity Summit/Gover",
+      "target_id": "update-5"
     }
   },
   "article_archive": {
@@ -425,10 +436,21 @@
             "summary_1line": "23 new item(s) led by Press Release: Gov. Evers, WHEDA Announce $2 Million in Gran",
             "item_count": 23,
             "id": "update-4"
+          },
+          {
+            "timestamp_cst": "12:34 PM CST",
+            "headline": "12:34 PM CST Update: DET Connections - 2027 Governor's Cybersecurity Summit/Government Ex",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 12:34 PM CST: DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin; Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities; Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce (plus 21 more).",
+              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+            ],
+            "summary_1line": "24 new item(s) led by DET Connections - 2027 Governor's Cybersecurity Summit/Gover",
+            "item_count": 24,
+            "id": "update-5"
           }
         ],
         "first_published_cst": "5:04 AM CST",
-        "last_checked_cst": "12:04 PM CST",
+        "last_checked_cst": "12:34 PM CST",
         "author_mode": "gemini_api",
         "columnist": "Auggie Kowalski",
         "writing_style": "Velvet Scalpel"
@@ -2338,8 +2360,8 @@
   "digest_state": {
     "date_cst": "2026-12-23",
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "12:04 PM CST",
-    "seen_count": 292
+    "last_checked_cst": "12:34 PM CST",
+    "seen_count": 316
   },
   "budget_requests": [
     {
@@ -61250,7 +61272,7 @@
   ],
   "governor_updates": [
     {
-      "id": "gov-gd-2",
+      "id": "gov-gd-3",
       "title": "Press Release: Gov. Evers Delivers Over $12 Billion in Real, Meaningful Tax Relief for Wisconsinites During His Time in Office",
       "category": "Press Release",
       "agencies": [
@@ -61294,7 +61316,7 @@
       "cabinet_extracted": true
     },
     {
-      "id": "gov-gd-3",
+      "id": "gov-gd-4",
       "title": "Press Release: READ: Gov. Evers Sends Letter to Trump Administration Demanding USDA Withdraw New Rule that Will Kick Millions of Families, Kids, and Seniors Off Critical Food Assistance",
       "category": "Press Release",
       "agencies": [
@@ -61315,6 +61337,26 @@
     },
     {
       "id": "gov-gd-1",
+      "title": "Press Release: Gov. Evers, First Lady Welcome Wisconsinites for a Virtual Tour of 2026 Holiday Decorations at the Wisconsin Executive Residence",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-23",
+      "published_cst": "12:30 PM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 23, 2026 Contact: GovPress@wisconsin.gov Gov. Evers, First Lady Welcome Wisconsinites for a Virtual Tour of 2026 Holiday Decorations at the Wisconsin Executive Residence MADISON — Gov. Tony Evers and First Lady Kathy Evers today welcomed Wisconsinites inside the Wisconsin Executive Residence for their annual virtual tour of the holiday decorations to highlight and thank local businesse",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4376286",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-2",
       "title": "Press Release: Gov. Evers, First Lady Celebrate Christmas in Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -61362,7 +61404,7 @@
       "cabinet_extracted": true
     },
     {
-      "id": "gov-gd-6",
+      "id": "gov-gd-7",
       "title": "Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with a Legacy of Investing in Agriculture and Connecting the Dots between Farmers, Businesses, and Consumers",
       "category": "Cabinet Departure",
       "agencies": [
@@ -61383,7 +61425,7 @@
       "cabinet_extracted": true
     },
     {
-      "id": "gov-gd-7",
+      "id": "gov-gd-8",
       "title": "Press Release: EDUCATION GOVERNOR: Gov. Evers Celebrates Administration’s Efforts to Do What’s Best for Kids Since Day One",
       "category": "Press Release",
       "agencies": [
@@ -61403,7 +61445,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-4",
+      "id": "gov-gd-5",
       "title": "Press Release: Gov. Evers, Evers Administration Celebrate Vision 2030 Initiative’s Success Modernizing Statewide Workforce and Workplaces",
       "category": "Press Release",
       "agencies": [
@@ -61423,7 +61465,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-5",
+      "id": "gov-gd-6",
       "title": "Press Release: Gov. Evers Bolsters Healthcare Industry, Invests in Healthier Communities, Defends Wisconsinites’ Basic Freedoms and Access to Healthcare Over Eight Years in Office",
       "category": "Press Release",
       "agencies": [
@@ -61443,7 +61485,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-12",
+      "id": "gov-gd-13",
       "title": "Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his Time in Office",
       "category": "Press Release",
       "agencies": [
@@ -61465,7 +61507,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-8",
+      "id": "gov-gd-9",
       "title": "A/E Selection Opportunity Notice",
       "category": "Press Release",
       "agencies": [
@@ -61487,7 +61529,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-9",
+      "id": "gov-gd-10",
       "title": "DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin Schools and Libraries Through the TEACH Program/Tech Corner - December 2026",
       "category": "Press Release",
       "agencies": [
@@ -61509,7 +61551,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-10",
+      "id": "gov-gd-11",
       "title": "Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities Across Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -61529,7 +61571,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-11",
+      "id": "gov-gd-12",
       "title": "Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce Challenges, Bolster Statewide Economy",
       "category": "Press Release",
       "agencies": [
@@ -61549,7 +61591,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-16",
+      "id": "gov-gd-17",
       "title": "Press Release: Gov. Evers Does More to Expand High-Speed Internet Access in Wisconsin than Any Other Administration in State History",
       "category": "Press Release",
       "agencies": [
@@ -61569,7 +61611,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-13",
+      "id": "gov-gd-14",
       "title": "Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building Commission Approves $90 Million in Projects Across Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -61589,7 +61631,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-14",
+      "id": "gov-gd-15",
       "title": "Press Release: Gov. Evers Grants 135 Pardons, Bringing Total Pardons Granted to 2,653",
       "category": "Press Release",
       "agencies": [
@@ -61609,7 +61651,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-15",
+      "id": "gov-gd-16",
       "title": "Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's Long-Standing PFAS Contamination",
       "category": "Press Release",
       "agencies": [
@@ -61629,7 +61671,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-22",
+      "id": "gov-gd-23",
       "title": "Press Release: Gov. Evers Supports Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to Safeguard Wisconsin’s $116 Billion Agricultural Industry",
       "category": "Press Release",
       "agencies": [
@@ -61649,7 +61691,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-23",
+      "id": "gov-gd-24",
       "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Meat Processors Across the State",
       "category": "Press Release",
       "agencies": [
@@ -61669,7 +61711,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-24",
+      "id": "gov-gd-25",
       "title": "Press Release: Gov. Evers, DATCP Announce Grants to Support Dairy Processors Across the State",
       "category": "Press Release",
       "agencies": [
@@ -61689,7 +61731,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-17",
+      "id": "gov-gd-18",
       "title": "Press Release: Gov. Evers Delivers Radio Address, Celebrates Eight Years of Accomplishments",
       "category": "Press Release",
       "agencies": [
@@ -61709,7 +61751,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-18",
+      "id": "gov-gd-19",
       "title": "Press Release: Gov. Evers Recognizes WHEFA’s 2026 Impact in Expanding Affordable Capital Access for Wisconsin Nonprofits",
       "category": "Press Release",
       "agencies": [
@@ -61729,7 +61771,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-19",
+      "id": "gov-gd-20",
       "title": "Women’s Council Launches Status of Women in Wisconsin Dashboard",
       "category": "Boards & Commissions",
       "agencies": [
@@ -61749,7 +61791,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-21",
+      "id": "gov-gd-22",
       "title": "Press Release: ICYMI: Gov. Evers, WEDC Celebrate Groundbreaking of Realta’s New Corporate Headquarters and Research and Development Facility in Madison",
       "category": "Press Release",
       "agencies": [
@@ -62000,7 +62042,7 @@
       "status": "Announced",
       "announced_date": "2026-12-22",
       "source_url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/43749ac",
-      "background": "DATCP Secretary whose tenure under the Evers Administration was marked by record growth in agriculture exports, strengthening agency services, and creating innovative programs, concluding decades of public service.",
+      "background": "DATCP Secretary who concluded decades of public service leaving the Evers Administration with a legacy of investing in agriculture and connecting farmers, businesses, and consumers.",
       "data_origin": "auto_extracted"
     },
     {

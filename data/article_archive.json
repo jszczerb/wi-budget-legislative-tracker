@@ -55,10 +55,21 @@
             "summary_1line": "23 new item(s) led by Press Release: Gov. Evers, WHEDA Announce $2 Million in Gran",
             "item_count": 23,
             "id": "update-4"
+          },
+          {
+            "timestamp_cst": "12:34 PM CST",
+            "headline": "12:34 PM CST Update: DET Connections - 2027 Governor's Cybersecurity Summit/Government Ex",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 12:34 PM CST: DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin; Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities; Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce (plus 21 more).",
+              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+            ],
+            "summary_1line": "24 new item(s) led by DET Connections - 2027 Governor's Cybersecurity Summit/Gover",
+            "item_count": 24,
+            "id": "update-5"
           }
         ],
         "first_published_cst": "5:04 AM CST",
-        "last_checked_cst": "12:04 PM CST",
+        "last_checked_cst": "12:34 PM CST",
         "author_mode": "gemini_api",
         "columnist": "Auggie Kowalski",
         "writing_style": "Velvet Scalpel"
