@@ -1,7 +1,66 @@
 {
   "editions": [
-    "editions",
-    "specials"
+    {
+      "date": "2026-12-22",
+      "headline": "Cabinet Chairs and State Patrol Hogs: Madison Keeps the Lights On",
+      "story_paragraphs": [
+        "It is Tuesday, December 22, 2026, and the Capitol is humming with the sort of nervous energy you only find when bureaucrats are trying to wrap things up before the tavern lights flicker. While 934 lobbying principals pace the marble hallways hoping for a miracle, the big news is that eight of fifteen cabinet chairs are finally nailed down, featuring five fresh faces and three seasoned veterans while seven seats remain up in the air.",
+        "Down on the legislative floor, the paperwork shuffle continues with plenty of items left on the chopping block. Lawmakers officially tabled 2025 Assembly Bill 37 relating to personalized registration plate fees for Gold Star families, while keeping a wary eye on 2025 Assembly Bill 40 concerning school safety grants and 2025 Assembly Bill 47 dealing with tuition and fee remissions for certain veterans.",
+        "State spending never sleeps, even if the lawmakers do. Agencies are already lining up with their begging bowls for the 2027-29 budget cycle, led by the Department of Agriculture, Trade and Consumer Protection, the Department of Financial Institutions, and the Office of the Commissioner of Insurance, all while the State Patrol quietly signs off on a shiny trio of new FLTRXP Road King motorcycles."
+      ],
+      "bottom_line": "Madison gets new bosses and the State Patrol gets new chrome, leaving taxpayers to foot the bill and pray the budget requests do not bite too hard come Friday night fish fry time.",
+      "updates": [
+        {
+          "timestamp_cst": "10:25 AM CST",
+          "headline": "10:25 AM CST Update: Joint - Joint Legislative Audit Committee , Public Hearing (Revised)",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 10:25 AM CST: Joint - Joint Legislative Audit Committee , Public Hearing (Revised) (9:00 AM, 411 South); Joint - Joint Legislative Audit Committee , Executive Session (Revised) (9:01 AM, 411 South); Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's (plus 28 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "31 new item(s) led by Joint - Joint Legislative Audit Committee , Public Hearing (",
+          "item_count": 31,
+          "id": "update-1"
+        },
+        {
+          "timestamp_cst": "12:06 PM CST",
+          "headline": "12:06 PM CST Update: Retail Food Safety Advisory Council",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 12:06 PM CST: Retail Food Safety Advisory Council; Wisconsin State Public Defender Board Meeting; ALTERNATIVE COOLING TOWER FILL MATERIAL (UAG-0042) (plus 1 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "4 new item(s) led by Retail Food Safety Advisory Council",
+          "item_count": 4,
+          "id": "update-2"
+        },
+        {
+          "timestamp_cst": "5:17 PM CST",
+          "headline": "5:17 PM CST Update: Press Release: Gov. Evers Concludes Final State Building Commission ",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 5:17 PM CST: Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building; Press Release: Gov. Evers Grants 135 Pardons, Bringing Total Pardons Granted to 2,653; Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's (plus 24 more).",
+            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+          ],
+          "summary_1line": "27 new item(s) led by Press Release: Gov. Evers Concludes Final State Building Com",
+          "item_count": 27,
+          "id": "update-3"
+        },
+        {
+          "timestamp_cst": "7:43 PM CST",
+          "headline": "7:43 PM CST Update: Gov.-elect Crowley: Announces third round of key cabinet appointment",
+          "paragraphs": [
+            "Fresh movement crossed the Capitol desk before 7:43 PM CST: Gov.-elect Crowley: Announces third round of key cabinet appointments.",
+            "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+          ],
+          "summary_1line": "1 new item(s) led by Gov.-elect Crowley: Announces third round of key cabinet app",
+          "item_count": 1,
+          "id": "update-4"
+        }
+      ],
+      "first_published_cst": "5:21 AM CST",
+      "last_checked_cst": "8:03 PM CST",
+      "author_mode": "gemini_api",
+      "columnist": "Auggie Kowalski",
+      "writing_style": "Velvet Scalpel"
+    }
   ],
   "specials": [
     {
