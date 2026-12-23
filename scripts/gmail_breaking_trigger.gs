@@ -1,13 +1,14 @@
 /**
- * The King Street Desk — Zero-Server Gmail -> GitHub repository_dispatch Trigger (v7.9.16)
+ * The King Street Desk — Zero-Server Gmail -> GitHub repository_dispatch Trigger (v7.9.17)
  *
- * Polls unread Gmail threads under LABEL_NAME every 5 minutes. When one or more
- * GovDelivery / wi.gov / forwarded news emails arrive, sends ONE batched dispatch
- * event ("ksd_breaking_news") to GitHub Actions, then marks threads read ONLY
- * if GitHub returns HTTP 204 so transient failures retry cleanly.
+ * Polls unread Gmail threads under LABEL_NAME every 5 minutes. Sends ONE
+ * repository_dispatch ("ksd_breaking_news") PER unread email (up to
+ * MAX_DISPATCHES_PER_RUN per poll) so every email carries its own cleaned body
+ * (up to 12,000 chars) and no queued email is ever skipped. Marks each thread
+ * read individually ONLY when its own dispatch returns HTTP 204.
  *
- * Privacy: Strips email signature blocks starting at "\n-- " / "\n--" BEFORE sending
- * to GitHub so personal signatures and phone numbers are never forwarded.
+ * Privacy: Strips email signature blocks starting at "\n-- " / "\n--" AND strips
+ * inline "<https://...>" link bloat & WisPolitics breadcrumb lines BEFORE sending.
  *
  * Token storage: Add GITHUB_TOKEN in Apps Script -> Project Settings -> Script Properties.
  * Never hardcode your token in this file.
@@ -16,8 +17,8 @@ const GMAIL_LABEL = 'KSD/Breaking';
 const GITHUB_OWNER = 'jszczerb';
 const GITHUB_REPO = 'wi-budget-legislative-tracker';
 const DISPATCH_EVENT = 'ksd_breaking_news';
-const MAX_THREADS_PER_RUN = 15;
-const MAX_BODY_CHARS = 6000;
+const MAX_DISPATCHES_PER_RUN = 5;
+const MAX_BODY_CHARS = 12000;
 
 function cleanPlainBody_(raw) {
   if (!raw) return '';
@@ -27,14 +28,19 @@ function cleanPlainBody_(raw) {
   if (sigMatch && typeof sigMatch.index === 'number') {
     text = text.slice(0, sigMatch.index);
   }
-  // Normalize horizontal whitespace while preserving line breaks (so line 1 stays the headline)
-  text = text
+  // Strip inline <https://...> / <http://...> link bloat (e.g., WisPolitics pasted emails)
+  text = text.replace(/<https?:\/\/[^\s>]+>/gi, '');
+  // Normalize whitespace per line & drop WisPolitics/menu breadcrumb lines
+  const lines = text
     .split('\n')
     .map(line => line.replace(/[ \t\f\v]+/g, ' ').trim())
-    .join('\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
-  return text.slice(0, MAX_BODY_CHARS);
+    .filter(line => {
+      if (!line) return true;
+      if (/^home\s*[»>/]\s*press\s+releases?/i.test(line)) return false;
+      if (/^press\s+releases?$/i.test(line)) return false;
+      return true;
+    });
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, MAX_BODY_CHARS);
 }
 
 function pickBestUrl_(rawText) {
@@ -48,7 +54,7 @@ function pickBestUrl_(rawText) {
   const govDelivery = cleaned.find(u => /^https?:\/\/content\.govdelivery\.com\/accounts\/[^\s/]+\/bulletins\//i.test(u));
   if (govDelivery) return govDelivery;
 
-  // 2) Recent .wi.gov / wisconsin.gov press release URLs (avoid obvious old YYMMDD/MMDDYY slugs like 040919-)
+  // 2) Recent .wi.gov / wisconsin.gov press release URLs (avoid obvious old MMDDYY slugs like 040919-)
   const wiPress = cleaned.find(u =>
     /(?:\.wi\.gov|wisconsin\.gov)/i.test(u) &&
     /press[-_]?release|newsroom|news|announcement/i.test(u) &&
@@ -70,56 +76,44 @@ function checkBreakingEmails() {
   }
 
   const query = `label:${GMAIL_LABEL} is:unread`;
-  const threads = GmailApp.search(query, 0, MAX_THREADS_PER_RUN);
+  const threads = GmailApp.search(query, 0, MAX_DISPATCHES_PER_RUN);
   if (!threads.length) {
     Logger.log('No unread threads under ' + GMAIL_LABEL);
     return;
   }
 
-  const items = threads.map(thread => {
+  let sentCount = 0;
+  threads.forEach((thread, idx) => {
     const msgs = thread.getMessages();
     const msg = msgs[msgs.length - 1];
     const plain = msg.getPlainBody() || '';
     const html = msg.getBody() || '';
     const cleanedBody = cleanPlainBody_(plain);
     const bestUrl = pickBestUrl_(plain + ' ' + html);
-    return {
+    const payload = {
       subject: msg.getSubject() || '(no subject)',
       sender: msg.getFrom() || '',
       date: msg.getDate().toISOString(),
       snippet: cleanedBody.replace(/\s+/g, ' ').trim().slice(0, 240),
       url: bestUrl,
-      body: cleanedBody
+      body: cleanedBody,
+      count: 1
     };
+
+    const ok = postDispatch_(token, payload);
+    if (ok) {
+      thread.markRead();
+      sentCount += 1;
+      Logger.log(`[${idx + 1}/${threads.length}] Dispatched "${payload.subject}" and marked thread read.`);
+    } else {
+      Logger.log(`[${idx + 1}/${threads.length}] Dispatch failed for "${payload.subject}"; leaving thread unread for retry.`);
+    }
+    if (idx < threads.length - 1) {
+      Utilities.sleep(1000);
+    }
   });
 
-  // Batch into a single repository_dispatch per poll run so bursts do not spam Actions.
-  // Keep body on the primary item only (capped at 6000 chars) to stay well under GitHub's 64 KB limit.
-  const primary = items[0];
-  const payload = {
-    subject: primary.subject,
-    sender: primary.sender,
-    date: primary.date,
-    url: primary.url,
-    snippet: primary.snippet,
-    body: primary.body,
-    count: items.length,
-    batch: items.map(it => ({
-      subject: it.subject,
-      sender: it.sender,
-      date: it.date,
-      url: it.url,
-      snippet: it.snippet
-    }))
-  };
-
-  const ok = postDispatch_(token, payload);
-  if (ok) {
-    threads.forEach(t => t.markRead());
-    Logger.log(`Dispatched ${items.length} breaking item(s) and marked threads read.`);
-  } else {
-    Logger.log('Dispatch did not return HTTP 204; leaving threads unread for retry.');
-  }
+  Logger.log(`Completed poll: ${sentCount}/${threads.length} thread(s) dispatched.`);
 }
 
 function postDispatch_(token, clientPayload) {

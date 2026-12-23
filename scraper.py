@@ -3245,6 +3245,7 @@ HARD BANS (FAIL IMMEDIATELY IF USED):
 - NEVER write "where Wisconsin government really reveals its shape"
 - NEVER write "ripple quietly from Madison out to Green Bay, Eau Claire, and Milwaukee"
 - NEVER write "the spark is straightforward:" followed by repeating the title
+- NAME EVERY PERSON: Whenever an announcement names appointees, secretaries, administrators, or departing officials, explicitly name EVERY person, their exact agency/role, and concrete background facts from the supplied text — never write vaguely about 'another set of names' or 'key agencies' without naming them.
 - NEVER invent numbers, quotes, or facts not present in the source facts below.
 - If the source facts lack concrete numbers, dates, or named actions, say so bluntly and do not pad with boilerplate.""".strip()
 
@@ -3527,7 +3528,7 @@ def _load_archive_store(archive_path: Path | None) -> dict[str, list[dict[str, A
         except Exception:
             pass
     store["specials"] = [x for x in store["specials"] if not _is_junk_archive_entry(x) and not _is_thin_filler_special(x)]
-    # v7.9.16: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
+    # v7.9.17: Upgrade the Nov. 20, 2026 Revenue Estimates special to the verified full-length dossier
     _rev_sp = _real_2027_29_revenue_estimates_special()
     if not any(str(s.get("slug") or "") == _rev_sp["slug"] for s in store["specials"]):
         store["specials"].insert(0, _rev_sp)
@@ -3612,7 +3613,8 @@ def pick_special_topic(
                 "category": eff_cat,
                 "section": sec,
                 "subject": title[:140],
-                "summary": _strip_plumbing_terms(row.get("summary") or row.get("snippet") or title)[:420],
+                "summary": _strip_plumbing_terms(row.get("summary") or row.get("snippet") or title)[:600],
+                "full_text": str(row.get("full_text") or "")[:12000],
                 "date": _clean_auggie_text(row.get("date") or ""),
                 "url": str(row.get("url") or ""),
                 "source": str(row.get("source") or ""),
@@ -3662,9 +3664,9 @@ def _generate_special_with_gemini(topic: dict[str, Any]) -> dict[str, Any] | Non
     _gemini_model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{_gemini_model}:generateContent?key={api_key}"
     dash_facts = _load_budget_dashboard_facts(topic)
-    bulletin_text = ""
-    if topic.get("source") == "govdelivery_rss" or topic.get("is_cabinet_change") or "govdelivery.com" in str(topic.get("url") or "").lower():
-        bulletin_text = _fetch_govdelivery_bulletin_text(str(topic.get("url") or ""))
+    bulletin_text = str(topic.get("full_text") or "").strip()[:12000]
+    if not bulletin_text and (topic.get("source") == "govdelivery_rss" or topic.get("is_cabinet_change") or "govdelivery.com" in str(topic.get("url") or "").lower()):
+        bulletin_text = _fetch_govdelivery_bulletin_text(str(topic.get("url") or ""), max_chars=12000)
     ctx = (
         f"Category: {topic['category']}\n"
         f"Subject: {topic['subject']}\n"
@@ -3715,7 +3717,7 @@ def _generate_special_with_gemini(topic: dict[str, Any]) -> dict[str, Any] | Non
 
 
 def _compose_special_report(topic: dict[str, Any], today_cst: str) -> dict[str, Any] | None:
-    """v7.9.16: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
+    """v7.9.17: Only publish a Special Report if Gemini returns a substantive >=400-word piece.
     Never publish empty Mad-Libs deterministic_auggie placeholder filler."""
     llm_out = _generate_special_with_gemini(topic)
     if not llm_out:
@@ -3749,7 +3751,7 @@ def maybe_add_daily_special(
     topic = pick_special_topic(sections, out)
     if not topic:
         return out[:max_specials]
-    # v7.9.16: A verified cabinet secretary arrival/departure always triggers its own in-depth
+    # v7.9.17: A verified cabinet secretary arrival/departure always triggers its own in-depth
     # Special Report even if the daily 1-special cap was already used by a non-cabinet item.
     if already_today and not topic.get("is_cabinet_change"):
         return out[:max_specials]
@@ -3871,7 +3873,7 @@ def build_or_roll_auggie_edition(
         "edition": edition,
     }
 
-    # v7.9.16: Always upsert today's daily column directly into archive["editions"] keyed by date_cst
+    # v7.9.17: Always upsert today's daily column directly into archive["editions"] keyed by date_cst
     # (never wait for next-day rollover; updates in place on intraday refreshes, newest-first, max 120).
     today_arch_entry = {
         "date": today_cst,
@@ -4559,7 +4561,7 @@ _GOVDELIVERY_RSS_DEFAULT = "https://content.govdelivery.com/accounts/WIGOV/feed.
 
 def _detect_cabinet_change(title: str, summary: str = "") -> tuple[bool, str]:
     """Detect Wisconsin cabinet/agency leadership departures or appointments from official press releases or forwarded text."""
-    blob = f"{title} {summary[:6000]}"
+    blob = f"{title} {summary[:12000]}"
     if re.search(r"\b(cabinet\s+appointments?|appointment\s+of\s+secretaries|round\s+of\s+(?:key\s+)?cabinet|names?\s+secretaries|appoints?\s+secretaries)\b", blob, re.IGNORECASE):
         return True, "appointment"
     if not _CABINET_ROLE_RE.search(blob):
@@ -4661,7 +4663,7 @@ def _fetch_govdelivery_bulletin_text(url: str, timeout: int = 12, max_chars: int
         resp = requests.get(
             url,
             timeout=timeout,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.16)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.17)"},
         )
         if resp.status_code != 200 or not resp.text:
             return ""
@@ -5379,7 +5381,7 @@ def scrape_lab_reports(
     seen_urls: set[str] = set()
     errors: list[str] = []
 
-    # v7.9.16: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
+    # v7.9.17: 7-day cache for 2005-2025 LAB archive so routine runs only fetch current year live
     archive_cache_path = Path(__file__).resolve().parent / "data" / "lab_archive_cache.json"
     archive_cached_items: list[dict[str, Any]] = []
     archive_cache_fresh = False
@@ -5529,7 +5531,7 @@ def run_tracker(
             _log(f"  [budget_dashboards] ready={dash_manifest.get('dashboards_ready')}/{dash_manifest.get('total_docs')} cached={dash_manifest.get('cached_reused')} failed={dash_manifest.get('failed')} items={dash_manifest.get('total_items_extracted')}")
         except Exception as _dash_err:
             _log(f"  [budget_dashboards] skipped due to error: {_dash_err}")
-        # v7.9.16: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
+        # v7.9.17: Incremental one-page AI summaries for LAB reports (generate ONCE per report)
         _lab_sum_status = "not_run"
         try:
             import lab_summary_builder
@@ -5647,6 +5649,7 @@ def run_tracker(
             source_statuses.append(st)
 
         data_sections["cabinet_tracker"] = gov_cab
+        _preserve_breaking_and_cabinet_state(data_sections, cache_data)
         if lby_rows:
             data_sections["lobbyists"] = lby_rows
             if lby_st["mode"] != "cached":
@@ -5744,7 +5747,7 @@ def _fetch_breaking_bulletin_text(url: str, timeout: int = 12, max_chars: int = 
         resp = requests.get(
             url,
             timeout=timeout,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.16)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.17)"},
         )
         if resp.status_code != 200 or not resp.text:
             return ""
@@ -5753,16 +5756,270 @@ def _fetch_breaking_bulletin_text(url: str, timeout: int = 12, max_chars: int = 
         return ""
 
 
-def _strip_email_signature(raw_body: str) -> str:
-    """Defensively strip trailing RFC/Gmail signature block starting at '\n--'."""
+_CABINET_AGENCY_ALIASES = [
+    ("DOA/DET", "Department of Administration (DOA)", ("department of administration", "doa", "division of executive budget and finance"), True),
+    ("DCF", "Department of Children & Families (DCF)", ("children and families", "children & families", "dcf"), True),
+    ("DWD", "Department of Workforce Development (DWD)", ("workforce development", "dwd"), True),
+    ("WHEDA", "WHEDA (Housing & Economic Dev. Authority)", ("wheda", "housing and economic development"), False),
+    ("DOR", "Department of Revenue (DOR)", ("department of revenue", "dor"), False),
+    ("DVA", "Department of Veterans Affairs (DVA)", ("veterans affairs", "dva"), False),
+    ("DOC", "Department of Corrections (DOC)", ("department of corrections", "doc"), False),
+    ("DNR", "Department of Natural Resources (DNR)", ("natural resources", "dnr"), False),
+    ("DHS", "Department of Health Services (DHS)", ("health services", "dhs"), True),
+    ("DOT", "Department of Transportation (DOT)", ("transportation", "wisdot", "dot"), True),
+    ("ETF", "Department of Employee Trust Funds (ETF)", ("employee trust funds", "etf"), True),
+    ("DSPS", "Dept. of Safety & Professional Services (DSPS)", ("safety and professional services", "safety & professional services", "dsps"), False),
+    ("OCI", "Office of the Commissioner of Insurance (OCI)", ("commissioner of insurance", "oci"), False),
+    ("Tourism", "Department of Tourism", ("department of tourism", "tourism"), False),
+    ("WEDC", "WEDC (Economic Development Corp.)", ("economic development corporation", "wedc"), False),
+    ("DFI", "Department of Financial Institutions (DFI)", ("financial institutions", "dfi"), False),
+    ("DATCP", "Dept. of Agriculture, Trade & Consumer Protection (DATCP)", ("agriculture, trade and consumer protection", "agriculture, trade & consumer protection", "datcp"), False),
+]
+
+
+def _canonicalize_cabinet_agency(raw_agency: str) -> tuple[str, str, bool]:
+    low = str(raw_agency or "").lower()
+    # Special sub-unit: DOA Division of Executive Budget and Finance gets its own key row if named specifically
+    if "executive budget and finance" in low:
+        return "DOA-BUDGET", "DOA Division of Executive Budget & Finance", True
+    for code, display, needles, is_focus in _CABINET_AGENCY_ALIASES:
+        if any(n in low for n in needles):
+            return code, display, is_focus
+    clean = re.sub(r"\s+", " ", str(raw_agency or "")).strip()[:80]
+    code = re.sub(r"[^A-Z0-9]+", "-", clean.upper()).strip("-")[:16] or "CAB"
+    return code, clean or "Wisconsin Cabinet Agency", False
+
+
+def _extract_cabinet_people_with_gemini(
+    title: str,
+    full_text: str,
+    date_str: str = "",
+    url: str = "",
+) -> list[dict[str, Any]]:
+    """Extract structured cabinet appointments/departures via Gemini. Returns [] safely on error/missing key."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key or requests is None or not (title or full_text):
+        return []
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    prompt = (
+        "Extract every named Wisconsin cabinet secretary, agency head, CEO, commissioner, or division administrator "
+        "being APPOINTED, NAMED, or DEPARTING/RETIRING in the official text below. "
+        "Return strict JSON with key 'people' containing an array of objects with keys: "
+        "name (full name), agency (exact department/agency name), role (exact title), "
+        "status ('Announced' for appointment or 'Departing' for departure/retirement), "
+        "change_type ('appointment' or 'departure'), announced_date (YYYY-MM-DD or empty), "
+        "background (concise 1-2 sentence factual bio strictly from the text). "
+        "Never invent people or facts not present in the text.\n\n"
+        f"Title: {title}\nDate: {date_str}\nURL: {url}\n\nText:\n{full_text[:12000]}"
+    )
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.1, "maxOutputTokens": 2048, "responseMimeType": "application/json"},
+    }
+    try:
+        resp = requests.post(endpoint, json=payload, timeout=30)
+        if resp.status_code != 200:
+            _log(f"  [cabinet-extract] HTTP {resp.status_code}")
+            return []
+        cand = ((resp.json().get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+        raw_txt = str(cand[0].get("text") or "").strip() if cand else ""
+        parsed = json.loads(raw_txt) if raw_txt else {}
+        people_raw = parsed.get("people") if isinstance(parsed, dict) else []
+        out: list[dict[str, Any]] = []
+        for p in people_raw or []:
+            if not isinstance(p, dict):
+                continue
+            name = re.sub(r"\s+", " ", str(p.get("name") or "")).strip()
+            agency = re.sub(r"\s+", " ", str(p.get("agency") or "")).strip()
+            if not name or not agency:
+                continue
+            ctype = "departure" if "depart" in str(p.get("change_type") or p.get("status") or "").lower() else "appointment"
+            out.append({
+                "name": name,
+                "agency": agency,
+                "role": re.sub(r"\s+", " ", str(p.get("role") or "")).strip(),
+                "status": "Departing" if ctype == "departure" else "Announced",
+                "change_type": ctype,
+                "announced_date": _extract_iso_date_str(p.get("announced_date") or date_str) or date_str,
+                "background": re.sub(r"\s+", " ", str(p.get("background") or "")).strip()[:400],
+            })
+        return out
+    except Exception as exc:
+        _log(f"  [cabinet-extract] safe fallback: {type(exc).__name__}: {str(exc)[:140]}")
+        return []
+
+
+def _upsert_cabinet_tracker(
+    cabinet_tracker: list[dict[str, Any]],
+    people: list[dict[str, Any]],
+    fallback_date: str = "",
+    fallback_url: str = "",
+) -> tuple[list[dict[str, Any]], int]:
+    """Upsert extracted cabinet appointments/departures into cabinet_tracker without dropping existing seats."""
+    rows = [dict(r) for r in (cabinet_tracker or []) if isinstance(r, dict)]
+    updated = 0
+    for p in people or []:
+        name = str(p.get("name") or "").strip()
+        raw_ag = str(p.get("agency") or "").strip()
+        if not name or not raw_ag:
+            continue
+        code, display, is_focus = _canonicalize_cabinet_agency(raw_ag)
+        ctype = str(p.get("change_type") or "appointment").lower()
+        ann_date = str(p.get("announced_date") or fallback_date or "").strip()
+        src_url = str(p.get("source_url") or fallback_url or "").strip()
+
+        target = None
+        for r in rows:
+            if str(r.get("agency_code") or "").upper() == code.upper():
+                target = r
+                break
+        if target is not None:
+            if ctype == "departure":
+                if not target.get("outgoing_name"):
+                    target["outgoing_name"] = name
+                if target.get("status") not in ("Announced", "Carryover"):
+                    target["status"] = "Pending"
+            else:
+                target["incoming_name"] = name
+                target["status"] = "Announced"
+            if ann_date:
+                target["announced_date"] = ann_date
+            if src_url:
+                target["source_url"] = src_url
+            if p.get("background"):
+                target["background"] = p["background"]
+            target["data_origin"] = "auto_extracted"
+            updated += 1
+        else:
+            rows.append({
+                "agency": display,
+                "agency_code": code,
+                "focus": is_focus,
+                "incoming_name": "" if ctype == "departure" else name,
+                "outgoing_name": name if ctype == "departure" else "",
+                "status": "Pending" if ctype == "departure" else "Announced",
+                "announced_date": ann_date,
+                "source_url": src_url,
+                "background": p.get("background") or "",
+                "data_origin": "auto_extracted",
+            })
+            updated += 1
+    return rows, updated
+
+
+def _queue_cabinet_person_specials(
+    people: list[dict[str, Any]],
+    source_title: str,
+    full_text: str,
+    date_str: str,
+    url: str,
+    specials: list[dict[str, Any]],
+    max_profiles_per_run: int = 8,
+) -> tuple[list[dict[str, Any]], int]:
+    """Generate one deduped in-depth Special Report per newly named appointee/departee (capped safely per run)."""
+    out = _ensure_inaugural_special(specials)
+    used_slugs = {str(s.get("slug") or "") for s in out}
+    created = 0
+    for p in people or []:
+        if created >= max_profiles_per_run:
+            break
+        name = str(p.get("name") or "").strip()
+        agency = str(p.get("agency") or "").strip()
+        if not name or not agency:
+            continue
+        code, display, _ = _canonicalize_cabinet_agency(agency)
+        slug = _slugify_topic(f"cabinet-profile-{name}-{code}")
+        if slug in used_slugs:
+            continue
+        # Avoid duplicating inaugural Jenni Dye profile
+        if "jenni dye" in name.lower() and "jenni-dye-doa-secretary" in used_slugs:
+            continue
+        ctype = str(p.get("change_type") or "appointment").lower()
+        topic = {
+            "slug": slug,
+            "category": "Cabinet Departure" if ctype == "departure" else "Cabinet Appointment",
+            "section": "governor_updates",
+            "subject": f"{name} — {p.get('role') or display}",
+            "summary": f"{name} ({p.get('role') or display}): {p.get('background') or source_title}",
+            "full_text": full_text[:12000],
+            "date": str(p.get("announced_date") or date_str or _today_cst_iso()),
+            "url": url,
+            "source": "breaking_email" if not url else "govdelivery_rss",
+            "is_cabinet_change": True,
+            "cabinet_change_type": ctype,
+            "agencies": [code, display],
+        }
+        new_sp = _compose_special_report(topic, _today_cst_iso())
+        if isinstance(new_sp, dict) and new_sp.get("slug"):
+            out.insert(0, new_sp)
+            used_slugs.add(slug)
+            created += 1
+    return out[:60], created
+
+
+def _preserve_breaking_and_cabinet_state(
+    data_sections: dict[str, list[dict[str, Any]]],
+    cache_data: dict[str, Any] | None,
+) -> None:
+    """Keep breaking_email rows in governor_updates and auto_extracted cabinet_tracker seats across update.yml runs."""
+    if not isinstance(cache_data, dict):
+        return
+    # 1. Preserve breaking_email rows in governor_updates (deduped by normalized title, preferring GovDelivery RSS URL)
+    cached_breaking = [
+        dict(r) for r in (cache_data.get("governor_updates") or [])
+        if isinstance(r, dict) and r.get("source") == "breaking_email"
+    ]
+    if cached_breaking:
+        current_gov = list(data_sections.get("governor_updates") or [])
+        seen_tk = {_norm_title_key(r.get("title") or "") for r in current_gov if r.get("title")}
+        for br in cached_breaking:
+            tk = _norm_title_key(br.get("title") or "")
+            if tk and tk not in seen_tk:
+                current_gov.append(br)
+                seen_tk.add(tk)
+        current_gov.sort(key=lambda r: (str(r.get("date") or ""), str(r.get("published_cst") or "")), reverse=True)
+        data_sections["governor_updates"] = current_gov[:120]
+    # 2. Preserve auto_extracted cabinet_tracker entries across scheduled refreshes
+    cached_auto_cab = [
+        dict(r) for r in (cache_data.get("cabinet_tracker") or [])
+        if isinstance(r, dict) and r.get("data_origin") == "auto_extracted"
+    ]
+    if cached_auto_cab:
+        cur_cab = [dict(r) for r in (data_sections.get("cabinet_tracker") or [])]
+        by_code = {str(r.get("agency_code") or "").upper(): r for r in cur_cab}
+        for ac in cached_auto_cab:
+            c = str(ac.get("agency_code") or "").upper()
+            if c in by_code:
+                by_code[c].update(ac)
+            else:
+                cur_cab.append(ac)
+                by_code[c] = ac
+        data_sections["cabinet_tracker"] = cur_cab
+
+
+def _clean_breaking_body(raw_body: str, max_chars: int = 12000) -> str:
+    """Strip email signatures ('\n--'), inline '<https://...>' link bloat, and WisPolitics breadcrumbs."""
     if not raw_body:
         return ""
     text = str(raw_body).replace("\r\n", "\n").replace("\r", "\n")
     m = re.search(r"\n--[ \t]*(?:\n|$)", text)
     if m:
         text = text[:m.start()]
-    lines = [re.sub(r"[ \t\f\v]+", " ", ln).strip() for ln in text.split("\n")]
-    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()[:6000]
+    # Remove inline <https://...> / <http://...> link bloat that crowds out appointee names
+    text = re.sub(r"<https?://[^\s>]+>", "", text, flags=re.IGNORECASE)
+    cleaned_lines = []
+    for ln in text.split("\n"):
+        ln = re.sub(r"[ \t\f\v]+", " ", ln).strip()
+        if ln and re.match(r"^(?:home\s*[»>/]\s*press\s+releases?|press\s+releases?)$", ln, re.IGNORECASE):
+            continue
+        cleaned_lines.append(ln)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(cleaned_lines)).strip()[:max_chars]
+
+
+def _strip_email_signature(raw_body: str) -> str:
+    """Backwards-compatible alias for _clean_breaking_body()."""
+    return _clean_breaking_body(raw_body, max_chars=12000)
 
 
 def _norm_title_key(title: str) -> str:
@@ -5836,7 +6093,7 @@ def run_breaking_only(
             resp = requests.get(
                 rss_url,
                 timeout=12,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.16)"},
+                headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.17)"},
             )
             rss_http = resp.status_code
             if resp.status_code == 200 and resp.content:
@@ -5876,7 +6133,7 @@ def run_breaking_only(
                 "published_cst": _fmt_chicago_time(dt.datetime.now(dt.timezone.utc)),
                 "status": "Cabinet Departure" if cab_type == "departure" else ("Cabinet Appointment" if cab_type == "appointment" else "Press Release"),
                 "summary": b_summary,
-                "full_text": full_txt[:6000] if full_txt else "",
+                "full_text": full_txt[:12000] if full_txt else "",
                 "url": url_clean if has_valid_url else "",
                 "source_host": "govdelivery/wi.gov" if has_valid_url else "forwarded_email",
                 "source": "breaking_email",
@@ -6003,7 +6260,31 @@ def run_breaking_only(
         "public_notices": payload.get("public_notices") or [],
         "public_meetings": payload.get("public_meetings") or [],
     }
-    updated_specials = maybe_add_daily_special(sections_view, specials, today_cst, allow_auto_generate=True)
+    # v7.9.17: For new cabinet-change announcements, extract structured people, upsert cabinet_tracker,
+    # and generate one deduped in-depth Special Report per newly named person (up to 8 per run).
+    cab_updated_count = 0
+    person_profiles_created = 0
+    cur_specials = list(specials)
+    for cab_item in cab_changes:
+        c_title = str(cab_item.get("title") or "")
+        c_full = str(cab_item.get("full_text") or cab_item.get("summary") or "")
+        c_date = str(cab_item.get("date") or today_cst)
+        c_url = str(cab_item.get("url") or "")
+        people = _extract_cabinet_people_with_gemini(c_title, c_full, c_date, c_url)
+        if people:
+            payload["cabinet_tracker"], u_cnt = _upsert_cabinet_tracker(
+                payload.get("cabinet_tracker") or [], people, fallback_date=c_date, fallback_url=c_url
+            )
+            cab_updated_count += u_cnt
+            cur_specials, p_cnt = _queue_cabinet_person_specials(
+                people, c_title, c_full, c_date, c_url, cur_specials, max_profiles_per_run=8
+            )
+            person_profiles_created += p_cnt
+    meta["cabinet_summary"] = compute_cabinet_summary(payload.get("cabinet_tracker"))
+    if person_profiles_created == 0:
+        updated_specials = maybe_add_daily_special(sections_view, cur_specials, today_cst, allow_auto_generate=True)
+    else:
+        updated_specials = cur_specials
     added_special = any(str(s.get("slug") or "") not in prev_special_slugs for s in updated_specials)
 
     if new_items or added_special or cab_changes:
@@ -6042,6 +6323,8 @@ def run_breaking_only(
         "skipped": False,
         "new_bulletins": len(new_items),
         "new_cabinet_changes": len(cab_changes),
+        "cabinet_updated": cab_updated_count,
+        "person_profiles_created": person_profiles_created,
         "added_special": added_special,
         "governor_updates_total": len(payload.get("governor_updates") or []),
         "elapsed_s": elapsed,

@@ -62,3 +62,13 @@ This setup gives you **near-real-time updates** within ~5 minutes of any incomin
 5. Check the **Execution log** for `GitHub dispatch HTTP 204` and verify the run appears in GitHub → **Actions → Breaking News Trigger (The King Street Desk)**.
 
 From then on, Apps Script checks `KSD/Breaking` every 5 minutes, sends **one batched dispatch** per run whenever unread press releases land, and marks those emails read **only** after GitHub confirms HTTP `204`.
+
+## Troubleshooting & Gotchas (`v7.9.17`)
+
+- **Gmail filter rule:** Make sure Gmail filters `to:jszczerb+ksd@gmail.com` → apply label **`KSD/Breaking`** + **Skip the Inbox** (so all GovDelivery and forwarded breaking emails land under the label without cluttering your inbox).
+- **Fine-grained GitHub PAT:** Must have **`Contents: Read and write`** permission scoped to `jszczerb/wi-budget-legislative-tracker`, stored only in Apps Script → **Project Settings → Script Properties** as `GITHUB_TOKEN`.
+- **Execution log says `No unread threads under KSD/Breaking`:** `checkBreakingEmails()` only picks up threads that are **both** labeled `KSD/Breaking` **and** marked **unread**.
+- **Multiple unread emails in one poll:** Starting in **`v7.9.17`**, Apps Script sends **one `repository_dispatch` per unread email** (up to `5` per 5-min run), each with its own cleaned `body` (up to `12,000` chars). Each thread is marked read individually only after its own HTTP `204` response, so no queued email is ever dropped.
+- **Privacy / signature stripping:** Both Apps Script (`cleanPlainBody_()`) and Python (`_clean_breaking_body()`) strip email signatures starting at `\n--`, inline `<https://...>` link bloat, and WisPolitics breadcrumb lines before forwarding or feeding Gemini.
+- **Auto-updating `cabinet_tracker` & per-person Special Reports:** Cabinet announcements automatically upsert `data["cabinet_tracker"]` (flipping `Pending` → `Announced` and adding missing seats like `DFI`, `DATCP`, and `DOA Division of Executive Budget & Finance`) and queue **one deduped Special Report per named person** (`cabinet-profile-<slug>`), up to `8` per run (`timeout-minutes: 8`).
+- **Scheduled refresh protection:** `update.yml` preserves `source: "breaking_email"` rows in `governor_updates` and `data_origin: "auto_extracted"` entries in `cabinet_tracker` across scheduled runs.
