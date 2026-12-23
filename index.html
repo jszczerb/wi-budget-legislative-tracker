@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The King Street Desk (v7.9.19)</title>
+  <title>The King Street Desk (v7.9.20)</title>
   <meta name="description" content="The King Street Desk — Official public Wisconsin government budget, legislative, audit, lobbying, and Capitol commentary tracker." />
   <meta property="og:site_name" content="The King Street Desk" />
   <meta property="og:title" content="The King Street Desk" />
@@ -59,6 +59,22 @@
       text-transform: uppercase;
       letter-spacing: 0.14em;
       color: #7c2d12;
+    }
+    .masthead-home-link,
+    .masthead-home-link:visited,
+    .masthead-home-link:active {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: opacity 0.15s ease;
+    }
+    .masthead-home-link:hover,
+    .masthead-home-link:focus-visible {
+      color: inherit;
+      text-decoration: none;
+      opacity: 0.82;
+      outline: none;
     }
     header h1 {
       margin: 0;
@@ -1144,20 +1160,20 @@
       }
     }
   </style>
-  <meta name="wi-tracker-asset-version" content="7.9.19" />
+  <meta name="wi-tracker-asset-version" content="7.9.20" />
 </head>
 <body>
   <header>
     <div class="header-inner">
       <div class="masthead-kicker">Independent Wisconsin Capitol Tracking &amp; Commentary</div>
-      <h1>The King Street Desk</h1>
+      <h1><a href="#" id="mastheadHomeLink" class="masthead-home-link" aria-label="Go to The King Street Desk Home / Daily Brief">The King Street Desk</a></h1>
       <p class="subtitle">2027&ndash;29 Budget, Legislature, Daybook, LFB/JFC, Audits, Lobbying &amp; Executive Actions</p>
       <div class="masthead-action-row">
         <button type="button" class="masthead-special-btn" id="mastheadSpecialReportsBtn" aria-label="Jump to Special Reports">&#9733; Special Reports</button>
         <div class="meta-badges">
           <a class="badge badge-neutral header-health-link" id="badgeSchedule" href="#footerHealth" title="Jump to Official Source Health &amp; Diagnostics">Updates 5 AM · 12 PM · 5 PM CST</a>
           <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
-          <span class="badge badge-version" id="badgeVersion">v7.9.19</span>
+          <span class="badge badge-version" id="badgeVersion">v7.9.20</span>
         </div>
       </div>
     </div>
@@ -1549,7 +1565,7 @@
     function renderHeaderAndHealth() {
       const meta = state.data.metadata || {};
       const _bvEl = document.getElementById("badgeVersion");
-      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.19");
+      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.20");
       const _lsEl = document.getElementById("badgeLobSession");
       if (_lsEl) _lsEl.textContent = meta.lobbying_session || "2025REG";
       const rm = String(meta.run_mode || "unknown");
@@ -1664,6 +1680,90 @@
         </button>`).join("")}</div>`;
     }
 
+    // v7.9.20: Clean bidirectional URL-bar hash routing
+    const TAB_TO_HASH = {
+      home: "",
+      governor: "#cabinet",
+      daybook: "#daybook",
+      bills: "#bills",
+      committees: "#committees",
+      digest: "#digest",
+      lfb_motions: "#lfb",
+      budget_requests: "#budget",
+      executive_actions: "#executive",
+      admin_rules: "#rules",
+      lobbying: "#lobbying",
+      officials: "#officials",
+      solicitations: "#rfps",
+      public_notices: "#notices",
+      public_meetings: "#meetings",
+      spending: "#openbook",
+      lab_reports: "#lab",
+      legal: "#legal",
+      diag: "#diagnostics"
+    };
+    const HASH_TO_TAB = {
+      "#home": "home",
+      "#cabinet": "governor",
+      "#governor": "governor",
+      "#daybook": "daybook",
+      "#bills": "bills",
+      "#committees": "committees",
+      "#digest": "digest",
+      "#lfb": "lfb_motions",
+      "#lfb_motions": "lfb_motions",
+      "#budget": "budget_requests",
+      "#budget-docs": "budget_requests",
+      "#budget_requests": "budget_requests",
+      "#executive": "executive_actions",
+      "#executive_actions": "executive_actions",
+      "#rules": "admin_rules",
+      "#admin_rules": "admin_rules",
+      "#lobbying": "lobbying",
+      "#officials": "officials",
+      "#rfps": "solicitations",
+      "#solicitations": "solicitations",
+      "#notices": "public_notices",
+      "#public_notices": "public_notices",
+      "#meetings": "public_meetings",
+      "#public_meetings": "public_meetings",
+      "#openbook": "spending",
+      "#spending": "spending",
+      "#lab": "lab_reports",
+      "#lab-audits": "lab_reports",
+      "#lab_reports": "lab_reports",
+      "#legal": "legal"
+    };
+    function syncHashForTab(tabKey, subTab) {
+      let targetHash = "";
+      if (tabKey === "archive") {
+        targetHash = subTab === "specials" ? "#archive/specials" : "#archive/editions";
+      } else if (Object.prototype.hasOwnProperty.call(TAB_TO_HASH, tabKey)) {
+        targetHash = TAB_TO_HASH[tabKey];
+      }
+      const curHash = window.location.hash || "";
+      if (!targetHash) {
+        if (curHash) {
+          const cleanUrl = (window.location.pathname || "/") + (window.location.search || "");
+          try { history.pushState(null, "", cleanUrl); } catch (_) { window.location.hash = ""; }
+        }
+        return;
+      }
+      if (curHash !== targetHash) {
+        try { history.pushState(null, "", targetHash); } catch (_) { window.location.hash = targetHash; }
+      }
+    }
+    function goHomeClean() {
+      state.activeTab = "home";
+      state.activeSpecialSlug = null;
+      state.activeDailyDate = null;
+      state.budgetDashboardSlug = null;
+      state.labSummarySlug = null;
+      syncHashForTab("home");
+      renderTabs(); renderView();
+      if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function renderTabs() {
       const nav = document.getElementById("persistentMenuBar");
       if (!nav) return;
@@ -1679,21 +1779,25 @@
       const homeBtn = document.getElementById("homeBriefBtn");
       if (homeBtn) {
         homeBtn.addEventListener("click", () => {
-          state.activeTab = "home";
-          renderTabs(); renderView();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          goHomeClean();
         });
       }
       nav.querySelectorAll("[data-menu-tab]").forEach(btn => {
         btn.addEventListener("click", () => {
           const target = btn.dataset.menuTab;
           if (target === "diag") {
+            syncHashForTab("diag");
             setTechnicalStatusOpen(true, { scroll: true, openDiag: true });
             return;
           }
           state.activeTab = target;
+          state.activeSpecialSlug = null;
+          state.activeDailyDate = null;
+          state.budgetDashboardSlug = null;
+          state.labSummarySlug = null;
+          syncHashForTab(target);
           renderTabs(); renderView();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
         });
       });
     }
@@ -2706,7 +2810,7 @@
 
       return `${snapHtml}
       <article class="newsletter">
-        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.19" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
+        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.20" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
         <div class="nl-masthead">
           <div>
             <div class="nl-kicker">Auggie Kowalski &bull; Wisconsin Column</div>
@@ -2733,7 +2837,7 @@
             <a href="#archive" class="btn-archive-link" data-open-archive="1" style="background:#0f172a;color:#fff;text-decoration:none;border-radius:999px;padding:0.35rem 0.85rem;font-size:0.82rem;font-weight:600;">Past Articles Archive &rarr;</a>
           </div>
           ${renderAuggieShareBar("daily", (d.digest && d.digest.date_cst) || "", (d.digest && d.digest.long_headline) || "Auggie Kowalski — The King Street Desk")}
-          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.19" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.20" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
         </div>
       </article>`;
     }
@@ -3058,7 +3162,7 @@
       state.archiveSubTab = subTab === "specials" ? "specials" : "editions";
       state.activeSpecialSlug = (subTab === "specials" && slugOrDate) ? slugOrDate : null;
       state.activeDailyDate = (subTab === "editions" && slugOrDate) ? slugOrDate : null;
-      let targetHash = "#archive";
+      let targetHash = "#archive/editions";
       if (state.activeSpecialSlug) targetHash = `#archive/special/${encodeURIComponent(state.activeSpecialSlug)}`;
       else if (state.activeDailyDate) targetHash = `#archive/daily/${encodeURIComponent(state.activeDailyDate)}`;
       else if (state.archiveSubTab === "specials") targetHash = "#archive/specials";
@@ -3173,7 +3277,7 @@
         state.archiveSubTab = "specials";
         state.activeSpecialSlug = null;
         state.activeDailyDate = null;
-      } else if (h === "#archive") {
+      } else if (h === "#archive" || h === "#archive/editions") {
         state.activeTab = "archive";
         state.archiveSubTab = "editions";
         state.activeSpecialSlug = null;
@@ -3215,10 +3319,18 @@
         state.activeSpecialSlug = null;
         state.activeDailyDate = null;
         state.labSummarySlug = null;
-      } else if (h === "#home") {
+      } else if (!h || h === "#" || h === "#home") {
         state.activeTab = "home";
         state.activeSpecialSlug = null;
         state.activeDailyDate = null;
+        state.budgetDashboardSlug = null;
+        state.labSummarySlug = null;
+      } else if (Object.prototype.hasOwnProperty.call(HASH_TO_TAB, h)) {
+        state.activeTab = HASH_TO_TAB[h];
+        state.activeSpecialSlug = null;
+        state.activeDailyDate = null;
+        state.budgetDashboardSlug = null;
+        state.labSummarySlug = null;
       }
     }
     function renderArchiveView() {
@@ -3250,7 +3362,7 @@
             ? `<div style="margin-top:0.9rem;font-size:0.84rem;color:#475569;"><strong>Official sources:</strong> ${sp.source_urls.map(u => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join(" &middot; ")}</div>`
             : "";
           return `<article class="newsletter">
-            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.19" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
+            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.20" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
               <button type="button" class="btn-secondary" data-arch-sub="specials">&larr; All Special Reports</button>
               <button type="button" class="btn-secondary" data-back-home="1">Back to Today's Column</button>
@@ -3269,7 +3381,7 @@
               })()}
               ${srcHtml}
               ${renderAuggieShareBar("special", sp.slug || "", sp.headline || sp.subject || "Auggie Kowalski Special Report")}
-              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.19" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.20" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
             </div>
           </article>`;
         }
@@ -3327,7 +3439,7 @@
     }
     function bindArchiveEvents() {
       document.querySelectorAll("[data-back-home]").forEach(btn => btn.addEventListener("click", () => {
-        navigateToEntity("home", "", "#home");
+        goHomeClean();
       }));
       document.querySelectorAll("[data-arch-sub]").forEach(btn => btn.addEventListener("click", () => {
         openArchiveView(btn.dataset.archSub, null);
@@ -5051,10 +5163,7 @@
     function bindLegalEvents() {
       document.querySelectorAll("[data-legal-home]").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.activeTab = "home";
-          try { history.pushState(null, "", "#home"); } catch (_) { window.location.hash = "#home"; }
-          renderTabs(); renderView();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          goHomeClean();
         });
       });
       const fbBtn = document.getElementById("legalOpenFeedbackBtn");
@@ -5177,6 +5286,13 @@
       applyArchiveHash();
       ensureAuggieClickDelegation();
       window.addEventListener("hashchange", () => { applyArchiveHash(); renderTabs(); renderView(); });
+      const _mhLink = document.getElementById("mastheadHomeLink");
+      if (_mhLink) {
+        _mhLink.addEventListener("click", (e) => {
+          e.preventDefault();
+          goHomeClean();
+        });
+      }
       const _msBtn = document.getElementById("mastheadSpecialReportsBtn");
       if (_msBtn) {
         _msBtn.addEventListener("click", () => {
