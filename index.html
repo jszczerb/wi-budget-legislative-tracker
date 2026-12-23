@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The King Street Desk (v7.9.20)</title>
+  <title>The King Street Desk (v7.9.21)</title>
   <meta name="description" content="The King Street Desk — Official public Wisconsin government budget, legislative, audit, lobbying, and Capitol commentary tracker." />
   <meta property="og:site_name" content="The King Street Desk" />
   <meta property="og:title" content="The King Street Desk" />
@@ -532,7 +532,58 @@
       gap: 0.6rem;
       margin-bottom: 1rem;
     }
+    .ksd-new-badge {
+      position: absolute;
+      top: 0.34rem;
+      right: 0.42rem;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.08rem 0.38rem;
+      border-radius: 999px;
+      background: #9a3412;
+      color: #faf5eb;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 1px 2px rgba(124, 45, 18, 0.25);
+    }
+    .ksd-special-new-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.06rem 0.38rem;
+      border-radius: 999px;
+      background: #faf5eb;
+      color: #7c2d12;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .ksd-mark-seen-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin-left: 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #9a3412;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ksd-mark-seen-btn:hover { color: #7c2d12; }
+    .menu-card.has-new {
+      border-left: 3px solid #9a3412;
+      background: #fffcf7;
+    }
     .menu-card {
+      position: relative;
       background: var(--card);
       border: 1px solid var(--border);
       border-top: 3px solid var(--navy);
@@ -1160,7 +1211,7 @@
       }
     }
   </style>
-  <meta name="wi-tracker-asset-version" content="7.9.20" />
+  <meta name="wi-tracker-asset-version" content="7.9.21" />
 </head>
 <body>
   <header>
@@ -1169,11 +1220,11 @@
       <h1><a href="#" id="mastheadHomeLink" class="masthead-home-link" aria-label="Go to The King Street Desk Home / Daily Brief">The King Street Desk</a></h1>
       <p class="subtitle">2027&ndash;29 Budget, Legislature, Daybook, LFB/JFC, Audits, Lobbying &amp; Executive Actions</p>
       <div class="masthead-action-row">
-        <button type="button" class="masthead-special-btn" id="mastheadSpecialReportsBtn" aria-label="Jump to Special Reports">&#9733; Special Reports</button>
+        <button type="button" class="masthead-special-btn" id="mastheadSpecialReportsBtn" aria-label="Jump to Special Reports">&#9733; Special Reports <span class="ksd-special-new-badge" id="mastheadSpecialNewBadge" hidden></span></button>
         <div class="meta-badges">
           <a class="badge badge-neutral header-health-link" id="badgeSchedule" href="#footerHealth" title="Jump to Official Source Health &amp; Diagnostics">Updates 5 AM · 12 PM · 5 PM CST</a>
           <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
-          <span class="badge badge-version" id="badgeVersion">v7.9.20</span>
+          <span class="badge badge-version" id="badgeVersion">v7.9.21</span>
         </div>
       </div>
     </div>
@@ -1565,7 +1616,7 @@
     function renderHeaderAndHealth() {
       const meta = state.data.metadata || {};
       const _bvEl = document.getElementById("badgeVersion");
-      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.20");
+      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.21");
       const _lsEl = document.getElementById("badgeLobSession");
       if (_lsEl) _lsEl.textContent = meta.lobbying_session || "2025REG";
       const rm = String(meta.run_mode || "unknown");
@@ -1649,6 +1700,147 @@
       const filled = rows.filter(c => CABINET_FILLED_STATUSES.has(String(c.status || "").trim().toLowerCase())).length;
       return { total: rows.length, filled, pending: Math.max(0, rows.length - filled) };
     }
+    // v7.9.21: Zero-cookie localStorage "New since last visit" badges
+    const KSD_SEEN_KEY = "ksd_seen_v1";
+    const KSD_MAX_SEEN_PER_SECTION = 400;
+    const KSD_SEEN_SECTIONS = [
+      "governor", "daybook", "bills", "lfb_motions", "budget_requests",
+      "executive_actions", "admin_rules", "lobbying", "officials",
+      "solicitations", "public_notices", "public_meetings", "spending",
+      "lab_reports", "specials"
+    ];
+    function ksdHashId(str) {
+      const s = String(str || "");
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
+    }
+    function ksdRowFp(r, prefix) {
+      if (!r || typeof r !== "object") return "";
+      const key = r.slug || r.id || r.bill_number || r.bid_id || r.rule_code || r.report_number || r.url || r.title || r.principal_name || r.incoming_name || "";
+      return key ? ksdHashId(prefix + ":" + String(key)) : "";
+    }
+    function getSectionFingerprints(sectionKey) {
+      const d = state.data || {};
+      let raw = [];
+      if (sectionKey === "governor") {
+        const cab = Array.isArray(d.cabinet_tracker) ? d.cabinet_tracker : [];
+        const gov = Array.isArray(d.governor_updates) ? d.governor_updates : [];
+        raw = [
+          ...cab.map(r => ksdHashId("cab:" + (r.agency_code || "") + "|" + (r.status || "") + "|" + (r.incoming_name || ""))),
+          ...gov.map(r => ksdRowFp(r, "gov"))
+        ];
+      } else if (sectionKey === "specials") {
+        const sps = typeof getAllSpecials === "function" ? getAllSpecials() : (Array.isArray(d.special_reports) ? d.special_reports : []);
+        raw = sps.map(r => ksdRowFp(r, "sp"));
+      } else if (sectionKey === "spending") {
+        const ob = state.openbook;
+        if (ob && (ob.generated_at_utc || ob.totals)) {
+          const rows = ob.totals ? (ob.totals.rows || 0) : 0;
+          raw = [ksdHashId("ob:" + (ob.generated_at_utc || "") + "|" + rows)];
+        }
+      } else if (sectionKey === "public_meetings") {
+        const pms = typeof getActivePublicMeetings === "function" ? getActivePublicMeetings() : (Array.isArray(d.public_meetings) ? d.public_meetings : []);
+        raw = pms.map(r => ksdRowFp(r, "pm"));
+      } else {
+        const arr = Array.isArray(d[sectionKey]) ? d[sectionKey] : [];
+        raw = arr.map(r => ksdRowFp(r, sectionKey));
+      }
+      const seen = new Set();
+      const out = [];
+      for (const fp of raw) {
+        if (!fp || seen.has(fp)) continue;
+        seen.add(fp);
+        out.push(fp);
+        if (out.length >= KSD_MAX_SEEN_PER_SECTION) break;
+      }
+      return out;
+    }
+    function readSeenStore() {
+      try {
+        const raw = window.localStorage.getItem(KSD_SEEN_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === "object" && parsed.sections && typeof parsed.sections === "object") ? parsed : null;
+      } catch (_) {
+        return null;
+      }
+    }
+    function writeSeenStore(store) {
+      try {
+        window.localStorage.setItem(KSD_SEEN_KEY, JSON.stringify(store));
+      } catch (_) {}
+    }
+    function computeNewCounts(store) {
+      const counts = {};
+      if (!store || !store.sections) return counts;
+      for (const key of KSD_SEEN_SECTIONS) {
+        const cur = getSectionFingerprints(key);
+        const saved = Array.isArray(store.sections[key]) ? store.sections[key] : [];
+        const savedSet = new Set(saved);
+        let n = 0;
+        for (const fp of cur) {
+          if (!savedSet.has(fp)) n++;
+        }
+        counts[key] = n;
+      }
+      return counts;
+    }
+    function initSeenTracking() {
+      let store = readSeenStore();
+      if (!store) {
+        // First-time visitor: silently baseline everything as seen (0 badges on day one)
+        const sections = {};
+        for (const key of KSD_SEEN_SECTIONS) sections[key] = getSectionFingerprints(key);
+        store = { v: 1, sections };
+        writeSeenStore(store);
+        state.newCounts = {};
+        return;
+      }
+      state.newCounts = computeNewCounts(store);
+    }
+    function markSectionSeen(sectionKey) {
+      if (!KSD_SEEN_SECTIONS.includes(sectionKey)) return;
+      const store = readSeenStore() || { v: 1, sections: {} };
+      store.sections[sectionKey] = getSectionFingerprints(sectionKey);
+      writeSeenStore(store);
+      if (!state.newCounts) state.newCounts = {};
+      state.newCounts[sectionKey] = 0;
+      updateMastheadSpecialBadge();
+    }
+    function markAllSectionsSeen() {
+      const sections = {};
+      for (const key of KSD_SEEN_SECTIONS) sections[key] = getSectionFingerprints(key);
+      writeSeenStore({ v: 1, sections });
+      state.newCounts = {};
+      updateMastheadSpecialBadge();
+      renderTabs();
+    }
+    function formatNewBadgeText(n) {
+      return n > 9 ? "9+ new" : `${n} new`;
+    }
+    function updateMastheadSpecialBadge() {
+      const el = document.getElementById("mastheadSpecialNewBadge");
+      if (!el) return;
+      const n = (state.newCounts && state.newCounts.specials) || 0;
+      if (n > 0) {
+        el.textContent = formatNewBadgeText(n);
+        el.hidden = false;
+      } else {
+        el.textContent = "";
+        el.hidden = true;
+      }
+    }
+    function totalNewItemsCount() {
+      if (!state.newCounts) return 0;
+      let sum = 0;
+      for (const k of KSD_SEEN_SECTIONS) sum += (state.newCounts[k] || 0);
+      return sum;
+    }
+
     function renderPersistentMenuCards() {
       const d = state.data || {};
       const meta = d.metadata || {};
@@ -1673,11 +1865,15 @@
         { tab: "spending", title: "Spending (OpenBook)", sub: `${state.openbook && state.openbook.totals ? state.openbook.totals.rows : 0} rows archived` },
         { tab: "lab_reports", title: "LAB Audits", sub: `${(d.lab_reports || []).length} audit reports` }
       ];
-      return `<div class="home-menu-grid">${menuItems.map(m =>
-        `<button type="button" class="menu-card ${state.activeTab === m.tab ? "active" : ""}" data-menu-tab="${m.tab}" ${state.activeTab === m.tab ? 'aria-current="page"' : ""}>
+      return `<div class="home-menu-grid">${menuItems.map(m => {
+        const nc = (state.newCounts && state.newCounts[m.tab]) || 0;
+        const badgeHtml = nc > 0 ? `<span class="ksd-new-badge" aria-label="${nc} new">${esc(formatNewBadgeText(nc))}</span>` : "";
+        return `<button type="button" class="menu-card ${state.activeTab === m.tab ? "active" : ""}${nc > 0 ? " has-new" : ""}" data-menu-tab="${m.tab}" ${state.activeTab === m.tab ? 'aria-current="page"' : ""}>
+          ${badgeHtml}
           <span class="menu-card-title">${esc(m.title)}</span>
           <span class="menu-card-sub">${esc(m.sub)}</span>
-        </button>`).join("")}</div>`;
+        </button>`;
+      }).join("")}</div>`;
     }
 
     // v7.9.20: Clean bidirectional URL-bar hash routing
@@ -1772,7 +1968,7 @@
       nav.className = "tabs is-persistent-menu";
       nav.innerHTML = `<div class="persistent-home-strip">
           <button type="button" class="home-brief-btn ${isHome ? "active" : ""}" id="homeBriefBtn" ${isHome ? 'aria-current="page"' : ""}>&#127968; Home / Daily Brief</button>
-          <span class="persistent-active-pill">${isHome ? "Viewing: Morning Brief" : "Viewing: " + esc(activeObj.label)}</span>
+          <span class="persistent-active-pill">${isHome ? "Viewing: Morning Brief" : "Viewing: " + esc(activeObj.label)}${totalNewItemsCount() > 0 ? ` <button type="button" class="ksd-mark-seen-btn" id="markAllSeenBtn">Mark all seen</button>` : ""}</span>
         </div>
         ${renderPersistentMenuCards()}`;
 
@@ -1780,6 +1976,12 @@
       if (homeBtn) {
         homeBtn.addEventListener("click", () => {
           goHomeClean();
+        });
+      }
+      const markAllBtn = document.getElementById("markAllSeenBtn");
+      if (markAllBtn) {
+        markAllBtn.addEventListener("click", () => {
+          markAllSectionsSeen();
         });
       }
       nav.querySelectorAll("[data-menu-tab]").forEach(btn => {
@@ -1795,6 +1997,7 @@
           state.activeDailyDate = null;
           state.budgetDashboardSlug = null;
           state.labSummarySlug = null;
+          markSectionSeen(target);
           syncHashForTab(target);
           renderTabs(); renderView();
           if (typeof window.scrollTo === "function") window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2810,7 +3013,7 @@
 
       return `${snapHtml}
       <article class="newsletter">
-        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.20" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
+        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.21" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
         <div class="nl-masthead">
           <div>
             <div class="nl-kicker">Auggie Kowalski &bull; Wisconsin Column</div>
@@ -2837,7 +3040,7 @@
             <a href="#archive" class="btn-archive-link" data-open-archive="1" style="background:#0f172a;color:#fff;text-decoration:none;border-radius:999px;padding:0.35rem 0.85rem;font-size:0.82rem;font-weight:600;">Past Articles Archive &rarr;</a>
           </div>
           ${renderAuggieShareBar("daily", (d.digest && d.digest.date_cst) || "", (d.digest && d.digest.long_headline) || "Auggie Kowalski — The King Street Desk")}
-          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.20" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.21" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
         </div>
       </article>`;
     }
@@ -3160,6 +3363,7 @@
     function openArchiveView(subTab, slugOrDate) {
       state.activeTab = "archive";
       state.archiveSubTab = subTab === "specials" ? "specials" : "editions";
+      if (state.archiveSubTab === "specials") markSectionSeen("specials");
       state.activeSpecialSlug = (subTab === "specials" && slugOrDate) ? slugOrDate : null;
       state.activeDailyDate = (subTab === "editions" && slugOrDate) ? slugOrDate : null;
       let targetHash = "#archive/editions";
@@ -3362,7 +3566,7 @@
             ? `<div style="margin-top:0.9rem;font-size:0.84rem;color:#475569;"><strong>Official sources:</strong> ${sp.source_urls.map(u => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join(" &middot; ")}</div>`
             : "";
           return `<article class="newsletter">
-            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.20" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
+            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.21" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
               <button type="button" class="btn-secondary" data-arch-sub="specials">&larr; All Special Reports</button>
               <button type="button" class="btn-secondary" data-back-home="1">Back to Today's Column</button>
@@ -3381,7 +3585,7 @@
               })()}
               ${srcHtml}
               ${renderAuggieShareBar("special", sp.slug || "", sp.headline || sp.subject || "Auggie Kowalski Special Report")}
-              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.20" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.21" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
             </div>
           </article>`;
         }
@@ -5156,7 +5360,7 @@
           <p><button type="button" class="btn-primary" id="legalOpenFeedbackBtn">&#9993; Report a Correction or Send Feedback</button></p>
 
           <h3>8. Privacy &amp; External Links</h3>
-          <p>Any personal CRM notes you save in the browser remain strictly local inside your own browser&rsquo;s <code>localStorage</code> and are not transmitted to Hartford Capital Holdings LLC. Feedback form submissions are used solely to review suggestions, bug reports, and correction requests. External links point to third-party or government websites whose content, availability, and privacy practices are not controlled by Hartford Capital Holdings LLC.</p>
+          <p>Any personal CRM notes and &ldquo;new since last visit&rdquo; section badges are stored strictly locally inside your own browser&rsquo;s <code>localStorage</code> (no tracking cookies) and are not transmitted to Hartford Capital Holdings LLC. Feedback form submissions are used solely to review suggestions, bug reports, and correction requests. External links point to third-party or government websites whose content, availability, and privacy practices are not controlled by Hartford Capital Holdings LLC.</p>
         </div>
       </article>`;
     }
@@ -5283,7 +5487,14 @@
       } catch (err) {
         console.warn("Archive file not loaded:", err);
       }
+      initSeenTracking();
       applyArchiveHash();
+      if (state.activeTab === "archive" && state.archiveSubTab === "specials") {
+        markSectionSeen("specials");
+      } else if (KSD_SEEN_SECTIONS.includes(state.activeTab)) {
+        markSectionSeen(state.activeTab);
+      }
+      updateMastheadSpecialBadge();
       ensureAuggieClickDelegation();
       window.addEventListener("hashchange", () => { applyArchiveHash(); renderTabs(); renderView(); });
       const _mhLink = document.getElementById("mastheadHomeLink");
