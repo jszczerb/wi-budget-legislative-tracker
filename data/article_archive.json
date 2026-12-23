@@ -1,57 +1,1020 @@
 {
-  "editions": [
-    {
-      "date": "2026-12-23",
-      "headline": "Crowley Swings the Cabinet Door While Romanski Hangs Up the Clipboard",
-      "story_paragraphs": [
-        "Over on the Capitol square, where the air smells faintly of damp wool and political ambition, Governor-elect Crowley is playing musical chairs with the executive branch on this crisp Wednesday, December 23, 2026, dropping his third round of key cabinet appointments for the 2027-29 shift. This comes hot on the heels of a genuine era-ender: DATCP Secretary Romanski closing the ledger on decades of public service and leaving the Evers administration with a hefty legacy of rural grit.",
-        "Down in the weeds of the 2027-29 budget ledger, state agencies are already lining up with their hands out for a fresh slice of taxpayer pie, led by the Department of Agriculture, Trade and Consumer Protection putting in request number 115, right alongside the Department of Financial Institutions and the Office of the Commissioner of Insurance looking for their own fiscal oxygen.",
-        "Meanwhile, Governor Evers fired a sharp warning shot across the federal bow, penning a direct letter to the Trump administration demanding the USDA yank a shiny new rule that threatens to kick mil off the table, proving that even during the holiday lull, Madison loves a good bureaucratic street fight over our morning bowl of cereal.",
-        "If you are keeping score at home around the Friday fish fry table, the Joint Legislative Audit Committee is hammering out a public hearing in room 411 South at nine in the morning, while state agencies keep the lights on buying air sampling tubes and analytical filter cassettes to test whatever the wind blows in next."
-      ],
-      "bottom_line": "Governor-elect Crowley gets the shiny new corner office furniture, Romanski gets a well-earned retirement, and your wallet gets to foot the bill for the next two years of agricultural bookkeeping.",
-      "updates": [
-        {
-          "timestamp_cst": "8:54 AM CST",
-          "headline": "8:54 AM CST Update: December 2026 WDVA eNews",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 8:54 AM CST: December 2026 WDVA eNews.",
-            "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
-          ],
-          "summary_1line": "1 new item(s) led by December 2026 WDVA eNews",
-          "item_count": 1,
-          "id": "update-1"
-        },
-        {
-          "timestamp_cst": "9:39 AM CST",
-          "headline": "9:39 AM CST Update: Press Release: Gov. Evers Celebrates Eight Years of Evers Administra",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 9:39 AM CST: Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce ; Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his ; Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building (plus 21 more).",
-            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-          ],
-          "summary_1line": "24 new item(s) led by Press Release: Gov. Evers Celebrates Eight Years of Evers Ad",
-          "item_count": 24,
-          "id": "update-2"
-        },
-        {
-          "timestamp_cst": "11:59 AM CST",
-          "headline": "11:59 AM CST Update: Women’s Council Launches Status of Women in Wisconsin Dashboard",
-          "paragraphs": [
-            "Fresh movement crossed the Capitol desk before 11:59 AM CST: Women’s Council Launches Status of Women in Wisconsin Dashboard; Cross Connection Inspection RFP 2026; 2027 Reservoir Recoating and Maintenance (plus 3 more).",
-            "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-          ],
-          "summary_1line": "6 new item(s) led by Women’s Council Launches Status of Women in Wisconsin Dashbo",
-          "item_count": 6,
-          "id": "update-3"
-        }
-      ],
-      "first_published_cst": "5:04 AM CST",
-      "last_checked_cst": "11:59 AM CST",
-      "author_mode": "gemini_api",
-      "columnist": "Auggie Kowalski",
-      "writing_style": "Velvet Scalpel"
-    }
-  ],
+  "editions": {
+    "editions": [
+      {
+        "date": "2026-12-23",
+        "headline": "Crowley Swings the Cabinet Door While Romanski Hangs Up the Clipboard",
+        "story_paragraphs": [
+          "Over on the Capitol square, where the air smells faintly of damp wool and political ambition, Governor-elect Crowley is playing musical chairs with the executive branch on this crisp Wednesday, December 23, 2026, dropping his third round of key cabinet appointments for the 2027-29 shift. This comes hot on the heels of a genuine era-ender: DATCP Secretary Romanski closing the ledger on decades of public service and leaving the Evers administration with a hefty legacy of rural grit.",
+          "Down in the weeds of the 2027-29 budget ledger, state agencies are already lining up with their hands out for a fresh slice of taxpayer pie, led by the Department of Agriculture, Trade and Consumer Protection putting in request number 115, right alongside the Department of Financial Institutions and the Office of the Commissioner of Insurance looking for their own fiscal oxygen.",
+          "Meanwhile, Governor Evers fired a sharp warning shot across the federal bow, penning a direct letter to the Trump administration demanding the USDA yank a shiny new rule that threatens to kick mil off the table, proving that even during the holiday lull, Madison loves a good bureaucratic street fight over our morning bowl of cereal.",
+          "If you are keeping score at home around the Friday fish fry table, the Joint Legislative Audit Committee is hammering out a public hearing in room 411 South at nine in the morning, while state agencies keep the lights on buying air sampling tubes and analytical filter cassettes to test whatever the wind blows in next."
+        ],
+        "bottom_line": "Governor-elect Crowley gets the shiny new corner office furniture, Romanski gets a well-earned retirement, and your wallet gets to foot the bill for the next two years of agricultural bookkeeping.",
+        "updates": [
+          {
+            "timestamp_cst": "8:54 AM CST",
+            "headline": "8:54 AM CST Update: December 2026 WDVA eNews",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 8:54 AM CST: December 2026 WDVA eNews.",
+              "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+            ],
+            "summary_1line": "1 new item(s) led by December 2026 WDVA eNews",
+            "item_count": 1,
+            "id": "update-1"
+          },
+          {
+            "timestamp_cst": "9:39 AM CST",
+            "headline": "9:39 AM CST Update: Press Release: Gov. Evers Celebrates Eight Years of Evers Administra",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 9:39 AM CST: Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce ; Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his ; Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building (plus 21 more).",
+              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+            ],
+            "summary_1line": "24 new item(s) led by Press Release: Gov. Evers Celebrates Eight Years of Evers Ad",
+            "item_count": 24,
+            "id": "update-2"
+          },
+          {
+            "timestamp_cst": "11:59 AM CST",
+            "headline": "11:59 AM CST Update: Women’s Council Launches Status of Women in Wisconsin Dashboard",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 11:59 AM CST: Women’s Council Launches Status of Women in Wisconsin Dashboard; Cross Connection Inspection RFP 2026; 2027 Reservoir Recoating and Maintenance (plus 3 more).",
+              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+            ],
+            "summary_1line": "6 new item(s) led by Women’s Council Launches Status of Women in Wisconsin Dashbo",
+            "item_count": 6,
+            "id": "update-3"
+          },
+          {
+            "timestamp_cst": "12:04 PM CST",
+            "headline": "12:04 PM CST Update: Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 12:04 PM CST: Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities; Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce ; Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his (plus 20 more).",
+              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+            ],
+            "summary_1line": "23 new item(s) led by Press Release: Gov. Evers, WHEDA Announce $2 Million in Gran",
+            "item_count": 23,
+            "id": "update-4"
+          }
+        ],
+        "first_published_cst": "5:04 AM CST",
+        "last_checked_cst": "12:04 PM CST",
+        "author_mode": "gemini_api",
+        "columnist": "Auggie Kowalski",
+        "writing_style": "Velvet Scalpel"
+      }
+    ],
+    "specials": [
+      {
+        "slug": "governor-updates-december-2026-wdva-enews",
+        "date": "2026-12-23",
+        "category": "Cabinet Departure",
+        "subject": "December 2026 WDVA eNews",
+        "headline": "Secretary James Bond Departs Wisconsin Department of Veterans Affairs After Four-Year Tenure",
+        "subhead": "As Secretary James Bond steps down into retirement, incoming leader Deborah McGrath prepares to take the helm of an agency reporting dramatic shifts in application turnaround times and rising facility occupancy.",
+        "paragraphs": [
+          "State government in Wisconsin moves at its own steady pace, but leadership changes at the top of the Department of Veterans Affairs always command attention from the Capitol press corps to the local VFW hall. After leading the agency since January 2023, Secretary James Bond is stepping down to spend time with his family and enjoy retirement. His departure closes out a four-year chapter marked by sweeping administrative overhauls, major reductions in benefit application backlogs, and high-profile recognition for the state's veterans homes and museum.",
+          "Looking back at his tenure, Bond pointed to the transformation of the Division of Veterans Benefits as a primary milestone. When he first took office under Governor Tony Evers, veterans submitting state benefit applications faced a frustrating wait of 17 to 20 days. By the end of his term, that processing time dropped to a day or less, with the division serving 114,984 Wisconsin veterans and processing 86,033 applications. Fiscal hawks and oversight watchdogs generally praise such efficiency gains, noting that administrative backlogs previously left veterans waiting nearly three weeks for vital support.",
+          "Supporters of Bond's tenure also highlight the tangible impacts on housing, mental health, and memorial services across the state. The Milwaukee Claims Office helped file 10,175 federal disability and benefits claims, while the Veteran Outreach and Recovery Program delivered mental health care, substance use treatment, and crisis support to 9,510 veterans, logging 22,688 case management services. Additionally, the Veteran Housing and Recovery Program helped 727 veterans transition to stable housing, and the state's three veterans cemeteries interred 6,669 veterans and their eligible dependents while pre-registering another 4,835.",
+          "Yet, despite broad support from veterans service organizations and community stakeholders, fiscal conservatives and legislative budget writers frequently scrutinize the long-term sustainability of state-run care facilities. Operating skilled nursing facilities at King, Union Grove, and Chippewa Falls demands constant vigilance over staffing, retention, and state subsidies. During Bond's watch, however, the administration reported positive metrics, noting that all three veterans homes received strong oversight surveys, improved hiring practices, and rising census numbers at King and Union Grove.",
+          "Those operational improvements were underscored by the 2026 satisfaction surveys released in mid-December. Among family members surveyed at the King and Union Grove homes, 96.8 percent stated they would definitely or probably recommend the facility to another veteran in need, up sharply from previous years. Bond, reflecting on his time in public service, credited the collaborative spirit of the wider Wisconsin veteran community, local veterans service officers, and former Secretary Mary Kolar, whom Bond served under as deputy before succeeding her.",
+          "Looking ahead, Governor-elect David Crowley has named Deborah McGrath as the incoming Secretary-Designate of the Wisconsin Department of Veterans Affairs. McGrath brings a robust resume to the post, featuring 25 years of federal service as a U.S. Army veteran, senior leadership roles with the Central Intelligence Agency and the U.S. Department of State, and service as an Army captain in South Korea. Her academic credentials include degrees from UW-Whitewater, the U.S. Army War College, the University of Kansas, and the University of Virginia.",
+          "As McGrath prepares to take over the agency, lawmakers and veterans advocates will be watching closely to see how the department maintains its rapid benefit turnaround times while managing ongoing care facility operations. With complex federal coordination needs and rising community expectations, the incoming secretary steps into a role where administrative execution directly dictates the daily well-being of thousands of Wisconsin families who answered the nation's call."
+        ],
+        "bottom_line": "Watch for the formal legislative confirmation hearings and transition timeline as Secretary-Designate Deborah McGrath assumes leadership of WDVA following James Bond's retirement.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-deborah-mcgrath-dva",
+        "date": "2026-12-23",
+        "category": "Cabinet Appointment",
+        "subject": "Deborah McGrath — Secretary",
+        "headline": "A New Guard at Wisconsin's Department of Veterans Affairs",
+        "subhead": "As Secretary James Bond steps down after four years, incoming Governor-elect David Crowley taps veteran Deborah McGrath to helm an agency handling thousands of state claims and care facilities.",
+        "paragraphs": [
+          "Transitions in Madison rarely lack for moving parts, but the shifting of the guard at the Wisconsin Department of Veterans Affairs carries a particularly heavy roster of operational baggage. Outgoing Secretary James Bond is closing the book on a four-year run that began in January 2023 under Governor Tony Evers. Bond's tenure was defined by a heavy push to stabilize the agency's regional relationships and slash application backlogs. When Bond took the reins, veterans looking to tap state benefits routinely found themselves staring down a sluggish 17-to-20-day wait. By the time his farewell notice hit inboxes in late December 2026, that processing window had compressed down to a single day or less.",
+          "Stepping into that cleared runway is Deborah McGrath, whose appointment was announced on December 17, 2026, by Governor-elect David Crowley. McGrath arrives in Madison with a dense federal resume spanning a quarter-century of public service. A U.S. Army veteran who once served as an Army captain stationed in South Korea, McGrath's background includes high-level intelligence and diplomatic postings with both the Central Intelligence Agency and the U.S. Department of State. Her academic credentials are similarly sprawling, featuring degrees earned from UW-Whitewater, the U.S. Army War College, the University of Kansas, and the University of Virginia.",
+          "For supporters of the incoming administration, McGrath's sprawling intelligence and diplomatic background represents a major operational coup. Fiscal hawks and veteran advocates who watch the department closely will note that administrative pedigree is one thing, but managing brick-and-mortar care facilities across Wisconsin is entirely another. Bond leaves behind a department that recently posted strong numbers on its 2026 satisfaction surveys, boasting high marks at the state veterans homes in King and Union Grove, alongside a third facility in Chippewa Falls. Family recommendation rates at those nursing care facilities climbed significantly, hovering near 97 percent in the most recent reporting cycle, which helped push census numbers back up after years of pandemic-era strain.",
+          "Yet the incoming secretary will immediately inherit a sprawling operational footprint that goes far beyond nursing care. The agency's Division of Veterans Benefits processed more than 86,000 applications over recent years while serving nearly 115,000 individuals. Meanwhile, the Milwaukee Claims Office ground through more than 10,000 federal disability filings, and specialized support outfits like the Veteran Outreach and Recovery Program managed thousands of mental health and crisis cases. Keeping those intake pipelines moving at a sub-24-hour clip will be an immediate test for an administrator whose career was forged in the quieter corridors of the federal security apparatus rather than state-level social services.",
+          "Supporters argue that McGrath's deep institutional familiarity with complex federal bureaucracies makes her uniquely qualified to wrestle with the U.S. Department of Veterans Affairs on behalf of Wisconsin service members. Navigating the labyrinth of federal healthcare and pension systems has historically been one of the steepest hurdles for local veterans, and having a leader with direct CIA and State Department experience could give the state added leverage in Washington. Furthermore, her background as a former Army captain means she speaks the language of the rank-and-file veterans the agency is statutorily bound to serve.",
+          "Skeptics, however, point out that managing an agency deeply rooted in local communities requires a distinct touch compared to handling overseas intelligence or diplomatic briefs. Wisconsin's veteran network relies heavily on grassroots collaboration with County Veterans Service Officers, local non-profits, and small business owners like Air Force veteran Tim Woller, who runs Gentle Breeze Honey in Mount Horeb. Ensuring that a high-flying federal appointee remains deeply tethered to rural CVSOs in northern counties and local VFW halls will be a vital metric for lawmakers keeping an eye on the transition.",
+          "Bond's departure also marks the end of a continuous line of leadership stretching back through former Secretary Mary Kolar, who steered the agency through the roughest waters of the COVID-19 pandemic. Kolar was a tough act to follow, according to departing officials, and Bond successfully maintained that steady hand while bolstering staffing at the state's veteran homes and driving up morale. McGrath will inherit a department that is undeniably healthier financially and operationally than it was four years ago, but maintaining that momentum requires warding off complacency.",
+          "As the calendar turns to January 2027 and the Crowley administration takes full control of the state apparatus, all eyes will shift to how quickly McGrath can transition from national security briefings to the nitty-gritty realities of state agency budgeting and nursing home staffing ratios. The systems are running smoothly for now, but in Madison, a well-oiled machine can throw a gasket the moment new leadership stops watching the gauges."
+        ],
+        "bottom_line": "Watch for Deborah McGrath's confirmation hearings and early policy rollouts when the Wisconsin Legislature reconvenes in January 2027, where lawmakers will press the incoming secretary on maintaining sub-day benefit processing times and nursing home staffing levels.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-mary-kolar-dva",
+        "date": "2026-12-23",
+        "category": "Cabinet Departure",
+        "subject": "Mary Kolar — Secretary",
+        "headline": "Leadership Handover at Wisconsin Department of Veterans Affairs Brings New Faces and Big Backlogs to Clear",
+        "subhead": "As outgoing Secretary James Bond steps down, Governor-elect David Crowley taps Army veteran Deborah McGrath to lead an agency managing over 114,000 state veterans.",
+        "paragraphs": [
+          "Transitions in Madison rarely happen quietly, and the end of 2026 brings a major leadership shift at the Wisconsin Department of Veterans Affairs. Outgoing Secretary James Bond is hanging up his hat after a four-year tenure marked by significant administrative cleanup, paving the way for incoming Secretary-Designate Deborah McGrath. For an agency that touches the lives of tens of thousands of former service members through housing, mental health programs, and state-run nursing homes, the handoff sets a critical benchmark for state government operations.",
+          "Looking back at his tenure starting in January 2023, Bond pointed to substantial operational gains, particularly in shrinking application wait times. According to department data, the Division of Veterans Benefits processed 86,033 applications with an average turnaround of one to two business days, a massive improvement from the 17 to 20 days it took when Bond first took office. Supporters and fiscal watchdogs alike note that getting benefits into the hands of veterans in under 48 hours instead of nearly three weeks represents a stark, measurable efficiency gain for state bureaucracy.",
+          "Beyond fast-tracking paperwork, the department's footprint expanded across multiple specialized fronts. The Milwaukee Claims Office assisted in filing 10,175 federal claims, while the Veteran Outreach and Recovery Program delivered 22,688 case management services to 9,510 individuals dealing with mental health or substance use challenges. Additionally, the Veteran Housing and Recovery Program helped 727 veterans transition into stable housing, and state veterans cemeteries interred 6,669 veterans and eligible dependents while logging 4,835 pre-registrations for the future.",
+          "Supporters of the outgoing administration argue that these numbers prove targeted state spending directly combats veteran homelessness and suicide risks. They point to the 2026 satisfaction surveys at the state veterans homes in King and Union Grove, where 96.4 percent of members and 96.8 percent of families said they would recommend the facilities, as proof that years of struggling with hiring, orientation, and staff retention have turned a decisive corner. For advocates, steady leadership under Bond and his predecessor, former Secretary Mary Kolar, successfully steered the massive agency through the brutal operational constraints of the COVID-19 pandemic.",
+          "Skeptics and fiscal hawks, however, urge caution against viewing state-run veteran services through rose-colored glasses. While census numbers are indeed rising at the King and Union Grove facilities, independent budget watchers point out that maintaining high-acuity nursing care for an aging veteran population remains a permanent financial balancing act. State legislators routinely grill agency heads over long-term structural costs, inflationary pressures on medical supplies, and the perpetual struggle to recruit specialized healthcare workers, such as the registered dietitians currently being recruited with three-thousand-dollar sign-on bonuses at Union Grove.",
+          "Stepping into this complex operational arena is Secretary-Designate Deborah McGrath, whose appointment was announced by Governor-elect David Crowley. McGrath brings a heavy resume to the table as a U.S. Army veteran with 25 years of federal service, including senior leadership roles with the CIA and the U.S. Department of State. A former Army captain in South Korea, McGrath holds degrees from UW-Whitewater, the U.S. Army War College, the University of Kansas, and the University of Virginia, giving her deep administrative experience in handling massive bureaucratic structures.",
+          "McGrath will inherit not only Bond's successes but also the ongoing challenges of managing three sprawling veterans homes at Chippewa Falls, King, and Union Grove, alongside regional offices in Milwaukee and Madison. While her federal intelligence and diplomatic background guarantees she understands large-scale organizational management, lawmakers from both sides of the aisle will be watching closely to see how her national security pedigree translates to frontline constituent services for local farmers, small business owners like Mount Horeb honey producer Tim Woller, and elderly veterans needing daily nursing care.",
+          "As James Bond departs to enjoy retirement and spend time with family, the mechanics of Wisconsin veterans affairs shift to a new command structure. The transition occurs against a backdrop of national recognition, including the American Alliance of Museums re-accrediting the Wisconsin Veterans Museum in 2024, but the true test for McGrath will be sustaining those high marks while keeping the budget balanced. Capitol observers will watch how the state senate handles her confirmation process and whether the agency can maintain its breakneck one-day application processing speed under new leadership."
+        ],
+        "bottom_line": "Watch for the Wisconsin State Senate committee hearings on Deborah McGrath's confirmation in early 2027, where lawmakers will press the incoming secretary on nursing home staffing budgets and maintenance backlogs across the Chippewa Falls, King, and Union Grove facilities.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-james-bond-dva",
+        "date": "2026-12-23",
+        "category": "Cabinet Departure",
+        "subject": "James Bond — Secretary",
+        "headline": "A Shift in Command: James Bond Departs Wisconsin Veterans Affairs as Deborah McGrath Steps In",
+        "subhead": "Outgoing Secretary James Bond points to dramatic cuts in benefit processing times over four years, while Governor-elect David Crowley tees up a 25-year federal veteran to take the helm.",
+        "paragraphs": [
+          "When James Bond took over the Wisconsin Department of Veterans Affairs in January 2023, state benefit applications sat on desks for nearly three weeks. By the time Bond announced his retirement in December 2026, those same filings cleared in a day or less. Over a four-year tenure that prioritized repairing stakeholder trust and tightening operational efficiency, Bond's Division of Veterans Benefits processed 86,033 applications and served 114,984 state veterans, marking a radical drop from the 17-to-20-day turnaround he inherited from his predecessor, former Secretary Mary Kolar.",
+          "Bond's departure closes a chapter defined by measurable output across a sprawling agency. Beyond standard paperwork, the department's Milwaukee Claims Office helped file 10,175 federal disability and benefits claims, while the Veteran Outreach and Recovery Program delivered 22,688 case management services to 9,510 individuals. On the housing front, the Veteran Housing and Recovery Program transitioned 727 veterans into stable housing, offering a concrete path away from homelessness. Meanwhile, the state's three veterans cemeteries at King, Spooner, and Union Grove interred 6,669 veterans and eligible dependents.",
+          "Supporters of Bond’s administration point to the sweeping turnaround at the state's three veterans homes in Chippewa Falls, King, and Union Grove as his signature achievement. Nursing home placement is notoriously stressful for families, yet the 2026 satisfaction surveys at King and Union Grove showed that 96.8% of families and 96.4% of members would recommend the facilities. More crucially, the percentage of respondents who said they would \"definitely\" recommend the homes jumped significantly since 2023, climbing from 75.8% to 85.7% for families and from 47.8% to 76.4% for members. Improved hiring, orientation, and retention directly fueled rising censuses at King and Union Grove.",
+          "Fiscal hawks and perpetual critics of state administration, however, routinely scrutinize whether these high-level metrics mask deeper structural staffing shortages across Wisconsin institutions. While Bond credited enhanced oversight surveys and targeted investments supported by Governor Tony Evers for stabilizing the homes, legislative watchdogs often press state agencies on long-term sustainability costs, especially as sign-on bonuses like the $3,000 incentive offered for registered dieticians at Union Grove become standard practice to combat chronic caregiver shortages. Maintaining high standards of care while managing state payroll growth remains a delicate balancing act for any incoming administration.",
+          "Looking outward, Bond also used his final weeks in office to spotlight local commerce, touring Gentle Breeze Honey Inc. in Mount Horeb with Air Force veteran Tim Woller and his wife, Cathy. The visit underscored the economic engine of veteran entrepreneurship, tying state agency outreach directly to civilian transition support. Woller, who served 20 years in the Air Force before taking over the family business started by his father Eugene in 1991, represents the exact type of local integration the department aims to foster.",
+          "With Bond stepping down to spend time with family and enjoy retirement, the leadership baton is set to pass to Deborah McGrath. Governor-elect David Crowley announced that McGrath will take over as the next Secretary of the Wisconsin Department of Veterans Affairs. McGrath brings a formidable resume to the post, featuring 25 years of federal service as a U.S. Army veteran, senior leadership roles with the Central Intelligence Agency and the U.S. Department of State, and service as an Army captain in South Korea. Her academic credentials include degrees from UW-Whitewater, the U.S. Army War College, the University of Kansas, and the University of Virginia.",
+          "McGrath inherits an agency that has regained considerable operational momentum but faces permanent oversight challenges regarding nursing home care, regional claims processing, and outreach funding. Kolar provided a steady hand through the COVID-19 pandemic, Bond pared down application backlogs to mere hours, and now McGrath must prove her national security and diplomatic background translates effectively to managing Wisconsin's sprawling network of veteran services.",
+          "As the calendar turns to January 2027, the transition places a seasoned federal operative at the center of state-level veteran advocacy. Whether McGrath can maintain the soaring satisfaction ratings at the state veterans homes while continuing the rapid benefit processing rates established under Bond will define the opening act of Crowley's incoming administration."
+        ],
+        "bottom_line": "Watch for Deborah McGrath's formal confirmation hearings and policy priorities when she takes office in January 2027, alongside any early legislative budget adjustments for state veterans homes.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "governor-updates-press-release-gov-evers-wheda-announce-2-mil",
+        "date": "2026-12-23",
+        "category": "Cabinet & Transition",
+        "subject": "Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities Across Wisconsin",
+        "headline": "Evers and WHEDA Hand Out $2 Million for Shelter Upgrades Across 25 Counties",
+        "subhead": "State officials have doled out $2 million to 46 organizations to shore up more than 1,500 shelter beds, though groups left on the table asked for nearly triple that amount.",
+        "paragraphs": [
+          "State government in Madison has a way of doling out money that sounds either like a lifeline or a drop in the bucket, depending entirely on which county ledger you happen to be reading. On December 21, 2026, Governor Tony Evers and the Wisconsin Housing and Economic Development Authority, commonly known as WHEDA, teamed up to announce $2 million in grant awards aimed at fixing up emergency shelters and transitional housing. According to the official announcement released by the administration, the funds are routed through the WHEDA Foundation Housing Grant Program and are set to touch 46 different organizations spread across 25 counties statewide.",
+          "The backers of the program point out that the numbers behind the initiative add up to real stability for people who rarely see government help reach their doorstep. Governor Tony Evers framed the funding as a basic matter of health and safety, noting that the grants are meant to ensure vulnerable residents have access to well-maintained facilities. Elmer Moore Jr., serving as the CEO and Executive Director of WHEDA, offered a plainspoken reality check on the state of local infrastructure, asking folks to imagine finally getting out of the cold only to realize the heating system is completely broken down. Moore emphasized that these capital investments are designed to fix roofs, replace aging equipment, and restore dignity to spaces that people rely on during their hardest moments.",
+          "When you look at who these dollars are actually supposed to help, the scope is wide. The administration notes that the 46 awarded projects will collectively support and improve 1,511 beds and housing units across Wisconsin. The target populations listed in the official release cover a lot of ground, including low-income seniors, veterans, individuals and families experiencing homelessness, people with physical impairments and developmental disabilities, individuals dealing with chronic mental illness or substance abuse, post-incarcerated individuals, and survivors of domestic abuse. Nearly 90 percent of the awards are earmarked for repairing, preserving, or making existing facilities more accessible, which also brings a side benefit of creating local construction jobs.",
+          "There is also a geographic wrinkle tied to this round of funding that caught the attention of local planners. Over 60 percent of the awarded projects, specifically 29 out of the 46 chosen, happen to be located in counties that were hit hard enough to receive FEMA disaster declarations earlier in 2026 due to severe storms, tornadoes, or flooding. While state officials clarified that these particular grants are not technically disaster relief funds, they are landing in communities where housing and shelter infrastructure took a heavy beating from the weather, providing a much-needed financial patch.",
+          "To understand how the money filters down to the ground level, a few specific examples from the December announcement stand out. Home for Good of Eau Claire Inc. pulled down a maximum award of $50,000 to install a sprinkler system in supportive transitional housing geared toward veterans, folks exiting incarceration, people experiencing homelessness, and adults working through substance use. Over in Waukesha, Hebron Housing Services secured $23,000 to replace the heating and cooling system at a permanent supportive housing location that serves individuals dealing with mental health challenges. Up north in Odanah, the Bad River Band of Lake Superior Tribe of Chippewa Indians received $46,792 to help the Bad River Housing Authority build ADA-compliant ramps at three residences for low-income seniors and residents with disabilities.",
+          "Yet, for every organization that walked away with a check, fiscal hawks and regional housing advocates point out that many more were turned away empty-handed. WHEDA reported receiving 135 total applications for this funding cycle, with organizations asking for a combined total of more than $5.8 million. Because the WHEDA Foundation's pool was strictly capped at $2 million drawn from its own reserves, the unmet demand sat at roughly $3.8 million. Critics and cautious budget watchers argue that while these grants, which ranged from $9,900 up to the $50,000 ceiling, are helpful, they barely scratch the surface of the state's broader, chronic housing deficit, leaving dozens of shovel-ready facility upgrades unfunded.",
+          "Supporters counter that stretching $2 million across 46 distinct projects is an efficient use of reserve funds that prioritizes immediate, practical fixes like security systems, energy efficiency upgrades, and roof replacements over bloated administrative overhead. Since the WHEDA Foundation was first established back in 1983, it has doled out 1,496 awards totaling nearly $37 million to housing providers across the state. Governor Evers' office also noted that this latest round stacks on top of broader administration efforts that have supported the construction of more than 35,000 units of affordable housing since 2019, even if the primary focus here is preservation rather than new ground-up development.",
+          "As the ink dries on these December grant agreements, the immediate decision point shifts back to the local nonprofits, municipal leaders, and tribal authorities tasked with turning these awards into finished construction projects before winter weather worsens. With nearly six million dollars in initial requests left on the table during this cycle, housing advocates will be watching the upcoming state budget cycles to see if lawmakers or the administration decide to pump more permanent state dollars into the WHEDA Foundation's coffers, or if providers will have to keep fighting over a tightly rationed two-million-dollar pot."
+        ],
+        "bottom_line": "The immediate decision point is how quickly the 46 awarded organizations can complete their facility repairs, while the broader fiscal gap to watch is the $3.8 million in unmet requests left on the table from the 135 total applicants.",
+        "source_urls": [
+          "https://content.govdelivery.com/accounts/WIGOV/bulletins/436e88c"
+        ],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-romanski-datcp",
+        "date": "2026-12-22",
+        "category": "Cabinet Departure",
+        "subject": "Romanski — Secretary",
+        "headline": "Romanski Wraps Decades in State Service as DATCP Boss",
+        "subhead": "The departure of Agriculture, Trade and Consumer Protection Secretary Romanski marks the end of a decades-long run in state government under the Evers administration.",
+        "paragraphs": [
+          "Decades of public service in Wisconsin agriculture administration are coming to a close with the departure of the state's top agricultural regulator. On December 22, 2026, the administration announced that Romanski, Secretary of the Department of Agriculture, Trade and Consumer Protection (DATCP), is stepping down from his post after leading the agency through a period defined by export milestones and program expansions.",
+          "Romanski's tenure under the Evers administration has been officially credited with achieving items growth in Wisconsin agricultural exports. For an export-heavy state that relies on global markets for dairy, meat, and manufactured food products, keeping foreign trade channels open and expanding those economic corridors is no small administrative lift. Under his watch, the department focused heavily on linking producers directly to international buyers.",
+          "Beyond balance sheets and shipping manifests, the agency's portfolio under Romanski involved strengthening day-to-day services for producers and rolling out new programmatic initiatives. Supporters point to these efforts as vital lifelines for rural communities navigating shifting market pressures, supply chain crunches, and the general volatility of commodity pricing over the past several years.",
+          "DATCP is an agency that often flies below the radar of partisan bickering in Madison until something breaks, whether it is food safety oversight, dairy inspection standards, or local land use disputes. Supporters argue that Romanski brought a steady, accessible hand to the office, successfully connecting the dots between farmers on the tractor, processors in industrial parks, and consumers buying groceries at the neighborhood store.",
+          "On the flip side, fiscal hawks and agricultural skeptics have occasionally pressed the agency for clearer metrics on whether grant programs and trade missions translate into long-term profit margins for smaller, family-owned farms rather than just massive corporate agricultural operations. While export numbers hit items, critics frequently pointed out that Wisconsin continued to lose dairy farms at an alarming rate, arguing that state-level policy needed to do more to protect farm gate prices rather than focusing solely on global volume.",
+          "Transitions at the top of DATCP always carry weight because the agency sits at the intersection of consumer protection, environmental regulation, and the state's signature economic engine. Agriculture remains a multi-billion-dollar foundation of the Wisconsin economy, meaning whoever sits in the secretary's chair directly influences everything from meat inspection rules to local grain storage licensing.",
+          "With Romanski concluding decades of public service, the open question for the Capitol is how the Evers administration plans to fill the vacancy and whether the next leader will pivot toward new regulatory priorities or maintain the established course on exports and consumer services.",
+          "As winter settles over the state, the departure leaves a significant leadership void at one of Madison's oldest regulatory agencies. Stakeholders across rural Wisconsin will be watching closely to see who gets tapped next to steer the department through the remaining term."
+        ],
+        "bottom_line": "Watch for the Evers administration to name a successor to lead DATCP, with Senate confirmation hearings and upcoming budget priorities serving as the next major tests for Wisconsin agricultural policy in 2027.",
+        "source_urls": [
+          "https://content.govdelivery.com/accounts/WIGOV/bulletins/43749ac"
+        ],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-isaac-rowlett-doa-budget",
+        "date": "2026-12-22",
+        "category": "Cabinet Appointment",
+        "subject": "Isaac Rowlett — Administrator",
+        "headline": "Crowley's Third Cabinet Round Brings Familiar Faces and Budget Pros to State Posts",
+        "subhead": "Governor-elect David Crowley announced six key leadership appointments across major state agencies and the budget division.",
+        "paragraphs": [
+          "Governor-elect David Crowley rolled out his third wave of cabinet and agency appointments on December 22, 2026, naming leaders for financial institutions, transportation, tourism, agriculture, economic development, and the state budget office. Alongside Lieutenant Governor-elect Sarah Godlewski, the incoming administration is stacking its roster with a mix of corporate veterans, long-serving bureaucrats, and municipal officials as it prepares to take the reins in Madison.",
+          "For the Department of Financial Institutions, Crowley tapped Nina V.A. Johnson, an economic development executive with over 40 years of industry experience. Johnson previously served as Senior Vice President and Wisconsin Branch Small Business Banking Market Leader at U.S. Bank, where she managed more than 500 employees across dozens of branches. Before that, she was Senior Vice President of Community Affairs and Community Reinvestment Act Officer at Associated Bank. Holding an MBA and a business management degree from Furman University's CBA Executive Banking School, Johnson brings deep commercial lending credentials to a post that regulates state-chartered banks and financial entities.",
+          "At the Wisconsin Department of Transportation, Scott Lawry is stepping up to lead the agency. Lawry has spent his entire career at WisDOT, starting as an intern in 1987 in the La Crosse office before working his way up through civil engineering, project management, the Bureau of Technical Services, and eventually serving as Deputy Secretary. A registered professional engineer and a graduate of UW-Madison, Lawry represents an inside-the-house pick who knows the concrete details of highway planning and project delivery.",
+          "Morgan Phelps takes over the Wisconsin Department of Tourism as a communications strategist with nearly two decades of experience connecting brands and organizations with the public. Phelps previously worked with the Department of Tourism, Lake Express Ferry, The Delafield Hotel, and Erin Hills. She also founded Colorful Connections, a social enterprise focused on intentional hiring and engagement. Holding a master's degree in journalism from Northwestern University and an undergraduate degree from Oberlin College, Phelps brings a background in media and public relations to the state's multi-billion-dollar tourism engine.",
+          "For the Department of Agriculture, Trade and Consumer Protection, Crowley selected Julie Lassa, currently the administrator for DATCP's Division of Agricultural Development. Lassa grew up on a small dairy farm in Portage County and served 18 years in the state Assembly and Senate, where she authored laws creating the Buy Local, Buy Wisconsin and Farm to School programs. She also served as Wisconsin State Director for USDA Rural Development and brings deep rural policy experience to the table, holding a bachelor's degree from UW-Stevens Point.",
+          "John W. Miller will continue his service as Secretary and CEO of the Wisconsin Economic Development Corporation, a post where he previously led the entrepreneurship committee. Miller is the fifth generation to lead Miller-St. Nazianz, Inc., his family's farm equipment manufacturing business, and brings federal and state-level policy experience from appointments by President Barack Obama, Governor Tony Evers, and President Joe Biden. He holds degrees from Marquette University, Georgetown University, and the University of Wisconsin Law School.",
+          "Rounding out the announcements, Isaac Rowlett will head the Department of Administration's Division of Executive Budget and Finance. Rowlett brings more than 15 years of government experience, most recently serving as Strategy Director in Milwaukee County's Office of Strategy, Budget and Performance. In that role, he advised Crowley through seven budget cycles, helped manage the county's $1.5 billion budget, led strategic planning, and helped consolidate departments. Rowlett holds a master's degree from George Washington University and an undergraduate degree from New York University.",
+          "Supporters of the incoming appointments point to the extensive professional track items each nominee brings, arguing that seasoned executives and longtime civil servants will keep state government running smoothly without a learning curve. They highlight Johnson's banking depth, Lawry's decades of engineering experience, and Rowlett's mastery of municipal budgeting as direct assets for taxpayers looking for competent administration.",
+          "Skeptics and fiscal watchdogs, however, often eye heavy appointments from county government and corporate suites with caution, questioning whether incoming leaders will prioritize spending restraint or push for expanding agency programs. With major fiscal decisions looming on the horizon, lawmakers from both sides of the aisle will be watching closely to see how these newly minted cabinet members and administrators handle upcoming state budget negotiations."
+        ],
+        "bottom_line": "Watch for legislative confirmation hearings and committee questioning when the Wisconsin Legislature convenes to review the governor-elect's cabinet picks ahead of the upcoming budget cycle.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-john-w-miller-wedc",
+        "date": "2026-12-22",
+        "category": "Cabinet Appointment",
+        "subject": "John W. Miller — Secretary and CEO",
+        "headline": "Crowley's Cabinet Rollout Puts Miller at WEDC and Brings Familiar Hands Back to Madison",
+        "subhead": "Governor-elect David Crowley's third round of appointments taps six leaders for key state agencies, including a returning WEDC chief.",
+        "paragraphs": [
+          "Governor-elect David Crowley released his third wave of cabinet appointments on December 22, 2026, naming administrators and secretaries to steer financial regulation, transportation, tourism, agriculture, state budgeting, and economic development. Among the headliners is John W. Miller, who continues his tenure as Secretary and CEO of the Wisconsin Economic Development Corporation. Alongside Lieutenant Governor-elect Sarah Godlewski, Crowley framed the announcements as a push to lower costs, shore up infrastructure, and deliver steady results for taxpayers across the state.",
+          "The appointment of John W. Miller at WEDC places a seasoned corporate hand back at the helm of the state's flagship economic development agency. Miller previously led his family's century-old farm equipment manufacturing business, Miller-St. Nazianz, Inc., representing the fifth generation of his family to run the firm. His resume also includes stints on the Library of Congress Trust Fund Board of Directors under President Barack Obama, a seat on the University of Wisconsin Board of Regents appointed by Governor Tony Evers in 2021, and a spot on the United States Trade Representative Advisory Committee for Trade Policy and Negotiations appointed by President Joe Biden in 2024. Born and raised in Manitowoc, Miller holds degrees from Marquette University, Georgetown University, and the University of Wisconsin Law School.",
+          "Supporters of Miller's retention point to his deep private-sector manufacturing background and high-level federal appointments as proof that WEDC is in steady, experienced hands. Proponents argue that having a leader who understands both heavy industry and national trade policy gives Wisconsin a distinct edge in attracting investment, particularly as the state competes with neighboring Midwest economies for manufacturing plants and supply chain operations. His prior insider familiarity with WEDC's Entrepreneurship and Innovation Committee is viewed by allies as an operational plus that avoids any steep learning curve.",
+          "Skeptics and fiscal watchdogs, however, have long eyed WEDC with a degree of skepticism, questioning whether a quasi-public agency led by corporate executives provides enough transparency or return on investment for taxpayer-backed tax credits and grants. Critics argue that past iterations of the agency have struggled with rigorous oversight of job-creation metrics, and they intend to scrutinize whether Miller's manufacturing background translates into tangible wage growth for everyday workers rather than just corporate balance sheets.",
+          "The December 22 announcement also filled several other vital posts across state government. Nina V.A. Johnson was tapped to lead the Wisconsin Department of Financial Institutions, bringing over 40 years of banking experience, including executive roles at U.S. Bank and Associated Bank, alongside multiple honors such as Housing Resources Inc.'s 2026 Lifetime Legacy Award. Scott Lawry was named to lead the Wisconsin Department of Transportation, building on a lifelong career at WisDOT that began as an engineering intern in La Crosse in 1987. Morgan Phelps, a communications strategist and founder of Colorful Connections who holds degrees from Northwestern University and Oberlin College, was named to lead the Wisconsin Department of Tourism.",
+          "Rounding out the slate are Julie Lassa at the Wisconsin Department of Agriculture, Trade and Consumer Protection and Isaac Rowlett at the Department of Administration Division of Executive Budget and Finance. Lassa brings deep rural credentials, having grown up on a dairy farm in Portage County, served 18 years in the Wisconsin Legislature where she authored the Buy Local, Buy Wisconsin laws, and led USDA Rural Development in the state. Rowlett arrives with 15 years of government experience, most recently serving as Strategy Director in Milwaukee County's Office of Strategy, Budget and Performance, where he helped manage a $1.5 billion budget under Crowley.",
+          "Supporters argue this lineup offers an ideal mix of seasoned institutional knowledge and fresh administrative talent, pointing out that career bureaucrats like Lawry and veterans of local governance like Rowlett will keep state operations running smoothly. They maintain that Crowley has assembled a team capable of handling complex budgets and regulatory frameworks without skipping a beat.",
+          "Conversely, fiscal hawks and legislative critics caution that a heavy reliance on local government insiders and corporate executives could lean toward bureaucratic inertia or cozy business relationships. As the state legislature prepares to vet these nominees in the upcoming session, lawmakers from both sides of the aisle will be looking closely at how these new agency heads plan to manage their respective budgets and answer to public oversight."
+        ],
+        "bottom_line": "Watch for upcoming confirmation hearings in the Wisconsin Senate as lawmakers begin grilling the newly appointed cabinet secretaries on agency budgets and performance metrics ahead of the 2027 legislative session.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-julie-lassa-datcp",
+        "date": "2026-12-22",
+        "category": "Cabinet Appointment",
+        "subject": "Julie Lassa — Secretary",
+        "headline": "Crowley Rolls Out Third Wave of Cabinet Picks, Tapping Veteran State Hands and Private Sector Execs",
+        "subhead": "Governor-elect David Crowley announced six key leadership appointments spanning agriculture, transportation, finance, tourism, economic development, and state budgeting.",
+        "paragraphs": [
+          "Governor-elect David Crowley unveiled his third round of cabinet and agency leadership appointments on December 22, 2026, putting together a roster that mixes decades of state agency experience with heavy-hitting private sector backgrounds. Joined by Lieutenant Governor-elect Sarah Godlewski, the incoming administration aims to install leaders tasked with lowering costs, growing local businesses, and managing state programs efficiently. The latest rollout hits six major corners of Wisconsin state government, touching everything from rural dairy farms and highway projects to commercial banking and state budget balancing.",
+          "At the Department of Agriculture, Trade and Consumer Protection, Governor-elect Crowley tapped Julie Lassa to serve as secretary. Lassa grew up on a small dairy farm in northern Portage County and currently works as the administrator for the Division of Agricultural Development at DATCP. Her public resume also includes serving as the Wisconsin State Director for USDA Rural Development, where she directed federal investments into rural housing, community infrastructure, and business programs. Before that, Lassa spent 18 years representing a central Wisconsin district in the State Assembly and Senate, authoring state laws that established the Buy Local, Buy Wisconsin and Farm to School initiatives. She also served on the board of the Wisconsin Economic Development Corporation, as a Town of Dewey supervisor, and as the executive director of the Plover Area Business Association. Lassa holds a bachelor's degree in political science and public administration from the University of Wisconsin-Stevens Point.",
+          "For the Wisconsin Department of Financial Institutions, Crowley selected Nina V.A. Johnson, an economic development executive and banking leader with more than 40 years of industry experience. Johnson's career spans computer operations, consumer lending, regulatory compliance, loss mitigation, and retail branch banking. She most recently served as Senior Vice President and Wisconsin Branch Small Business Banking Market Leader at U.S. Bank, overseeing more than 500 employees across multiple branches. Earlier, she was Senior Vice President of Community Affairs and Community Reinvestment Act Officer at Associated Bank. Her industry work has earned her spots in BizTimes' 'Wisconsin 275,' Milwaukee Magazine's 'Women of Distinction,' and the Milwaukee Business Journal's 'People to Know in Banking and Finance,' alongside Housing Resources Inc.'s 2026 Lifetime Legacy Award. Johnson holds an MBA, a bachelor's degree in business management, and is a graduate of the CBA Executive Banking School at Furman University. She lives in Milwaukee.",
+          "Scott Lawry was named to lead the Wisconsin Department of Transportation, bringing a career spent entirely within the agency. Lawry started as an intern in 1987 at the Division of Transportation System Development Southwest Region La Crosse office after graduating from UW-Madison with a civil engineering degree. He worked his way up through the ranks as a staff engineer, project manager, supervisor in technical services and project development, proposal management section chief, director of the Bureau of Technical Services, and deputy administrator of the division. Lawry is a registered professional engineer in Wisconsin and currently lives in Prairie du Sac.",
+          "Morgan Phelps takes the helm at the Wisconsin Department of Tourism as secretary. Phelps brings nearly two decades of communications and strategy experience, working with regional and national clients including the Lake Express Ferry, The Delafield Hotel, Erin Hills, and the Department of Tourism itself. A former journalist, she founded Colorful Connections, a social enterprise focused on intentional hiring and engagement. Phelps holds a Master of Science in Journalism and a strategic change management certificate from Northwestern University, plus a bachelor's degree from Oberlin College. She was named a Milwaukee Business Journal 40 Under 40 honoree in 2023 and serves on the boards of the Milwaukee Chamber Theatre and the PRSA Southeastern Wisconsin Chapter.",
+          "John W. Miller was appointed Secretary and CEO of the Wisconsin Economic Development Corporation, where he previously served on the agency's Entrepreneurship and Innovation Committee. Miller comes from a manufacturing background, having served since 2006 as President and CEO of Miller-St. Nazianz, Inc., his family's farm equipment manufacturing business. His public service credentials include appointments by President Barack Obama to the Library of Congress Trust Fund Board of Directors, Governor Tony Evers to the UW Board of Regents in 2021, and President Joe Biden to the U.S. Trade Representative Advisory Committee for Trade Policy and Negotiations in 2024. Born and raised in Manitowoc, Miller holds degrees from Marquette University, Georgetown University, and the University of Wisconsin Law School.",
+          "Rounding out the appointments, Isaac Rowlett will lead the Department of Administration Division of Executive Budget and Finance. Rowlett brings more than 15 years of government experience across 37 states, most recently serving as Strategy Director in Milwaukee County's Office of Strategy, Budget and Performance. In that role, he advised Crowley through seven budget cycles, helped manage a $1.5 billion budget, and led the county's first enterprise-wide strategic plan. Rowlett holds a master's degree from George Washington University and a bachelor's degree from New York University, and lives in Milwaukee's Sherman Park neighborhood.",
+          "Supporters of the incoming administration argue that placing seasoned professionals like Lassa, Johnson, and Lawry at the head of major agencies guarantees operational stability and deep technical know-how from day one. Fiscal hawks and legislative skeptics, however, will likely scrutinize whether leadership drawn heavily from public-sector ranks and regional economic boards can deliver the aggressive spending cuts and regulatory streamlining they demand. As the state Senate prepares for confirmation hearings, the incoming team must demonstrate how its mix of career bureaucrats and private-sector executives will balance ambitious public investments with tight fiscal discipline."
+        ],
+        "bottom_line": "The primary decision point will occur when the Wisconsin State Senate convenes confirmation hearings for the newly appointed cabinet secretaries ahead of the upcoming legislative session.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-morgan-phelps-tourism",
+        "date": "2026-12-22",
+        "category": "Cabinet Appointment",
+        "subject": "Morgan Phelps — Secretary",
+        "headline": "Crowley's New Cabinet Picks Bring Corporate Creds and Capitol Experience",
+        "subhead": "Governor-elect David Crowley has named six new agency leaders and budget administrators, teeing up a fresh round of confirmation debates in Madison.",
+        "paragraphs": [
+          "Governor-elect David Crowley rolled out his third wave of cabinet appointments on December 22, 2026, putting forward a mix of private-sector executives, long-serving bureaucrats, and policy hands to run key state agencies. Alongside Lieutenant Governor-elect Sarah Godlewski, the incoming governor announced leaders for financial institutions, transportation, tourism, agriculture, economic development, and the state budget division. With state finances and economic competitiveness perennially at the front burner in the Capitol, these selections offer a clear look at how the incoming administration intends to manage state operations.",
+          "For the Wisconsin Department of Financial Institutions, Crowley tapped Nina V.A. Johnson, an executive with over four decades of industry experience. Johnson's resume includes a stint as Senior Vice President and Wisconsin Branch Small Business Banking Market Leader at U.S. Bank, where she managed more than 500 employees across dozens of branches, and earlier service as Senior Vice President of Community Affairs and Community Reinvestment Act Officer at Associated Bank. Her accolades include recognition in BizTimes' \"Wisconsin 275,\" Milwaukee Magazine's \"Women of Distinction,\" and a 2026 Lifetime Legacy Award from Housing Resources Inc. She holds an MBA and a bachelor's degree in business management, and graduated from the CBA Executive Banking School at Furman University.",
+          "At the Wisconsin Department of Transportation, Scott Lawry will take the helm after spending his entire professional career climbing the ranks inside the agency. Lawry, currently the deputy secretary and a registered professional engineer, started as an intern in the Division of Transportation System Development Southwest Region La Crosse office back in 1987 after graduating from UW-Madison in civil engineering. His tenure includes stints as proposal management section chief, director of the Bureau of Technical Services, and deputy administrator, giving him deep operational familiarity with the state's highways and transit networks.",
+          "In the tourism sector, Morgan Phelps takes over as Secretary of the Wisconsin Department of Tourism. Phelps brings nearly 20 years of experience as a communications strategist with a background in journalism. Her tourism work includes advising brands and destinations such as the Wisconsin Department of Tourism, Lake Express Ferry, The Delafield Hotel, and Erin Hills. Phelps is also the founder of Colorful Connections, a social enterprise focused on intentional hiring and communication. She holds a Master of Science in Journalism and a strategic change management certificate from Northwestern University, alongside a bachelor's degree from Oberlin College, and was named a Milwaukee Business Journal 40 Under 40 honoree in 2023.",
+          "Agriculture and consumer protection will see Julie Lassa stepping in as Secretary of the Wisconsin Department of Agriculture, Trade and Consumer Protection. Lassa grew up on a dairy farm in northern Portage County and currently serves as the administrator for DATCP's Division of Agricultural Development. Her background also includes serving as Wisconsin State Director for USDA Rural Development and spending 18 years in the Legislature representing a central Wisconsin district, where she authored laws creating the Buy Local, Buy Wisconsin and Farm to School programs. She holds a bachelor's degree from UW-Stevens Point.",
+          "To lead the Wisconsin Economic Development Corporation, Crowley re-upped John W. Miller as Secretary and CEO. Miller is the fifth generation to lead his family's farm equipment manufacturing business, Miller-St. Nazianz, Inc., and brings extensive policy credentials, having been appointed by President Barack Obama to the Library of Congress Trust Fund Board, by Governor Tony Evers to the UW Board of Regents, and by President Joe Biden to a U.S. Trade Representative advisory committee. He holds degrees from Marquette University, Georgetown University, and the University of Wisconsin Law School.",
+          "Rounding out the appointments, Isaac Rowlett will head the Department of Administration Division of Executive Budget and Finance. Rowlett most recently served as Strategy Director in Milwaukee County's Office of Strategy, Budget and Performance, where he advised Crowley through seven budget cycles and helped oversee a $1.5 billion budget. He holds a Master of Public Administration from George Washington University and a bachelor's degree from New York University.",
+          "Supporters of the incoming administration argue that this lineup combines seasoned corporate leadership with steady government hands, pointing to Johnson's banking background and Miller's manufacturing experience as proof of a pro-business approach. Fiscal hawks and legislative skeptics, however, are likely to press these nominees hard during confirmation hearings on their spending priorities, regulatory philosophy, and how they plan to rein in agency costs while managing large state programs."
+        ],
+        "bottom_line": "Watch for Senate committee hearing schedules to drop early next year, where these six nominees will face their first formal confirmation tests.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-scott-lawry-dot",
+        "date": "2026-12-22",
+        "category": "Cabinet Appointment",
+        "subject": "Scott Lawry — Secretary",
+        "headline": "Crowley's Third Cabinet Round Brings Career Bureaucrats and Private-Sector Veterans to Madison",
+        "subhead": "Governor-elect David Crowley's latest appointments span transportation, economic development, and state finance with zero placeholder names.",
+        "paragraphs": [
+          "Governor-elect David Crowley rolled out his third wave of cabinet and agency appointments on December 22, 2026, putting together a roster that mixes decades-long civil servants with private-sector executives. Alongside Lieutenant Governor-elect Sarah Godlewski, the incoming administration filled top spots across the Department of Financial Institutions, the Wisconsin Department of Transportation, the Department of Tourism, the Department of Agriculture, Trade and Consumer Protection, the Wisconsin Economic Development Corporation, and the Division of Executive Budget and Finance within the Department of Administration.",
+          "For the Wisconsin Department of Transportation, Crowley tapped Scott Lawry to serve as Secretary. Lawry is a familiar face around the agency, having served as Deputy Secretary. His entire professional career has been tied to WisDOT since he started as an intern in 1987 at the Division of Transportation System Development Southwest Region La Crosse office. A registered professional engineer who graduated from UW-Madison, Lawry worked his way up through the La Crosse office as a staff engineer, project manager, and supervisor before serving as Proposal Management Section Chief, Director of the Bureau of Technical Services, and Deputy Administrator of DTSD. He currently lives in Prairie du Sac.",
+          "Supporters of the transportation appointment point to Lawry's nearly four-decade climb through the ranks as proof of unmatched institutional knowledge. Fiscal hawks and skeptics, however, often eye career agency insiders with caution, questioning whether a lifelong bureaucrat will aggressively trim administrative bloat or simply defend existing departmental spending lines during tight budget cycles.",
+          "The transportation post was just one of several high-profile slots filled in this announcement. For the Department of Financial Institutions, Crowley named Nina V.A. Johnson, an economic development executive and banking leader with more than 40 years of industry experience. Johnson previously served as Senior Vice President and Wisconsin Branch Small Business Banking Market Leader at U.S. Bank, managing over 500 employees, and as Senior Vice President of Community Affairs and CRA Officer at Associated Bank. She holds an MBA and a bachelor's degree in business management, graduated from the CBA Executive Banking School at Furman University, and lives in Milwaukee.",
+          "Morgan Phelps was tapped to lead the Wisconsin Department of Tourism. Phelps brings nearly 20 years of experience as a communications strategist, with past tourism work involving the Wisconsin Department of Tourism, Lake Express Ferry, The Delafield Hotel, and Erin Hills. She also founded Colorful Connections, an enterprise focusing on intentional hiring and engagement. Phelps holds a master's from Northwestern University and a bachelor's from Oberlin College, and she resides in Milwaukee.",
+          "In agriculture, Crowley selected Julie Lassa to lead the Department of Agriculture, Trade and Consumer Protection. Lassa currently serves as the administrator for DATCP's Division of Agricultural Development and previously was the Wisconsin State Director for USDA Rural Development. A former state legislator who served 18 years in the Assembly and Senate, Lassa authored the laws creating the Buy Local, Buy Wisconsin and Farm to School programs. She grew up on her parents' small dairy farm in northern Portage County and holds a bachelor's degree from UW-Stevens Point.",
+          "John W. Miller was named to head the Wisconsin Economic Development Corporation, continuing in the role where he serves as Secretary and CEO. Miller is the fifth generation to lead his family's farm equipment manufacturing business, Miller-St. Nazianz, Inc. He has past experience serving on the UW Board of Regents, the Library of Congress Trust Fund Board of Directors, and the United States Trade Representative Advisory Committee for Trade Policy and Negotiations. He holds degrees from Marquette University, Georgetown University, and the UW Law School, and was raised in Manitowoc.",
+          "Rounding out the appointments, Isaac Rowlett was named to head the DOA Division of Executive Budget and Finance. Rowlett has over 15 years of government experience and most recently served as Strategy Director in Milwaukee County's Office of Strategy, Budget and Performance, advising Crowley through seven budget cycles and managing a $1.5 billion budget. He holds a master's from George Washington University and a bachelor's from New York University, and lives in Milwaukee's Sherman Park neighborhood."
+        ],
+        "bottom_line": "With the December 22, 2026 announcement in the books, attention now turns to the Wisconsin State Senate committee confirmation hearings and upcoming budget rollouts to see how these newly appointed leaders navigate fiscal realities.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "cabinet-profile-nina-v-a-johnson-dfi",
+        "date": "2026-12-22",
+        "category": "Cabinet Appointment",
+        "subject": "Nina V.A. Johnson — Secretary",
+        "headline": "Crowley's New Cabinet Picks Bring Decades of Private Sector and State Experience to Madison",
+        "subhead": "Governor-elect David Crowley has named six key agency leaders and division administrators to steer financial, agricultural, transportation, and economic policy across Wisconsin.",
+        "paragraphs": [
+          "Governor-elect David Crowley rolled out his third round of cabinet appointments on December 22, 2026, staking out a mix of seasoned private-sector veterans, long-serving state agency hands, and local government administrators to run key state agencies. Alongside Lieutenant Governor-elect Sarah Godlewski, the incoming administration announced leaders for the Department of Financial Institutions, the Department of Transportation, the Department of Tourism, the Department of Agriculture, Trade and Consumer Protection, the Wisconsin Economic Development Corporation, and the Division of Executive Budget and Finance within the Department of Administration.",
+          "For the Wisconsin Department of Financial Institutions, Crowley tapped Nina V.A. Johnson, an economic development executive and banking leader boasting more than 40 years of industry experience. Johnson previously served as Senior Vice President and Wisconsin Branch Small Business Banking Market Leader at U.S. Bank, where she managed more than 500 employees across dozens of branches. Her resume also includes a stint as Senior Vice President of Community Affairs and Community Reinvestment Act Officer at Associated Bank. Operating out of Milwaukee with her husband and two sons, Johnson holds an MBA, a bachelor's degree in business management, and a credential from the CBA Executive Banking School at Furman University in Greenville, South Carolina. Her professional footprint has earned her spots in BizTimes' \"Wisconsin 275,\" Milwaukee Magazine's \"Women of Distinction,\" the Milwaukee Business Journal's \"People to Know in Banking and Finance,\" and Housing Resources Inc.'s 2026 Lifetime Legacy Award.",
+          "Supporters of Johnson point to her four decades of private sector banking and compliance expertise as an ideal match for regulating state financial institutions and backing small businesses. Fiscal hawks and skeptics, however, often eye private-sector banking veterans with caution, questioning whether heavy institutional backgrounds will adequately prioritize grassroots consumer protections over big-bank interests. Balancing commercial credit expansion with rigorous regulatory oversight of consumer lending, loss mitigation, and regulatory compliance will serve as the immediate test of her tenure at DFI.",
+          "The transportation portfolio goes to Scott Lawry, who currently serves as Deputy Secretary of the Wisconsin Department of Transportation. Lawry has spent his entire professional career at WisDOT, starting as an intern in 1987 at the Division of Transportation System Development Southwest Region La Crosse office after graduating in civil engineering from UW-Madison. His internal climb spans roles as staff engineer, project manager, Proposal Management Section Chief, Director of the Bureau of Technical Services, and Deputy Administrator of DTSD. Now living in Prairie du Sac, Lawry is a registered professional engineer tasked with maintaining and delivering infrastructure programs statewide.",
+          "Agriculture and consumer protection will land under Julie Lassa, currently the Administrator for the Division of Agricultural Development at DATCP. Growing up on a small dairy farm in northern Portage County, Lassa spent 18 years in the Wisconsin Legislature representing a central Wisconsin district in both the Assembly and Senate, where she authored laws creating the Buy Local, Buy Wisconsin and Farm to School programs. She also served as Wisconsin State Director for USDA Rural Development, on the Board of Directors for the Wisconsin Economic Development Corporation, as a town of Dewey supervisor, and as Executive Director for the Plover Area Business Association. She holds a bachelor's degree in political science and public administration from the University of Wisconsin-Stevens Point.",
+          "Economic development will be anchored by John W. Miller as Secretary and CEO of the Wisconsin Economic Development Corporation. Miller brings multi-sector experience, having served as President and/or CEO of his family's farm equipment manufacturing business, Miller-St. Nazianz, Inc., since 2006 as the fifth generation to lead the firm. His public service includes appointments by President Barack Obama to the Library of Congress Trust Fund Board of Directors, by Governor Tony Evers to the University of Wisconsin Board of Regents in 2021, and by President Joe Biden to the United States Trade Representative Advisory Committee for Trade Policy and Negotiations. Raised in Manitowoc, Miller holds a bachelor's degree from Marquette University, a master's degree from Georgetown University, and a Juris Doctor from the University of Wisconsin Law School.",
+          "Tourism policy shifts to Morgan Phelps, a communications strategist with nearly two decades of experience connecting brands and organizations with the public. Phelps's background includes work with the Wisconsin Department of Tourism, Lake Express Ferry, The Delafield Hotel, and Erin Hills, alongside founding the social enterprise Colorful Connections. Holding a Master of Science in Journalism and a strategic change management certificate from Northwestern University, plus a bachelor's degree from Oberlin College, Phelps is a Milwaukee Business Journal 40 Under 40 honoree who serves on the boards of the Milwaukee Chamber Theatre and the PRSA Southeastern Wisconsin Chapter.",
+          "On the fiscal administration side, Isaac Rowlett takes over the Department of Administration Division of Executive Budget and Finance after spending more than 15 years in government across 37 states. Most recently, Rowlett served as Strategy Director in Milwaukee County’s Office of Strategy, Budget and Performance, where he advised Crowley through seven budget cycles, oversaw a $1.5 billion budget, led enterprise strategic planning, and coordinated enterprise-wide department consolidations. Rowlett holds a master's degree in public administration from George Washington University and a bachelor's degree from New York University, residing in Milwaukee’s Sherman Park neighborhood with his family."
+        ],
+        "bottom_line": "With Nina V.A. Johnson and her fellow appointees stepping into cabinet roles following the December 22, 2026 announcement, watch for upcoming legislative confirmation hearings in the Wisconsin State Senate to gauge how smoothly these nominees clear the Capitol.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "governor-updates-gov-elect-crowley-announces-third-round-of-key",
+        "date": "2026-12-22",
+        "category": "Cabinet Appointment",
+        "subject": "Gov.-elect Crowley: Announces third round of key cabinet appointments",
+        "headline": "Crowley Rolls Out Third Wave of Cabinet Picks as Capitol Transition Enters the Home Stretch",
+        "subhead": "Governor-elect David Crowley has named his latest round of agency secretaries, steering state government toward a pivotal leadership handoff.",
+        "paragraphs": [
+          "MADISON , The machinery of state government in Wisconsin is shifting gears once again. Governor-elect David Crowley rolled out his third round of key cabinet appointments on December 22, 2026, putting another set of names in place to run major state agencies when the new administration officially takes the reins. For anyone who tracks the day-to-day work of the Capitol, cabinet rollouts are where campaign rhetoric finally collides with the unglamorous reality of running billion-dollar public operations. These aren't honorary titles handed out after a successful election night; they are the people who will sign off on state contracts, oversee thousands of civil servants, and manage the state's sprawling bureaucracy.",
+          "This latest batch of announcements covers critical sectors of state operations, specifically focusing on the Department of Administration, the Department of Transportation, and the University of Wisconsin System. These are the nerve centers of Wisconsin governance. The Department of Administration acts as the state's internal business manager, handling state facilities, procurement, and the nuts-and-bolts preparation of the biennial state budget. The Department of Transportation dictates everything from major interstate expansions to rural bridge repairs, holding the purse strings for how Wisconsinites move across the state every day. Meanwhile, the UW System remains one of the state's largest economic engines and perennial political flashpoints, touching every corner of the state from Madison lecture halls to branch campuses in the north.",
+          "Supporters of the governor-elect's approach argue that this third wave of appointments reflects a deliberate, methodical strategy to balance experienced hands with fresh leadership. In their view, Crowley is building a team capable of hitting the ground running on day one, avoiding the administrative stumbles that typically plague incoming administrations. Proponents point out that managing agencies as massive as the DOT or the DOA requires deep operational competence and a steady hand, attributes they insist these latest designees possess in abundance. For allies of the incoming governor, these picks signal a commitment to competent, predictable administration that can deliver on key campaign promises without unnecessary friction.",
+          "On the flip side, fiscal hawks and legislative skeptics are watching these rollouts with a healthy dose of skepticism, as is tradition in divided Wisconsin politics. Critics from the legislative majority argue that cabinet picks are only as good as the policies they intend to enforce, warning that executive agency heads must respect legislative boundaries rather than trying to legislate from the executive suite. Fiscal conservatives are particularly keen to scrutinize how these new secretaries plan to manage spending and whether they will push back against growing agency budgets. For lawmakers who hold the state's purse strings, a new cabinet secretary is an unproven variable, and skepticism remains the default posture until these nominees face the inevitable grilling in the state Senate confirmation committees.",
+          "The transition process itself is a delicate dance between the executive and legislative branches. Under Wisconsin law, major cabinet appointees must navigate the state Senate confirmation process, a procedure that has occasionally turned into high-stakes political leverage. Senators from both parties use these confirmation hearings to extract commitments, air local grievances, and test the administrative independence of nominees. How Crowley’s latest choices handle these upcoming hearings will set an early tone for relations between the executive branch and the legislature. A smooth confirmation process suggests a willingness to find common ground, while prolonged standoffs can paralyze agency leadership before the administration even has a chance to set its agenda.",
+          "Beyond the political theater in Madison, the real test of these cabinet appointments will be felt far beyond the Capitol square. When a new secretary takes over the Department of Transportation, the impact trickles down to county highway commissioners and municipal planners waiting on state matching funds. When new leadership steps into the administrative and educational spheres, local communities watch closely to see how state priorities align with local needs. Wisconsin has always prided itself on a form of government that is close to the people, but the distance between a cabinet secretary's office on the first floor of the Capitol and a taxpayer in a rural township can sometimes feel vast.",
+          "As December draws to a close and inauguration day approaches, the window for transition planning is narrowing fast. The incoming administration has laid out its third tier of leadership, but several key positions and sub-cabinet posts remain to be filled. For the public and the press, the focus now pivots from the press releases announcing these appointments to the actual resumes, items, and policy stances of the individuals chosen. Wisconsin politics rarely stands still for long, and the coming weeks will reveal whether this new team is ready for the heavy lifting required to govern a purple state with a divided legislature."
+        ],
+        "bottom_line": "Watch for the formal release of confirmation hearing dates and committee schedules in the state Senate, where these nominees will face their first direct legislative test ahead of the upcoming legislative session.",
+        "source_urls": [],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "governor-updates-press-release-datcp-secretary-romanski-conclude",
+        "date": "2026-12-22",
+        "category": "Cabinet Departure",
+        "subject": "Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with a Legacy of Investing in Agri",
+        "headline": "Randy Romanski Hangs Up 36-Year State Badge as DATCP Secretary",
+        "subhead": "After seven years leading the state's agriculture department through export booms and workforce crunches, Randy Romanski is retiring from public service.",
+        "paragraphs": [
+          "State agricultural regulators do not typically become household names over the supper club table, but Randy Romanski spent nearly four decades quietly running the engine rooms of Wisconsin government. On December 22, Gov. Tony Evers announced that Romanski is stepping down after 36 years in state service, wrapping up a run that included serving as secretary of the Department of Agriculture, Trade, and Consumer Protection since 2019. For anyone tracking how food gets from a rural pasture to a grocery store aisle in Madison, Green Bay, or anywhere in between, his departure marks the end of a very long administrative shift.",
+          "Romanski's tenure at DATCP coincided with a major pivot toward global markets. Under his leadership, the agency's Wisconsin Initiative on Agriculture Exports helped drive the highest five-year stretch of agricultural exports on items for the state. By 2025, Wisconsin products reached 148 countries, pushing the state into the top ten nationwide for agricultural exports. Supporters point to these numbers as proof that targeted state backing and export promotion can pry open foreign markets for dairy, meat, and forestry products that local producers rely on to stay profitable when domestic prices fluctuate.",
+          "Beyond foreign trade, Romanski's supporters give him high marks for tackling stubborn supply chain and labor gaps closer to home. When pandemic-era bottlenecks scrambled food distribution, Romanski leaned on a mix of state and federal funds to build out programs like the Food Security program and the Tribal Elder Food Box program, keeping local food moving to families and tribal partners who needed it most. Proponents also praise his work with the Legislature to secure additional meat inspector positions, helping local slaughterhouses keep pace with demand while maintaining consumer safety standards without bogging down small businesses in red tape.",
+          "Fiscal hawks and industry skeptics, however, have long watched the agency's expanding grant-making footprint with a more jaundiced eye. Programs like the Meat Processor Infrastructure Grants and the Meat and Poultry Supply Chain Resiliency Programs distributed nearly 200 grants over a six-year period to help processors modernize and expand. While industry groups cheered the financial lifeline, cautious observers in the Capitol frequently asked whether state government should be picking winners and losers in private markets or handing out subsidies rather than relying strictly on broad-based tax relief to let businesses sort out their own supply chains.",
+          "Workforce development was another defining piece of Romanski's playbook, though results there are harder to measure on a simple spreadsheet. He championed the creation of the Meat Talent Development program to train hundreds of workers for processing floors, and launched the Wisconsin Agriculture Youth Council, now in its seventh year, to keep teenagers interested in farming careers. Fans argue these initiatives are vital investments against a looming demographic cliff in rural counties. Critics counter that state-run youth councils and targeted training grants are often well-intentioned window dressing that do little to offset the heavy property tax burdens and high equipment costs chasing young families away from small family farms.",
+          "Before taking the cabinet reins under Evers, Romanski logged time in leadership roles across three other state agencies, served under former Gov. Jim Doyle, and worked staff jobs in the Wisconsin State Legislature. That deep institutional memory made him a rare commodity in modern Madison politics: a bureaucrat who knew how to translate agency priorities into bipartisan votes in a chronically divided Capitol. Even lawmakers who disagreed with the administration on broader tax and regulatory policies often found Romanski straightforward to deal with when it came to everyday agricultural nuts and bolts.",
+          "As Romanski exits state service, the $116 billion Wisconsin agricultural industry he leaves behind faces familiar pressures. Commodity prices remain volatile, finding reliable labor is an ongoing headache for processors and dairy producers alike, and consumer demands keep shifting. The official announcement from the governor's office on December 22 did not name an interim successor or a timeline for filling the secretary chair, leaving a significant leadership vacancy at the top of an agency that touches nearly every acre of the state's economy."
+        ],
+        "bottom_line": "Watch for Gov. Tony Evers to name an interim DATCP secretary or a permanent nominee in the coming weeks, and monitor whether legislative Republicans push for stricter oversight of agency grant programs during the next budget cycle.",
+        "source_urls": [
+          "https://content.govdelivery.com/accounts/WIGOV/bulletins/43749ac"
+        ],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "budget-requests-2027-29-144-financial-institutions-department",
+        "date": "2026-12-22",
+        "category": "Budget & Fiscal",
+        "subject": "2027-29 144 - Financial Institutions, Department of Budget Request",
+        "headline": "The 2027-29 DFI Budget Request Lands in Madison Without a Price Tag",
+        "subhead": "State financial regulators submitted their 2027-29 biennial budget request to the Department of Administration on September 15, 2026, but left out the numbers.",
+        "paragraphs": [
+          "State budget season in Wisconsin always brings a familiar rhythm of heavy paperwork, coffee-stained spreadsheets, and lawmakers sharpening their pencils. On September 15, 2026, the Department of Financial Institutions officially entered the chat. The agency submitted its required 2027-29 biennial budget request to the Department of Administration, setting the paper trail in motion for the upcoming legislative cycle.",
+          "Yet anyone opening the official state submission file looking for a grand total, a staffing count, or a requested funding bump will find themselves staring at a very quiet document. The official Department of Administration items, cataloged under document 144 for Financial Institutions, lacks the concrete figures, line-item adjustments, and programmatic cost estimates that reporters, lobbyists, and Capitol observers usually dissect during budget rollouts.",
+          "For proponents of the agency's baseline operations, this procedural filing represents the routine first step of an administrative marathon. Supporters argue that submitting the baseline framework on time allows the Department of Administration to begin compiling agency requests into the overarching state budget blueprint. In their view, the nuts and bolts of regulatory oversight, protecting consumers, chartering state banks, and registering business entities, require steady bureaucratic wheels to turn without immediate partisan interference at the preliminary drafting stage.",
+          "On the flip side, fiscal hawks and budget watchdogs see the lack of upfront numbers as a frustrating exercise in opaque governance. Without specific dollar amounts or clear justifications for programmatic shifts, taxpayers and legislative committees have zero tangible data to evaluate. Critics point out that holding agencies accountable depends entirely on transparency from day one, and a placeholder-style submission makes early scrutiny nearly impossible.",
+          "The Department of Financial Institutions handles a massive portfolio touching nearly every commercial corner of the state, from corporate filings to credit unions and securities regulation. When the agency submits its financial roadmap for the next two fiscal years, the public expects to see exactly how state resources will be deployed to police markets and assist businesses. Leaving those figures out of the initial September filing pushes the real debate further down the calendar.",
+          "As it stands, the September 15 filing is simply a marker on the calendar rather than a finished blueprint. The Department of Administration will spend the upcoming months working through these agency submissions to cobble together the governor's executive budget. Only when that larger document drops will the actual numbers for the Department of Financial Institutions become public knowledge.",
+          "Until then, Capitol observers are left waiting to see what numbers eventually materialize behind the agency's formal request. The real test of the 2027-29 budget process for financial regulation will not be found in this preliminary paperwork, but in the specific spending recommendations that emerge from the executive office in the months ahead."
+        ],
+        "bottom_line": "Watch for the release of the Governor's executive budget proposal in early 2027 to see the actual spending figures and policy initiatives for the Department of Financial Institutions.",
+        "source_urls": [
+          "https://doa.wi.gov/budget/SBO/Uploaded%20to%20Website/2027-29%20144%20DFI%20Budget%20Request_JM.pdf"
+        ],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "budget-requests-2027-29-115-agriculture-trade-and-consumer-pr",
+        "date": "2026-12-21",
+        "category": "Budget & Fiscal",
+        "subject": "2027-29 115 - Agriculture, Trade and Consumer Protection, Department of Budget Request",
+        "headline": "Farming Agency Lays Out Its Wish List for the Next Two-Year State Budget",
+        "subhead": "The Department of Agriculture, Trade and Consumer Protection has submitted its official 2027-29 biennial budget request to the Department of Administration.",
+        "paragraphs": [
+          "State agencies in Madison are already looking past the current legislative cycle and placing their bets on the next budget. The Department of Agriculture, Trade and Consumer Protection officially filed its 2027-29 biennial budget request with the Department of Administration on September 15, 2026, opening the book on what the state's farming and consumer watchdog hopes to accomplish in the coming years.",
+          "For anyone who tracks how state tax dollars flow from the Capitol out to rural townships and dairy parlors, these agency requests serve as the starting line. DATCP operates as the state's frontline defense for food safety, agricultural development, and consumer protection. When the agency submits its official paperwork, it outlines where current programs fall short and where leadership believes additional state backing is required.",
+          "Supporters of robust funding for DATCP argue that state investment in agriculture is essentially an investment in Wisconsin's economic backbone. Dairy farms, food processors, and rural cooperatives form a multi-billion-dollar foundation that supports communities from the driftless area up to the northwoods. Proponents point out that maintaining rigorous inspection standards, supporting rural mental health initiatives, and expanding export markets for Wisconsin cheese and cranberries require steady, reliable state backing rather than patchwork funding.",
+          "On the other side of the ledger, fiscal hawks and budget watchdogs approach these initial agency submissions with a healthy dose of skepticism. From their perspective, every line-item increase proposed in a departmental request must be scrutinized against the broader backdrop of taxpayer restraint. Skeptics argue that state spending cannot simply expand to match every wish list item submitted by Madison bureaucrats, and they will demand concrete proof that past appropriations produced measurable results before signing off on new expansions.",
+          "What makes this particular 2027-29 request notable is the quiet nature of its delivery. While the official PDF sits on the state's budget portal for public inspection, the document itself represents merely the opening salvo in a long, multi-step legislative relay race. The Department of Administration must review these agency requests, fold them into the broader statewide fiscal picture, and eventually present a unified executive budget recommendation.",
+          "Once the executive branch finishes its internal calculations, the entire package lands squarely in the lap of the Joint Committee on Finance. That is where the real bargaining begins. Lawmakers will take apart the DATCP request piece by piece, holding public hearings where farmers, processors, and consumer advocates will queue up in Capitol hallways to testify either for or against specific program expansions.",
+          "For now, the document filed on September 15 gives us the raw ingredients of the debate, even if the final recipe remains unwritten. Whether lawmakers ultimately trim the agency's requests or embrace them will depend heavily on the state's tax collections and the political winds blowing through the Capitol as the budget process gains momentum."
+        ],
+        "bottom_line": "Watch for the Department of Administration to compile these agency submissions into the governor's executive budget proposal early next year, setting up the Joint Committee on Finance to begin public hearings and rewriting.",
+        "source_urls": [
+          "https://doa.wi.gov/budget/SBO/2027-29%20115%20DATCP%20Agency%20Request.pdf"
+        ],
+        "generated_by": "gemini_api"
+      },
+      {
+        "slug": "budget-requests-2027-29-agency-budget-requests-revenue-estimat",
+        "date": "2026-12-20",
+        "category": "Budget & Fiscal",
+        "subject": "2027-29 Agency Budget Requests & Revenue Estimates (Nov. 20, 2026)",
+        "headline": "A $4.18 Billion Cushion Meets a $4.00 Billion Wish-List Hole in Wisconsin's 2027-29 Budget Opener",
+        "subhead": "DOA's statutory November 20 report shows record reserves heading into 2027 — and a $5.87 billion gap in annual GPR agency requests if every department got its full wish list.",
+        "paragraphs": [
+          "Every two years on November 20, Wisconsin Statutes section 16.43 requires the Department of Administration (DOA) to lay the state's cards face-up on the table: what every state agency wants to spend in the next biennium, and what the Department of Revenue (DOR) expects taxpayers to send in. The November 20, 2026 edition delivered to Governor Tony Evers, Governor-elect David Crowley, and the Legislature tells a sharp two-part story. Today's balance sheet is historically strong. Tomorrow's wish list would wipe out the cushion and leave a multi-billion-dollar hole if nobody said no.",
+          "Start with the cash on hand. Wisconsin closed FY 2025-26 with a $3.31 billion gross General Fund balance and is forecasted to finish FY 2026-27 with $4.18 billion gross ($4.06 billion net after the $115.0 million statutory reserve). On top of that sits a record Budget Stabilization Fund — the state's rainy day account — of nearly $2.1 billion, more than six times its FY 2017-18 level. Together, the ending balance and rainy day fund exceed 25 percent of annual net General Purpose Revenue (GPR) appropriations. Add six consecutive years of Generally Accepted Accounting Principles (GAAP) surpluses — including $3.9 billion in FY 2024-25 after 30 straight years of GAAP deficits — a $3.0 billion reduction in total state debt from $13.0 billion, and Wisconsin's first AAA credit rating since 1982, maintained for over five years.",
+          "Now flip to Table 2, where the revenue runway narrows dramatically. Actual GPR tax collections totaled $23.13 billion in FY 2025-26. DOR projects $24.55 billion in FY 2026-27 (up $1.42 billion, or 6.1 percent), then expects growth to stall sharply to $24.76 billion in FY 2027-28 — a gain of just $211.5 million, or 0.9 percent — before rebounding to $25.84 billion in FY 2028-29 (up $1.08 billion, or 4.4 percent). The culprit sits inside corporate taxes: corporate income and franchise collections are projected to jump to $3.64 billion in FY27, then drop nearly $395 million to $3.24 billion in FY28 ($3.39 billion in FY29). Meanwhile, individual income tax rises steadily from $11.03 billion (FY27) to $11.40 billion (FY28) and $12.13 billion (FY29), while sales tax grows from $8.51 billion to $8.74 billion and $8.94 billion.",
+          "Against that nearly flat FY28 revenue curve, agencies submitted aggressive 2027-29 spending requests. Across all funding sources (GPR, federal, program, and segregated funds combined), total agency requests jump from a $55.68 billion FY27 adjusted base to $61.91 billion in FY28 (up $6.24 billion, or 11.2 percent) and $63.90 billion in FY29 (up $1.99 billion, or 3.2 percent). On the taxpayer-funded GPR ledger alone, requests surge from $23.24 billion in FY27 to $27.45 billion in FY28 (up $4.21 billion, or 18.1 percent) and $29.11 billion in FY29 (up $1.66 billion, or 6.0 percent).",
+          "Put DOR's revenue forecast next to the agencies' full GPR wish list in Table 4 and the math turns red fast. Opening FY28 with $4.18 billion in the bank and adding $24.76 billion in taxes plus departmental revenues leaves $29.45 billion available against $29.01 billion in net appropriations — shrinking the gross ending balance from $4.18 billion down to just $435.7 million ($315.7 million net). One year later, in FY29, $26.81 billion in total available funds collides with $30.81 billion in net appropriations, producing a projected gross deficit of -$4.00 billion (-$4.13 billion net after the $125.0 million statutory reserve).",
+          "Three massive budgets drive the bulk of the GPR jump. The Department of Public Instruction (DPI) requests $10.73 billion GPR in FY28 (up $2.35 billion from its $8.39 billion base) and $11.59 billion in FY29 — largely local school aids. The Department of Health Services (DHS) asks for $7.07 billion GPR in FY28 (up $783.9 million from $6.29 billion) and $7.50 billion in FY29 to cover Medical Assistance and aids, paired with $12.75 billion to $13.19 billion in federal funds. The University of Wisconsin System seeks $1.85 billion GPR in FY28 (up $367.9 million from $1.48 billion) and $1.88 billion in FY29. Beyond the big three, the Department of Children and Families (DCF) asks to jump 62.2 percent in GPR — from $536.6 million to $870.7 million in FY28 and $943.9 million in FY29 — largely offsetting federal aid declines. Corrections (DOC) requests $2.01 billion FY28 and $2.10 billion FY29 (up from $1.86 billion), Technical Colleges (TCSB) climb from $596.6 million to $638.9 million and $722.6 million, and Transportation (DOT) requests $3.12 billion in FY28 segregated funds (up from $2.75 billion) alongside $1.30 billion in federal aid.",
+          "Advocates for higher appropriations argue that these requests reflect real, unavoidable cost pressures — Medicaid enrollment and inflation, expiring federal child-care and pandemic dollars at DCF, deferred maintenance across corrections and campuses, and statutory school-aid formulas — and point out that Wisconsin's $2.1 billion rainy day fund and AAA credit rating exist precisely to weather tight years without slashing core services. Fiscal hawks counter with equal force: agencies submit wish lists knowing full well the Governor will pare them back, and baking 18.1 percent FY28 GPR growth onto a 0.9 percent tax-revenue year is mathematically unsustainable, especially before adding debt service, fuel and utilities, and compensation reserves that aren't even folded into baseline agency submissions.",
+          "DOA's own economists flag a wildcard hanging over the whole spreadsheet: Wisconsin's labor market has settled into a low-hire, low-fire stall — unemployment sits at 3.2 percent (versus 4.2 percent nationally), hiring hovers around 3.3 percent, and working-age demographics cap total job growth at 1.6 percent since September 2022. On top of that, DOA explicitly cites historic artificial-intelligence capital expenditures propping up stock markets and capital-gains tax realizations: if AI spending delivers genuine productivity gains, revenue could surprise upward; if an AI capex pullback hits, corporate and capital-gains collections could slide right as FY28 begins."
+        ],
+        "bottom_line": "Governor-elect Crowley's Executive Budget in early 2027 has to turn a -$4.00 billion FY29 paper gap into a balanced bill — watch which big GPR asks survive at DPI (+$2.35B), DHS (+$784M), UW System (+$368M), and DCF (+$334M) when the Governor's budget lands in February.",
+        "source_urls": [
+          "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf"
+        ],
+        "generated_by": "verified_research_dossier"
+      },
+      {
+        "slug": "jenni-dye-doa-secretary",
+        "date": "2026-12-19",
+        "category": "Cabinet & Transition",
+        "subject": "Jenni Dye tapped as Wisconsin DOA Secretary",
+        "headline": "Meet the Quiet Broker Behind Wisconsin's Biggest Checkbook",
+        "subhead": "Governor-elect David Crowley tapped Jenni Dye to run the Department of Administration, handing a longtime Capitol insider and former watchdog attorney the desk where campaign promises meet budgets, contracts, and state IT.",
+        "sections": [
+          {
+            "heading": "Why the Quieter Office in Madison Holds the Loudest Ledger",
+            "paragraphs": [
+              "Every four years, Wisconsin throws a big winter party for the corner office, complete with marching bands, snowy press gaggles, and enough warm brandy Old Fashioneds to thaw half of Dane County. Then, quietly, while everyone is still debating the inaugurals and the Friday fish fry specials, somebody has to pick up the binder that actually makes state government open its doors on Monday morning. In Wisconsin, that binder sits on the desk of the Secretary of the Department of Administration.",
+              "On December 14 and 15, 2026, Governor-elect David Crowley announced one of his first four cabinet picks ahead of his January 4, 2027 swearing-in, tapping Jenni Dye to lead DOA (per WisPolitics, Wisconsin Examiner, the Wisconsin State Journal, the La Crosse Tribune, Urban Milwaukee, and Hamilton Consulting Group). In his announcement, Crowley said he is \"building a cabinet that reflects the values and diverse perspectives of Wisconsin.\" If you want to understand how a new administration intends to spend, hire, build, and govern, start by paying attention to who gets the keys to DOA."
+            ]
+          },
+          {
+            "heading": "From Janesville and Law School to the Watchdog Trenches",
+            "paragraphs": [
+              "Dye is a homegrown Badger State product with a resume that reads like a guided tour of modern Wisconsin politics. She grew up in Janesville, graduating from George S. Parker High School before heading north to earn a bachelor's degree from UW-Madison between 1999 and 2003 and a Juris Doctor from UW Law School between 2005 and 2008 (per LegiStorm and Madison365). That mix of legal training and local roots set the stage for a career spent mostly in the unglamorous, footnote-heavy corners where policy fights actually turn.",
+              "Her sharpest public profile took shape in the mid-2010s, when she served as Research Director and attorney at One Wisconsin Now (per the Milwaukee Journal Sentinel, Urban Milwaukee, and One Wisconsin Now releases). Those were bare-knuckle years in Madison. Dye openly sparred with Governor Scott Walker's administration over open-records denials involving so-called transitory records, challenged Senator Ron Johnson, and backed petitions urging the Wisconsin Supreme Court to adopt stricter judicial recusal rules. How voters read that chapter depends entirely on where they stand: critics and conservatives point to it as unmistakably partisan, liberal advocacy, while allies view the same stretch as rigorous accountability work and deep legal-research preparation for high-stakes governing."
+            ]
+          },
+          {
+            "heading": "Eight Years Inside the Capitol Switchboard",
+            "paragraphs": [
+              "Before joining the executive branch, Dye also held a local elected seat on the Dane County Board of Supervisors (per WisPolitics and Wisconsin Examiner), learning firsthand how county budgets, board votes, and constituent phones collide. Then came the leap across the Capitol Square. In January 2019, Governor Tony Evers appointed her Policy Director in the Governor's Office, a role she held through March 2023 alongside service as DOA Policy Director (per LegiStorm, Wisconsin Legislative Council, and DNR and UW Regents records). In April 2023, she moved up again to Deputy Chief of Staff to Governor Evers, coordinating state and federal policy across agencies (per WisPolitics).",
+              "Along the way, Dye picked up one of the trickiest extracurricular assignments in Wisconsin public life: chairing the Wisconsin Professional Baseball Park District Board (per Madison365 and Wisconsin Examiner). That seat dropped her squarely into the center of one of the state's most scrutinized public-private infrastructure agreements, overseeing the long-running civic finances behind American Family Field. Between agency policy memos and ballpark lease math, she spent nearly a decade practicing the art of keeping very expensive, very public commitments moving without letting the roof leak."
+            ]
+          },
+          {
+            "heading": "The Spark, the Follow-Through, and the Wisconsin Wallet",
+            "paragraphs": [
+              "The spark here is not merely a promotion inside one party's roster; it is the broader governing moment. Wisconsin Watch reports that Democrats are heading into unified control of Madison for the first time since 2010. When the governor's office and legislative majorities share a party label, the bottleneck shifts from whether a proposal can survive a partisan standoff to whether state agencies can actually draft, fund, staff, and execute what gets passed. DOA sits squarely at the center of that follow-through, overseeing the biennial budget process, enterprise technology, state procurement, facilities, and personnel rules.",
+              "For residents from Green Bay to Eau Claire to Milwaukee, the wallet impact of a DOA Secretary rarely arrives as a bumper sticker, yet it touches nearly every dollar routed through Madison. It shows up in how agency budget requests are assembled and defended, how state software and infrastructure contracts move from concept to signed vendor agreement, and how quickly new legislative programs translate into checks, grants, and services back home. When DOA coordinates cleanly across agencies, deadlines hold and surprises shrink; when it stumbles, municipalities and taxpayers feel the lag immediately."
+            ]
+          },
+          {
+            "heading": "Both Sides of the Glass: What Supporters and Skeptics Are Watching",
+            "paragraphs": [
+              "Supporters and transition watchers make a straightforward case for Crowley's choice: institutional fluency. Because Dye has spent nearly eight years working inside Evers' Capitol team and DOA itself, she arrives without the typical six-month fog of figuring out who signs what or which statutory deadline quietly lands in February. In a year when a new governor is inheriting unified control and preparing a major budget cycle, allies argue that day-one familiarity across agencies is an asset money cannot easily buy.",
+              "Skeptics and critics looking at the same biography raise two classic, fair questions. First, opponents remember her years as an aggressive partisan researcher at One Wisconsin Now and ask how she will balance driving a Democratic administration's priorities with serving as a steady, even-handed steward of statewide operations. Second, some political observers wonder whether elevating a senior Evers deputy signals smooth continuity rather than a clean break and fresh direction under Crowley. Neither question carries a built-in verdict yet, and both will play out in public view rather than in press releases."
+            ]
+          },
+          {
+            "heading": "What to Watch After January 4",
+            "paragraphs": [
+              "The calendar turns concrete right after Crowley takes the oath of office on January 4, 2027. Watch how quickly Dye assembles her deputy leadership team inside DOA, how she sequences budget instructions across cabinet agencies, and how the administration approaches major enterprise technology and contracting timelines before legislative committees open their next round of hearings. Pay close attention as well to how she navigates the transition away from her Capitol deputy role and her ongoing oversight work tied to public-private stadium commitments.",
+              "By late winter, Madison will have moved past the ceremonial snow globes and back into the real currency of governing: spreadsheets, hearing schedules, procurement notices, and signed contracts. Jenni Dye has spent most of her adult life standing just offstage while those documents were drafted and argued over. Now her name goes at the top of the memo."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "Every four years, Wisconsin throws a big winter party for the corner office, complete with marching bands, snowy press gaggles, and enough warm brandy Old Fashioneds to thaw half of Dane County. Then, quietly, while everyone is still debating the inaugurals and the Friday fish fry specials, somebody has to pick up the binder that actually makes state government open its doors on Monday morning. In Wisconsin, that binder sits on the desk of the Secretary of the Department of Administration.",
+          "On December 14 and 15, 2026, Governor-elect David Crowley announced one of his first four cabinet picks ahead of his January 4, 2027 swearing-in, tapping Jenni Dye to lead DOA (per WisPolitics, Wisconsin Examiner, the Wisconsin State Journal, the La Crosse Tribune, Urban Milwaukee, and Hamilton Consulting Group). In his announcement, Crowley said he is \"building a cabinet that reflects the values and diverse perspectives of Wisconsin.\" If you want to understand how a new administration intends to spend, hire, build, and govern, start by paying attention to who gets the keys to DOA.",
+          "Dye is a homegrown Badger State product with a resume that reads like a guided tour of modern Wisconsin politics. She grew up in Janesville, graduating from George S. Parker High School before heading north to earn a bachelor's degree from UW-Madison between 1999 and 2003 and a Juris Doctor from UW Law School between 2005 and 2008 (per LegiStorm and Madison365). That mix of legal training and local roots set the stage for a career spent mostly in the unglamorous, footnote-heavy corners where policy fights actually turn.",
+          "Her sharpest public profile took shape in the mid-2010s, when she served as Research Director and attorney at One Wisconsin Now (per the Milwaukee Journal Sentinel, Urban Milwaukee, and One Wisconsin Now releases). Those were bare-knuckle years in Madison. Dye openly sparred with Governor Scott Walker's administration over open-records denials involving so-called transitory records, challenged Senator Ron Johnson, and backed petitions urging the Wisconsin Supreme Court to adopt stricter judicial recusal rules. How voters read that chapter depends entirely on where they stand: critics and conservatives point to it as unmistakably partisan, liberal advocacy, while allies view the same stretch as rigorous accountability work and deep legal-research preparation for high-stakes governing.",
+          "Before joining the executive branch, Dye also held a local elected seat on the Dane County Board of Supervisors (per WisPolitics and Wisconsin Examiner), learning firsthand how county budgets, board votes, and constituent phones collide. Then came the leap across the Capitol Square. In January 2019, Governor Tony Evers appointed her Policy Director in the Governor's Office, a role she held through March 2023 alongside service as DOA Policy Director (per LegiStorm, Wisconsin Legislative Council, and DNR and UW Regents records). In April 2023, she moved up again to Deputy Chief of Staff to Governor Evers, coordinating state and federal policy across agencies (per WisPolitics).",
+          "Along the way, Dye picked up one of the trickiest extracurricular assignments in Wisconsin public life: chairing the Wisconsin Professional Baseball Park District Board (per Madison365 and Wisconsin Examiner). That seat dropped her squarely into the center of one of the state's most scrutinized public-private infrastructure agreements, overseeing the long-running civic finances behind American Family Field. Between agency policy memos and ballpark lease math, she spent nearly a decade practicing the art of keeping very expensive, very public commitments moving without letting the roof leak.",
+          "The spark here is not merely a promotion inside one party's roster; it is the broader governing moment. Wisconsin Watch reports that Democrats are heading into unified control of Madison for the first time since 2010. When the governor's office and legislative majorities share a party label, the bottleneck shifts from whether a proposal can survive a partisan standoff to whether state agencies can actually draft, fund, staff, and execute what gets passed. DOA sits squarely at the center of that follow-through, overseeing the biennial budget process, enterprise technology, state procurement, facilities, and personnel rules.",
+          "For residents from Green Bay to Eau Claire to Milwaukee, the wallet impact of a DOA Secretary rarely arrives as a bumper sticker, yet it touches nearly every dollar routed through Madison. It shows up in how agency budget requests are assembled and defended, how state software and infrastructure contracts move from concept to signed vendor agreement, and how quickly new legislative programs translate into checks, grants, and services back home. When DOA coordinates cleanly across agencies, deadlines hold and surprises shrink; when it stumbles, municipalities and taxpayers feel the lag immediately.",
+          "Supporters and transition watchers make a straightforward case for Crowley's choice: institutional fluency. Because Dye has spent nearly eight years working inside Evers' Capitol team and DOA itself, she arrives without the typical six-month fog of figuring out who signs what or which statutory deadline quietly lands in February. In a year when a new governor is inheriting unified control and preparing a major budget cycle, allies argue that day-one familiarity across agencies is an asset money cannot easily buy.",
+          "Skeptics and critics looking at the same biography raise two classic, fair questions. First, opponents remember her years as an aggressive partisan researcher at One Wisconsin Now and ask how she will balance driving a Democratic administration's priorities with serving as a steady, even-handed steward of statewide operations. Second, some political observers wonder whether elevating a senior Evers deputy signals smooth continuity rather than a clean break and fresh direction under Crowley. Neither question carries a built-in verdict yet, and both will play out in public view rather than in press releases.",
+          "The calendar turns concrete right after Crowley takes the oath of office on January 4, 2027. Watch how quickly Dye assembles her deputy leadership team inside DOA, how she sequences budget instructions across cabinet agencies, and how the administration approaches major enterprise technology and contracting timelines before legislative committees open their next round of hearings. Pay close attention as well to how she navigates the transition away from her Capitol deputy role and her ongoing oversight work tied to public-private stadium commitments.",
+          "By late winter, Madison will have moved past the ceremonial snow globes and back into the real currency of governing: spreadsheets, hearing schedules, procurement notices, and signed contracts. Jenni Dye has spent most of her adult life standing just offstage while those documents were drafted and argued over. Now her name goes at the top of the memo."
+        ],
+        "bottom_line": "The headline always belongs to the corner office, yet from Janesville roots to the Capitol ledger, the math, contracts, and day-to-day execution run straight through Jenni Dye's desk at DOA.",
+        "source_urls": [
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-key-cabinet-appointments/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/",
+          "https://urbanmilwaukee.com/2026/12/17/crowley-taking-milwaukee-countys-top-attorney-to-madison/",
+          "https://madison365.com/crowley-names-four-to-cabinet-including-perez-reyes-at-children-and-families/",
+          "https://www.legistorm.com/person/bio/456703/Jenni_Dye.html",
+          "https://vernonreporter.com/gov-elect-david-crowley-names-first-four-cabinet-members-including-administration-secretary/"
+        ],
+        "generated_by": "inaugural_verified_longform"
+      },
+      {
+        "slug": "nadya-perez-reyes-dcf-secretary",
+        "date": "2026-12-19",
+        "category": "Cabinet & Transition",
+        "subject": "Nadya Pérez-Reyes tapped as Wisconsin DCF Secretary",
+        "headline": "A Former Public Defender Takes the Helm at Children and Families",
+        "subhead": "Governor-elect David Crowley is keeping Nadya Pérez-Reyes at the Department of Children and Families, moving her from acting secretary into the permanent chair overseeing child welfare and early care.",
+        "sections": [
+          {
+            "heading": "From Courtroom Advocacy to the Secretary's Desk",
+            "paragraphs": [
+              "Most agency appointments arrive with a swirl of speculation about who gets the corner office next. At the Wisconsin Department of Children and Families, Governor-elect David Crowley chose continuity with deep legal roots, naming Nadya Pérez-Reyes to continue leading the department after her stint as acting secretary (per WisPolitics and Madison365).",
+              "Pérez-Reyes brings a three-degree UW-Madison pedigree spanning undergraduate, graduate, and law school studies, alongside years spent in the courtroom as a public defender representing children in child protection and youth justice cases. She has also served on Wisconsin's Pardon Advisory Board and speaks openly about her perspective as a first-generation English learner raised in a Puerto Rican family (per Madison365 and WisPolitics)."
+            ]
+          },
+          {
+            "heading": "What DCF Actually Touches Across Wisconsin",
+            "paragraphs": [
+              "The Department of Children and Families sits at the crossroads of some of the most demanding responsibilities in state government: child protective services, foster care, youth justice, and Wisconsin's child care infrastructure. Every budget cycle, decisions written inside DCF ripple directly into county human-services offices, family child care providers from Green Bay to Eau Claire, and local classrooms in Milwaukee.",
+              "Keeping an acting leader in place means less administrative pause when the new term begins on January 4, 2027. Supporter and transition coverage emphasizes her frontline experience representing children inside the legal system and her familiarity with current agency programs, while observers monitoring DCF note that child care affordability, staffing pressure, and county reimbursement rates remain among the toughest tests facing any incoming secretary."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "Most agency appointments arrive with a swirl of speculation about who gets the corner office next. At the Wisconsin Department of Children and Families, Governor-elect David Crowley chose continuity with deep legal roots, naming Nadya Pérez-Reyes to continue leading the department after her stint as acting secretary (per WisPolitics and Madison365).",
+          "Pérez-Reyes brings a three-degree UW-Madison pedigree spanning undergraduate, graduate, and law school studies, alongside years spent in the courtroom as a public defender representing children in child protection and youth justice cases. She has also served on Wisconsin's Pardon Advisory Board and speaks openly about her perspective as a first-generation English learner raised in a Puerto Rican family (per Madison365 and WisPolitics).",
+          "The Department of Children and Families sits at the crossroads of some of the most demanding responsibilities in state government: child protective services, foster care, youth justice, and Wisconsin's child care infrastructure. Every budget cycle, decisions written inside DCF ripple directly into county human-services offices, family child care providers from Green Bay to Eau Claire, and local classrooms in Milwaukee.",
+          "Keeping an acting leader in place means less administrative pause when the new term begins on January 4, 2027. Supporter and transition coverage emphasizes her frontline experience representing children inside the legal system and her familiarity with current agency programs, while observers monitoring DCF note that child care affordability, staffing pressure, and county reimbursement rates remain among the toughest tests facing any incoming secretary."
+        ],
+        "bottom_line": "When the state's toughest family and child care decisions hit the budget table, Pérez-Reyes brings courtroom fluency and day-one familiarity instead of a learning curve.",
+        "source_urls": [
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-key-cabinet-appointments/",
+          "https://madison365.com/crowley-names-four-to-cabinet-including-perez-reyes-at-children-and-families/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      },
+      {
+        "slug": "corey-gall-dwd-secretary",
+        "date": "2026-12-19",
+        "category": "Cabinet & Transition",
+        "subject": "Corey Gall tapped as Wisconsin DWD Secretary",
+        "headline": "A Sprinkler Fitter Apprentice Rises to Run Wisconsin's Workforce Agency",
+        "subhead": "Governor-elect David Crowley tapped Wisconsin Pipe Trades Association President Corey Gall to lead the Department of Workforce Development, elevating a longtime apprenticeship leader.",
+        "sections": [
+          {
+            "heading": "Germantown Roots and Three Decades in the Trades",
+            "paragraphs": [
+              "Wisconsin likes its workforce leaders to know what steel toe boots feel like at six in the morning. Corey Gall, a Germantown native tapped by Governor-elect David Crowley on December 14, 2026 to lead the Department of Workforce Development, started his career as a Sprinkler Fitter Apprentice back in 1990 (per WisPolitics and Madison365).",
+              "Over the decades that followed, Gall climbed from the jobsite to become an Instructor and Training Director with Local 183, co-chair of the Wisconsin Apprenticeship Advisory Council, and President of the Wisconsin Pipe Trades Association (per WisPolitics and Hamilton Consulting Group). That path puts a veteran building-trades leader in charge of an agency that tracks employment, unemployment insurance, worker safety, and registered apprenticeships statewide."
+            ]
+          },
+          {
+            "heading": "The Wallet Stakes and What Observers Are Watching",
+            "paragraphs": [
+              "DWD touches the practical heartbeat of Wisconsin's economy: training grants, apprenticeship pipelines, vocational rehabilitation, and labor standards. Labor allies and transition supporters point to Gall's decades of hands-on apprenticeship training as a direct match for employers hunting for skilled tradespeople across the state.",
+              "At the same time, business groups and legislative watchers will be paying close attention to how a longtime union president balances organized labor priorities with broader employer needs, unemployment system administration, and cross-agency workforce partnerships once the new administration takes office on January 4, 2027."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "Wisconsin likes its workforce leaders to know what steel toe boots feel like at six in the morning. Corey Gall, a Germantown native tapped by Governor-elect David Crowley on December 14, 2026 to lead the Department of Workforce Development, started his career as a Sprinkler Fitter Apprentice back in 1990 (per WisPolitics and Madison365).",
+          "Over the decades that followed, Gall climbed from the jobsite to become an Instructor and Training Director with Local 183, co-chair of the Wisconsin Apprenticeship Advisory Council, and President of the Wisconsin Pipe Trades Association (per WisPolitics and Hamilton Consulting Group). That path puts a veteran building-trades leader in charge of an agency that tracks employment, unemployment insurance, worker safety, and registered apprenticeships statewide.",
+          "DWD touches the practical heartbeat of Wisconsin's economy: training grants, apprenticeship pipelines, vocational rehabilitation, and labor standards. Labor allies and transition supporters point to Gall's decades of hands-on apprenticeship training as a direct match for employers hunting for skilled tradespeople across the state.",
+          "At the same time, business groups and legislative watchers will be paying close attention to how a longtime union president balances organized labor priorities with broader employer needs, unemployment system administration, and cross-agency workforce partnerships once the new administration takes office on January 4, 2027."
+        ],
+        "bottom_line": "Wisconsin's next workforce chief did not learn apprenticeship policy from a slide deck; he started on the shop floor in 1990 and now runs the statewide desk.",
+        "source_urls": [
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-key-cabinet-appointments/",
+          "https://madison365.com/crowley-names-four-to-cabinet-including-perez-reyes-at-children-and-families/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      },
+      {
+        "slug": "teig-whaley-smith-wheda-ceo",
+        "date": "2026-12-19",
+        "category": "Cabinet & Transition",
+        "subject": "Teig Whaley-Smith tapped as WHEDA CEO",
+        "headline": "Milwaukee's Housing Strategist Takes the Keys to WHEDA",
+        "subhead": "Governor-elect David Crowley selected Teig Whaley-Smith to lead the Wisconsin Housing and Economic Development Authority, bringing local administrative and housing-alliance experience to Madison.",
+        "sections": [
+          {
+            "heading": "From Milwaukee County Operations to Statewide Housing Finance",
+            "paragraphs": [
+              "Few policy puzzles hit Wisconsin households harder than finding a home they can afford near the job they want. Ahead of taking office on January 4, 2027, Governor-elect David Crowley tapped Teig Whaley-Smith to serve as CEO and Executive Director of the Wisconsin Housing and Economic Development Authority (per WisPolitics and Madison365).",
+              "Whaley-Smith arrives from serving as Chief Alliance Executive at the Community Development Alliance, a major housing coalition effort, and previously led Milwaukee County's Department of Administrative Services. He is also a Milwaukee Public Schools alumnus and parent, tying his professional housing resume directly to the neighborhood realities families navigate every week (per WisPolitics and Madison365)."
+            ]
+          },
+          {
+            "heading": "Why WHEDA Matters Beyond Milwaukee",
+            "paragraphs": [
+              "WHEDA is Wisconsin's financing bridge between big housing promises and bricks on the ground, administering housing tax credits, mortgage programs, and economic-development lending tools across rural counties, mid-sized cities, and metro Milwaukee alike. Supporters point to Whaley-Smith's blend of public-sector operations and housing-alliance leadership as preparation to move deals cleanly.",
+              "Observers across the state will be watching how quickly WHEDA coordinates affordable-housing financing with small-town developers in northern and western Wisconsin as well as high-demand urban corridors, and how the authority balances financial caution with ambitious statewide housing targets."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "Few policy puzzles hit Wisconsin households harder than finding a home they can afford near the job they want. Ahead of taking office on January 4, 2027, Governor-elect David Crowley tapped Teig Whaley-Smith to serve as CEO and Executive Director of the Wisconsin Housing and Economic Development Authority (per WisPolitics and Madison365).",
+          "Whaley-Smith arrives from serving as Chief Alliance Executive at the Community Development Alliance, a major housing coalition effort, and previously led Milwaukee County's Department of Administrative Services. He is also a Milwaukee Public Schools alumnus and parent, tying his professional housing resume directly to the neighborhood realities families navigate every week (per WisPolitics and Madison365).",
+          "WHEDA is Wisconsin's financing bridge between big housing promises and bricks on the ground, administering housing tax credits, mortgage programs, and economic-development lending tools across rural counties, mid-sized cities, and metro Milwaukee alike. Supporters point to Whaley-Smith's blend of public-sector operations and housing-alliance leadership as preparation to move deals cleanly.",
+          "Observers across the state will be watching how quickly WHEDA coordinates affordable-housing financing with small-town developers in northern and western Wisconsin as well as high-demand urban corridors, and how the authority balances financial caution with ambitious statewide housing targets."
+        ],
+        "bottom_line": "Housing debates love lofty speeches, yet WHEDA writes the actual checks that turn vacant lots into front doors.",
+        "source_urls": [
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-key-cabinet-appointments/",
+          "https://madison365.com/crowley-names-four-to-cabinet-including-perez-reyes-at-children-and-families/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      },
+      {
+        "slug": "scott-brown-dor-secretary",
+        "date": "2026-12-19",
+        "category": "Cabinet & Transition",
+        "subject": "Scott F. Brown tapped as Wisconsin DOR Secretary",
+        "headline": "Milwaukee County's Top Attorney Heads North to Run State Revenue",
+        "subhead": "On December 17, 2026, Governor-elect David Crowley tapped Milwaukee County Corporation Counsel Scott F. Brown to lead the Wisconsin Department of Revenue.",
+        "sections": [
+          {
+            "heading": "A Familiar Legal Hand Moves from Courthouse to State Tax Desk",
+            "paragraphs": [
+              "When a governor-elect fills the Department of Revenue, he is choosing the person who safeguards the state's tax administration, local aid formulas, and revenue forecasting. On December 17, 2026, Governor-elect David Crowley announced Scott F. Brown, Milwaukee County's Corporation Counsel, as his pick for DOR Secretary (per Urban Milwaukee and WisPolitics).",
+              "Publicly available announcement materials kept Brown's rollout concise, emphasizing his current service as Milwaukee County's top attorney rather than a long campaign biography. That choice reflects a recurring theme in Crowley's early transition: elevating trusted legal and operational advisors from his Milwaukee County tenure into key statewide posts."
+            ]
+          },
+          {
+            "heading": "Why DOR Commands Quiet Clout",
+            "paragraphs": [
+              "Even without splashy ribbon cuttings, DOR shapes every local budget in Wisconsin. The agency administers state income, sales, and property-tax systems, certifies equalized property values, distributes shared revenue to municipalities and counties, and enforces lottery and alcohol-beverage regulations.",
+              "Supporters highlight the value of a seasoned county legal chief stepping into a statutory, rule-bound department. Skeptics and Capitol observers will watch closely for how Brown handles statewide tax-policy debates, local-government shared revenue expectations, and technical modernization of taxpayer filing systems after January 4, 2027."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "When a governor-elect fills the Department of Revenue, he is choosing the person who safeguards the state's tax administration, local aid formulas, and revenue forecasting. On December 17, 2026, Governor-elect David Crowley announced Scott F. Brown, Milwaukee County's Corporation Counsel, as his pick for DOR Secretary (per Urban Milwaukee and WisPolitics).",
+          "Publicly available announcement materials kept Brown's rollout concise, emphasizing his current service as Milwaukee County's top attorney rather than a long campaign biography. That choice reflects a recurring theme in Crowley's early transition: elevating trusted legal and operational advisors from his Milwaukee County tenure into key statewide posts.",
+          "Even without splashy ribbon cuttings, DOR shapes every local budget in Wisconsin. The agency administers state income, sales, and property-tax systems, certifies equalized property values, distributes shared revenue to municipalities and counties, and enforces lottery and alcohol-beverage regulations.",
+          "Supporters highlight the value of a seasoned county legal chief stepping into a statutory, rule-bound department. Skeptics and Capitol observers will watch closely for how Brown handles statewide tax-policy debates, local-government shared revenue expectations, and technical modernization of taxpayer filing systems after January 4, 2027."
+        ],
+        "bottom_line": "The tax code rarely wins a popularity contest, which is exactly why DOR rewards steady legal judgment over loud slogans.",
+        "source_urls": [
+          "https://urbanmilwaukee.com/2026/12/17/crowley-taking-milwaukee-countys-top-attorney-to-madison/",
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-second-round-of-key-cabinet-appointments/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      },
+      {
+        "slug": "karen-hyun-dnr-secretary",
+        "date": "2026-12-19",
+        "category": "Cabinet & Transition",
+        "subject": "Karen Hyun retained as Wisconsin DNR Secretary",
+        "headline": "Science, Fisheries, and Continuity: Why Crowley Kept Karen Hyun at DNR",
+        "subhead": "Governor-elect David Crowley is retaining Department of Natural Resources Secretary Karen Hyun, keeping a marine-affairs PhD and veteran federal conservation leader at the state's outdoor agency.",
+        "sections": [
+          {
+            "heading": "Federal Conservation Pedigree Meets Badger State Woods and Waters",
+            "paragraphs": [
+              "In Wisconsin, the Department of Natural Resources is never just an agency; it is practically a state pastime, touching deer camps, trout streams, public trails, drinking water, and industrial permitting alike. Ahead of his January 4, 2027 inauguration, Governor-elect David Crowley announced he is retaining DNR Secretary Karen Hyun, whom Governor Tony Evers originally appointed in December 2024 (per In Business Madison and WisPolitics).",
+              "Hyun holds a PhD in marine affairs and came to Wisconsin after serving as chief of staff at the National Oceanic and Atmospheric Administration, alongside senior leadership roles at the U.S. Department of the Interior and the National Audubon Society (per In Business Madison)."
+            ]
+          },
+          {
+            "heading": "Balancing Conservation, Permitting, and Public Trust",
+            "paragraphs": [
+              "Retaining Hyun spares DNR another abrupt leadership swap at an agency that regulates water quality, air standards, forestry, parks, and wildlife management across 72 counties. Conservation allies and transition watchers point to her scientific background and federal management experience as assets for tackling complex water and land issues.",
+              "Industry groups, agricultural voices, and hunting-and-fishing stakeholders will continue watching how DNR handles permitting timelines, PFAS water-quality work, and rural land management rules once the new term starts. In a state that guards its outdoor traditions fiercely, every balance call at DNR draws an immediate crowd."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "In Wisconsin, the Department of Natural Resources is never just an agency; it is practically a state pastime, touching deer camps, trout streams, public trails, drinking water, and industrial permitting alike. Ahead of his January 4, 2027 inauguration, Governor-elect David Crowley announced he is retaining DNR Secretary Karen Hyun, whom Governor Tony Evers originally appointed in December 2024 (per In Business Madison and WisPolitics).",
+          "Hyun holds a PhD in marine affairs and came to Wisconsin after serving as chief of staff at the National Oceanic and Atmospheric Administration, alongside senior leadership roles at the U.S. Department of the Interior and the National Audubon Society (per In Business Madison).",
+          "Retaining Hyun spares DNR another abrupt leadership swap at an agency that regulates water quality, air standards, forestry, parks, and wildlife management across 72 counties. Conservation allies and transition watchers point to her scientific background and federal management experience as assets for tackling complex water and land issues.",
+          "Industry groups, agricultural voices, and hunting-and-fishing stakeholders will continue watching how DNR handles permitting timelines, PFAS water-quality work, and rural land management rules once the new term starts. In a state that guards its outdoor traditions fiercely, every balance call at DNR draws an immediate crowd."
+        ],
+        "bottom_line": "Keeping Karen Hyun signals steadiness at the one agency Wisconsinites argue about at both the Capitol and the supper club.",
+        "source_urls": [
+          "https://ibmadison.com/crowley-retains-two-evers-cabinet-officials/",
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-second-round-of-key-cabinet-appointments/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      },
+      {
+        "slug": "jared-hoy-doc-secretary",
+        "date": "2026-12-19",
+        "category": "Cabinet & Transition",
+        "subject": "Jared Hoy retained as Wisconsin DOC Secretary",
+        "headline": "Two Decades Inside the System: Jared Hoy Stays on at Corrections",
+        "subhead": "Governor-elect David Crowley is keeping Department of Corrections Secretary Jared Hoy, retaining a career corrections veteran who has worked inside Wisconsin prisons since 2007.",
+        "sections": [
+          {
+            "heading": "A Career Climber Inside a High-Pressure Department",
+            "paragraphs": [
+              "The Wisconsin Department of Corrections runs one of the largest budgets and toughest operational portfolios in state government, overseeing prisons, community supervision, staffing safety, and rehabilitation programs. Governor-elect David Crowley announced in December 2026 that he will retain DOC Secretary Jared Hoy, originally appointed by Governor Tony Evers in May 2024 (per In Business Madison and WisPolitics).",
+              "Hoy is a genuine institutional veteran rather than a political parachutist. He began his corrections career in Minnesota back in 1999 and joined Wisconsin DOC in 2007, steadily rising through the ranks to deputy secretary before taking the top job (per In Business Madison)."
+            ]
+          },
+          {
+            "heading": "Why Corrections Rarely Gets an Easy Day",
+            "paragraphs": [
+              "Corrections debates pull from every direction at once: correctional-officer staffing and safety, aging facility maintenance costs, inmate healthcare, recidivism programs, and county supervision workloads. Supporters of keeping Hoy emphasize his long operational memory and steady hand inside a department where disruption carries real human and safety stakes.",
+              "Critics and reform advocates across the political spectrum continue to press for faster progress on staffing shortages, facility conditions, and broader sentencing and rehabilitation questions. That means Hoy starts 2027 with continuity on his side and zero shortage of scrutiny."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "The Wisconsin Department of Corrections runs one of the largest budgets and toughest operational portfolios in state government, overseeing prisons, community supervision, staffing safety, and rehabilitation programs. Governor-elect David Crowley announced in December 2026 that he will retain DOC Secretary Jared Hoy, originally appointed by Governor Tony Evers in May 2024 (per In Business Madison and WisPolitics).",
+          "Hoy is a genuine institutional veteran rather than a political parachutist. He began his corrections career in Minnesota back in 1999 and joined Wisconsin DOC in 2007, steadily rising through the ranks to deputy secretary before taking the top job (per In Business Madison).",
+          "Corrections debates pull from every direction at once: correctional-officer staffing and safety, aging facility maintenance costs, inmate healthcare, recidivism programs, and county supervision workloads. Supporters of keeping Hoy emphasize his long operational memory and steady hand inside a department where disruption carries real human and safety stakes.",
+          "Critics and reform advocates across the political spectrum continue to press for faster progress on staffing shortages, facility conditions, and broader sentencing and rehabilitation questions. That means Hoy starts 2027 with continuity on his side and zero shortage of scrutiny."
+        ],
+        "bottom_line": "Nobody runs Corrections for the applause; Crowley kept Jared Hoy because he already knows every hallway, lock, and budget line in the system.",
+        "source_urls": [
+          "https://ibmadison.com/crowley-retains-two-evers-cabinet-officials/",
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-second-round-of-key-cabinet-appointments/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      },
+      {
+        "slug": "deborah-mcgrath-dva-secretary",
+        "date": "2026-12-19",
+        "category": "Cabinet & Transition",
+        "subject": "Deborah \"Deb\" McGrath tapped as Wisconsin DVA Secretary",
+        "headline": "Army Veteran and Federal Intelligence Leader Tapped for Veterans Affairs",
+        "subhead": "On December 17, 2026, Governor-elect David Crowley named U.S. Army veteran Deborah \"Deb\" McGrath to lead the Wisconsin Department of Veterans Affairs.",
+        "sections": [
+          {
+            "heading": "A Quarter-Century of Uniformed and Federal Service",
+            "paragraphs": [
+              "On December 17, 2026, Governor-elect David Crowley rounded out a key slice of his cabinet slate by tapping Deborah \"Deb\" McGrath to serve as Secretary of the Wisconsin Department of Veterans Affairs (per WisPolitics and Urban Milwaukee).",
+              "While the transition announcement kept personal detail tight, the verified resume stands out immediately: McGrath is a U.S. Army veteran who brings 25 years of federal service, including roles with the Central Intelligence Agency and the U.S. Department of State (per WisPolitics and Hamilton Consulting Group). That background blends uniformed military experience with decades inside high-stakes national-security organizations."
+            ]
+          },
+          {
+            "heading": "The Mission Ahead at Wisconsin DVA",
+            "paragraphs": [
+              "Wisconsin's Department of Veterans Affairs oversees vital services that veterans and their families count on directly: state veterans homes, cemeteries, claims assistance, housing and employment grants, and mental-health support networks spanning every region of the state.",
+              "Supporters view McGrath's military and federal-management credentials as strong preparation for leading a mission-driven department. Veterans' organizations and lawmakers will be watching closely how quickly she settles into Wisconsin's veterans homes staffing, funding priorities, and outreach across both urban centers and rural counties after January 4, 2027."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "On December 17, 2026, Governor-elect David Crowley rounded out a key slice of his cabinet slate by tapping Deborah \"Deb\" McGrath to serve as Secretary of the Wisconsin Department of Veterans Affairs (per WisPolitics and Urban Milwaukee).",
+          "While the transition announcement kept personal detail tight, the verified resume stands out immediately: McGrath is a U.S. Army veteran who brings 25 years of federal service, including roles with the Central Intelligence Agency and the U.S. Department of State (per WisPolitics and Hamilton Consulting Group). That background blends uniformed military experience with decades inside high-stakes national-security organizations.",
+          "Wisconsin's Department of Veterans Affairs oversees vital services that veterans and their families count on directly: state veterans homes, cemeteries, claims assistance, housing and employment grants, and mental-health support networks spanning every region of the state.",
+          "Supporters view McGrath's military and federal-management credentials as strong preparation for leading a mission-driven department. Veterans' organizations and lawmakers will be watching closely how quickly she settles into Wisconsin's veterans homes staffing, funding priorities, and outreach across both urban centers and rural counties after January 4, 2027."
+        ],
+        "bottom_line": "Twenty-five years in uniform and federal service makes Deb McGrath an intriguing operational pick for an agency measured strictly by how well it serves those who served.",
+        "source_urls": [
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-second-round-of-key-cabinet-appointments/",
+          "https://urbanmilwaukee.com/2026/12/17/crowley-taking-milwaukee-countys-top-attorney-to-madison/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      },
+      {
+        "slug": "jeff-pertl-chief-of-staff",
+        "date": "2026-12-19",
+        "category": "Governor's Office",
+        "subject": "Jeff Pertl named Chief of Staff to Governor-elect Crowley",
+        "headline": "The Man Holding the Clipboard Inside Wisconsin's New Corner Office",
+        "subhead": "Governor-elect David Crowley picked Jeff Pertl as his first major transition hire on November 11, 2026, entrusting a seasoned former DCF Secretary and Capitol policy veteran with running the entire Governor's Office.",
+        "sections": [
+          {
+            "heading": "Why the First Hire Usually Tells You the Whole Story",
+            "paragraphs": [
+              "Before a governor-elect announces a single cabinet secretary, before the inaugural gala invites go out, and before Madison's coffee shops start trading budget rumors over crullers, there is one hire that quietly reveals how the next four years will run: Chief of Staff. On November 11, 2026, Governor-elect David Crowley gave that job to Jeff Pertl (per News From The States and WisPolitics).",
+              "If a governor is the public voice setting direction, the Chief of Staff is the daily traffic controller deciding which meetings make the calendar, which agency flare-ups reach the desk before breakfast, and how campaign priorities survive contact with statutory deadlines and legislative politics. Picking Pertl first sent an unmistakable signal that Crowley wanted seasoned Wisconsin governing experience anchored at the center of his team from day one."
+            ]
+          },
+          {
+            "heading": "From Dane County Board to DCF Secretary",
+            "paragraphs": [
+              "Pertl's biography reads like a blueprint for understanding state-to-local Wisconsin government from the ground up. He earned a bachelor's degree from UW-Madison and a master's degree in public policy from UC Berkeley before cutting his teeth in local elected service as a member of the Dane County Board of Supervisors (per News From The States and WisPolitics).",
+              "He also served as a senior policy advisor at the Wisconsin Department of Public Instruction, building fluency in school-funding formulas, statewide education policy, and legislative budget debates. Then came a pivotal seven-year run inside the Department of Children and Families: Pertl served as DCF Deputy Secretary from 2019 through 2024 before stepping up to lead the entire agency as DCF Secretary from 2024 until September 2026 (per News From The States and WisPolitics)."
+            ]
+          },
+          {
+            "heading": "The Spark, the Follow-Through, and the Wisconsin Wallet",
+            "paragraphs": [
+              "Managing DCF gave Pertl firsthand exposure to the exact pressure points that make or break a governor's term: county partnerships, child care affordability, federal funding rules, workforce strain, and complex biennial budget negotiations. Moving from running a major human-services agency directly into Chief of Staff puts someone inside the East Wing who already knows how cabinet memos actually translate into checks, grants, and services from Green Bay to Eau Claire to Milwaukee.",
+              "Because the upcoming term opens with unified Democratic control in Madison for the first time since 2010 (as noted in Wisconsin Watch reporting), the Chief of Staff's role grows even heavier. Instead of simply managing vetoes against an opposing majority, Pertl will help choreograph agency execution, legislative negotiations, budget rollout, and senior staff coordination across an entire governing slate."
+            ]
+          },
+          {
+            "heading": "Both Sides of the Glass: Continuity Versus Fresh Break",
+            "paragraphs": [
+              "Supporters and longtime Madison watchers describe Pertl as a calm, deeply prepared operator who understands both the policy details and the human side of running large agencies. Having already sat in the cabinet chair, he does not need six months to learn how agency deputies operate or how budget analysts stress-test a new proposal.",
+              "Observers asking fair skeptical questions point to the other side of that same coin: elevating a former Evers-era cabinet secretary and Dane County alumnus reinforces continuity with the outgoing administration rather than signaling a dramatic break from Madison's established circle. How Pertl balances honoring what worked with carving out Crowley's distinct governing identity will be one of the defining storylines of 2027."
+            ]
+          },
+          {
+            "heading": "What to Watch First in January",
+            "paragraphs": [
+              "Right after Crowley takes the oath of office on January 4, 2027, watch how Pertl structures the senior leadership triangle with Deputy Chief of Staff Katie Domina and Policy Director Priya Bhatia, how quickly remaining pending cabinet seats are filled, and how tightly the Governor's Office coordinates budget messaging with legislative leaders. In Madison, the loudest applause happens on the Assembly and Senate floors, yet the pacing of almost everything on the calendar runs right through the Chief of Staff's clipboard."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "Before a governor-elect announces a single cabinet secretary, before the inaugural gala invites go out, and before Madison's coffee shops start trading budget rumors over crullers, there is one hire that quietly reveals how the next four years will run: Chief of Staff. On November 11, 2026, Governor-elect David Crowley gave that job to Jeff Pertl (per News From The States and WisPolitics).",
+          "If a governor is the public voice setting direction, the Chief of Staff is the daily traffic controller deciding which meetings make the calendar, which agency flare-ups reach the desk before breakfast, and how campaign priorities survive contact with statutory deadlines and legislative politics. Picking Pertl first sent an unmistakable signal that Crowley wanted seasoned Wisconsin governing experience anchored at the center of his team from day one.",
+          "Pertl's biography reads like a blueprint for understanding state-to-local Wisconsin government from the ground up. He earned a bachelor's degree from UW-Madison and a master's degree in public policy from UC Berkeley before cutting his teeth in local elected service as a member of the Dane County Board of Supervisors (per News From The States and WisPolitics).",
+          "He also served as a senior policy advisor at the Wisconsin Department of Public Instruction, building fluency in school-funding formulas, statewide education policy, and legislative budget debates. Then came a pivotal seven-year run inside the Department of Children and Families: Pertl served as DCF Deputy Secretary from 2019 through 2024 before stepping up to lead the entire agency as DCF Secretary from 2024 until September 2026 (per News From The States and WisPolitics).",
+          "Managing DCF gave Pertl firsthand exposure to the exact pressure points that make or break a governor's term: county partnerships, child care affordability, federal funding rules, workforce strain, and complex biennial budget negotiations. Moving from running a major human-services agency directly into Chief of Staff puts someone inside the East Wing who already knows how cabinet memos actually translate into checks, grants, and services from Green Bay to Eau Claire to Milwaukee.",
+          "Because the upcoming term opens with unified Democratic control in Madison for the first time since 2010 (as noted in Wisconsin Watch reporting), the Chief of Staff's role grows even heavier. Instead of simply managing vetoes against an opposing majority, Pertl will help choreograph agency execution, legislative negotiations, budget rollout, and senior staff coordination across an entire governing slate.",
+          "Supporters and longtime Madison watchers describe Pertl as a calm, deeply prepared operator who understands both the policy details and the human side of running large agencies. Having already sat in the cabinet chair, he does not need six months to learn how agency deputies operate or how budget analysts stress-test a new proposal.",
+          "Observers asking fair skeptical questions point to the other side of that same coin: elevating a former Evers-era cabinet secretary and Dane County alumnus reinforces continuity with the outgoing administration rather than signaling a dramatic break from Madison's established circle. How Pertl balances honoring what worked with carving out Crowley's distinct governing identity will be one of the defining storylines of 2027.",
+          "Right after Crowley takes the oath of office on January 4, 2027, watch how Pertl structures the senior leadership triangle with Deputy Chief of Staff Katie Domina and Policy Director Priya Bhatia, how quickly remaining pending cabinet seats are filled, and how tightly the Governor's Office coordinates budget messaging with legislative leaders. In Madison, the loudest applause happens on the Assembly and Senate floors, yet the pacing of almost everything on the calendar runs right through the Chief of Staff's clipboard."
+        ],
+        "bottom_line": "Choosing Jeff Pertl first told Madison everything it needed to know: Governor-elect Crowley wants an East Wing led by someone who has already run an agency, survived budgets, and knows where the coffee pot sits.",
+        "source_urls": [
+          "https://www.newsfromthestates.com/article/crowley-announces-chief-staff%C2%A0",
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-senior-leadership-team/",
+          "https://urbanmilwaukee.com/2026/12/08/crowley-taps-milwaukee-county-staffers-for-governors-office/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      },
+      {
+        "slug": "katie-domina-deputy-chief-of-staff",
+        "date": "2026-12-19",
+        "category": "Governor's Office",
+        "subject": "Katie Domina named Deputy Chief of Staff",
+        "headline": "A Double-Badger Capitol Veteran Steps Into the Policy and Legislative Hub",
+        "subhead": "Announced December 8, 2026, Katie Domina joins Governor-elect Crowley's senior team as Deputy Chief of Staff for Policy and Government Affairs.",
+        "sections": [
+          {
+            "heading": "A Resume Built Straight Along State Street and the Capitol Square",
+            "paragraphs": [
+              "On December 8, 2026, Governor-elect David Crowley unveiled his core senior leadership team, tapping Katie Domina as Deputy Chief of Staff for Policy and Government Affairs (per WisPolitics and Urban Milwaukee).",
+              "Domina carries both a bachelor's degree and a Juris Doctor from UW-Madison, along with frontline experience inside both branches of Wisconsin government: she previously served as Policy Director in Governor Tony Evers' office and as a Chief of Staff inside the Wisconsin Legislature (per WisPolitics)."
+            ]
+          },
+          {
+            "heading": "Why That Bridge Role Matters",
+            "paragraphs": [
+              "Policy and Government Affairs is where wish lists become actual statutes. Having served both inside a governor's policy shop and inside legislative offices gives Domina a rare bilingual fluency between executive agencies and lawmakers drafting bills across the rotunda.",
+              "Allies see her appointment as insurance against the communication breakdowns that often trip up new administrations during their first biennial budget cycle. Observers will watch how closely she coordinates with Chief of Staff Jeff Pertl and incoming legislative leaders when major policy packages begin moving after January 4, 2027."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "On December 8, 2026, Governor-elect David Crowley unveiled his core senior leadership team, tapping Katie Domina as Deputy Chief of Staff for Policy and Government Affairs (per WisPolitics and Urban Milwaukee).",
+          "Domina carries both a bachelor's degree and a Juris Doctor from UW-Madison, along with frontline experience inside both branches of Wisconsin government: she previously served as Policy Director in Governor Tony Evers' office and as a Chief of Staff inside the Wisconsin Legislature (per WisPolitics).",
+          "Policy and Government Affairs is where wish lists become actual statutes. Having served both inside a governor's policy shop and inside legislative offices gives Domina a rare bilingual fluency between executive agencies and lawmakers drafting bills across the rotunda.",
+          "Allies see her appointment as insurance against the communication breakdowns that often trip up new administrations during their first biennial budget cycle. Observers will watch how closely she coordinates with Chief of Staff Jeff Pertl and incoming legislative leaders when major policy packages begin moving after January 4, 2027."
+        ],
+        "bottom_line": "In a Capitol that speaks two slightly different dialects between branches, Katie Domina has already worked both rooms.",
+        "source_urls": [
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-senior-leadership-team/",
+          "https://urbanmilwaukee.com/2026/12/08/crowley-taps-milwaukee-county-staffers-for-governors-office/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      },
+      {
+        "slug": "priya-bhatia-policy-director",
+        "date": "2026-12-19",
+        "category": "Governor's Office",
+        "subject": "Priya Bhatia named Policy Director",
+        "headline": "From Early Care and Housing Law to Drafting the Governor's Agenda",
+        "subhead": "Announced December 8, 2026, Priya Bhatia moves from more than six years at DCF and legal work at Acts Housing into the Governor's Policy Director seat.",
+        "sections": [
+          {
+            "heading": "Ground-Level Family Policy Meets Ivy-Caliber Training",
+            "paragraphs": [
+              "Every governor's budget eventually rests on a handful of people who know how federal rules, state statutes, and neighborhood realities fit together. On December 8, 2026, Governor-elect David Crowley named Priya Bhatia as Policy Director (per WisPolitics and Urban Milwaukee).",
+              "Bhatia earned her undergraduate degree from Northwestern University and her Juris Doctor from the University of Chicago, then put those credentials to work in Milwaukee and Madison: she practiced as an attorney with Acts Housing and spent more than six years at the Wisconsin Department of Children and Families, including inside the Division of Early Care and Education (per WisPolitics)."
+            ]
+          },
+          {
+            "heading": "What Her Portfolio Signals",
+            "paragraphs": [
+              "Early care, family economics, and housing affordability sit near the top of the kitchen-table pressures facing Wisconsin parents and employers. Elevating someone who spent six-plus years inside DCF alongside Chief of Staff Jeff Pertl and continuing DCF Secretary Nadya Pérez-Reyes creates a tightly aligned policy core with deep institutional memory.",
+              "Observers will watch how Bhatia broadens that policy bandwidth across health care, transportation, technology modernization, and energy once the new administration begins formal budget drafting in early 2027."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "Every governor's budget eventually rests on a handful of people who know how federal rules, state statutes, and neighborhood realities fit together. On December 8, 2026, Governor-elect David Crowley named Priya Bhatia as Policy Director (per WisPolitics and Urban Milwaukee).",
+          "Bhatia earned her undergraduate degree from Northwestern University and her Juris Doctor from the University of Chicago, then put those credentials to work in Milwaukee and Madison: she practiced as an attorney with Acts Housing and spent more than six years at the Wisconsin Department of Children and Families, including inside the Division of Early Care and Education (per WisPolitics).",
+          "Early care, family economics, and housing affordability sit near the top of the kitchen-table pressures facing Wisconsin parents and employers. Elevating someone who spent six-plus years inside DCF alongside Chief of Staff Jeff Pertl and continuing DCF Secretary Nadya Pérez-Reyes creates a tightly aligned policy core with deep institutional memory.",
+          "Observers will watch how Bhatia broadens that policy bandwidth across health care, transportation, technology modernization, and energy once the new administration begins formal budget drafting in early 2027."
+        ],
+        "bottom_line": "Policy Director is the desk where campaign slogans get turned into actual bills, and Priya Bhatia arrives knowing how Wisconsin's family and housing programs work in real life.",
+        "source_urls": [
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-senior-leadership-team/",
+          "https://urbanmilwaukee.com/2026/12/08/crowley-taps-milwaukee-county-staffers-for-governors-office/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      },
+      {
+        "slug": "kyle-ashley-public-engagement",
+        "date": "2026-12-19",
+        "category": "Governor's Office",
+        "subject": "Kyle Ashley named Director of Public Engagement",
+        "headline": "Bringing Milwaukee County Outreach Experience to Every Corner of Wisconsin",
+        "subhead": "Governor-elect David Crowley tapped Kyle Ashley on December 8, 2026 to direct public engagement, combining county outreach experience with prior statewide regional work.",
+        "sections": [
+          {
+            "heading": "Building Bridges Outside the Capitol Marble",
+            "paragraphs": [
+              "Madison makes the rules, yet Wisconsin voters live in small towns, farm counties, suburbs, and city neighborhoods far from the Capitol Square. On December 8, 2026, Governor-elect David Crowley named Kyle Ashley as Director of Public Engagement (per WisPolitics and Urban Milwaukee).",
+              "Ashley brings experience as Milwaukee County's community outreach director and previously served as Governor Tony Evers' Milwaukee regional government relations director (per WisPolitics and Urban Milwaukee), giving him a track record connecting local civic groups, municipal leaders, and state offices."
+            ]
+          },
+          {
+            "heading": "The Statewide Test Ahead",
+            "paragraphs": [
+              "Public engagement is often dismissed as ceremony until a tough policy decision lands in a community that feels unheard. Supporters emphasize Ashley's familiarity with community coalitions and intergovernmental outreach as a strong foundation for listening sessions and stakeholder coordination.",
+              "Observers outside southeastern Wisconsin will be watching how rapidly the engagement shop extends its presence across northern, western, and northeastern communities so all 72 counties have a steady line back to the Governor's Office."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "Madison makes the rules, yet Wisconsin voters live in small towns, farm counties, suburbs, and city neighborhoods far from the Capitol Square. On December 8, 2026, Governor-elect David Crowley named Kyle Ashley as Director of Public Engagement (per WisPolitics and Urban Milwaukee).",
+          "Ashley brings experience as Milwaukee County's community outreach director and previously served as Governor Tony Evers' Milwaukee regional government relations director (per WisPolitics and Urban Milwaukee), giving him a track record connecting local civic groups, municipal leaders, and state offices.",
+          "Public engagement is often dismissed as ceremony until a tough policy decision lands in a community that feels unheard. Supporters emphasize Ashley's familiarity with community coalitions and intergovernmental outreach as a strong foundation for listening sessions and stakeholder coordination.",
+          "Observers outside southeastern Wisconsin will be watching how rapidly the engagement shop extends its presence across northern, western, and northeastern communities so all 72 counties have a steady line back to the Governor's Office."
+        ],
+        "bottom_line": "Good policy dies fast when nobody outside Madison hears about it first; Kyle Ashley's job is making sure the door stays open in both directions.",
+        "source_urls": [
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-senior-leadership-team/",
+          "https://urbanmilwaukee.com/2026/12/08/crowley-taps-milwaukee-county-staffers-for-governors-office/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      },
+      {
+        "slug": "brandon-weathersby-communications-director",
+        "date": "2026-12-19",
+        "category": "Governor's Office",
+        "subject": "Brandon Weathersby named Communications Director",
+        "headline": "A Trusted First-Term Comms Advisor Follows Crowley to Madison",
+        "subhead": "Named December 8, 2026, UW-Madison graduate Brandon Weathersby steps in as Communications Director after running Crowley's first-term Milwaukee County communications shop.",
+        "sections": [
+          {
+            "heading": "Longtime Trust in the Press-Shop Seat",
+            "paragraphs": [
+              "A Communications Director has one of the toughest jobs in state politics: keeping the governor's message crisp on good news days and calm when the headlines turn sideways. On December 8, 2026, Governor-elect David Crowley tapped Brandon Weathersby to lead the communications office (per WisPolitics and Urban Milwaukee).",
+              "Weathersby is a UW-Madison graduate who previously served as Crowley's first-term communications director at Milwaukee County (per WisPolitics and Urban Milwaukee), meaning the two already share years of shorthand, trust, and campaign-to-governing rhythm."
+            ]
+          },
+          {
+            "heading": "Scaling Up to a Statewide Megaphone",
+            "paragraphs": [
+              "Running communications for Wisconsin's governor means talking to reporters in Milwaukee, Madison, Green Bay, Wausau, La Crosse, and Eau Claire simultaneously while coordinating agency press shops across cabinet departments. Allies see continuity and trust as decisive advantages during a fast-moving transition.",
+              "Statehouse observers will watch how briskly Weathersby's team balances rapid response, transparent public updates, and long-term budget storytelling as unified Democratic governance begins in January 2027."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "A Communications Director has one of the toughest jobs in state politics: keeping the governor's message crisp on good news days and calm when the headlines turn sideways. On December 8, 2026, Governor-elect David Crowley tapped Brandon Weathersby to lead the communications office (per WisPolitics and Urban Milwaukee).",
+          "Weathersby is a UW-Madison graduate who previously served as Crowley's first-term communications director at Milwaukee County (per WisPolitics and Urban Milwaukee), meaning the two already share years of shorthand, trust, and campaign-to-governing rhythm.",
+          "Running communications for Wisconsin's governor means talking to reporters in Milwaukee, Madison, Green Bay, Wausau, La Crosse, and Eau Claire simultaneously while coordinating agency press shops across cabinet departments. Allies see continuity and trust as decisive advantages during a fast-moving transition.",
+          "Statehouse observers will watch how briskly Weathersby's team balances rapid response, transparent public updates, and long-term budget storytelling as unified Democratic governance begins in January 2027."
+        ],
+        "bottom_line": "Every governor wants a megaphone that actually sounds like them; Brandon Weathersby earned that trust years before the move to Madison.",
+        "source_urls": [
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-senior-leadership-team/",
+          "https://urbanmilwaukee.com/2026/12/08/crowley-taps-milwaukee-county-staffers-for-governors-office/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      },
+      {
+        "slug": "jonathan-fera-deputy-communications",
+        "date": "2026-12-19",
+        "category": "Governor's Office",
+        "subject": "Jonathan Fera named Deputy Communications Director",
+        "headline": "Federal Press Corps Fluency Joins Crowley's Statewide Messaging Team",
+        "subhead": "Announced December 8, 2026, Jonathan Fera moves from three years as Crowley's Milwaukee County communications director and earlier work for Sen. Tammy Baldwin into the Governor's Office.",
+        "sections": [
+          {
+            "heading": "City Hall, County Courthouse, and U.S. Senate Press Experience",
+            "paragraphs": [
+              "Rounding out Governor-elect David Crowley's senior communications leadership on December 8, 2026 is Jonathan Fera, tapped as Deputy Communications Director (per WisPolitics and Urban Milwaukee).",
+              "Fera spent the past three years serving as Crowley's communications director at Milwaukee County and previously worked as state press secretary for U.S. Senator Tammy Baldwin as well as with the City of Milwaukee (per WisPolitics and Urban Milwaukee). That combination spans municipal services, county executive communications, and statewide federal press work."
+            ]
+          },
+          {
+            "heading": "Why Depth Matters in the Press Office",
+            "paragraphs": [
+              "A busy Governor's Office juggles daily media inquiries, regional press swings, crisis communications, and budget rollouts all at once. Pairing Fera alongside Communications Director Brandon Weathersby gives Crowley two longtime county-hall collaborators who already know how to split the workload cleanly.",
+              "Watch for how smoothly the pair manages the step up from Milwaukee's local media ecosystem to the full scrutiny of Wisconsin's Capitol press corps once the new term starts on January 4, 2027."
+            ]
+          }
+        ],
+        "paragraphs": [
+          "Rounding out Governor-elect David Crowley's senior communications leadership on December 8, 2026 is Jonathan Fera, tapped as Deputy Communications Director (per WisPolitics and Urban Milwaukee).",
+          "Fera spent the past three years serving as Crowley's communications director at Milwaukee County and previously worked as state press secretary for U.S. Senator Tammy Baldwin as well as with the City of Milwaukee (per WisPolitics and Urban Milwaukee). That combination spans municipal services, county executive communications, and statewide federal press work.",
+          "A busy Governor's Office juggles daily media inquiries, regional press swings, crisis communications, and budget rollouts all at once. Pairing Fera alongside Communications Director Brandon Weathersby gives Crowley two longtime county-hall collaborators who already know how to split the workload cleanly.",
+          "Watch for how smoothly the pair manages the step up from Milwaukee's local media ecosystem to the full scrutiny of Wisconsin's Capitol press corps once the new term starts on January 4, 2027."
+        ],
+        "bottom_line": "From Milwaukee City Hall to Tammy Baldwin's press desk to the East Wing, Jonathan Fera brings serious statehouse mileage to day one.",
+        "source_urls": [
+          "https://www.wispolitics.com/2026/gov-elect-crowley-announces-senior-leadership-team/",
+          "https://urbanmilwaukee.com/2026/12/08/crowley-taps-milwaukee-county-staffers-for-governors-office/",
+          "https://www.hamilton-consulting.com/crowley-announces-cabinet-appointments-and-senior-leadership-team/"
+        ],
+        "generated_by": "v750_verified_seeded"
+      }
+    ]
+  },
   "specials": [
     {
       "slug": "governor-updates-december-2026-wdva-enews",
