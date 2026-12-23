@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-23T19:54:12+00:00",
+    "generated_at_utc": "2026-12-23T19:54:32+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -275,7 +275,7 @@
         "matched_count": 29,
         "count": 29,
         "error": "",
-        "checked_at_utc": "2026-12-23T19:54:12+00:00"
+        "checked_at_utc": "2026-12-23T19:54:32+00:00"
       },
       {
         "source": "Eye on Lobbying - Lobbyists (2025REG)",
@@ -292,13 +292,13 @@
       }
     ],
     "breaking_refresh": {
-      "checked_at_utc": "2026-12-23T19:54:12+00:00",
-      "subject": "[WisconsinEye] Login Details",
-      "sender": "info@wiseye.org",
+      "checked_at_utc": "2026-12-23T19:54:32+00:00",
+      "subject": "WisconsinEye WisEye Membership Activation",
+      "sender": "WisconsinEye <info@wiseye.org>",
       "url": "",
       "new_bulletins": 1,
       "new_cabinet_changes": 0,
-      "elapsed_s": 2.33
+      "elapsed_s": 2.03
     }
   },
   "digest": {
@@ -369,12 +369,12 @@
       },
       {
         "timestamp_cst": "1:54 PM CST",
-        "headline": "1:54 PM CST Update: [WisconsinEye] Login Details",
+        "headline": "1:54 PM CST Update: WisconsinEye WisEye Membership Activation",
         "paragraphs": [
-          "Fresh movement crossed the Capitol desk before 1:54 PM CST: [WisconsinEye] Login Details.",
+          "Fresh movement crossed the Capitol desk before 1:54 PM CST: WisconsinEye WisEye Membership Activation.",
           "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
         ],
-        "summary_1line": "1 new item(s) led by [WisconsinEye] Login Details",
+        "summary_1line": "1 new item(s) led by WisconsinEye WisEye Membership Activation",
         "item_count": 1,
         "id": "update-6"
       }
@@ -387,7 +387,7 @@
     "notice": {
       "type": "new_items",
       "since_cst": "12:34 PM CST",
-      "message": "New since 12:34 PM CST: 1 new item(s) led by [WisconsinEye] Login Details",
+      "message": "New since 12:34 PM CST: 1 new item(s) led by WisconsinEye WisEye Membership Activation",
       "target_id": "update-6"
     }
   },
@@ -461,12 +461,12 @@
           },
           {
             "timestamp_cst": "1:54 PM CST",
-            "headline": "1:54 PM CST Update: [WisconsinEye] Login Details",
+            "headline": "1:54 PM CST Update: WisconsinEye WisEye Membership Activation",
             "paragraphs": [
-              "Fresh movement crossed the Capitol desk before 1:54 PM CST: [WisconsinEye] Login Details.",
+              "Fresh movement crossed the Capitol desk before 1:54 PM CST: WisconsinEye WisEye Membership Activation.",
               "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
             ],
-            "summary_1line": "1 new item(s) led by [WisconsinEye] Login Details",
+            "summary_1line": "1 new item(s) led by WisconsinEye WisEye Membership Activation",
             "item_count": 1,
             "id": "update-6"
           }
@@ -61358,8 +61358,8 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-brk-wisconsineye-login-details",
-      "title": "[WisconsinEye] Login Details",
+      "id": "gov-brk-wisconsineye-wiseye-membership-activatio",
+      "title": "WisconsinEye WisEye Membership Activation",
       "category": "Press Release",
       "agencies": [
         "Executive"
@@ -61369,8 +61369,8 @@
       "date": "2026-12-23",
       "published_cst": "1:54 PM CST",
       "status": "Press Release",
-      "summary": "Username: jszczerb+ksd@gmail.com Use the password you set at registration to login. https://track.pstmrk.it/3ts/wiseye.org%2Fsign-in%2F/uIcjAQ/B0LKAQ/AQ/a5aae89b-9aed-42ca-aa73-bf155d908424/1/lXo5oSZf4C Forgot your password? Visit the following address to reset your password: https://track.pstmrk.it/3ts/wiseye.org%2Fwp-login.php%3Faction%3Drp%26key%3DibCGOwJgH340tWXLqnNf%26login%3Djszczerb%252Bksd%2540gmail.com/uIcjA",
-      "full_text": "Username: jszczerb+ksd@gmail.com\nUse the password you set at registration to login.\nhttps://track.pstmrk.it/3ts/wiseye.org%2Fsign-in%2F/uIcjAQ/B0LKAQ/AQ/a5aae89b-9aed-42ca-aa73-bf155d908424/1/lXo5oSZf4C\nForgot your password? Visit the following address to reset your password:\nhttps://track.pstmrk.it/3ts/wiseye.org%2Fwp-login.php%3Faction%3Drp%26key%3DibCGOwJgH340tWXLqnNf%26login%3Djszczerb%252Bksd%2540gmail.com/uIcjAQ/B0LKAQ/AQ/a5aae89b-9aed-42ca-aa73-bf155d908424/2/PLgogKj-Kp",
+      "summary": "WisconsinEye Hello , You are registered to the WisEye Membership, which provides free, unlimited access to all live and on-demand programs as well as the use of our online video tools (transcription, downloads, direct link segment sharing). Visit our Account FAQs page to learn more. Please consider a donation today! If you have any questions, please contact us. WisconsinEye",
+      "full_text": "WisconsinEye\nHello ,\nYou are registered to the WisEye Membership, which provides free, unlimited access to all live and on-demand programs as well as the use of our online video tools (transcription, downloads, direct link segment sharing). Visit our Account FAQs page to learn more.\nPlease consider a donation today!\nIf you have any questions, please contact us.\n\nWisconsinEye",
       "url": "",
       "source_host": "forwarded_email",
       "source": "breaking_email",
@@ -62085,7 +62085,7 @@
       "status": "Announced",
       "announced_date": "2026-12-22",
       "source_url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/43749ac",
-      "background": "DATCP Secretary whose tenure under the Evers Administration was marked by record growth in agriculture exports, strengthening agency services, and creating innovative programs while concluding decades of public service.",
+      "background": "DATCP Secretary whose tenure under the Evers Administration was marked by record growth in agriculture exports, strengthening agency services, and creating innovative programs, concluding decades of public service.",
       "data_origin": "auto_extracted"
     },
     {

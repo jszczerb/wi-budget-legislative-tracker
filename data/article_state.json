@@ -165,7 +165,7 @@
     "executive_actions:exec-2025-9|2025 wisconsin act 240 - 2026-04-10",
     "governor_updates:gov-brk-december-2026-wdva-enews|december 2026 wdva enews",
     "governor_updates:gov-brk-gov-elect-crowley-announces-third-round-|gov.-elect crowley: announces third round of key cabinet appointments",
-    "governor_updates:gov-brk-wisconsineye-login-details|[wisconsineye] login details",
+    "governor_updates:gov-brk-wisconsineye-wiseye-membership-activatio|wisconsineye wiseye membership activation",
     "governor_updates:gov-gd-10|det connections - 2027 governor's cybersecurity summit/government experience award winner/",
     "governor_updates:gov-gd-10|press release: gov. evers celebrates eight years of evers administration efforts to addres",
     "governor_updates:gov-gd-10|press release: gov. evers improves thousands of miles of roads, highways, and local infras",
@@ -389,12 +389,12 @@
       },
       {
         "timestamp_cst": "1:54 PM CST",
-        "headline": "1:54 PM CST Update: [WisconsinEye] Login Details",
+        "headline": "1:54 PM CST Update: WisconsinEye WisEye Membership Activation",
         "paragraphs": [
-          "Fresh movement crossed the Capitol desk before 1:54 PM CST: [WisconsinEye] Login Details.",
+          "Fresh movement crossed the Capitol desk before 1:54 PM CST: WisconsinEye WisEye Membership Activation.",
           "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
         ],
-        "summary_1line": "1 new item(s) led by [WisconsinEye] Login Details",
+        "summary_1line": "1 new item(s) led by WisconsinEye WisEye Membership Activation",
         "item_count": 1,
         "id": "update-6"
       }
@@ -407,7 +407,7 @@
     "notice": {
       "type": "new_items",
       "since_cst": "12:34 PM CST",
-      "message": "New since 12:34 PM CST: 1 new item(s) led by [WisconsinEye] Login Details",
+      "message": "New since 12:34 PM CST: 1 new item(s) led by WisconsinEye WisEye Membership Activation",
       "target_id": "update-6"
     }
   }
