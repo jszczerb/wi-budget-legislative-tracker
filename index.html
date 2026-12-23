@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The King Street Desk (v7.9.18)</title>
+  <title>The King Street Desk (v7.9.19)</title>
   <meta name="description" content="The King Street Desk — Official public Wisconsin government budget, legislative, audit, lobbying, and Capitol commentary tracker." />
   <meta property="og:site_name" content="The King Street Desk" />
   <meta property="og:title" content="The King Street Desk" />
@@ -37,23 +37,76 @@
       line-height: 1.45;
     }
     header {
-      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
-      color: #fff;
-      padding: 1.2rem 1.5rem 1.05rem;
-      border-bottom: 4px solid var(--gold);
+      background: #faf5eb;
+      color: #1e293b;
+      padding: 1.35rem 1.5rem 0.9rem;
+      border-top: 4px solid var(--navy);
+      border-bottom: 3px double var(--gold);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
     .header-inner {
       max-width: 1360px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 0.75rem;
+      text-align: center;
+      gap: 0.45rem;
     }
-    header h1 { margin: 0; font-size: 1.35rem; font-weight: 700; }
-    header .subtitle { margin: 0.25rem 0 0; font-size: 0.86rem; color: #cfdbe8; }
-    .meta-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+    .masthead-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #7c2d12;
+    }
+    header h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.4vw, 3.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      color: var(--navy);
+    }
+    header .subtitle {
+      margin: 0.1rem auto 0;
+      max-width: 780px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.94rem;
+      font-style: italic;
+      color: #475569;
+    }
+    .masthead-action-row {
+      width: 100%;
+      margin-top: 0.45rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid #d6cbb5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.55rem 0.9rem;
+    }
+    .masthead-special-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.34rem 0.9rem;
+      border-radius: 999px;
+      background: #7c2d12;
+      color: #faf5eb;
+      border: 1px solid #7c2d12;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(124, 45, 18, 0.2);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .masthead-special-btn:hover { background: #9a3412; border-color: #9a3412; transform: translateY(-1px); }
+    .meta-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; align-items: center; }
     .badge {
       display: inline-flex;
       align-items: center;
@@ -64,7 +117,7 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .badge-version { background: rgba(200,155,60,0.22); color: #f6dc9b; border: 1px solid rgba(200,155,60,0.45); }
+    .badge-version { background: #f3ead6; color: #7c2d12; border: 1px solid #d6cbb5; }
     .badge-live { background: var(--green-bg); color: var(--green-fg); }
     .badge-cached { background: var(--blue-bg); color: var(--blue-fg); }
     .badge-seeded { background: var(--amber-bg); color: var(--amber-fg); }
@@ -72,7 +125,7 @@
     .badge-neutral { background: #e9eef4; color: #314254; }
     .badge-tag { background: #eef4fb; color: #1d5488; }
     .badge-lobby { background: #f3e8fd; color: #6b21a8; }
-    .badge-header-time { background: rgba(255,255,255,0.12); color: #e6eef7; }
+    .badge-header-time { background: transparent; color: #475569; border: 1px solid #d6cbb5; }
 
     main { max-width: 1360px; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; }
 
@@ -1091,21 +1144,21 @@
       }
     }
   </style>
-  <meta name="wi-tracker-asset-version" content="7.9.18" />
+  <meta name="wi-tracker-asset-version" content="7.9.19" />
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div>
-        <h1>The King Street Desk</h1>
-        <p class="subtitle">Official public Wisconsin government sources only &mdash; 2027&ndash;29 Budget, Legislature, Daybook, LFB/JFC, Executive Actions, Eye on Lobbying &amp; Officials CRM</p>
-      </div>
-      <div class="meta-badges">
-        <span class="badge badge-version" id="badgeVersion">v7.9.18</span>
-        <a class="badge badge-neutral header-health-link" id="badgeSchedule" href="#footerHealth" title="Jump to Official Source Health &amp; Diagnostics">Updates 5 AM · 12 PM · 5 PM CST · Health ↓</a>
-        <span class="badge badge-neutral" id="badgeLobSession">2025REG</span>
-        <span class="badge badge-neutral" id="badgeRunMode">loading...</span>
-        <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
+      <div class="masthead-kicker">Independent Wisconsin Capitol Tracking &amp; Commentary</div>
+      <h1>The King Street Desk</h1>
+      <p class="subtitle">2027&ndash;29 Budget, Legislature, Daybook, LFB/JFC, Audits, Lobbying &amp; Executive Actions</p>
+      <div class="masthead-action-row">
+        <button type="button" class="masthead-special-btn" id="mastheadSpecialReportsBtn" aria-label="Jump to Special Reports">&#9733; Special Reports</button>
+        <div class="meta-badges">
+          <a class="badge badge-neutral header-health-link" id="badgeSchedule" href="#footerHealth" title="Jump to Official Source Health &amp; Diagnostics">Updates 5 AM · 12 PM · 5 PM CST</a>
+          <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
+          <span class="badge badge-version" id="badgeVersion">v7.9.19</span>
+        </div>
       </div>
     </div>
   </header>
@@ -1495,13 +1548,18 @@
 
     function renderHeaderAndHealth() {
       const meta = state.data.metadata || {};
-      document.getElementById("badgeVersion").textContent = "v" + (meta.version || "5.0.0");
-      document.getElementById("badgeLobSession").textContent = meta.lobbying_session || "2025REG";
+      const _bvEl = document.getElementById("badgeVersion");
+      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.19");
+      const _lsEl = document.getElementById("badgeLobSession");
+      if (_lsEl) _lsEl.textContent = meta.lobbying_session || "2025REG";
       const rm = String(meta.run_mode || "unknown");
       const rmEl = document.getElementById("badgeRunMode");
-      rmEl.textContent = "mode: " + rm;
-      rmEl.className = "badge badge-" + (rm === "live" ? "live" : rm === "hybrid" ? "cached" : rm.includes("seed") ? "seeded" : "neutral");
-      document.getElementById("badgeTimestamp").textContent = "Updated: " + fmtUtc(meta.generated_at_utc);
+      if (rmEl) {
+        rmEl.textContent = "mode: " + rm;
+        rmEl.className = "badge badge-" + (rm === "live" ? "live" : rm === "hybrid" ? "cached" : rm.includes("seed") ? "seeded" : "neutral");
+      }
+      const _tsHdr = document.getElementById("badgeTimestamp");
+      if (_tsHdr) _tsHdr.textContent = "Updated: " + fmtUtc(meta.generated_at_utc);
 
       const banner = document.getElementById("noticeBanner");
       if (meta.contains_seeded_data) {
@@ -2415,12 +2473,7 @@
       const todayIso = new Date().toISOString().slice(0, 10);
       const upcomingHearings = (Array.isArray(d.daybook) ? d.daybook : []).filter(e => getIsoDate(e.date) >= todayIso).length;
 
-      const snapHtml = `<div class="snapshot-strip">
-        <div class="snap-box"><div class="snap-num">${liveFeeds} / ${statuses.length}</div><div class="snap-lbl">Live Feeds</div></div>
-        <div class="snap-box"><div class="snap-num">${totalItems}</div><div class="snap-lbl">Matched Records</div></div>
-        <div class="snap-box"><div class="snap-num">${focusHighlights}</div><div class="snap-lbl">Focus-Agency Highlights</div></div>
-        <div class="snap-box"><div class="snap-num">${upcomingHearings}</div><div class="snap-lbl">Upcoming / Today Events</div></div>
-      </div>`;
+      const snapHtml = "";
 
       const dateLabel = new Date(meta.generated_at_utc || Date.now()).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
       const controlsHtml = `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -2653,7 +2706,7 @@
 
       return `${snapHtml}
       <article class="newsletter">
-        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.18" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
+        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.19" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
         <div class="nl-masthead">
           <div>
             <div class="nl-kicker">Auggie Kowalski &bull; Wisconsin Column</div>
@@ -2680,7 +2733,7 @@
             <a href="#archive" class="btn-archive-link" data-open-archive="1" style="background:#0f172a;color:#fff;text-decoration:none;border-radius:999px;padding:0.35rem 0.85rem;font-size:0.82rem;font-weight:600;">Past Articles Archive &rarr;</a>
           </div>
           ${renderAuggieShareBar("daily", (d.digest && d.digest.date_cst) || "", (d.digest && d.digest.long_headline) || "Auggie Kowalski — The King Street Desk")}
-          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.18" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.19" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
         </div>
       </article>`;
     }
@@ -3080,7 +3133,12 @@
 
     function applyArchiveHash() {
       const h = window.location.hash || "";
-      if (h.startsWith("#s/")) {
+      if (h === "#specials" || h === "#archive/specials") {
+        state.activeTab = "archive";
+        state.archiveSubTab = "specials";
+        state.activeSpecialSlug = null;
+        state.activeDailyDate = null;
+      } else if (h.startsWith("#s/")) {
         const _code = decodeURIComponent(h.slice("#s/".length));
         const _sp = resolveSpecialByShortId(_code);
         state.activeTab = "archive";
@@ -3192,7 +3250,7 @@
             ? `<div style="margin-top:0.9rem;font-size:0.84rem;color:#475569;"><strong>Official sources:</strong> ${sp.source_urls.map(u => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join(" &middot; ")}</div>`
             : "";
           return `<article class="newsletter">
-            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.18" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
+            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.19" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
               <button type="button" class="btn-secondary" data-arch-sub="specials">&larr; All Special Reports</button>
               <button type="button" class="btn-secondary" data-back-home="1">Back to Today's Column</button>
@@ -3211,7 +3269,7 @@
               })()}
               ${srcHtml}
               ${renderAuggieShareBar("special", sp.slug || "", sp.headline || sp.subject || "Auggie Kowalski Special Report")}
-              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.18" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.19" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
             </div>
           </article>`;
         }
@@ -5119,6 +5177,12 @@
       applyArchiveHash();
       ensureAuggieClickDelegation();
       window.addEventListener("hashchange", () => { applyArchiveHash(); renderTabs(); renderView(); });
+      const _msBtn = document.getElementById("mastheadSpecialReportsBtn");
+      if (_msBtn) {
+        _msBtn.addEventListener("click", () => {
+          openArchiveView("specials");
+        });
+      }
       initTechnicalStatusToggle();
       initFeedbackWidget();
       renderHeaderAndHealth();

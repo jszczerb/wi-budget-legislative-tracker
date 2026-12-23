@@ -3245,7 +3245,7 @@ HARD BANS (FAIL IMMEDIATELY IF USED):
 - NEVER write "where Wisconsin government really reveals its shape"
 - NEVER write "ripple quietly from Madison out to Green Bay, Eau Claire, and Milwaukee"
 - NEVER write "the spark is straightforward:" followed by repeating the title
-- NAME EVERY PERSON: Whenever an announcement names appointees, secretaries, administrators, or departing officials, explicitly name EVERY person, their exact agency/role, and concrete background facts from the supplied text — never write vaguely about 'another set of names' or 'key agencies' without naming them.
+- NAME PEOPLE CLEARLY: When writing a solo cabinet profile, focus strictly on THAT ONE named person (their exact role, agency, record, and background from the supplied text). When writing a multi-person roundup (no single profile subject specified), explicitly name every appointee/departee, their exact agency/role, and concrete background facts — never write vaguely about 'another set of names' or 'key agencies'.
 - NEVER invent numbers, quotes, or facts not present in the source facts below.
 - If the source facts lack concrete numbers, dates, or named actions, say so bluntly and do not pad with boilerplate.""".strip()
 
@@ -3675,11 +3675,29 @@ def _generate_special_with_gemini(topic: dict[str, Any]) -> dict[str, Any] | Non
         f"Summary: {topic.get('summary') or topic['subject']}\n"
         f"Official link: {topic.get('url') or ''}"
     )
-    if topic.get("is_cabinet_change"):
-        ctx += f"\nEvent Type: Cabinet/Agency Leadership {topic.get('cabinet_change_type') or 'change'} — write an in-depth, balanced 900-1,400 word profile of the person, their record, why this transition matters to Wisconsin, and what to watch next."
+    profile_person = str(topic.get("profile_person") or "").strip()
+    if profile_person:
+        p_agency = str(topic.get("profile_agency") or (topic.get("agencies") or [""])[0] or "").strip()
+        p_ctype = str(topic.get("cabinet_change_type") or "appointment").lower()
+        isolated_bio = str(topic.get("isolated_bio_text") or "").strip()
+        ctx_note = str(topic.get("announcement_context_note") or "").strip()
+        ctx += (
+            f"\n\nSOLO CABINET PROFILE MANDATE (STRICT):\n"
+            f"- Subject: {profile_person} ({p_agency}) — {p_ctype}.\n"
+            f"- Write the HEADLINE, SUBHEAD, OPENING LEDE, and ENTIRE 700-1,100 word article STRICTLY about {profile_person}: "
+            f"their background, qualifications, agency mission, real-world challenges at {p_agency or 'the agency'}, and what this {p_ctype} means for Wisconsin.\n"
+            f"- DO NOT write a roundup recap of the whole cabinet announcement wave or headline the article about other appointees. "
+            f"If the announcement named multiple people, mention the broader announcement in AT MOST ONE passing sentence."
+        )
+        if ctx_note:
+            ctx += f"\n- Announcement context (1 line only): {ctx_note}"
+        if isolated_bio:
+            ctx += f"\n\nIsolated Source Bio & Facts for {profile_person}:\n{isolated_bio}"
+    elif topic.get("is_cabinet_change"):
+        ctx += f"\nEvent Type: Cabinet/Agency Leadership {topic.get('cabinet_change_type') or 'change'} — write an in-depth, balanced 900-1,400 word profile of the person(s), their record, why this transition matters to Wisconsin, and what to watch next."
     if dash_facts:
         ctx += f"\n\nExtracted PDF / Dashboard Facts:\n{dash_facts}"
-    if bulletin_text:
+    if bulletin_text and not profile_person:
         ctx += f"\n\nFull Official GovDelivery Announcement Text:\n{bulletin_text}"
     payload = {
         "contents": [{"parts": [{"text": f"{AUGGIE_SPECIAL_PROMPT}\n\nFacts:\n{ctx}"}]}],
@@ -5908,6 +5926,57 @@ def _upsert_cabinet_tracker(
     return rows, updated
 
 
+def _isolate_person_bio_context(
+    name: str,
+    background: str,
+    full_text: str,
+    max_chars: int = 3200,
+) -> str:
+    """Extract only the paragraph(s)/bio focused on `name` from a multi-person announcement."""
+    parts: list[str] = []
+    if background and str(background).strip():
+        parts.append(str(background).strip())
+    tokens = [t.lower() for t in re.findall(r"[A-Za-z]{2,}", str(name or ""))]
+    last_name = tokens[-1] if tokens else ""
+    raw = str(full_text or "").strip()
+    if raw and last_name:
+        blocks = [b.strip() for b in re.split(r"\n\s*\n|\n(?=[A-Z])", raw) if b.strip()]
+        hits = [b for b in blocks if last_name in b.lower() and len(b) >= 25]
+        if hits:
+            joined = "\n\n".join(hits)
+            if joined not in parts:
+                parts.append(joined)
+        elif not parts:
+            parts.append(raw[:1200])
+    elif raw and not parts:
+        parts.append(raw[:1200])
+    return "\n\n".join(parts)[:max_chars]
+
+
+def _has_existing_person_special(name: str, ctype: str, specials: list[dict[str, Any]]) -> bool:
+    """Return True if an existing Special Report already covers this person for the same cabinet change type."""
+    clean_name = re.sub(r"[^a-z\s]", "", str(name or "").lower()).strip()
+    tokens = [t for t in clean_name.split() if len(t) >= 3]
+    if not tokens:
+        return False
+    last_name = tokens[-1]
+    want_cat = "cabinet departure" if str(ctype or "").lower() == "departure" else "cabinet appointment"
+    for sp in specials or []:
+        if not isinstance(sp, dict):
+            continue
+        sp_cat = str(sp.get("category") or "").strip().lower()
+        sp_subj = str(sp.get("subject") or "").lower()
+        sp_hl = str(sp.get("headline") or "").lower()
+        sp_slug = str(sp.get("slug") or "").lower()
+        header_blob = f"{sp_subj} {sp_hl} {sp_slug}"
+        if sp_cat == want_cat:
+            if len(tokens) >= 2 and clean_name in re.sub(r"[^a-z\s]", " ", header_blob):
+                return True
+            if re.search(rf"\b{re.escape(last_name)}\b", header_blob):
+                return True
+    return False
+
+
 def _queue_cabinet_person_specials(
     people: list[dict[str, Any]],
     source_title: str,
@@ -5917,9 +5986,10 @@ def _queue_cabinet_person_specials(
     specials: list[dict[str, Any]],
     max_profiles_per_run: int = 8,
 ) -> tuple[list[dict[str, Any]], int]:
-    """Generate one deduped in-depth Special Report per newly named appointee/departee (capped safely per run)."""
+    """Generate one deduped, solo-focused Special Report per newly named appointee/departee (capped safely per run)."""
     out = _ensure_inaugural_special(specials)
     used_slugs = {str(s.get("slug") or "") for s in out}
+    is_multi = len(people or []) > 1
     created = 0
     for p in people or []:
         if created >= max_profiles_per_run:
@@ -5928,6 +5998,7 @@ def _queue_cabinet_person_specials(
         agency = str(p.get("agency") or "").strip()
         if not name or not agency:
             continue
+        ctype = str(p.get("change_type") or "appointment").lower()
         code, display, _ = _canonicalize_cabinet_agency(agency)
         slug = _slugify_topic(f"cabinet-profile-{name}-{code}")
         if slug in used_slugs:
@@ -5935,14 +6006,26 @@ def _queue_cabinet_person_specials(
         # Avoid duplicating inaugural Jenni Dye profile
         if "jenni dye" in name.lower() and "jenni-dye-doa-secretary" in used_slugs:
             continue
-        ctype = str(p.get("change_type") or "appointment").lower()
+        # v7.9.19: Skip if this person already has a Special Report for the same appointment/departure
+        if _has_existing_person_special(name, ctype, out):
+            _log(f"  [special] skipping duplicate cabinet profile for '{name}' ({ctype})")
+            continue
+        isolated_bio = _isolate_person_bio_context(name, str(p.get("background") or ""), full_text)
+        ctx_note = (
+            f"Announced as part of a {len(people)}-person release: {source_title}"
+            if is_multi else f"Official announcement: {source_title}"
+        )
         topic = {
             "slug": slug,
             "category": "Cabinet Departure" if ctype == "departure" else "Cabinet Appointment",
             "section": "governor_updates",
             "subject": f"{name} — {p.get('role') or display}",
             "summary": f"{name} ({p.get('role') or display}): {p.get('background') or source_title}",
-            "full_text": full_text[:12000],
+            "full_text": "",
+            "profile_person": name,
+            "profile_agency": display,
+            "isolated_bio_text": isolated_bio,
+            "announcement_context_note": ctx_note,
             "date": str(p.get("announced_date") or date_str or _today_cst_iso()),
             "url": url,
             "source": "breaking_email" if not url else "govdelivery_rss",
@@ -6328,6 +6411,8 @@ def run_breaking_only(
         archive_out = {"editions": editions, "specials": updated_specials}
     archive_path.write_text(json.dumps(archive_out, indent=2, ensure_ascii=False), encoding="utf-8")
 
+    meta["project"] = config.get("project", meta.get("project", "The King Street Desk"))
+    meta["version"] = config.get("version", meta.get("version"))
     meta["gemini_status"] = dict(_LAST_GEMINI_STATUS)
     counts = dict(meta.get("counts") or {})
     counts["governor_updates"] = len(payload.get("governor_updates") or [])
