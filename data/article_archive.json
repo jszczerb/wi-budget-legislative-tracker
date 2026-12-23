@@ -77,10 +77,21 @@
             "summary_1line": "1 new item(s) led by WisconsinEye WisEye Membership Activation",
             "item_count": 1,
             "id": "update-6"
+          },
+          {
+            "timestamp_cst": "2:04 PM CST",
+            "headline": "2:04 PM CST Update: A/E Selection Opportunity Notice",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 2:04 PM CST: A/E Selection Opportunity Notice; DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin; Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities (plus 21 more).",
+              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+            ],
+            "summary_1line": "24 new item(s) led by A/E Selection Opportunity Notice",
+            "item_count": 24,
+            "id": "update-7"
           }
         ],
         "first_published_cst": "5:04 AM CST",
-        "last_checked_cst": "1:54 PM CST",
+        "last_checked_cst": "2:04 PM CST",
         "author_mode": "gemini_api",
         "columnist": "Auggie Kowalski",
         "writing_style": "Velvet Scalpel"
