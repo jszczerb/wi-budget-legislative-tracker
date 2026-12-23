@@ -1,0 +1,75 @@
+name: WisconsinEye JFC Special Edition Watcher
+
+on:
+  schedule:
+    # Check twice daily (8:00 AM & 8:00 PM CST / 14:00 & 02:00 UTC) for new JFC hearings
+    - cron: "0 2,14 * * *"
+  workflow_dispatch:
+    inputs:
+      max_hearings:
+        description: "Max JFC hearings to process in this run"
+        required: false
+        default: "2"
+      dry_run:
+        description: "Check login and transcripts without writing articles (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+# Share concurrency group with update.yml and breaking-trigger.yml so commits never collide
+concurrency:
+  group: wi-tracker-update
+  cancel-in-progress: false
+
+jobs:
+  wiseye-jfc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Install lightweight dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4
+
+      - name: Run WisconsinEye JFC Watcher
+        env:
+          WISEYE_EMAIL: ${{ secrets.WISEYE_EMAIL }}
+          WISEYE_PASSWORD: ${{ secrets.WISEYE_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          MAX_H="${{ github.event.inputs.max_hearings || '2' }}"
+          python scripts/wiseye_jfc_watcher.py \
+            --config config.json \
+            --data data/data.json \
+            --archive data/article_archive.json \
+            --state data/wiseye_jfc_state.json \
+            --max-hearings "$MAX_H" \
+            $DRY_FLAG
+
+      - name: Commit & push if JFC state or Special Reports updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data/wiseye_jfc_state.json data/article_archive.json data/data.json 2>/dev/null; then
+            echo "No JFC Special Edition changes to commit."
+            exit 0
+          fi
+          git add data/wiseye_jfc_state.json data/article_archive.json data/data.json
+          git commit -m "chore(jfc): update WisconsinEye JFC Special Editions [$(date -u '+%Y-%m-%d %H:%M UTC')]"
+          git pull --rebase origin main
+          git push origin main

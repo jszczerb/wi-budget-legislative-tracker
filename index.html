@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The King Street Desk (v7.9.21)</title>
+  <title>The King Street Desk (v7.9.23)</title>
   <meta name="description" content="The King Street Desk — Official public Wisconsin government budget, legislative, audit, lobbying, and Capitol commentary tracker." />
   <meta property="og:site_name" content="The King Street Desk" />
   <meta property="og:title" content="The King Street Desk" />
@@ -1211,7 +1211,7 @@
       }
     }
   </style>
-  <meta name="wi-tracker-asset-version" content="7.9.21" />
+  <meta name="wi-tracker-asset-version" content="7.9.23" />
 </head>
 <body>
   <header>
@@ -1224,7 +1224,7 @@
         <div class="meta-badges">
           <a class="badge badge-neutral header-health-link" id="badgeSchedule" href="#footerHealth" title="Jump to Official Source Health &amp; Diagnostics">Updates 5 AM · 12 PM · 5 PM CST</a>
           <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
-          <span class="badge badge-version" id="badgeVersion">v7.9.21</span>
+          <span class="badge badge-version" id="badgeVersion">v7.9.23</span>
         </div>
       </div>
     </div>
@@ -1616,7 +1616,7 @@
     function renderHeaderAndHealth() {
       const meta = state.data.metadata || {};
       const _bvEl = document.getElementById("badgeVersion");
-      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.21");
+      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.23");
       const _lsEl = document.getElementById("badgeLobSession");
       if (_lsEl) _lsEl.textContent = meta.lobbying_session || "2025REG";
       const rm = String(meta.run_mode || "unknown");
@@ -1700,6 +1700,40 @@
       const filled = rows.filter(c => CABINET_FILLED_STATUSES.has(String(c.status || "").trim().toLowerCase())).length;
       return { total: rows.length, filled, pending: Math.max(0, rows.length - filled) };
     }
+    // v7.9.22: Defensive filter to hide stale navbar/chrome junk in lfb_motions
+    const _LFB_JUNK_EXACT_JS = new Set([
+      "skip to navigation", "skip navigation", "skip to main content", "skip to content",
+      "home", "senate", "assembly", "committees", "service agencies", "search", "contact",
+      "about", "help", "calendar", "privacy", "terms", "previous", "next", "miscellaneous",
+      "2025 biennium", "2027 biennium", "budget", "archives", "indices", "options", "docs",
+      "joint committee on finance budget motions"
+    ]);
+    const _LFB_JUNK_SUBSTR_JS = [
+      "skip to navigation", "skip navigation", "feeds preferences", "show tree", "hide tree",
+      "home senate assembly", "menu »", "2025 biennium statutes", "2027 biennium statutes",
+      "feedback help home"
+    ];
+    const _LFB_BARE_ROOT_RE_JS = /\/misc\/lfb\/(?:jfcmotions|budget)(?:\/\d{4})?\/?$/i;
+    const _LFB_SIGNAL_RE_JS = /\b(paper\s*#?\d+|motion\s*#?\d+|memo|memorandum|summary|act\s+\d+|2025-27|2027-29|13\.10|general fund|out-year|comparative summary|fiscal|revenue|estimate|budget)\b/i;
+    function isValidLfbItem(r) {
+      if (!r || typeof r !== "object") return false;
+      const t = String(r.title || "").replace(/\s+/g, " ").trim();
+      const u = String(r.url || "").trim();
+      if (t.length < 6 || !u) return false;
+      const ul = u.toLowerCase();
+      const tl = t.toLowerCase();
+      if (u.includes("#") || ul.includes("/frame/") || ul.includes("/feed/")) return false;
+      if (_LFB_BARE_ROOT_RE_JS.test(ul)) return false;
+      if (_LFB_JUNK_EXACT_JS.has(tl)) return false;
+      if (_LFB_JUNK_SUBSTR_JS.some(b => tl.includes(b))) return false;
+      const afterLfb = ul.includes("/misc/lfb/") ? ul.split("/misc/lfb/")[1] : ul;
+      return _LFB_SIGNAL_RE_JS.test(t) || _LFB_SIGNAL_RE_JS.test(afterLfb.replace(/_/g, " "));
+    }
+    function getValidLfbMotions() {
+      const rows = Array.isArray((state.data || {}).lfb_motions) ? state.data.lfb_motions : [];
+      return rows.filter(isValidLfbItem);
+    }
+
     // v7.9.21: Zero-cookie localStorage "New since last visit" badges
     const KSD_SEEN_KEY = "ksd_seen_v1";
     const KSD_MAX_SEEN_PER_SECTION = 400;
@@ -1742,6 +1776,8 @@
           const rows = ob.totals ? (ob.totals.rows || 0) : 0;
           raw = [ksdHashId("ob:" + (ob.generated_at_utc || "") + "|" + rows)];
         }
+      } else if (sectionKey === "lfb_motions") {
+        raw = getValidLfbMotions().map(r => ksdRowFp(r, "lfb"));
       } else if (sectionKey === "public_meetings") {
         const pms = typeof getActivePublicMeetings === "function" ? getActivePublicMeetings() : (Array.isArray(d.public_meetings) ? d.public_meetings : []);
         raw = pms.map(r => ksdRowFp(r, "pm"));
@@ -1853,7 +1889,7 @@
         { tab: "governor", title: "Governor & Cabinet", sub: `${cabSet.length} / ${cabAll.length} seats set` },
         { tab: "daybook", title: "Daybook Calendar", sub: `${(d.daybook || []).length} scheduled items` },
         { tab: "bills", title: "Bills", sub: `${(d.bills || []).length} tracked proposals` },
-        { tab: "lfb_motions", title: "JFC / LFB Motions", sub: `${(d.lfb_motions || []).length} motions & papers` },
+        { tab: "lfb_motions", title: "JFC / LFB Motions", sub: `${getValidLfbMotions().length} motions & papers` },
         { tab: "budget_requests", title: "Budget Docs", sub: `${(d.budget_requests || []).length} all-agency 2027-29 docs` },
         { tab: "executive_actions", title: "Executive Actions", sub: `${(d.executive_actions || []).length} acts & vetoes` },
         { tab: "admin_rules", title: "Admin Rules", sub: `${(d.admin_rules || []).length} clearinghouse rules` },
@@ -2765,7 +2801,7 @@
       const billsAll = nlFilterRows(d.bills);
       const execAll = nlFilterRows(d.executive_actions);
       const budgetAll = nlFilterRows(d.budget_requests);
-      const lfbAll = nlFilterRows(d.lfb_motions);
+      const lfbAll = nlFilterRows(getValidLfbMotions());
       const rulesAll = nlFilterRows(d.admin_rules);
       const lobAll = nlFilterRows(d.lobbying);
       const solAll = nlFilterRows(d.solicitations);
@@ -3013,7 +3049,7 @@
 
       return `${snapHtml}
       <article class="newsletter">
-        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.21" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
+        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.23" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
         <div class="nl-masthead">
           <div>
             <div class="nl-kicker">Auggie Kowalski &bull; Wisconsin Column</div>
@@ -3040,7 +3076,7 @@
             <a href="#archive" class="btn-archive-link" data-open-archive="1" style="background:#0f172a;color:#fff;text-decoration:none;border-radius:999px;padding:0.35rem 0.85rem;font-size:0.82rem;font-weight:600;">Past Articles Archive &rarr;</a>
           </div>
           ${renderAuggieShareBar("daily", (d.digest && d.digest.date_cst) || "", (d.digest && d.digest.long_headline) || "Auggie Kowalski — The King Street Desk")}
-          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.21" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.23" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
         </div>
       </article>`;
     }
@@ -3566,7 +3602,7 @@
             ? `<div style="margin-top:0.9rem;font-size:0.84rem;color:#475569;"><strong>Official sources:</strong> ${sp.source_urls.map(u => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join(" &middot; ")}</div>`
             : "";
           return `<article class="newsletter">
-            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.21" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
+            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.23" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
               <button type="button" class="btn-secondary" data-arch-sub="specials">&larr; All Special Reports</button>
               <button type="button" class="btn-secondary" data-back-home="1">Back to Today's Column</button>
@@ -3585,7 +3621,7 @@
               })()}
               ${srcHtml}
               ${renderAuggieShareBar("special", sp.slug || "", sp.headline || sp.subject || "Auggie Kowalski Special Report")}
-              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.21" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.23" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
             </div>
           </article>`;
         }
@@ -5460,6 +5496,9 @@
         const res = await fetch("./data/data.json", { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         state.data = await res.json();
+        if (state.data && Array.isArray(state.data.lfb_motions)) {
+          state.data.lfb_motions = state.data.lfb_motions.filter(isValidLfbItem);
+        }
       } catch (err) {
         console.warn("Using embedded fallback data:", err);
         state.data = FALLBACK_DATA;

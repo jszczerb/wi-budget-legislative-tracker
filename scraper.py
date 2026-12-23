@@ -1124,18 +1124,103 @@ def scrape_daybook(config: dict[str, Any], max_items: int = 25) -> tuple[list[di
     return items, status
 
 
+_LFB_JUNK_TITLES_EXACT = {
+    "skip to navigation", "skip navigation", "skip to main content", "skip to content",
+    "home", "senate", "assembly", "committees", "service agencies", "search", "contact",
+    "about", "help", "calendar", "privacy", "terms", "previous", "next", "miscellaneous",
+    "2025 biennium", "2027 biennium", "budget", "archives", "indices", "options", "docs",
+    "joint committee on finance budget motions",
+}
+_LFB_JUNK_SUBSTR = (
+    "skip to navigation", "skip navigation", "feeds preferences", "show tree", "hide tree",
+    "home senate assembly", "menu »", "2025 biennium statutes", "2027 biennium statutes",
+    "feedback help home",
+)
+_LFB_CONTENT_SIGNAL_RE = re.compile(
+    r"\b(paper\s*#?\d+|motion\s*#?\d+|memo|memorandum|summary|act\s+\d+|2025-27|2027-29|13\.10|general fund|out-year|comparative summary|fiscal|revenue|estimate|budget)\b",
+    re.I,
+)
+_LFB_BARE_ROOT_RE = re.compile(r"/misc/lfb/(?:jfcmotions|budget)(?:/\d{4})?/?$", re.I)
+
+
+def _is_valid_lfb_item(title: str, url: str) -> bool:
+    """v7.9.22: Strict positive gate + chrome deny-list for LFB/JFC motions & papers."""
+    t = re.sub(r"\s+", " ", str(title or "")).strip()
+    u = str(url or "").strip()
+    if len(t) < 6 or not u:
+        return False
+    ul = u.lower()
+    tl = t.lower()
+    # Reject anchors, frame wrappers, bare index roots, and non-LFB links
+    if "#" in u or "/frame/" in ul or "/feed/" in ul:
+        return False
+    if "docs.legis.wisconsin.gov/misc/lfb/" not in ul and "legis.wisconsin.gov/lfb" not in ul:
+        return False
+    if _LFB_BARE_ROOT_RE.search(ul):
+        return False
+    # Reject navbar/chrome titles
+    if tl in _LFB_JUNK_TITLES_EXACT:
+        return False
+    if any(bad in tl for bad in _LFB_JUNK_SUBSTR):
+        return False
+    # Require a deep document/PDF path AND a real LFB/JFC content signal
+    after_lfb = ul.split("/misc/lfb/", 1)[1] if "/misc/lfb/" in ul else ul
+    segs = [s for s in after_lfb.split("/") if s]
+    is_doc_url = ul.endswith(".pdf") or any(k in ul for k in ("/motion_", "/paper_", "/memo_")) or len(segs) >= 3
+    if not is_doc_url:
+        return False
+    has_signal = bool(_LFB_CONTENT_SIGNAL_RE.search(t)) or bool(_LFB_CONTENT_SIGNAL_RE.search(after_lfb.replace("_", " ")))
+    return has_signal
+
+
+def _extract_lfb_date(url: str) -> str:
+    """Extract ISO date from LFB motion path (/2025_07_01/) or PDF suffix (_5_20_26.pdf)."""
+    u = str(url or "")
+    m = re.search(r"/(20\d{2})_(\d{2})_(\d{2})/", u)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    m2 = re.search(r"_(\d{1,2})_(\d{1,2})_(\d{2})\.pdf$", u, re.I)
+    if m2:
+        yr = 2000 + int(m2.group(3))
+        return f"{yr:04d}-{int(m2.group(1)):02d}-{int(m2.group(2)):02d}"
+    return ""
+
+
+def _enrich_lfb_title(title: str, url: str) -> str:
+    """Turn bare 'Motion 75' titles into 'Motion 75 — Administration' using the URL folder slug."""
+    t = re.sub(r"\s+", " ", str(title or "")).strip()
+    if re.fullmatch(r"Motion\s+\d+", t, re.I):
+        m = re.search(r"/\d{3}_([a-z0-9_]+)/motion_\d+", str(url or "").lower())
+        if m:
+            slug = m.group(1).strip()
+            if slug and slug not in ("motions", "general"):
+                label = slug.replace("_", " ").title()
+                return f"{t} — {label}"
+    return t
+
+
 def scrape_lfb_motions(config: dict[str, Any], max_items: int = 30) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Scrape JFC & LFB budget motions and papers (docs.legis.wisconsin.gov/misc/lfb/)."""
+    """v7.9.22: Scrape real JFC & LFB budget motions, papers & summaries with strict chrome filtering."""
     sources, agencies, keywords = config["sources"], config["agencies"], config["keywords"]
-    urls = [sources["lfb_jfc_motions_url"], sources.get("lfb_budget_url", "")]
+    seed_urls = [u for u in [sources.get("lfb_jfc_motions_url", ""), sources.get("lfb_budget_url", "")] if u]
+    # Follow current biennial sub-indexes where actual motion/PDF links live
+    sub_urls = [
+        "https://docs.legis.wisconsin.gov/misc/lfb/jfcmotions/2025",
+        "https://docs.legis.wisconsin.gov/misc/lfb/budget/2025_27_biennial_budget",
+    ]
     kw = _net_kwargs(config)
-    status = make_status("JFC & LFB Motions & Papers", urls[0], "html_pdf_index_scan")
+    status = make_status("JFC & LFB Motions & Papers", seed_urls[0] if seed_urls else sub_urls[0], "html_pdf_index_scan")
     items: list[dict[str, Any]] = []
     seen: set[str] = set()
     errors: list[str] = []
     samples: list[dict[str, str]] = []
 
-    for url in [u for u in urls if u]:
+    to_scan: list[str] = []
+    for u in sub_urls + seed_urls:
+        if u and u not in to_scan:
+            to_scan.append(u)
+
+    for url in to_scan:
         ok, code, raw, err = fetch_url(url, **kw)
         status["http_status"] = code or status["http_status"]
         if not ok:
@@ -1149,32 +1234,37 @@ def scrape_lfb_motions(config: dict[str, Any], max_items: int = 30) -> tuple[lis
         anchors = soup.find_all("a", href=True)
         status["raw_links_found"] += len(anchors)
         for a in anchors:
-            href = urljoin(url, a["href"])
-            if href in seen or "/misc/lfb/" not in href.lower():
+            raw_href = (a.get("href") or "").strip()
+            if not raw_href or raw_href.startswith("#"):
                 continue
-            row_text = extract_row_context(a)
+            href = urljoin(url, raw_href)
+            if href in seen:
+                continue
             txt = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-            if len(txt) < 4:
+            if not _is_valid_lfb_item(txt, href):
+                if "/misc/lfb/" in href.lower() and txt:
+                    record_unmatched(samples, href, txt)
                 continue
-            m_ag, m_tp = match_agencies(row_text, agencies), match_topics(row_text, keywords)
-            is_motion = any(k in (href + " " + txt).lower() for k in ("motion", "paper", "2027", "2025", "budget", "pdf"))
-            if not (m_ag or m_tp or is_motion):
-                record_unmatched(samples, href, txt)
-                continue
+            title = _enrich_lfb_title(txt, href)
+            context = f"{title} {extract_row_context(a)}"
+            m_ag, m_tp = match_agencies(context, agencies), match_topics(context, keywords)
             seen.add(href)
+            doc_date = _extract_lfb_date(href)
             items.append({
                 "id": f"lfb-{len(items) + 1}",
-                "title": (txt if len(txt) > 12 else row_text)[:200],
+                "title": title[:200],
                 "agencies": m_ag or ["Cross-Agency"],
-                "topics": m_tp or ["Procurement & Contracting"],
-                "date": dt.date.today().isoformat(),
-                "status": "LFB / JFC Public Doc",
-                "summary": row_text[:300],
+                "topics": m_tp or ["Budget & Fiscal"],
+                "date": doc_date,
+                "status": "JFC Motion" if "/motion_" in href.lower() else "LFB / JFC Public Doc",
+                "summary": title[:300],
                 "url": href,
                 "data_origin": "live",
             })
             if len(items) >= max_items:
                 break
+        if len(items) >= max_items:
+            break
 
     status["matched_count"] = status["count"] = len(items)
     status["error"] = "; ".join(errors[:3])
@@ -5687,6 +5777,11 @@ def run_tracker(
         all_live = all(s["mode"] == "live" and s["ok"] and s["count"] > 0 for s in source_statuses)
         run_mode = "live" if all_live else ("hybrid" if any_live else "seeded_fallback")
 
+    if "lfb_motions" in data_sections:
+        data_sections["lfb_motions"] = [
+            r for r in (data_sections.get("lfb_motions") or [])
+            if isinstance(r, dict) and _is_valid_lfb_item(str(r.get("title") or ""), str(r.get("url") or ""))
+        ]
     normalize_calendar_fields(data_sections)
     archive_file = output_path.parent / "article_archive.json"
     state_file = output_path.parent / "article_state.json"
