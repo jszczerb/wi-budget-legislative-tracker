@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-23",
   "first_published_cst": "5:04 AM CST",
-  "last_checked_cst": "5:04 AM CST",
+  "last_checked_cst": "8:54 AM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -163,6 +163,7 @@
     "executive_actions:exec-2025-7|2025 wisconsin act 242 - 2026-04-10",
     "executive_actions:exec-2025-8|2025 wisconsin act 241 - 2026-04-10",
     "executive_actions:exec-2025-9|2025 wisconsin act 240 - 2026-04-10",
+    "governor_updates:gov-brk-december-2026-wdva-enews|december 2026 wdva enews",
     "governor_updates:gov-brk-gov-elect-crowley-announces-third-round-|gov.-elect crowley: announces third round of key cabinet appointments",
     "governor_updates:gov-gd-10|press release: gov. evers improves thousands of miles of roads, highways, and local infras",
     "governor_updates:gov-gd-11|press release: gov. evers concludes final state building commission meeting as chair, anno",
@@ -252,12 +253,29 @@
       "If you are keeping score at home around the Friday fish fry table, the Joint Legislative Audit Committee is hammering out a public hearing in room 411 South at nine in the morning, while state agencies keep the lights on buying air sampling tubes and analytical filter cassettes to test whatever the wind blows in next."
     ],
     "bottom_line": "Governor-elect Crowley gets the shiny new corner office furniture, Romanski gets a well-earned retirement, and your wallet gets to foot the bill for the next two years of agricultural bookkeeping.",
-    "updates": [],
+    "updates": [
+      {
+        "timestamp_cst": "8:54 AM CST",
+        "headline": "8:54 AM CST Update: December 2026 WDVA eNews",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 8:54 AM CST: December 2026 WDVA eNews.",
+          "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+        ],
+        "summary_1line": "1 new item(s) led by December 2026 WDVA eNews",
+        "item_count": 1,
+        "id": "update-1"
+      }
+    ],
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "5:04 AM CST",
+    "last_checked_cst": "8:54 AM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "notice": null
+    "notice": {
+      "type": "new_items",
+      "since_cst": "5:04 AM CST",
+      "message": "New since 5:04 AM CST: 1 new item(s) led by December 2026 WDVA eNews",
+      "target_id": "update-1"
+    }
   }
 }
