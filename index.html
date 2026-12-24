@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The King Street Desk (v7.9.23)</title>
+  <title>The King Street Desk (v7.9.24)</title>
   <meta name="description" content="The King Street Desk — Official public Wisconsin government budget, legislative, audit, lobbying, and Capitol commentary tracker." />
   <meta property="og:site_name" content="The King Street Desk" />
   <meta property="og:title" content="The King Street Desk" />
@@ -1211,7 +1211,7 @@
       }
     }
   </style>
-  <meta name="wi-tracker-asset-version" content="7.9.23" />
+  <meta name="wi-tracker-asset-version" content="7.9.24" />
 </head>
 <body>
   <header>
@@ -1224,7 +1224,7 @@
         <div class="meta-badges">
           <a class="badge badge-neutral header-health-link" id="badgeSchedule" href="#footerHealth" title="Jump to Official Source Health &amp; Diagnostics">Updates 5 AM · 12 PM · 5 PM CST</a>
           <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
-          <span class="badge badge-version" id="badgeVersion">v7.9.23</span>
+          <span class="badge badge-version" id="badgeVersion">v7.9.24</span>
         </div>
       </div>
     </div>
@@ -1616,7 +1616,7 @@
     function renderHeaderAndHealth() {
       const meta = state.data.metadata || {};
       const _bvEl = document.getElementById("badgeVersion");
-      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.23");
+      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.24");
       const _lsEl = document.getElementById("badgeLobSession");
       if (_lsEl) _lsEl.textContent = meta.lobbying_session || "2025REG";
       const rm = String(meta.run_mode || "unknown");
@@ -3049,7 +3049,7 @@
 
       return `${snapHtml}
       <article class="newsletter">
-        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.23" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
+        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.24" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
         <div class="nl-masthead">
           <div>
             <div class="nl-kicker">Auggie Kowalski &bull; Wisconsin Column</div>
@@ -3076,7 +3076,7 @@
             <a href="#archive" class="btn-archive-link" data-open-archive="1" style="background:#0f172a;color:#fff;text-decoration:none;border-radius:999px;padding:0.35rem 0.85rem;font-size:0.82rem;font-weight:600;">Past Articles Archive &rarr;</a>
           </div>
           ${renderAuggieShareBar("daily", (d.digest && d.digest.date_cst) || "", (d.digest && d.digest.long_headline) || "Auggie Kowalski — The King Street Desk")}
-          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.23" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.24" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
         </div>
       </article>`;
     }
@@ -3602,7 +3602,7 @@
             ? `<div style="margin-top:0.9rem;font-size:0.84rem;color:#475569;"><strong>Official sources:</strong> ${sp.source_urls.map(u => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join(" &middot; ")}</div>`
             : "";
           return `<article class="newsletter">
-            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.23" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
+            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.24" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
               <button type="button" class="btn-secondary" data-arch-sub="specials">&larr; All Special Reports</button>
               <button type="button" class="btn-secondary" data-back-home="1">Back to Today's Column</button>
@@ -3621,7 +3621,7 @@
               })()}
               ${srcHtml}
               ${renderAuggieShareBar("special", sp.slug || "", sp.headline || sp.subject || "Auggie Kowalski Special Report")}
-              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.23" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.24" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
             </div>
           </article>`;
         }

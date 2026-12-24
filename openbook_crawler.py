@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resumable OpenBook Wisconsin SSRS ReportViewer crawler (v7.9.18).
+"""Resumable OpenBook Wisconsin SSRS ReportViewer crawler (v7.9.24).
 
 Fetches real expenditure records agency-by-agency from:
     https://openbook.wi.gov/ExpenditureDetailReport.aspx
@@ -43,7 +43,7 @@ except ImportError:  # pragma: no cover
 
 DEFAULT_ENDPOINT = "https://openbook.wi.gov/ExpenditureDetailReport.aspx"
 DEFAULT_UA = (
-    "Mozilla/5.0 (compatible; WI-Budget-Legislative-Tracker/7.9.18; "
+    "Mozilla/5.0 (compatible; WI-Budget-Legislative-Tracker/7.9.24; "
     "+https://github.com/jszczerb/wi-budget-legislative-tracker)"
 )
 FY_SELECT_ID = "ExpReportViewer_ctl04_ctl03_ddValue"
@@ -149,12 +149,7 @@ def make_row_hash(
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:32]
 
 
-def init_db(db_path: Path) -> sqlite3.Connection:
-    db_path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(db_path))
-    conn.execute(
-        """
-        CREATE TABLE IF NOT EXISTS expenditures (
+_EXPENDITURES_COLUMNS_DDL = """
             row_hash TEXT PRIMARY KEY,
             fiscal_year INTEGER NOT NULL,
             agency_raw TEXT,
@@ -167,9 +162,89 @@ def init_db(db_path: Path) -> sqlite3.Connection:
             is_it INTEGER DEFAULT 0,
             source_url TEXT,
             data_origin TEXT DEFAULT 'live'
-        )
-        """
+"""
+
+_EXPECTED_COLUMNS = {
+    "row_hash": "TEXT",
+    "fiscal_year": "INTEGER",
+    "agency_raw": "TEXT",
+    "agency_code": "TEXT",
+    "vendor": "TEXT",
+    "category": "TEXT",
+    "tx_date": "TEXT",
+    "amount": "REAL DEFAULT 0.0",
+    "description": "TEXT",
+    "is_it": "INTEGER DEFAULT 0",
+    "source_url": "TEXT",
+    "data_origin": "TEXT DEFAULT 'live'",
+}
+
+
+def _migrate_expenditures_schema(conn: sqlite3.Connection) -> None:
+    """Idempotently migrate legacy OpenBook SQLite schemas to the current layout."""
+    info = conn.execute("PRAGMA table_info(expenditures)").fetchall()
+    if not info:
+        return
+    cols = {row[1] for row in info}
+    # Check for legacy NOT NULL columns not populated by insert_rows() (e.g. agency, ingested_at_utc)
+    # or renamed columns (agency -> agency_raw) requiring a clean table rebuild.
+    has_blocking_legacy = any(
+        (row[1] not in _EXPECTED_COLUMNS and row[3] == 1)
+        for row in info
     )
+    if has_blocking_legacy or "agency_raw" not in cols:
+        agency_expr = "agency_raw" if "agency_raw" in cols else ("agency" if "agency" in cols else "''")
+        desc_expr = "description" if "description" in cols else "''"
+        if "data_origin" in cols:
+            origin_expr = "COALESCE(data_origin, 'cached')"
+        else:
+            origin_expr = (
+                f"CASE WHEN lower(COALESCE({desc_expr}, '')) LIKE '%(sample record)%' "
+                "THEN 'seeded_sample' ELSE 'cached' END"
+            )
+        def _col_or(name: str, default: str) -> str:
+            return name if name in cols else default
+
+        conn.execute("DROP TABLE IF EXISTS expenditures_v2")
+        conn.execute(f"CREATE TABLE expenditures_v2 ({_EXPENDITURES_COLUMNS_DDL})")
+        conn.execute(
+            f"""
+            INSERT OR IGNORE INTO expenditures_v2 (
+                row_hash, fiscal_year, agency_raw, agency_code, vendor,
+                category, tx_date, amount, description, is_it, source_url, data_origin
+            )
+            SELECT
+                {_col_or('row_hash', "''")},
+                {_col_or('fiscal_year', '0')},
+                {agency_expr},
+                {_col_or('agency_code', "'Other'")},
+                {_col_or('vendor', "''")},
+                {_col_or('category', "''")},
+                {_col_or('tx_date', "''")},
+                {_col_or('amount', '0.0')},
+                {desc_expr},
+                {_col_or('is_it', '0')},
+                {_col_or('source_url', "''")},
+                {origin_expr}
+            FROM expenditures
+            """
+        )
+        conn.execute("DROP TABLE expenditures")
+        conn.execute("ALTER TABLE expenditures_v2 RENAME TO expenditures")
+        log("  [migrate] rebuilt legacy expenditures table to current schema")
+        return
+
+    for col_name, col_def in _EXPECTED_COLUMNS.items():
+        if col_name not in cols:
+            conn.execute(f"ALTER TABLE expenditures ADD COLUMN {col_name} {col_def}")
+            log(f"  [migrate] added missing column expenditures.{col_name}")
+
+
+def init_db(db_path: Path) -> sqlite3.Connection:
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(db_path))
+    conn.execute(f"CREATE TABLE IF NOT EXISTS expenditures ({_EXPENDITURES_COLUMNS_DDL})")
+    _migrate_expenditures_schema(conn)
     conn.execute("CREATE INDEX IF NOT EXISTS idx_exp_fy ON expenditures(fiscal_year)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_exp_agency ON expenditures(agency_code)")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_exp_vendor ON expenditures(vendor)")
@@ -211,6 +286,13 @@ def insert_rows(conn: sqlite3.Connection, rows: list[dict[str, Any]]) -> int:
 
 
 def clear_seeded_rows(conn: sqlite3.Connection) -> int:
+    cols = {row[1] for row in conn.execute("PRAGMA table_info(expenditures)").fetchall()}
+    if "data_origin" not in cols:
+        _migrate_expenditures_schema(conn)
+        conn.commit()
+        cols = {row[1] for row in conn.execute("PRAGMA table_info(expenditures)").fetchall()}
+        if "data_origin" not in cols:
+            return 0
     cur = conn.execute("DELETE FROM expenditures WHERE data_origin = 'seeded_sample'")
     conn.commit()
     return cur.rowcount or 0
@@ -240,7 +322,7 @@ def load_state(state_path: Path) -> dict[str, Any]:
         except Exception:
             pass
     return {
-        "version": "7.9.18",
+        "version": "7.9.24",
         "current_year": 2026,
         "year_order": [2026, 2025, 2024, 2023, 2022],
         "agency_cursor": 0,
@@ -257,7 +339,7 @@ def load_state(state_path: Path) -> dict[str, Any]:
 
 def save_state(state_path: Path, state: dict[str, Any]) -> None:
     state_path.parent.mkdir(parents=True, exist_ok=True)
-    state["version"] = "7.9.18"
+    state["version"] = "7.9.24"
     state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
 
@@ -543,7 +625,7 @@ def build_summary(
     conn.close()
 
     return {
-        "version": "7.9.18",
+        "version": "7.9.24",
         "generated_at_utc": utc_now_iso(),
         "data_origin": data_origin,
         "endpoint": state.get("endpoint", DEFAULT_ENDPOINT),
@@ -767,7 +849,7 @@ def run_crawler(args: argparse.Namespace) -> int:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Resumable OpenBook Wisconsin SSRS CSV crawler (v7.9.18)")
+    p = argparse.ArgumentParser(description="Resumable OpenBook Wisconsin SSRS CSV crawler (v7.9.24)")
     p.add_argument("--fiscal-year", type=int, default=0, help="Override active fiscal year (e.g. 2026)")
     p.add_argument("--max-minutes", type=float, default=12.0, help="Hard wall-clock runtime budget (minutes)")
     p.add_argument("--max-batches", type=int, default=12, help="Max agencies to fetch per run")
