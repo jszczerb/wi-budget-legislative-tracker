@@ -11,7 +11,7 @@
   "agency_cursor": 0,
   "page_cursor": 1,
   "completed_years": [],
-  "last_run_utc": "2026-12-23T10:52:09+00:00",
+  "last_run_utc": "2026-12-24T10:54:42+00:00",
   "total_rows": 8,
   "status": "endpoint_unreachable",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
