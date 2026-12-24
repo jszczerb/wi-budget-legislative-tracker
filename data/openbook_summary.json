@@ -1,7 +1,7 @@
 {
-  "version": "6.0.0",
-  "generated_at_utc": "2026-12-19T01:50:09+00:00",
-  "data_origin": "seeded_sample",
+  "version": "7.9.24",
+  "generated_at_utc": "2026-12-24T20:55:03+00:00",
+  "data_origin": "live",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
   "crawl_state": {
     "current_year": 2026,
@@ -12,157 +12,621 @@
       2023,
       2022
     ],
+    "agency_cursor": 12,
+    "total_agencies": 67,
     "completed_years": [],
-    "total_rows": 8,
-    "status": "seeded_only",
-    "last_run_utc": "2026-12-19T01:50:09+00:00",
-    "last_note": "Seeded FY2026 sample structure (8 rows). Run live GitHub Actions workflow openbook-crawl.yml to archive OpenBook data."
+    "total_rows": 2028,
+    "status": "in_progress",
+    "last_run_utc": "2026-12-24T20:55:03+00:00",
+    "last_note": "FY2026 12/67 agencies processed (+2028 new rows in 265.3s); 6 errors (e.g. 190 - State Fair Park Board: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.)."
   },
   "totals": {
-    "rows": 8,
-    "spend": 32740000.0,
-    "lobbying_vendor_matches": 0
+    "rows": 2028,
+    "spend": 24944242369.36,
+    "lobbying_vendor_matches": 6
   },
   "by_fiscal_year": [
     {
       "fiscal_year": 2026,
-      "rows": 8,
-      "total_amount": 32740000.0
+      "rows": 676,
+      "total_amount": 8456263655.22
+    },
+    {
+      "fiscal_year": 2025,
+      "rows": 676,
+      "total_amount": 8445260507.31
+    },
+    {
+      "fiscal_year": 2024,
+      "rows": 676,
+      "total_amount": 8042718206.83
     }
   ],
   "by_agency": [
     {
-      "agency_code": "DHS",
-      "rows": 1,
-      "total_amount": 12400000.0,
+      "agency_code": "OCI",
+      "rows": 144,
+      "total_amount": 10499755194.24,
       "is_focus": true
     },
     {
-      "agency_code": "DOA/DET",
-      "rows": 2,
-      "total_amount": 6740000.0,
+      "agency_code": "DATCP",
+      "rows": 1308,
+      "total_amount": 8973650141.95,
       "is_focus": true
     },
     {
-      "agency_code": "DOT",
-      "rows": 1,
-      "total_amount": 3920000.0,
+      "agency_code": "PSC",
+      "rows": 216,
+      "total_amount": 2858564425.57,
       "is_focus": true
     },
     {
-      "agency_code": "UW System",
-      "rows": 1,
-      "total_amount": 3110000.0,
+      "agency_code": "DSPS",
+      "rows": 276,
+      "total_amount": 2352451818.78,
       "is_focus": true
     },
     {
-      "agency_code": "DCF",
-      "rows": 1,
-      "total_amount": 2780000.0,
-      "is_focus": true
-    },
-    {
-      "agency_code": "DWD",
-      "rows": 1,
-      "total_amount": 2150000.0,
-      "is_focus": true
-    },
-    {
-      "agency_code": "ETF",
-      "rows": 1,
-      "total_amount": 1640000.0,
+      "agency_code": "DFI",
+      "rows": 84,
+      "total_amount": 259820788.82,
       "is_focus": true
     }
   ],
   "by_category": [
     {
-      "category": "IT Consulting & Managed Services",
-      "rows": 3,
-      "total_amount": 19100000.0
+      "category": "Fund PR",
+      "rows": 972,
+      "total_amount": 11289808451.58
     },
     {
-      "category": "Software & Cloud Subscriptions",
-      "rows": 3,
-      "total_amount": 8640000.0
+      "category": "Fund SEG",
+      "rows": 384,
+      "total_amount": 6677014873.25
     },
     {
-      "category": "Hardware & Infrastructure",
-      "rows": 2,
-      "total_amount": 5000000.0
+      "category": "Fund FED",
+      "rows": 204,
+      "total_amount": 3648927138.44
+    },
+    {
+      "category": "Fund GPR",
+      "rows": 300,
+      "total_amount": 2319612344.66
+    },
+    {
+      "category": "Fund CLR",
+      "rows": 96,
+      "total_amount": 987862614.66
+    },
+    {
+      "category": "Fund CUST",
+      "rows": 72,
+      "total_amount": 21016946.77
     }
   ],
   "top_vendors": [
     {
-      "vendor": "Gainwell Technologies LLC",
-      "agency_code": "DHS",
-      "category": "IT Consulting & Managed Services",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 12400000.0,
+      "vendor": "Injured patients and families compensation fund",
+      "agency_code": "OCI",
+      "category": "Fund SEG",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 2624938798.56,
       "lobbying_principal": null
     },
     {
-      "vendor": "Microsoft Corporation",
-      "agency_code": "DOA/DET",
-      "category": "Software & Cloud Subscriptions",
+      "vendor": "Food safety and consumer protection",
+      "agency_code": "DATCP",
+      "category": "Fund PR",
       "is_it": true,
-      "tx_count": 1,
-      "total_amount": 4850000.0,
+      "tx_count": 180,
+      "total_amount": 2062285622.85,
+      "lobbying_principal": {
+        "principal": "SAFE",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/12803",
+        "total_spent": null
+      }
+    },
+    {
+      "vendor": "State life insurance fund",
+      "agency_code": "OCI",
+      "category": "Fund SEG",
+      "is_it": false,
+      "tx_count": 24,
+      "total_amount": 1749959199.04,
       "lobbying_principal": null
     },
     {
-      "vendor": "Deloitte Consulting LLP",
-      "agency_code": "DOT",
-      "category": "IT Consulting & Managed Services",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 3920000.0,
+      "vendor": "Supervision of the insurance industry",
+      "agency_code": "OCI",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 24,
+      "total_amount": 1749959199.04,
       "lobbying_principal": null
     },
     {
-      "vendor": "CDW Government LLC",
-      "agency_code": "UW System",
-      "category": "Hardware & Infrastructure",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 3110000.0,
+      "vendor": "Regulation of public utilities",
+      "agency_code": "PSC",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 84,
+      "total_amount": 1650408058.04,
       "lobbying_principal": null
     },
     {
-      "vendor": "Accenture LLP",
-      "agency_code": "DCF",
-      "category": "IT Consulting & Managed Services",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 2780000.0,
+      "vendor": "Regulation of industry, safety and buildings",
+      "agency_code": "DSPS",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 96,
+      "total_amount": 1444333997.92,
+      "lobbying_principal": {
+        "principal": "SAFE",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/12803",
+        "total_spent": null
+      }
+    },
+    {
+      "vendor": "Central administrative services",
+      "agency_code": "DATCP",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 144,
+      "total_amount": 1229676509.52,
       "lobbying_principal": null
     },
     {
-      "vendor": "Salesforce Inc.",
-      "agency_code": "DWD",
-      "category": "Software & Cloud Subscriptions",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 2150000.0,
+      "vendor": "Agricultural resource management",
+      "agency_code": "DATCP",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 108,
+      "total_amount": 1158329281.05,
       "lobbying_principal": null
     },
     {
-      "vendor": "Cisco Systems Inc.",
-      "agency_code": "DOA/DET",
-      "category": "Hardware & Infrastructure",
-      "is_it": true,
-      "tx_count": 1,
-      "total_amount": 1890000.0,
+      "vendor": "Agricultural resource management",
+      "agency_code": "DATCP",
+      "category": "Fund SEG",
+      "is_it": false,
+      "tx_count": 108,
+      "total_amount": 1158329281.05,
       "lobbying_principal": null
     },
     {
-      "vendor": "Carahsoft Technology Corp",
-      "agency_code": "ETF",
-      "category": "Software & Cloud Subscriptions",
+      "vendor": "971 - InterUnit Billing Clearing",
+      "agency_code": "OCI",
+      "category": "Fund CLR",
       "is_it": true,
-      "tx_count": 1,
-      "total_amount": 1640000.0,
+      "tx_count": 12,
+      "total_amount": 874979599.52,
       "lobbying_principal": null
+    },
+    {
+      "vendor": "Supervision of the insurance industry",
+      "agency_code": "OCI",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 874979599.52,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "agency_code": "OCI",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 874979599.52,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "agency_code": "OCI",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 874979599.52,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "agency_code": "OCI",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 874979599.52,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Regulation of public utilities",
+      "agency_code": "PSC",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 707317739.16,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Food safety and consumer protection",
+      "agency_code": "DATCP",
+      "category": "Fund SEG",
+      "is_it": false,
+      "tx_count": 60,
+      "total_amount": 687428540.95,
+      "lobbying_principal": {
+        "principal": "SAFE",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/12803",
+        "total_spent": null
+      }
+    },
+    {
+      "vendor": "Professional regulation and administrative services",
+      "agency_code": "DSPS",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 96,
+      "total_amount": 575339296.16,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Agricultural resource management",
+      "agency_code": "DATCP",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 48,
+      "total_amount": 514813013.8,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Food safety and consumer protection",
+      "agency_code": "DATCP",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 412457124.57,
+      "lobbying_principal": {
+        "principal": "SAFE",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/12803",
+        "total_spent": null
+      }
+    },
+    {
+      "vendor": "Food safety and consumer protection",
+      "agency_code": "DATCP",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 412457124.57,
+      "lobbying_principal": {
+        "principal": "SAFE",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/12803",
+        "total_spent": null
+      }
+    },
+    {
+      "vendor": "Agricultural resource management",
+      "agency_code": "DATCP",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 24,
+      "total_amount": 257406506.9,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Supervision of financial institutions, securities regulation and other functions",
+      "agency_code": "DFI",
+      "category": "Fund PR",
+      "is_it": true,
+      "tx_count": 48,
+      "total_amount": 254250974.4,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Regulation of public utilities",
+      "agency_code": "PSC",
+      "category": "Fund SEG",
+      "is_it": true,
+      "tx_count": 12,
+      "total_amount": 235772579.72,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Central administrative services",
+      "agency_code": "DATCP",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 24,
+      "total_amount": 204946084.92,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Central administrative services",
+      "agency_code": "DATCP",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 24,
+      "total_amount": 204946084.92,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Regulation of industry, safety and buildings",
+      "agency_code": "DSPS",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 180541749.74,
+      "lobbying_principal": {
+        "principal": "SAFE",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/12803",
+        "total_spent": null
+      }
+    },
+    {
+      "vendor": "Agricultural development services",
+      "agency_code": "DATCP",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 96,
+      "total_amount": 170372717.92,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Animal health services",
+      "agency_code": "DATCP",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 60,
+      "total_amount": 108940713.05,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Animal health services",
+      "agency_code": "DATCP",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 48,
+      "total_amount": 87152570.44,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Agricultural development services",
+      "agency_code": "DATCP",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 48,
+      "total_amount": 85186358.96,
+      "lobbying_principal": null
+    }
+  ],
+  "sample_rows": [
+    {
+      "fiscal_year": 2026,
+      "agency_code": "OCI",
+      "vendor": "971 - InterUnit Billing Clearing",
+      "category": "Fund CLR",
+      "tx_date": "Q1",
+      "amount": 249586861.33,
+      "description": "971 - InterUnit Billing Clearing | CLR | Q1"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
+      "category": "Fund PR",
+      "tx_date": "Q1",
+      "amount": 249586861.33,
+      "description": "01 | G | 131 - General program operations | PR | Q1"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
+      "category": "Fund FED",
+      "tx_date": "Q1",
+      "amount": 249586861.33,
+      "description": "01 | M | 141 - Federal funds | FED | Q1"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
+      "category": "Fund PR",
+      "tx_date": "Q1",
+      "amount": 249586861.33,
+      "description": "01 | M | 141 - Federal funds | PR | Q1"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "OCI",
+      "vendor": "Injured patients and families compensation fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 249586861.33,
+      "description": "02 | U | 261 - Administration | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "OCI",
+      "vendor": "Injured patients and families compensation fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 249586861.33,
+      "description": "02 | UM | 262 - Peer review council | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "OCI",
+      "vendor": "Injured patients and families compensation fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 249586861.33,
+      "description": "02 | V | 276 - Specified responsibilities, investment board payme | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "OCI",
+      "vendor": "State life insurance fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 249586861.33,
+      "description": "04 | U | 461 - Administration | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "OCI",
+      "vendor": "State life insurance fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 249586861.33,
+      "description": "04 | V | 476 - Specified payments and losses | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "OCI",
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "category": "Fund GPR",
+      "tx_date": "Q1",
+      "amount": 249586861.33,
+      "description": "05 | B | 502 - Reinsurance plan; state subsidy | GPR | Q1"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "OCI",
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "category": "Fund FED",
+      "tx_date": "Q1",
+      "amount": 249586861.33,
+      "description": "05 | M | 540 - Federal funds; reinsurance plan | FED | Q1"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "OCI",
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "category": "Fund PR",
+      "tx_date": "Q1",
+      "amount": 249586861.33,
+      "description": "05 | M | 540 - Federal funds; reinsurance plan | PR | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "971 - InterUnit Billing Clearing",
+      "category": "Fund CLR",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "971 - InterUnit Billing Clearing | CLR | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
+      "category": "Fund PR",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "01 | G | 131 - General program operations | PR | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
+      "category": "Fund FED",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "01 | M | 141 - Federal funds | FED | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
+      "category": "Fund PR",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "01 | M | 141 - Federal funds | PR | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Injured patients and families compensation fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "02 | U | 261 - Administration | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Injured patients and families compensation fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "02 | UM | 262 - Peer review council | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Injured patients and families compensation fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "02 | V | 276 - Specified responsibilities, investment board payme | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "State life insurance fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "04 | U | 461 - Administration | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "State life insurance fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "04 | V | 476 - Specified payments and losses | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "category": "Fund GPR",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "05 | B | 502 - Reinsurance plan; state subsidy | GPR | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "category": "Fund FED",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "05 | M | 540 - Federal funds; reinsurance plan | FED | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "category": "Fund PR",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "05 | M | 540 - Federal funds; reinsurance plan | PR | Q1"
+    },
+    {
+      "fiscal_year": 2025,
+      "agency_code": "OCI",
+      "vendor": "971 - InterUnit Billing Clearing",
+      "category": "Fund CLR",
+      "tx_date": "Q1",
+      "amount": 221330099.73,
+      "description": "971 - InterUnit Billing Clearing | CLR | Q1"
     }
   ]
 }
