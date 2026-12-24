@@ -1,6 +1,22 @@
 {
   "editions": [
     {
+      "date": "2026-12-24",
+      "headline": "Cabinet Shuffles and Farm Wells While Madison Keeps the Lights On for Christmas",
+      "story_paragraphs": [
+        "Here we are on Thursday, December 24, 2026, staring down the barrel of Christmas Eve while the good folks in Madison are still elbow-deep in organizational charts and ledger books. Governor-elect Crowley is busy rolling out the third wave of key cabinet appointments, locking in 14 of 18 agency chairs with eleven fresh faces announced, three trusty carryovers staying put, and four seats still warm waiting on a tenant. Meanwhile, over at the Department of Agriculture, Trade and Consumer Protection, Secretary Romanski is hanging up the boots after decades of public service, leaving a mighty big pair of barn boots to fill as the agency maps out its 2027-29 budget requests alongside Financial Institutions and the Insurance Commissioner.",
+        "While the executive branch plays musical chairs, the legislative boneyard is full of ghosts from the 2025-26 session. Assembly Bill 37 got quietly tucked away on the table instead of cutting a break on personalized Gold Star family license plates, while Assembly Bill 40 left school safety grants hanging in the fiscal balance and Assembly Bill 47 hovered over tuition fee remissions for our veterans. Way out in the country, the bureaucratic gears keep grinding away on administrative rules like DHS certification CR 26-060, public notices for Keck Farm groundwater sampling, and a lonely enterprise security procurement request looking for a digital watchdog.",
+        "All of this Capitol brass-polishing and committee shuffling funnels straight down to the folks sitting in the booths at the local supper club ordering the Friday perch fry. When 934 lobbying principals are swarming the halls and the Joint Legislative Audit Committee is hammering out public hearings in room 411 South, you can bet every dollar of the upcoming biennial budget is already spoken for by someone holding a clipboard."
+      ],
+      "bottom_line": "The politicians get the titles, the lobbyists get the ear, and the taxpayers get the bill before the gravy even cools.",
+      "updates": [],
+      "first_published_cst": "11:56 AM CST",
+      "last_checked_cst": "11:56 AM CST",
+      "author_mode": "gemini_api",
+      "columnist": "Auggie Kowalski",
+      "writing_style": "Velvet Scalpel"
+    },
+    {
       "date": "2026-12-23",
       "headline": "Crowley Swings the Cabinet Door While Romanski Hangs Up the Clipboard",
       "story_paragraphs": [
@@ -102,12 +118,33 @@
       ],
       "first_published_cst": "5:04 AM CST",
       "last_checked_cst": "5:04 PM CST",
-      "author_mode": "gemini_api",
       "columnist": "Auggie Kowalski",
       "writing_style": "Velvet Scalpel"
     }
   ],
   "specials": [
+    {
+      "slug": "governor-updates-press-release-gov-evers-delivers-over-12-bill",
+      "date": "2026-12-24",
+      "category": "Cabinet & Transition",
+      "subject": "Press Release: Gov. Evers Delivers Over $12 Billion in Real, Meaningful Tax Relief for Wisconsinites During His Time in Office",
+      "headline": "Evers Caps Two Terms Claiming $12.7 Billion in Tax Relief",
+      "subhead": "As Governor Tony Evers prepares to leave office, his administration tallies a cumulative $12.7 billion in tax cuts alongside items state reserve balances.",
+      "paragraphs": [
+        "As the calendar winds down toward the end of Governor Tony Evers' tenure, the executive office is putting a heavy stamp on its financial ledger. According to an announcement released from the State of Wisconsin on December 23, 2026, the administration is celebrating a cumulative total of approximately $12.7 billion in tax relief delivered to individuals and businesses across the state since 2019. That figure, which wraps up by the close of the 2026-27 fiscal year, includes over $2.5 billion in ongoing annual relief meant to keep repeating year after year.",
+        "For a governor who first hit the campaign trail back in 2018 promising a modest 10-percent tax cut for working families, the final math looks rather different than initial stump speeches suggested. Middle-class taxpayers in Wisconsin have actually seen an income tax cut of 23 percent over the course of two terms, more than doubling that original benchmark. State officials point out that two decades ago, Wisconsin sat comfortably in the top five states nationwide for having the highest overall tax burden. Today, administration figures claim residents are holding onto a larger share of their income than at any point in the last half-century.",
+        "Supporters of the governor's fiscal items point to a steady drumbeat of bipartisan and signed legislative measures as proof of execution. The timeline stretches from July 2019, when Evers signed the 2019-21 Biennial Budget alongside 2019 Wisconsin Act 10 to clear an estimated $577 million in individual income tax relief, up through the pandemic-era 2021 Wisconsin Act 1 which injected $480 million in tax relief by aligning state tax codes with federal rules. Proponents emphasize that these steps were paired with historical funding milestones, including the 2021-23 Biennial Budget which brought $2 billion in relief over the biennium and roughly $1 billion annually thereafter.",
+        "The administration's scorecard also highlights targeted mechanical shifts rather than broad-stroke reductions alone. In January 2022, the governor directed the Wisconsin Department of Revenue to redraw withholding tax tables. That administrative tweak meant a single filer making $50,000 would see $551 more in their paycheck, while a married couple each pulling in $50,000 combined would find an extra $1,200 staying in household accounts. Later, in June 2023, Evers signed 2023 Wisconsin Act 12 to officially repeal the state's burdensome personal property tax as part of a wider shared revenue deal negotiated alongside the Wisconsin State Legislature.",
+        "Yet fiscal hawks and legislative skeptics have long noted that the path to these billions was rarely a straight line of cozy handshakes in the Capitol rotunda. During the 2023-25 budget cycle, tensions flared when the Republican-controlled Legislature advanced a plan that the governor argued risked federal funds and funneled roughly half its benefits to top earners making over $200,000. Evers deployed his constitutional veto authority to reshape that package, ensuring relief focused down on working families rather than the state's wealthiest eleven taxpayers, who would have otherwise pocketed an average tax cut of $1.8 million per year under the initial legislative draft.",
+        "The final chapters of the governor's tax policy arrived in March 2024 with 2023 Wisconsin Act 101, which doubled the child and dependent care tax credit to 100 percent of the federal level, benefiting over 110,000 filers by an average of $656. This was followed by the July 2025 signing of the 2025-27 Biennial Budget, slicing individual income tax burdens by another $600 million annually and aiming 82 percent of those cuts at folks with adjusted gross incomes below $200,000. That same 2025 budget also sliced retirement income taxes for about 280,000 retirees by an average of roughly $1,000 each, while wiping out the sales tax on household energy bills to save local ratepayers over $137 million.",
+        "As Evers prepares to exit Room 115 of the State Capitol, he leaves behind a fiscal paradox that both sides will likely debate for years. The governor departs office boasting the highest state surplus and rainy day fund balances in Wisconsin history, pairing those hefty savings accounts with the multi-billion-dollar tax reduction totals. Whether future legislatures can sustain the ongoing $2.5 billion annual tab without pinching public services or schools remains the central question for the next administration taking the reins in Madison."
+      ],
+      "bottom_line": "Watch how the incoming administration and Legislature handle the $2.5 billion in ongoing annual tax relief as the 2027-29 budget cycle approaches.",
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/WIGOV/bulletins/436ecdd"
+      ],
+      "generated_by": "gemini_api"
+    },
     {
       "slug": "governor-updates-december-2026-wdva-enews",
       "date": "2026-12-23",
