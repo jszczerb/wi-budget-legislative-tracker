@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "The King Street Desk",
-    "version": "7.9.23",
+    "version": "7.9.24",
     "biennium": "2027-29",
     "legislative_sessions": [
       "2027",
@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-24T17:57:06+00:00",
+    "generated_at_utc": "2026-12-24T23:21:12+00:00",
     "officials_refreshed_at_utc": "2026-12-19T20:33:08+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -37,8 +37,8 @@
       "carryover": 3
     },
     "gemini_status": {
-      "daily": "ok",
-      "special": "ok (698w)"
+      "daily": "not_called",
+      "special": "not_called"
     },
     "lab_summary_status": "ok (created=0, reused=23)",
     "counts": {
@@ -71,7 +71,7 @@
         "mode": "live",
         "ok": true,
         "count": 58,
-        "checked_at_utc": "2026-12-24T17:48:11+00:00",
+        "checked_at_utc": "2026-12-24T22:59:27+00:00",
         "error": "",
         "agency_count": 55,
         "focus_agency_count": 7,
@@ -93,15 +93,15 @@
         "mode": "live",
         "ok": true,
         "count": 593,
-        "checked_at_utc": "2026-12-24T17:48:33+00:00",
+        "checked_at_utc": "2026-12-24T22:59:39+00:00",
         "error": "",
         "archive_url": "https://legis.wisconsin.gov/lab/audit-reports/archived-reports-by-year-2005-2025/",
         "current_year_count": 23,
         "archive_count": 570,
         "archive_cached": true,
         "raw_count": 593,
-        "focus_count": 63,
-        "enriched_count": 5,
+        "focus_count": 72,
+        "enriched_count": 16,
         "years_covered": "2005-2026",
         "sample_unmatched_hrefs": [],
         "summaries_ready": 23,
@@ -111,14 +111,14 @@
         "source": "WI Legislature - Bills",
         "url": "https://docs.legis.wisconsin.gov/2027/proposals/reg/asm/bill",
         "strategy": "chamber_rss+reg_asm_sen_bill_html",
-        "http_status": 200,
-        "raw_links_found": 1635,
-        "matched_count": 40,
-        "mode": "live",
-        "ok": true,
+        "http_status": null,
+        "raw_links_found": 0,
+        "matched_count": 0,
+        "mode": "cached",
+        "ok": false,
         "count": 40,
-        "checked_at_utc": "2026-12-24T17:52:42+00:00",
-        "error": "",
+        "checked_at_utc": "2026-12-24T23:01:45+00:00",
+        "error": "2027 /proposals/reg/asm/bill RSS: HTTPSConnectionPool(host='docs.legis.wisconsin.gov', port=443): Max retries exceeded with url: /feed/2027/proposals/reg/asm/bill (Caused by ConnectTimeoutError(<HTTPSConnection(host='docs.legis.wisconsin.gov', port=443) at 0x7fe021096050>, 'Connection to docs.legis.wisconsin.gov timed out. (connect timeout=20)')); 2027 /proposals/reg/sen/bill RSS: HTTPSConnectionPool(host='docs.legis.wisconsin.gov', port=443): Max retries exceeded with url: /feed/2027/proposals/reg/sen/bill (Caused by ConnectTimeoutError(<HTTPSConnection(host='docs.legis.wisconsin.gov', port=443) at 0x7fe0203e8910>, 'Connection to docs.legis.wisconsin.gov timed out. (connect timeout=20)')); 2027 /proposals RSS: HTTPSConnectionPool(host='docs.legis.wisconsin.gov', port=443): Max retries exceeded with url: /feed/2027/proposals (Caused by ConnectTimeoutError(<HTTPSConnection(host='docs.legis.wisconsin.gov', port=443) at 0x7fe0203e9610>, 'Connection to docs.legis.wisconsin.gov timed out. (connect timeout=20)'))",
         "sample_unmatched_hrefs": []
       },
       {
@@ -131,8 +131,8 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-24T17:54:26+00:00",
-        "error": "",
+        "checked_at_utc": "2026-12-24T23:15:01+00:00",
+        "error": "2027 RSS: HTTPSConnectionPool(host='docs.legis.wisconsin.gov', port=443): Max retries exceeded with url: /feed/2027/committees (Caused by ConnectTimeoutError(<HTTPSConnection(host='docs.legis.wisconsin.gov', port=443) at 0x7fe0203d65d0>, 'Connection to docs.legis.wisconsin.gov timed out. (connect timeout=20)'))",
         "sample_unmatched_hrefs": []
       },
       {
@@ -145,7 +145,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-24T17:55:17+00:00",
+        "checked_at_utc": "2026-12-24T23:18:33+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -159,7 +159,7 @@
         "mode": "cached",
         "ok": true,
         "count": 2,
-        "checked_at_utc": "2026-12-24T17:55:57+00:00",
+        "checked_at_utc": "2026-12-24T23:19:12+00:00",
         "error": ""
       },
       {
@@ -172,7 +172,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-24T17:55:57+00:00",
+        "checked_at_utc": "2026-12-24T23:19:32+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -186,7 +186,7 @@
         "mode": "live",
         "ok": true,
         "count": 30,
-        "checked_at_utc": "2026-12-24T17:55:58+00:00",
+        "checked_at_utc": "2026-12-24T23:19:54+00:00",
         "error": "",
         "sample_unmatched_hrefs": []
       },
@@ -200,7 +200,7 @@
         "mode": "cached",
         "ok": true,
         "count": 934,
-        "checked_at_utc": "2026-12-24T17:56:27+00:00",
+        "checked_at_utc": "2026-12-24T23:20:23+00:00",
         "error": "",
         "principals_raw": 934,
         "principals_parsed": 934,
@@ -219,7 +219,7 @@
         "mode": "live",
         "ok": true,
         "count": 144,
-        "checked_at_utc": "2026-12-24T17:56:56+00:00",
+        "checked_at_utc": "2026-12-24T23:20:48+00:00",
         "error": "",
         "valid_name": 132,
         "valid_name_count": 132,
@@ -235,7 +235,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-24T17:56:27+00:00",
+        "checked_at_utc": "2026-12-24T23:20:23+00:00",
         "error": ""
       },
       {
@@ -248,7 +248,7 @@
         "mode": "live",
         "ok": true,
         "count": 10,
-        "checked_at_utc": "2026-12-24T17:56:37+00:00",
+        "checked_at_utc": "2026-12-24T23:20:32+00:00",
         "error": ""
       },
       {
@@ -261,7 +261,7 @@
         "mode": "live",
         "ok": true,
         "count": 6,
-        "checked_at_utc": "2026-12-24T17:56:46+00:00",
+        "checked_at_utc": "2026-12-24T23:20:40+00:00",
         "error": ""
       },
       {
@@ -274,7 +274,7 @@
         "mode": "live",
         "ok": true,
         "count": 25,
-        "checked_at_utc": "2026-12-24T17:56:52+00:00",
+        "checked_at_utc": "2026-12-24T23:20:45+00:00",
         "error": ""
       },
       {
@@ -287,18 +287,18 @@
         "mode": "cached",
         "ok": true,
         "count": 820,
-        "checked_at_utc": "2026-12-24T17:56:27+00:00",
+        "checked_at_utc": "2026-12-24T23:20:23+00:00",
         "error": ""
       }
     ]
   },
   "digest": {
-    "generated_at_utc": "2026-12-24T17:57:06+00:00",
+    "generated_at_utc": "2026-12-24T23:21:12+00:00",
     "date_cst": "2026-12-24",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "first_published_cst": "11:56 AM CST",
-    "last_checked_cst": "11:56 AM CST",
+    "last_checked_cst": "5:21 PM CST",
     "author_mode": "gemini_api",
     "cabinet_summary": {
       "total": 18,
@@ -307,7 +307,12 @@
       "announced": 11,
       "carryover": 3
     },
-    "notice": null,
+    "notice": {
+      "type": "no_change",
+      "since_cst": "11:56 AM CST",
+      "message": "No new developments since 11:56 AM CST. Morning edition stands as written.",
+      "target_id": ""
+    },
     "long_headline": "Cabinet Shuffles and Farm Wells While Madison Keeps the Lights On for Christmas",
     "story_paragraphs": [
       "Here we are on Thursday, December 24, 2026, staring down the barrel of Christmas Eve while the good folks in Madison are still elbow-deep in organizational charts and ledger books. Governor-elect Crowley is busy rolling out the third wave of key cabinet appointments, locking in 14 of 18 agency chairs with eleven fresh faces announced, three trusty carryovers staying put, and four seats still warm waiting on a tenant. Meanwhile, over at the Department of Agriculture, Trade and Consumer Protection, Secretary Romanski is hanging up the boots after decades of public service, leaving a mighty big pair of barn boots to fill as the agency maps out its 2027-29 budget requests alongside Financial Institutions and the Insurance Commissioner.",
@@ -324,203 +329,6 @@
       "date": "2026-12-24"
     },
     "highlights": [
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registration plates. (FE)",
-        "agencies": [
-          "DOA/DET"
-        ],
-        "topics": [
-          "IT Modernization"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab37"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 47 A - Veterans and Military Affairs Relating to: tuition and fee remission for certain veterans and their dependents enrolled in the University of Wisconsin System or a technical c",
-        "agencies": [
-          "UW System"
-        ],
-        "topics": [
-          "Procurement & Contracting"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab47"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 95 A - Enacted into Law Relating to: ratification of the agreement negotiated between the University of Wisconsin-Madison and the Wisconsin State Building Trades Negotiating Committ",
-        "agencies": [
-          "UW System"
-        ],
-        "topics": [
-          "Procurement & Contracting"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab95"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 96 A - Enacted into Law Relating to: ratification of the agreement negotiated between the Board of Regents of the University of Wisconsin System and the Wisconsin State Building Tra",
-        "agencies": [
-          "UW System"
-        ],
-        "topics": [
-          "Procurement & Contracting"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab96"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 102 A - Veto Sustained Relating to: designating University of Wisconsin and technical college sports and athletic teams based on the sex of the participants.",
-        "agencies": [
-          "UW System"
-        ],
-        "topics": [
-          "Procurement & Contracting"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab102"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 146 A - Veto Sustained Relating to: requests for information from employers about unemployment insurance claims.",
-        "agencies": [
-          "DWD"
-        ],
-        "topics": [
-          "Citizen & Digital Services"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab146"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 153 A - Enacted into Law Relating to: income change notifications for child support or maintenance orders.",
-        "agencies": [
-          "DCF"
-        ],
-        "topics": [
-          "Citizen & Digital Services"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab153"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 164 S - Available for Scheduling Relating to: various changes to the unemployment insurance law and federal Reemployment Services and Eligibility Assessment grants. (FE)",
-        "agencies": [
-          "DWD"
-        ],
-        "topics": [
-          "Citizen & Digital Services"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab164"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 167 A - Veto Sustained Relating to: various changes to the unemployment insurance law and requiring approval by the Joint Committee on Finance of certain federally authorized unempl",
-        "agencies": [
-          "DWD"
-        ],
-        "topics": [
-          "Citizen & Digital Services"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab167"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 168 A - Veto Sustained Relating to: various changes to the unemployment insurance law. (FE)",
-        "agencies": [
-          "DWD"
-        ],
-        "topics": [
-          "Citizen & Digital Services"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab168"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 169 A - Veto Sustained Relating to: various changes to the unemployment insurance law. (FE)",
-        "agencies": [
-          "DWD"
-        ],
-        "topics": [
-          "Citizen & Digital Services"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab169"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 180 A - Enacted into Law Relating to: requiring the Department of Health Services to seek any necessary waiver to prohibit the purchase of candy or soft drinks with FoodShare benefi",
-        "agencies": [
-          "DHS"
-        ],
-        "topics": [
-          "Citizen & Digital Services"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab180"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 232 A - Enacted into Law Relating to: transferring adjudicatory functions for worker’s compensation from the Division of Hearings and Appeals in the Department of Administration to ",
-        "agencies": [
-          "DOA/DET",
-          "DWD"
-        ],
-        "topics": [
-          "Procurement & Contracting"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab232"
-      },
-      {
-        "section": "bills",
-        "title": "2025 Assembly Bill 299 A - Rules Relating to: provision of virtual mental health services for students at certain UW System institutions. (FE)",
-        "agencies": [
-          "UW System"
-        ],
-        "topics": [
-          "Procurement & Contracting"
-        ],
-        "date": "2026-12-24",
-        "status": "2025 Session (REG/ASM/BILL)",
-        "data_origin": "live",
-        "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab299"
-      },
       {
         "section": "admin_rules",
         "title": "CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, removal and reduction of lead-based paint hazards and affecting small business.",
@@ -577,6 +385,203 @@
         "status": "Pending / Posted Rule",
         "data_origin": "live",
         "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_044"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-040 ( Text ) Department of Workforce Development (DWD) Relating to mandatory training regarding human trafficking for employees who are likely to interact with the public and vulnerable individu",
+        "agencies": [
+          "DWD"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_040"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-039 ( Text ) Department of Health Services (DHS) Relating to crisis hostels.",
+        "agencies": [
+          "DHS"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_039"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-035 ( Text ) Department of Natural Resources (NR) Relating to setting numeric standards to minimize the concentration of polluting substances for certain Per- and Polyfluoroalkyl Substances (PFA",
+        "agencies": [
+          "DHS"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_035"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-033 ( Text ) Department of Health Services (DHS) Relating to adiation protection requirements for radiation producing machines and radioactive materials.",
+        "agencies": [
+          "DHS"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_033"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-026 ( Text ) Department of Health Services (DHS) Relating to licensed adult family homes.",
+        "agencies": [
+          "DHS"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_026"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-015 ( Text ) Department of Workforce Development (DWD) Relating to child labor and street trades.",
+        "agencies": [
+          "DWD"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_015"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-014 ( Text ) Department of Children and Families (DCF) Relating to Wisconsin Works whole family approach to case management.",
+        "agencies": [
+          "DCF"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_014"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-012 ( Text ) Department of Children and Families (DCF) Relating to Wisconsin Works required hours.",
+        "agencies": [
+          "DCF"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_012"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-011 ( Text ) Department of Children and Families (DCF) Relating to child care subsidy with federal CCDF requirements and other updates.",
+        "agencies": [
+          "DCF"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_011"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-010 ( Text ) Department of Children and Families (DCF) Relating to large family child care centers and assistant child care teachers.",
+        "agencies": [
+          "DCF"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_010"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-009 ( Text ) Department of Children and Families (DCF) Relating to child care certification and licensing compliance with federal Child Care Development Fund (CCDF) requirements.",
+        "agencies": [
+          "DCF"
+        ],
+        "topics": [
+          "Citizen & Digital Services",
+          "Cybersecurity & Risk"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_009"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-008 ( Text ) Department of Health Services (DHS) Relating to support for persons with dementia and their caregivers.",
+        "agencies": [
+          "DHS"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_008"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 26-005 ( Text ) Department of Children and Families (DCF) Relating to group home licensing.",
+        "agencies": [
+          "DCF"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_005"
+      },
+      {
+        "section": "admin_rules",
+        "title": "CR 25-087 ( Text ) Department of Transportation (Trans) Relating to construction site erosion control and storm water management procedures for department actions.",
+        "agencies": [
+          "DOT"
+        ],
+        "topics": [
+          "Citizen & Digital Services"
+        ],
+        "date": "2026-12-24",
+        "status": "Pending / Posted Rule",
+        "data_origin": "live",
+        "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_25_087"
       }
     ],
     "by_agency": {
@@ -584,34 +589,28 @@
         "count": 20,
         "top_items": [
           {
-            "section": "bills",
-            "title": "2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registration plates. (FE)",
-            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab37",
-            "date": "2026-12-24"
-          },
-          {
-            "section": "bills",
-            "title": "2025 Assembly Bill 232 A - Enacted into Law Relating to: transferring adjudicatory functions for worker’s compensation from the Division of Hearings and Appeals in the Department of Administration to ",
-            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab232",
-            "date": "2026-12-24"
-          },
-          {
             "section": "admin_rules",
             "title": "CR 26-044 ( Text ) Department of Workforce Development (DWD) Department of Administration-Division of Hearings and Appeals (HA) Relating to worker's compensation hearings and adjudicatory functions.",
             "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_044",
             "date": "2026-12-24"
+          },
+          {
+            "section": "budget_requests",
+            "title": "2027-29 Agency Budget Requests & Revenue Estimates 11/20/2026",
+            "url": "https://doa.wi.gov/budget/SBO/2027-29%20Agency%20Budget%20Requests%20and%20Revenue%20Estimates.pdf",
+            "date": "2026-11-20"
+          },
+          {
+            "section": "budget_requests",
+            "title": "2027-29 505 - Department of Administration / Division of Enterprise Technology Budget Request",
+            "url": "https://doa.wi.gov/budget/SBO/2027-29%20505%20DOA%20Budget%20Request.pdf",
+            "date": "2026-09-15"
           }
         ]
       },
       "DHS": {
         "count": 76,
         "top_items": [
-          {
-            "section": "bills",
-            "title": "2025 Assembly Bill 180 A - Enacted into Law Relating to: requiring the Department of Health Services to seek any necessary waiver to prohibit the purchase of candy or soft drinks with FoodShare benefi",
-            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab180",
-            "date": "2026-12-24"
-          },
           {
             "section": "admin_rules",
             "title": "CR 26-060 ( Text ) Department of Health Services (DHS) Relating to certification for the identification, removal and reduction of lead-based paint hazards and affecting small business.",
@@ -623,6 +622,12 @@
             "title": "CR 26-057 ( Text ) Department of Health Services (DHS) Relating to trauma care.",
             "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_057",
             "date": "2026-12-24"
+          },
+          {
+            "section": "admin_rules",
+            "title": "CR 26-039 ( Text ) Department of Health Services (DHS) Relating to crisis hostels.",
+            "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_039",
+            "date": "2026-12-24"
           }
         ]
       },
@@ -630,21 +635,21 @@
         "count": 23,
         "top_items": [
           {
-            "section": "bills",
-            "title": "2025 Assembly Bill 146 A - Veto Sustained Relating to: requests for information from employers about unemployment insurance claims.",
-            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab146",
+            "section": "admin_rules",
+            "title": "CR 26-044 ( Text ) Department of Workforce Development (DWD) Department of Administration-Division of Hearings and Appeals (HA) Relating to worker's compensation hearings and adjudicatory functions.",
+            "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_044",
             "date": "2026-12-24"
           },
           {
-            "section": "bills",
-            "title": "2025 Assembly Bill 164 S - Available for Scheduling Relating to: various changes to the unemployment insurance law and federal Reemployment Services and Eligibility Assessment grants. (FE)",
-            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab164",
+            "section": "admin_rules",
+            "title": "CR 26-040 ( Text ) Department of Workforce Development (DWD) Relating to mandatory training regarding human trafficking for employees who are likely to interact with the public and vulnerable individu",
+            "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_040",
             "date": "2026-12-24"
           },
           {
-            "section": "bills",
-            "title": "2025 Assembly Bill 167 A - Veto Sustained Relating to: various changes to the unemployment insurance law and requiring approval by the Joint Committee on Finance of certain federally authorized unempl",
-            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab167",
+            "section": "admin_rules",
+            "title": "CR 26-015 ( Text ) Department of Workforce Development (DWD) Relating to child labor and street trades.",
+            "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_015",
             "date": "2026-12-24"
           }
         ]
@@ -673,7 +678,7 @@
         ]
       },
       "ETF": {
-        "count": 25,
+        "count": 34,
         "top_items": [
           {
             "section": "admin_rules",
@@ -699,12 +704,6 @@
         "count": 16,
         "top_items": [
           {
-            "section": "bills",
-            "title": "2025 Assembly Bill 153 A - Enacted into Law Relating to: income change notifications for child support or maintenance orders.",
-            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab153",
-            "date": "2026-12-24"
-          },
-          {
             "section": "admin_rules",
             "title": "CR 26-014 ( Text ) Department of Children and Families (DCF) Relating to Wisconsin Works whole family approach to case management.",
             "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_014",
@@ -715,6 +714,12 @@
             "title": "CR 26-012 ( Text ) Department of Children and Families (DCF) Relating to Wisconsin Works required hours.",
             "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_012",
             "date": "2026-12-24"
+          },
+          {
+            "section": "admin_rules",
+            "title": "CR 26-011 ( Text ) Department of Children and Families (DCF) Relating to child care subsidy with federal CCDF requirements and other updates.",
+            "url": "https://docs.legis.wisconsin.gov/code/chr/all/cr_26_011",
+            "date": "2026-12-24"
           }
         ]
       },
@@ -722,22 +727,22 @@
         "count": 54,
         "top_items": [
           {
-            "section": "bills",
-            "title": "2025 Assembly Bill 47 A - Veterans and Military Affairs Relating to: tuition and fee remission for certain veterans and their dependents enrolled in the University of Wisconsin System or a technical c",
-            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab47",
-            "date": "2026-12-24"
+            "section": "lobbying",
+            "title": "AFSCME International Union",
+            "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/13310",
+            "date": "2026-11-11"
           },
           {
-            "section": "bills",
-            "title": "2025 Assembly Bill 95 A - Enacted into Law Relating to: ratification of the agreement negotiated between the University of Wisconsin-Madison and the Wisconsin State Building Trades Negotiating Committ",
-            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab95",
-            "date": "2026-12-24"
+            "section": "budget_requests",
+            "title": "2027-29 285 - Universities of Wisconsin (UW System) Budget Request",
+            "url": "https://doa.wi.gov/budget/SBO/2027-29%20285%20UWS%20Budget%20Request.pdf",
+            "date": "2026-09-15"
           },
           {
-            "section": "bills",
-            "title": "2025 Assembly Bill 96 A - Enacted into Law Relating to: ratification of the agreement negotiated between the Board of Regents of the University of Wisconsin System and the Wisconsin State Building Tra",
-            "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab96",
-            "date": "2026-12-24"
+            "section": "lobbying",
+            "title": "AFSCME Wisconsin Council 32",
+            "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/13038",
+            "date": "2025-07-01"
           }
         ]
       }
@@ -755,7 +760,7 @@
       "bottom_line": "The politicians get the titles, the lobbyists get the ear, and the taxpayers get the bill before the gravy even cools.",
       "updates": [],
       "first_published_cst": "11:56 AM CST",
-      "last_checked_cst": "11:56 AM CST",
+      "last_checked_cst": "5:21 PM CST",
       "author_mode": "gemini_api",
       "columnist": "Auggie Kowalski",
       "writing_style": "Velvet Scalpel"
@@ -1841,7 +1846,7 @@
   "digest_state": {
     "date_cst": "2026-12-24",
     "first_published_cst": "11:56 AM CST",
-    "last_checked_cst": "11:56 AM CST",
+    "last_checked_cst": "5:21 PM CST",
     "seen_count": 240
   },
   "budget_requests": [
@@ -3275,18 +3280,20 @@
       "report_number": "26-19",
       "label": "Report 26-19",
       "title": "State Investment Fund",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-12-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
       "agency": "SWIB",
       "agencies": [
-        "SWIB"
+        "SWIB",
+        "WRS",
+        "Statewide"
       ],
       "is_focus_agency": false,
-      "summary": "",
+      "summary": "The State of Wisconsin Investment Board (SWIB) manages the State Investment Fund. The State Investment Fund invests the excess operating cash balances of State of Wisconsin agencies, the Wisconsin Retirement System, and the Wisconsin Local Government Investment Pool (LGIP). The LGIP is a voluntary option for local governments, such as...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-19-state-investment-fund/",
-      "pdf_url": "",
+      "pdf_url": "https://www.swib.state.wi.us/wp-content/uploads/2026/12/FY26-SIF-Annual-Financial-Report-with-Opinion-Pending-Board-Approval.pdf",
       "data_origin": "live",
       "summary_slug": "26-19-state-investment-fund",
       "summary_url": "#lab/summary/26-19-state-investment-fund",
@@ -3296,8 +3303,8 @@
       "report_number": "26-18",
       "label": "Report 26-18",
       "title": "Certain Academic Assessments and Accountability Reports",
-      "date": "2026-11-01",
-      "date_precision": "month",
+      "date": "2026-01-01",
+      "date_precision": "year",
       "year": 2026,
       "report_type": "Program Evaluation",
       "agency": "DPI",
@@ -3305,9 +3312,9 @@
         "DPI"
       ],
       "is_focus_agency": false,
-      "summary": "The Department of Public Instruction (DPI) is responsible for administering academic assessment and accountability processes for primary and secondary education in Wisconsin. To implement academic assessment processes, DPI establishes academic standards for what students should know and be able to do at a given grade level and annually...",
+      "summary": "",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-18-certain-academic-assessments-and-accountability-reports/",
-      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/xqid1tsk/26-18full.pdf",
+      "pdf_url": "",
       "data_origin": "live",
       "summary_slug": "26-18-certain-academic-assessments-and-accountability-reports",
       "summary_url": "#lab/summary/26-18-certain-academic-assessments-and-accountability-reports",
@@ -3317,19 +3324,18 @@
       "report_number": "26-17",
       "label": "Report 26-17",
       "title": "State of Wisconsin Investment Board",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-11-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Audit Report",
-      "agency": "SWIB",
+      "agency": "ETF",
       "agencies": [
-        "SWIB",
-        "Statewide"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The State of Wisconsin Investment Board (SWIB) invests assets for the Wisconsin Retirement System (WRS) and six other funds. On December 31, 2025, SWIB managed $178.2 billion in assets, including $154.7 billion in WRS assets. SWIB is governed by a nine-member Board of Trustees, which establishes SWIB’s investment, budgeting, and staffing...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-17-state-of-wisconsin-investment-board/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/crvd2rnj/26-17full.pdf",
       "data_origin": "live",
       "summary_slug": "26-17-state-of-wisconsin-investment-board",
       "summary_url": "#lab/summary/26-17-state-of-wisconsin-investment-board",
@@ -3339,18 +3345,18 @@
       "report_number": "26-16",
       "label": "Report 26-16",
       "title": "Supplemental Health Insurance Conversion Credit Program Reporting for Participating Employers",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-16-supplemental-health-insurance-conversion-credit-program-reporting-for-participating-employers/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-16-supplemental-health-insurance-conversion-credit-program-reporting-for",
       "summary_url": "#lab/summary/26-16-supplemental-health-insurance-conversion-credit-program-reporting-for",
@@ -3360,18 +3366,18 @@
       "report_number": "26-15",
       "label": "Report 26-15",
       "title": "Supplemental Health Insurance Conversion Credit Program",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-15-supplemental-health-insurance-conversion-credit-program/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-15-supplemental-health-insurance-conversion-credit-program",
       "summary_url": "#lab/summary/26-15-supplemental-health-insurance-conversion-credit-program",
@@ -3381,18 +3387,18 @@
       "report_number": "26-14",
       "label": "Report 26-14",
       "title": "Local Retiree Life Insurance Reporting for Participating Employers",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-14-local-retiree-life-insurance-reporting-for-participating-employers/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-14-local-retiree-life-insurance-reporting-for-participating-employers",
       "summary_url": "#lab/summary/26-14-local-retiree-life-insurance-reporting-for-participating-employers",
@@ -3402,19 +3408,18 @@
       "report_number": "26-13",
       "label": "Report 26-13",
       "title": "State Retiree Life Insurance Reporting for the State of Wisconsin",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS",
-        "Statewide"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin",
       "summary_url": "#lab/summary/26-13-state-retiree-life-insurance-reporting-for-the-state-of-wisconsin",
@@ -3445,18 +3450,18 @@
       "report_number": "26-11",
       "label": "Report 26-11",
       "title": "Wisconsin Retirement System Reporting for Participating Employers",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-11-wisconsin-retirement-system-reporting-for-participating-employers/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-11-wisconsin-retirement-system-reporting-for-participating-employers",
       "summary_url": "#lab/summary/26-11-wisconsin-retirement-system-reporting-for-participating-employers",
@@ -3466,18 +3471,18 @@
       "report_number": "26-10",
       "label": "Report 26-10",
       "title": "Wisconsin Retirement System",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-09-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The Department of Employee Trust Funds (ETF) is responsible for administering various benefit programs available to state and local government employees. These programs include the Wisconsin Retirement System (WRS), life insurance programs for active and retired employees, and sick leave programs for retired employees. We provided...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-10-wisconsin-retirement-system/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/fteju3kl/26-10full.pdf",
       "data_origin": "live",
       "summary_slug": "26-10-wisconsin-retirement-system",
       "summary_url": "#lab/summary/26-10-wisconsin-retirement-system",
@@ -3487,19 +3492,18 @@
       "report_number": "26-09",
       "label": "Report 26-09",
       "title": "State Retiree Health Insurance Reporting for the State of Wisconsin",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-08-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
-      "agency": "WRS",
+      "agency": "ETF",
       "agencies": [
-        "WRS",
-        "Statewide"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The State Retiree Health Insurance program, which is one of the other postemployment benefits (OPEB) plans offered by the State of Wisconsin to eligible retirees, is administered by the Wisconsin Department of Employee Trust Funds (ETF). OPEB refers to the benefits, other than pensions, that a state or local government employee may...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-09-state-retiree-health-insurance-reporting-for-the-state-of-wisconsin/",
-      "pdf_url": "",
+      "pdf_url": "https://doa.wi.gov/budget/FY%202026%20GASB%2075%20SRHIP%20Employer%20Allocation%20Schedule.pdf",
       "data_origin": "live",
       "summary_slug": "26-09-state-retiree-health-insurance-reporting-for-the-state-of-wisconsin",
       "summary_url": "#lab/summary/26-09-state-retiree-health-insurance-reporting-for-the-state-of-wisconsin",
@@ -3509,8 +3513,8 @@
       "report_number": "26-08",
       "label": "Report 26-08",
       "title": "Employes' Retirement System of the City of Milwaukee",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-07-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Financial Audit",
       "agency": "Other / Local",
@@ -3518,9 +3522,9 @@
         "Other / Local"
       ],
       "is_focus_agency": false,
-      "summary": "",
+      "summary": "The Employes’ Retirement System of the City of Milwaukee (Retirement System) was created in 1937 and is a cost-sharing, multiple-employer, defined-benefit pension plan with 28,194 members and a fiduciary net position of $6.5 billion as of December 31, 2025 . The Retirement System is administered by a staff of 51 full-time equivalent...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-08-employes-retirement-system-of-the-city-of-milwaukee/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/hxdnh242/26-08-full_763851.pdf",
       "data_origin": "live",
       "summary_slug": "26-08-employes-retirement-system-of-the-city-of-milwaukee",
       "summary_url": "#lab/summary/26-08-employes-retirement-system-of-the-city-of-milwaukee",
@@ -3530,8 +3534,8 @@
       "report_number": "26-07",
       "label": "Report 26-07",
       "title": "Fraud, Waste, and Mismanagement Hotline",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-07-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Hotline Report",
       "agency": "Statewide",
@@ -3539,9 +3543,9 @@
         "Statewide"
       ],
       "is_focus_agency": false,
-      "summary": "",
+      "summary": "As required by s. 13.94 (1) (br) , Wis. Stats. , the Legislative Audit Bureau operates a toll-free hotline (1-877-FRAUD-17) that allows the public and individuals within state government to confidentially report alleged fraud, waste, and mismanagement . Callers may remain anonymous, and the Bureau is statutorily required to protect their...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-07-fraud-waste-and-mismanagement-hotline/",
-      "pdf_url": "",
+      "pdf_url": "https://legis.wisconsin.gov/lab/pdfjs/viewer.html?file=/media/2upkvpyx/26-07_full734458.pdf",
       "data_origin": "live",
       "summary_slug": "26-07-fraud-waste-and-mismanagement-hotline",
       "summary_url": "#lab/summary/26-07-fraud-waste-and-mismanagement-hotline",
@@ -3572,18 +3576,18 @@
       "report_number": "26-05",
       "label": "Report 26-05",
       "title": "Retirement Funds Investment Activity",
-      "date": "2026-01-01",
-      "date_precision": "year",
+      "date": "2026-06-01",
+      "date_precision": "month",
       "year": 2026,
       "report_type": "Audit Report",
-      "agency": "Other / Local",
+      "agency": "ETF",
       "agencies": [
-        "Other / Local"
+        "ETF"
       ],
-      "is_focus_agency": false,
-      "summary": "",
+      "is_focus_agency": true,
+      "summary": "The State of Wisconsin Investment Board (SWIB) invests assets for the Wisconsin Retirement System (WRS) that are held in the Core Retirement Investment Trust Fund (Core Fund) and the Variable Retirement Investment Trust Fund (Variable Fund). Together, these funds are known as the Retirement Funds. We provided unmodified opinions on the...",
       "url": "https://legis.wisconsin.gov/lab/by-year/2026-2026/report-26-05-retirement-funds-investment-activity/",
-      "pdf_url": "",
+      "pdf_url": "https://www.swib.state.wi.us/wp-content/uploads/2026/06/2025-Annual-Report.pdf",
       "data_origin": "live",
       "summary_slug": "26-05-retirement-funds-investment-activity",
       "summary_url": "#lab/summary/26-05-retirement-funds-investment-activity",
@@ -15694,7 +15698,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 37 A - Tabled Relating to: personalized registration plate fees for gold star family special registration plates. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab37",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15712,7 +15716,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 40 A - Education Relating to: school safety grants and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab40",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15730,7 +15734,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 47 A - Veterans and Military Affairs Relating to: tuition and fee remission for certain veterans and their dependents enrolled in the University of Wisconsin System or a technical college. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab47",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15748,7 +15752,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 48 A - Education Relating to: providing state aid to reimburse public and private schools that provide free meals to all pupils for the costs of those meals and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab48",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15766,7 +15770,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 58 S - Licensing, Regulatory Reform, State and Federal Affairs Relating to: flags flown, hung, or displayed from a flagpole or the exterior of state and local buildings and eliminating a related administrative rule.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab58",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15784,7 +15788,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 62 A - Health, Aging and Long-Term Care Relating to: health care costs omnibus, granting rule-making authority, making an appropriation, and providing a penalty. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab62",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15802,7 +15806,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 84 A - Criminal Justice and Public Safety Relating to: prostitution crime surcharge and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab84",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15820,7 +15824,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 92 A - Rules Relating to: spinal cord injury research grants and symposia and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab92",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15838,7 +15842,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 95 A - Enacted into Law Relating to: ratification of the agreement negotiated between the University of Wisconsin-Madison and the Wisconsin State Building Trades Negotiating Committee, for the 2024-25 fiscal year, covering employees in the building trades crafts collective bargaining unit, and author",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab95",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15856,7 +15860,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 96 A - Enacted into Law Relating to: ratification of the agreement negotiated between the Board of Regents of the University of Wisconsin System and the Wisconsin State Building Trades Negotiating Committee, for the 2024-25 fiscal year, covering employees in the building trades crafts collective barg",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab96",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15874,7 +15878,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 102 A - Veto Sustained Relating to: designating University of Wisconsin and technical college sports and athletic teams based on the sex of the participants.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab102",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15892,7 +15896,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 117 S - Available for Scheduling Relating to: hunting of sandhill cranes, programs related to sandhill crane damage, providing an exemption from emergency rule procedures, granting rule-making authority, and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab117",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15910,7 +15914,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 118 A - Rules Relating to: a transition to grazing pilot program and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab118",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15928,7 +15932,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 141 A - Regulatory Licensing Reform Relating to: provisional social worker certificates and licenses.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab141",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15946,7 +15950,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 146 A - Veto Sustained Relating to: requests for information from employers about unemployment insurance claims.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab146",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15964,7 +15968,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 153 A - Enacted into Law Relating to: income change notifications for child support or maintenance orders.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab153",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -15982,7 +15986,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 164 S - Available for Scheduling Relating to: various changes to the unemployment insurance law and federal Reemployment Services and Eligibility Assessment grants. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab164",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16000,7 +16004,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 167 A - Veto Sustained Relating to: various changes to the unemployment insurance law and requiring approval by the Joint Committee on Finance of certain federally authorized unemployment benefits. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab167",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16018,7 +16022,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 168 A - Veto Sustained Relating to: various changes to the unemployment insurance law. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab168",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16036,7 +16040,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 169 A - Veto Sustained Relating to: various changes to the unemployment insurance law. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab169",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16054,7 +16058,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 180 A - Enacted into Law Relating to: requiring the Department of Health Services to seek any necessary waiver to prohibit the purchase of candy or soft drinks with FoodShare benefits. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab180",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16072,7 +16076,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 186 A - Workforce Development, Labor, and Integrated Employment Relating to: study of guaranteed employment grant program and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab186",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16090,7 +16094,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 200 A - Transportation Relating to: applying the motor vehicle fuel tax supplier’s administrative allowance to diesel fuel, a motor vehicle fuel tax refund for evaporation losses, and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab200",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16108,7 +16112,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 204 A - Rules Relating to: creating a video game production tax credit and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab204",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16126,7 +16130,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 207 S - Licensing, Regulatory Reform, State and Federal Affairs Relating to: information provided to voters concerning proposed constitutional amendments and other statewide referenda. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab207",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16144,7 +16148,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 209 A - Rules Relating to: creating a hazard mitigation revolving loan program, creating a Great Lakes erosion control revolving loan program, providing an exemption from emergency rule procedures, granting rule-making authority, and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab209",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16162,7 +16166,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 215 A - Judiciary Relating to: eliminating the publication requirement for a name change petition seeking to conform an individual’s name with the individual’s gender identity.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab215",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16180,7 +16184,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 216 A - Rules Relating to: the amount and distribution of the real estate transfer fee, grants under the land information program, real property recording notification systems, and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab216",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16198,7 +16202,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 217 A - Enacted into Law Relating to: local government competitive bidding thresholds. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab217",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16216,7 +16220,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 219 A - Enacted into Law Relating to: a tax credit for rail infrastructure modernization. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab219",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16234,7 +16238,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 231 A - Rules Relating to: creating a tax credit for expenses related to film production services and for capital investments made by a film production company, granting rule-making authority, and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab231",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16253,7 +16257,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 232 A - Enacted into Law Relating to: transferring adjudicatory functions for worker’s compensation from the Division of Hearings and Appeals in the Department of Administration to the Department of Workforce Development. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab232",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16271,7 +16275,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 250 A - Rules Relating to: funding for the War Memorial Center and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab250",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16289,7 +16293,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 275 A - Tabled Relating to: challenges to the validity of administrative rules and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab275",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16307,7 +16311,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 290 A - Transportation Relating to: special registration plates to support protecting pollinators and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab290",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16325,7 +16329,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 292 A - Judiciary Relating to: the use of artificial intelligence or other machine assisted translation in court proceedings and of telephone or live audiovisual interpretation in criminal trials. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab292",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16343,7 +16347,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 299 A - Rules Relating to: provision of virtual mental health services for students at certain UW System institutions. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab299",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16361,7 +16365,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 301 A - Health, Aging and Long-Term Care Relating to: grants to mental health clubhouses and making an appropriation. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab301",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16379,7 +16383,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 309 A - Tabled Relating to: immunity for 911 call centers and dispatchers that transfer callers to the national 988 Suicide and Crisis Lifeline.",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab309",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     },
@@ -16397,7 +16401,7 @@
       "status": "2025 Session (REG/ASM/BILL)",
       "summary": "2025 Assembly Bill 312 S - Licensing, Regulatory Reform, State and Federal Affairs Relating to: hours for voting by absentee ballot in person at the office of the municipal clerk or an alternate site. (FE)",
       "url": "https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab312",
-      "data_origin": "live",
+      "data_origin": "cached",
       "lobbying_principals": [],
       "lobbying_count": 0
     }
