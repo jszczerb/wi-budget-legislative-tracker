@@ -11,10 +11,10 @@
   "agency_cursor": 12,
   "page_cursor": 1,
   "completed_years": [],
-  "last_run_utc": "2026-12-24T20:55:03+00:00",
+  "last_run_utc": "2026-12-25T11:03:53+00:00",
   "total_rows": 2028,
-  "status": "in_progress",
+  "status": "endpoint_unreachable",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "FY2026 12/67 agencies processed (+2028 new rows in 265.3s); 6 errors (e.g. 190 - State Fair Park Board: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.).",
+  "last_note": "GET failed: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov', port=443): Read timed out. (read timeout=30). Preserved archive.",
   "total_agencies": 67
 }
