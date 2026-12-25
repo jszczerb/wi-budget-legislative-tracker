@@ -1,0 +1,24 @@
+{
+  "published_slots": {
+    "2026-12-25:morning": {
+      "slug": "christmas-2026-morning-dickens-capitol-square",
+      "date": "2026-12-25",
+      "slot": "morning",
+      "holiday_key": "christmas_day",
+      "holiday_name": "Christmas Day",
+      "headline": "A Capitol Square Carol: Ghosts of Budgets Past, Quiet Present, and January Yet to Come",
+      "themes": "Christmas Morning on the Square: A Wisconsin Carol",
+      "generated_by": "holiday_preseed_christmas_2026",
+      "published_cst": "2026-12-25 08:45 AM CST"
+    }
+  },
+  "history_by_holiday": {
+    "christmas_day": [
+      {
+        "date": "2026-12-25",
+        "slot": "morning",
+        "headline": "A Capitol Square Carol: Ghosts of Budgets Past, Quiet Present, and January Yet to Come"
+      }
+    ]
+  }
+}

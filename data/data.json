@@ -873,6 +873,56 @@
   ],
   "special_reports": [
     {
+      "slug": "christmas-2026-morning-dickens-capitol-square",
+      "date": "2026-12-25",
+      "category": "Holiday Edition",
+      "subject": "Christmas Morning on the Square: A Wisconsin Carol",
+      "headline": "A Capitol Square Carol: Ghosts of Budgets Past, Quiet Present, and January Yet to Come",
+      "subhead": "On a hushed December morning in Madison, even the marble dome pauses to wish Wisconsin a Merry Christmas.",
+      "sections": [
+        {
+          "heading": "Stave I: The Quietest Ledger in Madison",
+          "paragraphs": [
+            "First, to be plain with you: the Capitol Square is dead quiet this morning, and for once, nobody is issuing a rebuttal. Frost clings to the granite steps like stubborn footnotes on an omnibus memo. Down King Street, the coffee shops have pulled their chairs onto the tables, the lobbyists have surrendered their lanyards to the coat hook, and the Wisconsin State Capitol dome rises cleanly against a pale winter sky.",
+            "If Charles Dickens had ever stepped off a morning stagecoach onto East Mifflin Street in late December, he would have smiled at the scene. Madison is a city of ledgers, hearings, and polite handshakes, yet on Christmas morning even the sharpest pens in Dane County rest inside their drawers. No motion papers rustle in the hallways. No press office is demanding an immediate quote before noon."
+          ]
+        },
+        {
+          "heading": "Stave II: Three Visitors in the Rotunda",
+          "paragraphs": [
+            "Imagine, if you will, taking a slow turn beneath the grand mural before the rest of the town wakes. The Spirit of Sessions Past drifts softly past the brass doors, carrying old hearing schedules, late-night floor rolls, and tall stacks of green amendment sheets that once felt urgent enough to shake the chandeliers. Seen in the calm light of December 25, most of those fierce exchanges look smaller, humbler, and distinctly human.",
+            "The Spirit of the Present asks far less. It points simply toward the lit parlor windows across Wisconsin: kitchen tables in Hartford, farmhouses outside Rubicon, snow-dusted porches along Lake Superior, and warm living rooms from Eau Claire to Green Bay. Here are neighbors trading butter cookies, calling distant cousins, and agreeing, at least until Tuesday, that the world can manage itself for twenty-four hours.",
+            "Then lingers the Spirit of January Yet to Come, quiet and patient on the north terrace. It says nothing about who will hold the gavel or which bill earns the first public hearing. It reminds us only that a fresh calendar arrives in ten days, and that good stewardship begins with clear eyes, steady nerves, and a measure of goodwill toward the people sitting across the aisle."
+          ]
+        },
+        {
+          "heading": "Stave III: To Every Reader Across the Badger State",
+          "paragraphs": [
+            "It is easy, covering state government day after day, to mistake volume for importance and heat for light. Holidays do us the rare civic favor of turning the volume all the way down. They remind reporters, lawmakers, agency clerks, and citizens alike that the whole enterprise exists for ordinary lives lived far from the hearing room.",
+            "So close the binder for today, pour something warm, and forgive yourself for leaving the email tab untouched until tomorrow. From our desk on King Street to every corner of Wisconsin, we wish you a bright, restful, and genuinely Merry Christmas."
+          ]
+        }
+      ],
+      "paragraphs": [
+        "First, to be plain with you: the Capitol Square is dead quiet this morning, and for once, nobody is issuing a rebuttal. Frost clings to the granite steps like stubborn footnotes on an omnibus memo. Down King Street, the coffee shops have pulled their chairs onto the tables, the lobbyists have surrendered their lanyards to the coat hook, and the Wisconsin State Capitol dome rises cleanly against a pale winter sky.",
+        "If Charles Dickens had ever stepped off a morning stagecoach onto East Mifflin Street in late December, he would have smiled at the scene. Madison is a city of ledgers, hearings, and polite handshakes, yet on Christmas morning even the sharpest pens in Dane County rest inside their drawers. No motion papers rustle in the hallways. No press office is demanding an immediate quote before noon.",
+        "Imagine, if you will, taking a slow turn beneath the grand mural before the rest of the town wakes. The Spirit of Sessions Past drifts softly past the brass doors, carrying old hearing schedules, late-night floor rolls, and tall stacks of green amendment sheets that once felt urgent enough to shake the chandeliers. Seen in the calm light of December 25, most of those fierce exchanges look smaller, humbler, and distinctly human.",
+        "The Spirit of the Present asks far less. It points simply toward the lit parlor windows across Wisconsin: kitchen tables in Hartford, farmhouses outside Rubicon, snow-dusted porches along Lake Superior, and warm living rooms from Eau Claire to Green Bay. Here are neighbors trading butter cookies, calling distant cousins, and agreeing, at least until Tuesday, that the world can manage itself for twenty-four hours.",
+        "Then lingers the Spirit of January Yet to Come, quiet and patient on the north terrace. It says nothing about who will hold the gavel or which bill earns the first public hearing. It reminds us only that a fresh calendar arrives in ten days, and that good stewardship begins with clear eyes, steady nerves, and a measure of goodwill toward the people sitting across the aisle.",
+        "It is easy, covering state government day after day, to mistake volume for importance and heat for light. Holidays do us the rare civic favor of turning the volume all the way down. They remind reporters, lawmakers, agency clerks, and citizens alike that the whole enterprise exists for ordinary lives lived far from the hearing room.",
+        "So close the binder for today, pour something warm, and forgive yourself for leaving the email tab untouched until tomorrow. From our desk on King Street to every corner of Wisconsin, we wish you a bright, restful, and genuinely Merry Christmas."
+      ],
+      "bottom_line": "Even the loudest square in Wisconsin keeps one silent morning a year. Merry Christmas from The King Street Desk.",
+      "source_urls": [],
+      "generated_by": "holiday_preseed_christmas_2026",
+      "is_cabinet_change": false,
+      "is_holiday_edition": true,
+      "holiday_key": "christmas_day",
+      "holiday_name": "Christmas Day",
+      "holiday_slot": "morning",
+      "published_cst": "2026-12-25 08:45 AM CST"
+    },
+    {
       "slug": "governor-updates-press-release-gov-evers-delivers-over-12-bill",
       "date": "2026-12-24",
       "category": "Cabinet & Transition",
