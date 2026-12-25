@@ -1,0 +1,123 @@
+name: Annual Holiday Routine (The King Street Desk)
+
+on:
+  schedule:
+    # Covers 7:00 AM, 10:30 AM, 1:30 PM, and 5:30 PM in both CST and CDT (fast exit on non-holidays)
+    - cron: "5 12,13,15,16,18,19,22,23 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Optional slot override (morning, midday, afternoon, evening)"
+        required: false
+        default: ""
+      date:
+        description: "Optional ISO datetime override (America/Chicago) for testing"
+        required: false
+        default: ""
+      dry_run:
+        description: "Generate without writing JSON files (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wi-tracker-update
+  cancel-in-progress: false
+
+jobs:
+  holiday-dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Fast holiday check (exits in <1s on non-holidays)
+        id: check
+        run: |
+          pip install --quiet tzdata requests
+          DATE_ARG=""
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            DATE_ARG="--date ${{ github.event.inputs.date }}"
+          fi
+          SLOT_ARG=""
+          if [ -n "${{ github.event.inputs.slot }}" ]; then
+            SLOT_ARG="--slot ${{ github.event.inputs.slot }}"
+          fi
+          OUT="$(python scripts/holiday_routine.py --check-only --data data/data.json --archive data/article_archive.json --state data/holiday_state.json $DATE_ARG $SLOT_ARG)"
+          echo "$OUT"
+          DUE_COUNT="$(python -c 'import json,sys; d=json.loads(sys.stdin.read()); print(len(d.get("due_slots") or []))' <<< "$OUT")"
+          echo "due_count=$DUE_COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: Publish due Holiday Edition slots
+        if: steps.check.outputs.due_count != '0'
+        env:
+          PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+        run: |
+          EXTRA=""
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            EXTRA="$EXTRA --date ${{ github.event.inputs.date }}"
+          fi
+          if [ -n "${{ github.event.inputs.slot }}" ]; then
+            EXTRA="$EXTRA --slot ${{ github.event.inputs.slot }}"
+          fi
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            EXTRA="$EXTRA --dry-run"
+          fi
+          python -u scripts/holiday_routine.py --data data/data.json --archive data/article_archive.json --state data/holiday_state.json $EXTRA
+
+      - name: Commit & push updated Holiday Editions (conflict-proof)
+        if: steps.check.outputs.due_count != '0' && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          CANDIDATES="data/holiday_state.json data/article_archive.json data/data.json"
+          EXISTING=""
+          for f in $CANDIDATES; do
+            if [ -f "$f" ]; then
+              EXISTING="$EXISTING $f"
+            fi
+          done
+          if [ -z "$EXISTING" ] || ! git status --porcelain -- $EXISTING | grep -q .; then
+            echo "No holiday changes to commit."
+            exit 0
+          fi
+          mkdir -p /tmp/wi_hol_fresh
+          for f in $EXISTING; do
+            cp -f "$f" "/tmp/wi_hol_fresh/$(basename "$f")"
+          done
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout -f -B main origin/main
+            mkdir -p data
+            TO_ADD=""
+            for f in $EXISTING; do
+              b="$(basename "$f")"
+              if [ -f "/tmp/wi_hol_fresh/$b" ]; then
+                cp -f "/tmp/wi_hol_fresh/$b" "$f"
+                TO_ADD="$TO_ADD $f"
+              fi
+            done
+            if [ -n "$TO_ADD" ] && git status --porcelain -- $TO_ADD | grep -q .; then
+              git add -- $TO_ADD
+              git commit -m "chore(holiday): publish Holiday Edition dispatch [$(date -u +'%Y-%m-%d %H:%M UTC')]"
+              if git push origin main; then
+                echo "Pushed Holiday Edition on attempt $attempt."
+                break
+              fi
+              echo "Push race on attempt $attempt; retrying against latest origin/main..."
+              sleep 3
+            else
+              echo "No holiday diff after syncing; skipping commit."
+              break
+            fi
+          done

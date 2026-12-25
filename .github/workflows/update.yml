@@ -70,6 +70,14 @@ jobs:
           fi
           python -u scraper.py $ARGS
 
+      - name: Run Holiday Routine check (v7.9.25)
+        env:
+          PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+        run: |
+          python -u scripts/holiday_routine.py --data data/data.json --archive data/article_archive.json --state data/holiday_state.json
+
       - name: Print source diagnostics summary (v7.9.18)
         run: |
           python - << 'PY'
@@ -108,9 +116,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git status --porcelain data/data.json data/article_archive.json data/article_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries | grep -q .; then
+          if git status --porcelain data/data.json data/article_archive.json data/article_state.json data/holiday_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries | grep -q .; then
             mkdir -p /tmp/wi_fresh_data
-            cp -f data/data.json data/article_archive.json data/article_state.json data/lab_archive_cache.json /tmp/wi_fresh_data/ 2>/dev/null || true
+            cp -f data/data.json data/article_archive.json data/article_state.json data/holiday_state.json data/lab_archive_cache.json /tmp/wi_fresh_data/ 2>/dev/null || true
             rm -rf /tmp/wi_fresh_dash && mkdir -p /tmp/wi_fresh_dash
             cp -rf data/budget_dashboards/. /tmp/wi_fresh_dash/ 2>/dev/null || true
             rm -rf /tmp/wi_fresh_lab && mkdir -p /tmp/wi_fresh_lab
@@ -122,8 +130,8 @@ jobs:
               mkdir -p data/budget_dashboards data/lab_summaries
               cp -rf /tmp/wi_fresh_dash/. data/budget_dashboards/ 2>/dev/null || true
               cp -rf /tmp/wi_fresh_lab/. data/lab_summaries/ 2>/dev/null || true
-              if git status --porcelain data/data.json data/article_archive.json data/article_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries | grep -q .; then
-                git add data/data.json data/article_archive.json data/article_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries
+              if git status --porcelain data/data.json data/article_archive.json data/article_state.json data/holiday_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries | grep -q .; then
+                git add data/data.json data/article_archive.json data/article_state.json data/holiday_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries
                 git commit -m "chore(data): refresh WI budget & legislative tracker [$(date -u +'%Y-%m-%d %H:%M UTC')]"
                 if git push origin main; then
                   echo "Pushed fresh data on attempt $attempt."
