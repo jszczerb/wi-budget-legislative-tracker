@@ -112,38 +112,53 @@ jobs:
                   print("   sample_unmatched_hrefs:", samples[:5])
           PY
 
-      - name: Commit and push updated data.json if changed
+      - name: Commit and push updated data.json if changed (conflict-proof)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git status --porcelain data/data.json data/article_archive.json data/article_state.json data/holiday_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries | grep -q .; then
-            mkdir -p /tmp/wi_fresh_data
-            cp -f data/data.json data/article_archive.json data/article_state.json data/holiday_state.json data/lab_archive_cache.json /tmp/wi_fresh_data/ 2>/dev/null || true
-            rm -rf /tmp/wi_fresh_dash && mkdir -p /tmp/wi_fresh_dash
-            cp -rf data/budget_dashboards/. /tmp/wi_fresh_dash/ 2>/dev/null || true
-            rm -rf /tmp/wi_fresh_lab && mkdir -p /tmp/wi_fresh_lab
-            cp -rf data/lab_summaries/. /tmp/wi_fresh_lab/ 2>/dev/null || true
-            for attempt in 1 2 3; do
-              git fetch origin main
-              git checkout -f -B main origin/main
-              cp -f /tmp/wi_fresh_data/*.json data/ 2>/dev/null || true
-              mkdir -p data/budget_dashboards data/lab_summaries
-              cp -rf /tmp/wi_fresh_dash/. data/budget_dashboards/ 2>/dev/null || true
-              cp -rf /tmp/wi_fresh_lab/. data/lab_summaries/ 2>/dev/null || true
-              if git status --porcelain data/data.json data/article_archive.json data/article_state.json data/holiday_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries | grep -q .; then
-                git add data/data.json data/article_archive.json data/article_state.json data/holiday_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries
-                git commit -m "chore(data): refresh WI budget & legislative tracker [$(date -u +'%Y-%m-%d %H:%M UTC')]"
-                if git push origin main; then
-                  echo "Pushed fresh data on attempt $attempt."
-                  break
-                fi
-                echo "Push race on attempt $attempt; retrying against latest origin/main..."
-                sleep 3
-              else
-                echo "No data diff after syncing with origin/main; skipping commit."
-                break
+          CANDIDATES="data/data.json data/article_archive.json data/article_state.json data/holiday_state.json data/lab_archive_cache.json data/budget_dashboards data/lab_summaries"
+          EXISTING=""
+          for p in $CANDIDATES; do
+            if [ -e "$p" ]; then
+              EXISTING="$EXISTING $p"
+            fi
+          done
+          if [ -z "$EXISTING" ] || ! git status --porcelain -- $EXISTING | grep -q .; then
+            echo "No changes to data/data.json; skipping commit."
+            exit 0
+          fi
+          rm -rf /tmp/wi_fresh_data && mkdir -p /tmp/wi_fresh_data
+          for f in data/data.json data/article_archive.json data/article_state.json data/holiday_state.json data/lab_archive_cache.json; do
+            [ -f "$f" ] && cp -f "$f" /tmp/wi_fresh_data/ || true
+          done
+          rm -rf /tmp/wi_fresh_dash && mkdir -p /tmp/wi_fresh_dash
+          cp -rf data/budget_dashboards/. /tmp/wi_fresh_dash/ 2>/dev/null || true
+          rm -rf /tmp/wi_fresh_lab && mkdir -p /tmp/wi_fresh_lab
+          cp -rf data/lab_summaries/. /tmp/wi_fresh_lab/ 2>/dev/null || true
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout -f -B main origin/main
+            mkdir -p data data/budget_dashboards data/lab_summaries
+            cp -f /tmp/wi_fresh_data/*.json data/ 2>/dev/null || true
+            cp -rf /tmp/wi_fresh_dash/. data/budget_dashboards/ 2>/dev/null || true
+            cp -rf /tmp/wi_fresh_lab/. data/lab_summaries/ 2>/dev/null || true
+            TO_ADD=""
+            for p in $CANDIDATES; do
+              if [ -e "$p" ]; then
+                TO_ADD="$TO_ADD $p"
               fi
             done
-          else
-            echo "No changes to data/data.json; skipping commit."
-          fi
+            if [ -n "$TO_ADD" ] && git status --porcelain -- $TO_ADD | grep -q .; then
+              git add -- $TO_ADD
+              git commit -m "chore(data): refresh WI budget & legislative tracker [$(date -u +'%Y-%m-%d %H:%M UTC')]"
+              if git push origin main; then
+                echo "Pushed fresh data on attempt $attempt."
+                break
+              fi
+              echo "Push race on attempt $attempt; retrying against latest origin/main..."
+              sleep 3
+            else
+              echo "No data diff after syncing with origin/main; skipping commit."
+              break
+            fi
+          done
