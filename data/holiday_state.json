@@ -21,6 +21,17 @@
       "themes": "WisDOT Holiday Airspace and Sleigh-Lane Advisory",
       "generated_by": "holiday_preseed_christmas_2026",
       "published_cst": "2026-12-25 11:53 AM CST"
+    },
+    "2026-12-25:afternoon": {
+      "slug": "christmas-2026-afternoon-lab-north-pole-audit",
+      "date": "2026-12-25",
+      "slot": "afternoon",
+      "holiday_key": "christmas_day",
+      "holiday_name": "Christmas Day",
+      "headline": "Mock Audit Report 26-HO: North Pole Workshop Faces Questions Over Elf Overtime and Cookie Receipts",
+      "themes": "Mock LAB Audit Report 26-HO: North Pole Workshop",
+      "generated_by": "holiday_preseed_christmas_2026",
+      "published_cst": "2026-12-25 05:13 PM CST"
     }
   },
   "history_by_holiday": {
@@ -34,6 +45,11 @@
         "date": "2026-12-25",
         "slot": "midday",
         "headline": "WisDOT Issues Temporary Sleigh-Lane Advisory, Grants Chimney Right-of-Way Through Midnight"
+      },
+      {
+        "date": "2026-12-25",
+        "slot": "afternoon",
+        "headline": "Mock Audit Report 26-HO: North Pole Workshop Faces Questions Over Elf Overtime and Cookie Receipts"
       }
     ]
   }

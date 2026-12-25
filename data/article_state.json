@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-25",
   "first_published_cst": "11:53 AM CST",
-  "last_checked_cst": "11:53 AM CST",
+  "last_checked_cst": "5:13 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -256,10 +256,15 @@
     "bottom_line": "Governor-elect Crowley gets the shiny new cabinet while everyday taxpayers foot the bill for the paperwork, so keep your wallet buttoned up tight until the Joint Legislative Audit Committee finishes checking its list twice.",
     "updates": [],
     "first_published_cst": "11:53 AM CST",
-    "last_checked_cst": "11:53 AM CST",
+    "last_checked_cst": "5:13 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "notice": null
+    "notice": {
+      "type": "no_change",
+      "since_cst": "11:53 AM CST",
+      "message": "No new developments since 11:53 AM CST. Morning edition stands as written.",
+      "target_id": ""
+    }
   }
 }

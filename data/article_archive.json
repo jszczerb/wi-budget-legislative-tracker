@@ -12,7 +12,7 @@
       "bottom_line": "Governor-elect Crowley gets the shiny new cabinet while everyday taxpayers foot the bill for the paperwork, so keep your wallet buttoned up tight until the Joint Legislative Audit Committee finishes checking its list twice.",
       "updates": [],
       "first_published_cst": "11:53 AM CST",
-      "last_checked_cst": "11:53 AM CST",
+      "last_checked_cst": "5:13 PM CST",
       "author_mode": "gemini_api",
       "columnist": "Auggie Kowalski",
       "writing_style": "Velvet Scalpel"
@@ -139,6 +139,52 @@
     }
   ],
   "specials": [
+    {
+      "slug": "christmas-2026-afternoon-lab-north-pole-audit",
+      "date": "2026-12-25",
+      "category": "Holiday Edition",
+      "subject": "Mock LAB Audit Report 26-HO: North Pole Workshop",
+      "headline": "Mock Audit Report 26-HO: North Pole Workshop Faces Questions Over Elf Overtime and Cookie Receipts",
+      "subhead": "Deadpan afternoon review praises on-time delivery rate while flagging an unresolved backlog in the Naughty-or-Nice appeals queue.",
+      "sections": [
+        {
+          "heading": "Executive Overview",
+          "paragraphs": [
+            "Acting in the finest tradition of dry, footnote-rich Wisconsin oversight, The King Street Desk presents Mock Performance Evaluation 26-HO, a purely playful afternoon audit of North Pole Workshop Operations for the 2026 peak season. Auditors commended the organization for achieving a reported 100 percent overnight fulfillment mark across snowy terrain, though they noted the agency declined to share its proprietary chimney-mapping spreadsheet."
+          ]
+        },
+        {
+          "heading": "Selected Findings",
+          "paragraphs": [
+            "Finding 1: Overtime Accruals. Between December 10 and December 24, toy-bench shifts exceeded standard statutory hours across seven out of eight departments. Management attributed the spike to late wish-list amendments submitted after bedtime.",
+            "Finding 2: Cookie and Milk Procurement. Field samplers encountered inconsistent quality standards statewide, ranging from artisanal gingerbread in Madison to suspiciously crumbly store-brand wafers left near Milwaukee.",
+            "Finding 3: Appeals Backlog. Approximately 14,200 petitions seeking reclassification from the Naughty Ledger to the Nice Ledger remain pending review. Most filings cite extenuating sibling circumstances."
+          ]
+        },
+        {
+          "heading": "Agency Response",
+          "paragraphs": [
+            "In a concise two-sentence letter, Santa's Chief of Staff thanked auditors for the feedback, confirmed that cocoa reserves remain fully funded for Fiscal Year 2027, and gently reminded reviewers that auditors themselves are still subject to annual list placement."
+          ]
+        }
+      ],
+      "paragraphs": [
+        "Acting in the finest tradition of dry, footnote-rich Wisconsin oversight, The King Street Desk presents Mock Performance Evaluation 26-HO, a purely playful afternoon audit of North Pole Workshop Operations for the 2026 peak season. Auditors commended the organization for achieving a reported 100 percent overnight fulfillment mark across snowy terrain, though they noted the agency declined to share its proprietary chimney-mapping spreadsheet.",
+        "Finding 1: Overtime Accruals. Between December 10 and December 24, toy-bench shifts exceeded standard statutory hours across seven out of eight departments. Management attributed the spike to late wish-list amendments submitted after bedtime.",
+        "Finding 2: Cookie and Milk Procurement. Field samplers encountered inconsistent quality standards statewide, ranging from artisanal gingerbread in Madison to suspiciously crumbly store-brand wafers left near Milwaukee.",
+        "Finding 3: Appeals Backlog. Approximately 14,200 petitions seeking reclassification from the Naughty Ledger to the Nice Ledger remain pending review. Most filings cite extenuating sibling circumstances.",
+        "In a concise two-sentence letter, Santa's Chief of Staff thanked auditors for the feedback, confirmed that cocoa reserves remain fully funded for Fiscal Year 2027, and gently reminded reviewers that auditors themselves are still subject to annual list placement."
+      ],
+      "bottom_line": "Flawless overnight delivery, questionable cookie variance, and zero appetite to audit the Chief of Staff.",
+      "source_urls": [],
+      "generated_by": "holiday_preseed_christmas_2026",
+      "is_cabinet_change": false,
+      "is_holiday_edition": true,
+      "holiday_key": "christmas_day",
+      "holiday_name": "Christmas Day",
+      "holiday_slot": "afternoon",
+      "published_cst": "2026-12-25 05:13 PM CST"
+    },
     {
       "slug": "christmas-2026-midday-wisdot-sleigh-advisory",
       "date": "2026-12-25",
