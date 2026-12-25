@@ -10,6 +10,17 @@
       "themes": "Christmas Morning on the Square: A Wisconsin Carol",
       "generated_by": "holiday_preseed_christmas_2026",
       "published_cst": "2026-12-25 08:45 AM CST"
+    },
+    "2026-12-25:midday": {
+      "slug": "christmas-2026-midday-wisdot-sleigh-advisory",
+      "date": "2026-12-25",
+      "slot": "midday",
+      "holiday_key": "christmas_day",
+      "holiday_name": "Christmas Day",
+      "headline": "WisDOT Issues Temporary Sleigh-Lane Advisory, Grants Chimney Right-of-Way Through Midnight",
+      "themes": "WisDOT Holiday Airspace and Sleigh-Lane Advisory",
+      "generated_by": "holiday_preseed_christmas_2026",
+      "published_cst": "2026-12-25 11:53 AM CST"
     }
   },
   "history_by_holiday": {
@@ -18,6 +29,11 @@
         "date": "2026-12-25",
         "slot": "morning",
         "headline": "A Capitol Square Carol: Ghosts of Budgets Past, Quiet Present, and January Yet to Come"
+      },
+      {
+        "date": "2026-12-25",
+        "slot": "midday",
+        "headline": "WisDOT Issues Temporary Sleigh-Lane Advisory, Grants Chimney Right-of-Way Through Midnight"
       }
     ]
   }

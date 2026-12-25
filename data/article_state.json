@@ -1,7 +1,7 @@
 {
-  "date_cst": "2026-12-24",
-  "first_published_cst": "11:56 AM CST",
-  "last_checked_cst": "5:21 PM CST",
+  "date_cst": "2026-12-25",
+  "first_published_cst": "11:53 AM CST",
+  "last_checked_cst": "11:53 AM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -245,25 +245,21 @@
     "solicitations:vn-uwmsn-01569-rfb|university of wisconsin madison"
   ],
   "edition": {
-    "date": "2026-12-24",
-    "headline": "Cabinet Shuffles and Farm Wells While Madison Keeps the Lights On for Christmas",
+    "date": "2026-12-25",
+    "headline": "Cabinets, Cash, and Capitol Chaos Just in Time for Christmas",
     "story_paragraphs": [
-      "Here we are on Thursday, December 24, 2026, staring down the barrel of Christmas Eve while the good folks in Madison are still elbow-deep in organizational charts and ledger books. Governor-elect Crowley is busy rolling out the third wave of key cabinet appointments, locking in 14 of 18 agency chairs with eleven fresh faces announced, three trusty carryovers staying put, and four seats still warm waiting on a tenant. Meanwhile, over at the Department of Agriculture, Trade and Consumer Protection, Secretary Romanski is hanging up the boots after decades of public service, leaving a mighty big pair of barn boots to fill as the agency maps out its 2027-29 budget requests alongside Financial Institutions and the Insurance Commissioner.",
-      "While the executive branch plays musical chairs, the legislative boneyard is full of ghosts from the 2025-26 session. Assembly Bill 37 got quietly tucked away on the table instead of cutting a break on personalized Gold Star family license plates, while Assembly Bill 40 left school safety grants hanging in the fiscal balance and Assembly Bill 47 hovered over tuition fee remissions for our veterans. Way out in the country, the bureaucratic gears keep grinding away on administrative rules like DHS certification CR 26-060, public notices for Keck Farm groundwater sampling, and a lonely enterprise security procurement request looking for a digital watchdog.",
-      "All of this Capitol brass-polishing and committee shuffling funnels straight down to the folks sitting in the booths at the local supper club ordering the Friday perch fry. When 934 lobbying principals are swarming the halls and the Joint Legislative Audit Committee is hammering out public hearings in room 411 South, you can bet every dollar of the upcoming biennial budget is already spoken for by someone holding a clipboard."
+      "While the rest of the Badger State was untangling string lights on Friday, December 25, 2026, the folks in Madison were busy playing musical chairs with the state's highest offices. Governor-elect Crowley rolled out a fresh batch of key cabinet appointments, locking down 14 of 18 leadership seats while Agriculture, Trade and Consumer Protection Secretary Romanski closed the book on a long run of public service that left the outgoing Evers administration tipping its hat to a legacy of heavy lifting.",
+      "Down in the legislative trenches, the paperwork machine was spinning faster than a polka items at a Kieler wedding. Lawmakers shelved 2025 Assembly Bill 37 regarding Gold Star family license plate fees, while keeping a watchful eye on 2025 Assembly Bill 40 for school safety grants and 2025 Assembly Bill 47 aimed at tuition remissions for our veterans. Meanwhile, state agencies were already sharpening their pencils for the upcoming 2027-29 budget cycle, with the Department of Agriculture, Trade and Consumer Protection, the Department of Financial Institutions, and the Office of the Commissioner of Insurance submitting their ledger wishes.",
+      "This sprawling paper chase eventually finds its way straight to the family checkbook, whether you are filling up a cart in Eau Claire or paying property taxes in Green Bay. With 934 lobbying principals prowling the halls and public notices rolling out for everything from Keck Farm groundwater sampling to enterprise security upgrades, the machinery of state government keeps humming along at taxpayer expense.",
+      "If you want to track where the actual dollars are heading next, circle your calendar for the Joint Legislative Audit Committee public hearing in room 411 South at 9:00 AM, where lawmakers will start digging through the receipts."
     ],
-    "bottom_line": "The politicians get the titles, the lobbyists get the ear, and the taxpayers get the bill before the gravy even cools.",
+    "bottom_line": "Governor-elect Crowley gets the shiny new cabinet while everyday taxpayers foot the bill for the paperwork, so keep your wallet buttoned up tight until the Joint Legislative Audit Committee finishes checking its list twice.",
     "updates": [],
-    "first_published_cst": "11:56 AM CST",
-    "last_checked_cst": "5:21 PM CST",
+    "first_published_cst": "11:53 AM CST",
+    "last_checked_cst": "11:53 AM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "notice": {
-      "type": "no_change",
-      "since_cst": "11:56 AM CST",
-      "message": "No new developments since 11:56 AM CST. Morning edition stands as written.",
-      "target_id": ""
-    }
+    "notice": null
   }
 }

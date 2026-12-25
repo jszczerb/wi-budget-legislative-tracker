@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-25",
+      "headline": "Cabinets, Cash, and Capitol Chaos Just in Time for Christmas",
+      "story_paragraphs": [
+        "While the rest of the Badger State was untangling string lights on Friday, December 25, 2026, the folks in Madison were busy playing musical chairs with the state's highest offices. Governor-elect Crowley rolled out a fresh batch of key cabinet appointments, locking down 14 of 18 leadership seats while Agriculture, Trade and Consumer Protection Secretary Romanski closed the book on a long run of public service that left the outgoing Evers administration tipping its hat to a legacy of heavy lifting.",
+        "Down in the legislative trenches, the paperwork machine was spinning faster than a polka items at a Kieler wedding. Lawmakers shelved 2025 Assembly Bill 37 regarding Gold Star family license plate fees, while keeping a watchful eye on 2025 Assembly Bill 40 for school safety grants and 2025 Assembly Bill 47 aimed at tuition remissions for our veterans. Meanwhile, state agencies were already sharpening their pencils for the upcoming 2027-29 budget cycle, with the Department of Agriculture, Trade and Consumer Protection, the Department of Financial Institutions, and the Office of the Commissioner of Insurance submitting their ledger wishes.",
+        "This sprawling paper chase eventually finds its way straight to the family checkbook, whether you are filling up a cart in Eau Claire or paying property taxes in Green Bay. With 934 lobbying principals prowling the halls and public notices rolling out for everything from Keck Farm groundwater sampling to enterprise security upgrades, the machinery of state government keeps humming along at taxpayer expense.",
+        "If you want to track where the actual dollars are heading next, circle your calendar for the Joint Legislative Audit Committee public hearing in room 411 South at 9:00 AM, where lawmakers will start digging through the receipts."
+      ],
+      "bottom_line": "Governor-elect Crowley gets the shiny new cabinet while everyday taxpayers foot the bill for the paperwork, so keep your wallet buttoned up tight until the Joint Legislative Audit Committee finishes checking its list twice.",
+      "updates": [],
+      "first_published_cst": "11:53 AM CST",
+      "last_checked_cst": "11:53 AM CST",
+      "author_mode": "gemini_api",
+      "columnist": "Auggie Kowalski",
+      "writing_style": "Velvet Scalpel"
+    },
+    {
       "date": "2026-12-24",
       "headline": "Cabinet Shuffles and Farm Wells While Madison Keeps the Lights On for Christmas",
       "story_paragraphs": [
@@ -12,7 +29,6 @@
       "updates": [],
       "first_published_cst": "11:56 AM CST",
       "last_checked_cst": "5:21 PM CST",
-      "author_mode": "gemini_api",
       "columnist": "Auggie Kowalski",
       "writing_style": "Velvet Scalpel"
     },
@@ -123,6 +139,43 @@
     }
   ],
   "specials": [
+    {
+      "slug": "christmas-2026-midday-wisdot-sleigh-advisory",
+      "date": "2026-12-25",
+      "category": "Holiday Edition",
+      "subject": "WisDOT Holiday Airspace and Sleigh-Lane Advisory",
+      "headline": "WisDOT Issues Temporary Sleigh-Lane Advisory, Grants Chimney Right-of-Way Through Midnight",
+      "subhead": "Orange barrels along the Square enter mandatory holiday hibernation while salt sheds report unusually cheerful morale.",
+      "sections": [
+        {
+          "heading": "Airspace and Roof-Clearance Bulletin",
+          "paragraphs": [
+            "In a remarkably brisk midday holiday bulletin, our fictional desk at the Wisconsin Department of Transportation confirmed that all rooftop landing zones statewide have been cleared for seasonal sleigh traffic until midnight. Officials waived routine height-variance paperwork after reviewers concluded that arguing with eight flying reindeer over municipal setback rules would delay morning deliveries well past Green Bay.",
+            "Along Highway 151 and Interstate 94, electronic message boards briefly flashed festive reminders to keep goggles clear of blowing snow and candy canes and avoid passing snowplows carrying suspiciously large sacks of parcels. State salt-shed supervisors reported morale at a twelve-month high, largely because nobody dialed the hotline before 10:00 AM to ask why their driveway had not yet been dusted."
+          ]
+        },
+        {
+          "heading": "Orange Barrel Hibernation Notice",
+          "paragraphs": [
+            "Perhaps the most welcome announcement came from the capital corridor itself: every orange cone and construction barricade within four blocks of Capitol Square has been formally granted a forty-eight-hour holiday pass. Spokespeople declined to promise they would stay tucked away past January, noting with polite bureaucratic realism that spring arrives eventually and concrete remembers grudges."
+          ]
+        }
+      ],
+      "paragraphs": [
+        "In a remarkably brisk midday holiday bulletin, our fictional desk at the Wisconsin Department of Transportation confirmed that all rooftop landing zones statewide have been cleared for seasonal sleigh traffic until midnight. Officials waived routine height-variance paperwork after reviewers concluded that arguing with eight flying reindeer over municipal setback rules would delay morning deliveries well past Green Bay.",
+        "Along Highway 151 and Interstate 94, electronic message boards briefly flashed festive reminders to keep goggles clear of blowing snow and candy canes and avoid passing snowplows carrying suspiciously large sacks of parcels. State salt-shed supervisors reported morale at a twelve-month high, largely because nobody dialed the hotline before 10:00 AM to ask why their driveway had not yet been dusted.",
+        "Perhaps the most welcome announcement came from the capital corridor itself: every orange cone and construction barricade within four blocks of Capitol Square has been formally granted a forty-eight-hour holiday pass. Spokespeople declined to promise they would stay tucked away past January, noting with polite bureaucratic realism that spring arrives eventually and concrete remembers grudges."
+      ],
+      "bottom_line": "Clear skies, calm plows, and forty-eight hours of barrel peace. Safe travels across Wisconsin.",
+      "source_urls": [],
+      "generated_by": "holiday_preseed_christmas_2026",
+      "is_cabinet_change": false,
+      "is_holiday_edition": true,
+      "holiday_key": "christmas_day",
+      "holiday_name": "Christmas Day",
+      "holiday_slot": "midday",
+      "published_cst": "2026-12-25 11:53 AM CST"
+    },
     {
       "slug": "christmas-2026-morning-dickens-capitol-square",
       "date": "2026-12-25",
