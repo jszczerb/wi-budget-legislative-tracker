@@ -11,10 +11,10 @@
   "agency_cursor": 24,
   "page_cursor": 1,
   "completed_years": [],
-  "last_run_utc": "2026-12-25T20:54:00+00:00",
+  "last_run_utc": "2026-12-26T10:35:22+00:00",
   "total_rows": 4644,
-  "status": "in_progress",
+  "status": "endpoint_unreachable",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "FY2026 24/67 agencies processed (+4644 new rows in 207.9s); 5 errors (e.g. 370 - Natural Resources, Department of: ReadTimeout: HTTPSConnectionPool(host='o).",
+  "last_note": "GET failed: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov', port=443): Read timed out. (read timeout=30). Preserved archive.",
   "total_agencies": 67
 }
