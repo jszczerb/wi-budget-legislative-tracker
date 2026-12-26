@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2026-12-26",
+      "headline": "Madison Plays Musical Chairs While the Cheese Curds Sizzle",
+      "story_paragraphs": [
+        "December rolled into Wisconsin with the kind of frosty snap that makes your nose hair freeze instantly, and down in Madison, the political chessboard is looking remarkably crowded. Governor-elect Crowley is busy stacking the deck for the 2027-29 budget cycle, locking down 14 of 18 cabinet chairs by late December 2026. This includes 11 fresh announcements alongside three trusty carryovers, while DATCP Secretary Romanski finally hung up his hat after decades of public service, leaving a legacy that smells faintly of silo sealant and bureaucratic endurance.",
+        "While the executive branch plays executive musical chairs, the legislative workshop is collecting dust and good intentions. Lawmakers recently slammed the brakes on 2025 Assembly Bill 37 relating to personalized registration plate fees for Gold Star families, leaving it tabled alongside school safety grants in 2025 Assembly Bill 40. Meanwhile, veterans looking at the fine print of 2025 Assembly Bill 47 are still waiting on tuition and fee remission promises to actually clear the runway, stretching all the way back to the shadow of 2025 Wisconsin Act 192.",
+        "Follow the paper trail and you will find state agencies sharpening their pencils for the upcoming biennium. Agriculture, Trade and Consumer Protection filed budget request 115, tagging along with Financial Institutions request 144 and the Office of the Commissioner of Insurance request 145. Down in the trenches, 934 lobbying principals are buzzing around the Capitol like June bugs on a screen door, while the Joint Legislative Audit Committee preps its gavel for a bright and early 9:00 AM public hearing in room 411 South.",
+        "Out in the counties, the bills always find the local pocketbook whether Madison finishes its homework or not. Between enterprise security system upgrades and Keck Farm groundwater and potable well sampling services making the public notice columns, taxpayers are funding the whole circus. Even as administrative rules like DHS CR 26-060 drop to police lead removal, the average folks from Eau Claire to Milwaukee are left footing the administrative bar tab while waiting to see if any actual reforms survive the Friday fish fry."
+      ],
+      "bottom_line": "The state cabinet is getting a fresh coat of paint while your property taxes pay for the rollers, so keep one hand on your wallet and the other on a brandy old fashioned.",
+      "updates": [],
+      "first_published_cst": "11:06 AM CST",
+      "last_checked_cst": "11:06 AM CST",
+      "author_mode": "gemini_api",
+      "columnist": "Auggie Kowalski",
+      "writing_style": "Velvet Scalpel"
+    },
+    {
       "date": "2026-12-25",
       "headline": "Cabinets, Cash, and Capitol Chaos Just in Time for Christmas",
       "story_paragraphs": [
@@ -13,7 +30,6 @@
       "updates": [],
       "first_published_cst": "11:53 AM CST",
       "last_checked_cst": "9:07 PM CST",
-      "author_mode": "gemini_api",
       "columnist": "Auggie Kowalski",
       "writing_style": "Velvet Scalpel"
     },
@@ -139,6 +155,29 @@
     }
   ],
   "specials": [
+    {
+      "slug": "governor-updates-press-release-gov-evers-concludes-final-state",
+      "date": "2026-12-26",
+      "category": "Cabinet & Transition",
+      "subject": "Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building Commission Approves $90 Milli",
+      "headline": "Evers Wraps Building Commission Chairmanship With $90 Million in Final Approvals",
+      "subhead": "Governor Tony Evers chaired his final State Building Commission meeting on December 18, 2026, approving roughly $90 million in state infrastructure and repair projects.",
+      "paragraphs": [
+        "MADISON , State government in Wisconsin rarely moves without someone grumbling about the price tag, but the State Building Commission managed to wrap up its latest round of business on December 18, 2026, with a clear consensus and about $90 million in approved projects. For Governor Tony Evers, this gathering carried an extra layer of ceremony as he led the panel for the very last time as its chair.",
+        "The approved funding targets a mix of university upgrades and public asset repairs scattered across various corners of the state. It marks the conclusion of an eight-year stretch where Evers oversaw the commission's capital budgeting priorities. As he stepped down from the seat, the governor used the moment to offer a parting word of advice to the lawmakers and members who will inherit the table.",
+        "\"Moving forward, the Building Commission must continue to be a place where good things get done without partisan disagreement and deadlock,\" Evers said in the release detailing the meeting. He emphasized that spending money on basic upkeep is supposed to protect public dollars down the road, arguing that infrastructure maintenance is too vital to get bogged down by political friction.",
+        "Supporters of the commission's work point out that these packages do the unglamorous plumbing and patching required to keep state operations running without emergency panic buttons. Fixing roofs and upgrading heating systems is a practical way to prevent small repair bills from swelling into six-figure crises next winter, saving taxpayers from footing even larger bills later on.",
+        "On the flip side, fiscal hawks and skeptical taxpayers frequently eye any multi-million dollar capital spending bill with a healthy dose of side-eye, asking whether every single line item is truly urgent or if Madison is simply polishing the brass before a transition. While the commission operates with bipartisan membership, watchdogs generally want proof that these projects are lean and necessary rather than a wish list getting rushed through the door.",
+        "The specific highlights of this final $90 million batch include a land transfer between the city of Superior and UW-Superior to clear up municipal maintenance standards and utility assets. The commission also authorized four projects under the 2025-27 Minor Facilities Renewal Program. Those initiatives cover roof and exterior envelope repairs at UW-Stout Polytechnic and UW-Milwaukee, interior renovations at UW-Platteville's Karrmann Library, and field upgrades at UW-Superior to meet NCAA compliance for baseball and softball.",
+        "Beyond the university campuses, the package greenlit 17 separate maintenance and repair tasks spread across 12 different counties. These touch agencies ranging from the Wisconsin Departments of Administration, Health Services, Military Affairs, Natural Resources, Transportation, and Veterans Affairs, down to the Wisconsin Historical Society and the broader UW System.",
+        "The panel executing these final votes under Evers' leadership includes State Senators Brad Pfaff, Mary Felzkowski, and André Jacque, along with State Representatives Jill Billings, Rob Swearingen, and Robert Wittke, plus citizen member Barb Worcester. With Evers clearing out his desk as chair, the attention now shifts to how this bipartisan mix of lawmakers will manage the state's brick-and-mortar ledger when the next capital budget cycle rolls around."
+      ],
+      "bottom_line": "Watch for the next State Building Commission calendar and legislative committee assignments to see who takes the gavel and how the 2025-27 capital budget priorities shape up under new leadership.",
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/WIGOV/bulletins/436cda6"
+      ],
+      "generated_by": "gemini_api"
+    },
     {
       "slug": "christmas-2026-evening-night-after-finance",
       "date": "2026-12-25",
