@@ -1,6 +1,6 @@
 {
   "version": "7.9.24",
-  "generated_at_utc": "2026-12-25T20:54:00+00:00",
+  "generated_at_utc": "2026-12-26T19:45:02+00:00",
   "data_origin": "live",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
   "crawl_state": {
@@ -12,609 +12,603 @@
       2023,
       2022
     ],
-    "agency_cursor": 24,
+    "agency_cursor": 36,
     "total_agencies": 67,
     "completed_years": [],
-    "total_rows": 4644,
+    "total_rows": 4356,
     "status": "in_progress",
-    "last_run_utc": "2026-12-25T20:54:00+00:00",
-    "last_note": "FY2026 24/67 agencies processed (+4644 new rows in 207.9s); 5 errors (e.g. 370 - Natural Resources, Department of: ReadTimeout: HTTPSConnectionPool(host='o)."
+    "last_run_utc": "2026-12-26T19:45:02+00:00",
+    "last_note": "FY2026 36/67 agencies processed (+4356 new rows in 234.4s); 6 errors (e.g. 435 - Health Services, Department of: ReadTimeout: HTTPSConnectionPool(host='ope)."
   },
   "totals": {
-    "rows": 4644,
-    "spend": 2169891277113.23,
+    "rows": 4356,
+    "spend": 669149820718.95,
     "lobbying_vendor_matches": 0
   },
   "by_fiscal_year": [
     {
       "fiscal_year": 2026,
-      "rows": 1548,
-      "total_amount": 720283420405.41
+      "rows": 1452,
+      "total_amount": 245113324517.39
     },
     {
       "fiscal_year": 2025,
-      "rows": 1548,
-      "total_amount": 730542657845.48
+      "rows": 1452,
+      "total_amount": 215346092497.77
     },
     {
       "fiscal_year": 2024,
-      "rows": 1548,
-      "total_amount": 719065198862.34
+      "rows": 1452,
+      "total_amount": 208690403703.79
     }
   ],
   "by_agency": [
     {
-      "agency_code": "DPI",
-      "rows": 1464,
-      "total_amount": 1150297506777.47,
+      "agency_code": "DOT",
+      "rows": 2616,
+      "total_amount": 442946418839.18,
       "is_focus": true
     },
     {
-      "agency_code": "UW System",
-      "rows": 1932,
-      "total_amount": 938595356649.44,
+      "agency_code": "DOC",
+      "rows": 1416,
+      "total_amount": 225868514249.78,
       "is_focus": true
     },
     {
-      "agency_code": "292 - Wisconsin Technical College System",
-      "rows": 456,
-      "total_amount": 72365990900.04,
+      "agency_code": "433 - Child Abuse and Neglect Prevention",
+      "rows": 144,
+      "total_amount": 231179230.44,
       "is_focus": false
     },
     {
-      "agency_code": "320 - Environmental Improvement Program",
-      "rows": 96,
-      "total_amount": 4336615414.64,
+      "agency_code": "432 - Board on Aging and Long-Term Care",
+      "rows": 72,
+      "total_amount": 61511784.32,
       "is_focus": false
     },
     {
-      "agency_code": "245 - Historical Society",
-      "rows": 576,
-      "total_amount": 3877934388.72,
+      "agency_code": "427 - Labor and Industry Review Commissi",
+      "rows": 72,
+      "total_amount": 32810518.32,
       "is_focus": false
     },
     {
-      "agency_code": "250 - Medical College of Wisconsin",
-      "rows": 96,
-      "total_amount": 416338452.08,
-      "is_focus": false
-    },
-    {
-      "agency_code": "360 - Lower Wisconsin State Riverway Boa",
-      "rows": 24,
-      "total_amount": 1534530.84,
+      "agency_code": "425 - Employment Relations Commission",
+      "rows": 36,
+      "total_amount": 9386096.91,
       "is_focus": false
     }
   ],
   "by_category": [
     {
-      "category": "Fund GPR",
-      "rows": 1164,
-      "total_amount": 1304089951888.08
+      "category": "Fund SEG",
+      "rows": 2232,
+      "total_amount": 313597780832.75
     },
     {
       "category": "Fund PR",
-      "rows": 756,
-      "total_amount": 396745310630.97
+      "rows": 984,
+      "total_amount": 179451950857.86
     },
     {
-      "category": "Fund SEG",
-      "rows": 2196,
-      "total_amount": 362703166446.64
+      "category": "Fund GPR",
+      "rows": 408,
+      "total_amount": 86846283038.57
     },
     {
       "category": "Fund FED",
-      "rows": 228,
-      "total_amount": 92973561251.64
+      "rows": 360,
+      "total_amount": 77284324009.41
     },
     {
       "category": "Fund CLR",
-      "rows": 216,
-      "total_amount": 9068546416.86
+      "rows": 336,
+      "total_amount": 10813308321.2
     },
     {
       "category": "Fund CUST",
-      "rows": 84,
-      "total_amount": 4310740479.04
+      "rows": 36,
+      "total_amount": 1156173659.16
     }
   ],
   "top_vendors": [
     {
-      "vendor": "Aids for local educational programming",
-      "agency_code": "DPI",
-      "category": "Fund GPR",
-      "is_it": true,
-      "tx_count": 432,
-      "total_amount": 963420290389.44,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "University education, research and public service",
-      "agency_code": "UW System",
-      "category": "Fund GPR",
-      "is_it": true,
-      "tx_count": 156,
-      "total_amount": 311529003857.76,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "University education, research and public service",
-      "agency_code": "UW System",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 120,
-      "total_amount": 239637695275.2,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "University education, research and public service",
-      "agency_code": "UW System",
+      "vendor": "State highway facilities",
+      "agency_code": "DOT",
       "category": "Fund SEG",
       "is_it": true,
-      "tx_count": 96,
-      "total_amount": 191710156220.16,
+      "tx_count": 324,
+      "total_amount": 158482866200.4,
       "lobbying_principal": null
     },
     {
-      "vendor": "Aids for local educational programming",
-      "agency_code": "DPI",
+      "vendor": "Adult correctional services",
+      "agency_code": "DOC",
       "category": "Fund PR",
       "is_it": false,
-      "tx_count": 48,
-      "total_amount": 107046698932.16,
+      "tx_count": 300,
+      "total_amount": 127503286848.25,
       "lobbying_principal": null
     },
     {
-      "vendor": "University education, research and public service",
-      "agency_code": "UW System",
-      "category": "Fund FED",
-      "is_it": false,
-      "tx_count": 24,
-      "total_amount": 47927539055.04,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Technical college system",
-      "agency_code": "292 - Wisconsin Technical College System",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 240,
-      "total_amount": 38087363631.6,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Aids for local educational programming",
-      "agency_code": "DPI",
-      "category": "Fund FED",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 26761674733.04,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Aids for local educational programming",
-      "agency_code": "DPI",
-      "category": "Fund SEG",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 26761674733.04,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Technical college system",
-      "agency_code": "292 - Wisconsin Technical College System",
-      "category": "Fund FED",
-      "is_it": false,
-      "tx_count": 96,
-      "total_amount": 15234945452.64,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Technical college system",
-      "agency_code": "292 - Wisconsin Technical College System",
+      "vendor": "Adult correctional services",
+      "agency_code": "DOC",
       "category": "Fund GPR",
       "is_it": false,
-      "tx_count": 96,
-      "total_amount": 15234945452.64,
+      "tx_count": 168,
+      "total_amount": 71401840635.02,
       "lobbying_principal": null
     },
     {
-      "vendor": "Educational leadership",
-      "agency_code": "DPI",
-      "category": "Fund PR",
+      "vendor": "Local transportation assistance",
+      "agency_code": "DOT",
+      "category": "Fund SEG",
+      "is_it": false,
+      "tx_count": 480,
+      "total_amount": 70617667196.0,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "State highway facilities",
+      "agency_code": "DOT",
+      "category": "Fund FED",
+      "is_it": true,
+      "tx_count": 96,
+      "total_amount": 46957886281.6,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Aids",
+      "agency_code": "DOT",
+      "category": "Fund SEG",
       "is_it": true,
       "tx_count": 228,
-      "total_amount": 10362562262.77,
+      "total_amount": 42409740698.49,
       "lobbying_principal": null
     },
     {
-      "vendor": "Educational leadership",
-      "agency_code": "DPI",
-      "category": "Fund GPR",
-      "is_it": true,
-      "tx_count": 180,
-      "total_amount": 8180970207.45,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Aids to libraries, individuals and organizations",
-      "agency_code": "DPI",
-      "category": "Fund GPR",
+      "vendor": "Motor vehicle services and enforcement",
+      "agency_code": "DOT",
+      "category": "Fund PR",
       "is_it": false,
-      "tx_count": 144,
-      "total_amount": 3773635978.32,
+      "tx_count": 312,
+      "total_amount": 24119015452.74,
       "lobbying_principal": null
     },
     {
-      "vendor": "908 - CLEARING INDIRECT COST",
-      "agency_code": "292 - Wisconsin Technical College System",
-      "category": "Fund CUST",
+      "vendor": "State highway facilities",
+      "agency_code": "DOT",
+      "category": "Fund PR",
       "is_it": false,
-      "tx_count": 12,
-      "total_amount": 1904368181.58,
+      "tx_count": 36,
+      "total_amount": 17609207355.6,
       "lobbying_principal": null
     },
     {
-      "vendor": "971 - InterUnit Billing Clearing",
-      "agency_code": "292 - Wisconsin Technical College System",
-      "category": "Fund CLR",
-      "is_it": true,
-      "tx_count": 12,
-      "total_amount": 1904368181.58,
+      "vendor": "Local transportation assistance",
+      "agency_code": "DOT",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 96,
+      "total_amount": 14123533439.2,
       "lobbying_principal": null
     },
     {
-      "vendor": "Aids to libraries, individuals and organizations",
-      "agency_code": "DPI",
-      "category": "Fund SEG",
+      "vendor": "Aids",
+      "agency_code": "DOT",
+      "category": "Fund GPR",
       "is_it": true,
       "tx_count": 48,
-      "total_amount": 1257878659.44,
+      "total_amount": 8928366462.84,
       "lobbying_principal": null
     },
     {
-      "vendor": "285 - University of Wisconsin System",
-      "agency_code": "UW System",
+      "vendor": "Motor vehicle services and enforcement",
+      "agency_code": "DOT",
       "category": "Fund SEG",
       "is_it": false,
-      "tx_count": 12,
-      "total_amount": 1154616892.51,
+      "tx_count": 108,
+      "total_amount": 8348889964.41,
       "lobbying_principal": null
     },
     {
-      "vendor": "902 - 902 - SALES TAX CLEARING",
-      "agency_code": "UW System",
-      "category": "Fund CUST",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 1154616892.51,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "943 - DFD FD Clearing",
-      "agency_code": "UW System",
-      "category": "Fund CLR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 1154616892.51,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "971 - InterUnit Billing Clearing",
-      "agency_code": "UW System",
-      "category": "Fund CLR",
+      "vendor": "General transportation operations",
+      "agency_code": "DOT",
+      "category": "Fund SEG",
       "is_it": true,
-      "tx_count": 12,
-      "total_amount": 1154616892.51,
+      "tx_count": 192,
+      "total_amount": 6976183682.4,
       "lobbying_principal": null
     },
     {
-      "vendor": "990 - REVENUE CLEARING",
-      "agency_code": "UW System",
-      "category": "Fund CLR",
+      "vendor": "Aids",
+      "agency_code": "DOT",
+      "category": "Fund FED",
+      "is_it": true,
+      "tx_count": 36,
+      "total_amount": 6696274847.13,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Aids",
+      "agency_code": "DOT",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 6696274847.13,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Adult correctional services",
+      "agency_code": "DOC",
+      "category": "Fund FED",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 1154616892.51,
+      "total_amount": 5100131473.93,
       "lobbying_principal": null
     },
     {
-      "vendor": "994 - FUNDS DISTRIBUTION CLEARING",
-      "agency_code": "UW System",
-      "category": "Fund CLR",
+      "vendor": "Juvenile correctional services",
+      "agency_code": "DOC",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 144,
+      "total_amount": 3323644006.68,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Debt services",
+      "agency_code": "DOT",
+      "category": "Fund SEG",
+      "is_it": false,
+      "tx_count": 48,
+      "total_amount": 2817842762.12,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Motor vehicle services and enforcement",
+      "agency_code": "DOT",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 2782963321.47,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Debt services",
+      "agency_code": "DOT",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 2113382071.59,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Local transportation assistance",
+      "agency_code": "DOT",
+      "category": "Fund GPR",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 1154616892.51,
+      "total_amount": 1765441679.9,
       "lobbying_principal": null
     },
     {
-      "vendor": "995 - UW Clearing Appropriation",
-      "agency_code": "UW System",
-      "category": "Fund CLR",
+      "vendor": "Juvenile correctional services",
+      "agency_code": "DOC",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 72,
+      "total_amount": 1661822003.34,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "General transportation operations",
+      "agency_code": "DOT",
+      "category": "Fund FED",
+      "is_it": true,
+      "tx_count": 36,
+      "total_amount": 1308034440.45,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Motor vehicle services and enforcement",
+      "agency_code": "DOT",
+      "category": "Fund GPR",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 1154616892.51,
+      "total_amount": 927654440.49,
       "lobbying_principal": null
     },
     {
-      "vendor": "998 - 998 - PAYROLL BOND CLEARING",
-      "agency_code": "UW System",
-      "category": "Fund CLR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 1154616892.51,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "999 - Insurance Loss Receipts - Custody",
-      "agency_code": "UW System",
+      "vendor": "902 - 902-SALES TAX PAYABLE",
+      "agency_code": "DOT",
       "category": "Fund CUST",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 1154616892.51,
+      "total_amount": 583793748.34,
       "lobbying_principal": null
     },
     {
-      "vendor": "AGD - AGENCY FUNDS - DFD ONLY",
-      "agency_code": "UW System",
-      "category": "Fund SEG",
+      "vendor": "905 - 905-LOASCLEARING-HARBOR BF4",
+      "agency_code": "DOT",
+      "category": "Fund CLR",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 1154616892.51,
+      "total_amount": 583793748.34,
       "lobbying_principal": null
     },
     {
-      "vendor": "AGF - AGENCY FUNDING - DUE TO 490",
-      "agency_code": "UW System",
-      "category": "Fund SEG",
+      "vendor": "907 - 907-RAILS-ACQ&IMP-GOBONDS",
+      "agency_code": "DOT",
+      "category": "Fund CLR",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 1154616892.51,
+      "total_amount": 583793748.34,
       "lobbying_principal": null
     },
     {
-      "vendor": "AGF - AGENCY UTILITY - DUE TO 490",
-      "agency_code": "UW System",
-      "category": "Fund SEG",
+      "vendor": "911 - RAIL PASSENGER BONDS-BALANCE S",
+      "agency_code": "DOT",
+      "category": "Fund CLR",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 1154616892.51,
+      "total_amount": 583793748.34,
       "lobbying_principal": null
     },
     {
-      "vendor": "AGF - AGY FUNDS DUE TO BTF-GIFTS",
-      "agency_code": "UW System",
-      "category": "Fund SEG",
+      "vendor": "932 - ZOO INTERCHANGE (GO BONDS)",
+      "agency_code": "DOT",
+      "category": "Fund CLR",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 1154616892.51,
+      "total_amount": 583793748.34,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "933 - HI COST ST HWY BRIDGE GO BONDS",
+      "agency_code": "DOT",
+      "category": "Fund CLR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 583793748.34,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "935 - SHR CONTINGENT BOND (GPR)",
+      "agency_code": "DOT",
+      "category": "Fund CLR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 583793748.34,
       "lobbying_principal": null
     }
   ],
   "sample_rows": [
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | AC | 201 - General equalization aids | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | AQ | 374 - Southeast Wisconsin freeway megaprojects, state fu | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | AD | 213 - Supplemental aid | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | AV | 376 - Southeast Wisconsin freeway megaprojects, local fu | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | AE | 255 - Sparsity aid | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund FED",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | AX | 378 - Southeast Wisconsin freeway megaprojects, federal | FED | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | AQ | 279 - Per pupil aid | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | AX | 378 - Southeast Wisconsin freeway megaprojects, federal | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | AZ | 250 - Special needs scholarship program | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | BQ | 362 - Major highway development, state funds | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | B | 206 - Aids for special education and school age parents | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | BR | 392 - Major highway development, service funds | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | BD | 204 - Additional special education aid | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | BV | 372 - Major highway development, local funds | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | BF | 256 - Aid for special education transition grants | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund FED",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | BX | 382 - Major highway development, federal funds | FED | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | BG | 257 - Special education transition readiness grants | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | BX | 382 - Major highway development, federal funds | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | BH | 231 - Aid to county children with disabilities education | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | CQ | 363 - State highway rehabilitation, state funds | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | CC | 207 - Bilingual-bicultural education aids | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | CV | 373 - State highway rehabilitation, local funds | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | CG | 208 - Tuition payments, full-time open enrollment transf | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund FED",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | CX | 383 - State highway rehabilitation, federal funds | FED | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | CM | 215 - Reimbursement for school breakfast programs | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | CX | 383 - State highway rehabilitation, federal funds | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | CN | 209 - Aids for school lunches and nutritional improvemen | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | DQ | 367 - Major interstate bridge construction, state funds | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | CP | 214 - Wisconsin school day milk program | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | DR | 357 - High--cost state highway bridge projects, state fu | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | CQ | 211 - High cost transportation aid | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | DV | 377 - Major interstate bridge construction, local funds | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | CR | 210 - Aid for pupil transportation | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | DW | 358 - High--cost state highway bridge projects, local fu | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | CU | 275 - Achievement guarantee contracts | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund FED",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | DX | 387 - Major interstate bridge construction, federal fund | FED | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | CY | 271 - Aid for transportation, open enrollment and course | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund FED",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | DY | 359 - High--cost state highway bridge projects, federal | FED | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | DA | 227 - Aid for school mental health programs | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund PR",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | EG | 345 - Supplement from sponsorship agreements, state fund | PR | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | DJ | 281 - Summer school programs; grants | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | EQ | 365 - Highway system management and operations, state fu | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | DP | 288 - Four-year-old kindergarten grants | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | ER | 366 - State-owned lift bridge operations and maintenance | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | DR | 216 - Robotics league participation grants. | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | ES | 368 - Routine maintenance activities, state funds | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | DT | 297 - School-based mental health service grants | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | ET | 352 - Intelligent transportation systems and traffic con | SEG | Q4"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DPI",
-      "vendor": "Aids for local educational programming",
-      "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 2832491515.01,
-      "description": "02 | DU | GPR | Q3"
+      "fiscal_year": 2026,
+      "agency_code": "DOT",
+      "vendor": "State highway facilities",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 677585654.64,
+      "description": "03 | EU | 354 - Intelligent transportation systems and traffic con | SEG | Q4"
     }
   ]
 }
