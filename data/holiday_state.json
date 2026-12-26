@@ -32,6 +32,17 @@
       "themes": "Mock LAB Audit Report 26-HO: North Pole Workshop",
       "generated_by": "holiday_preseed_christmas_2026",
       "published_cst": "2026-12-25 05:13 PM CST"
+    },
+    "2026-12-25:evening": {
+      "slug": "christmas-2026-evening-night-after-finance",
+      "date": "2026-12-25",
+      "slot": "evening",
+      "holiday_key": "christmas_day",
+      "holiday_name": "Christmas Day",
+      "headline": "The Night After Finance: Omnibus Casserole Carryovers, Pie Motions, and Adjournment to the Couch",
+      "themes": "Evening Closing Dispatch: The Night After Finance",
+      "generated_by": "holiday_preseed_christmas_2026",
+      "published_cst": "2026-12-25 09:07 PM CST"
     }
   },
   "history_by_holiday": {
@@ -50,6 +61,11 @@
         "date": "2026-12-25",
         "slot": "afternoon",
         "headline": "Mock Audit Report 26-HO: North Pole Workshop Faces Questions Over Elf Overtime and Cookie Receipts"
+      },
+      {
+        "date": "2026-12-25",
+        "slot": "evening",
+        "headline": "The Night After Finance: Omnibus Casserole Carryovers, Pie Motions, and Adjournment to the Couch"
       }
     ]
   }

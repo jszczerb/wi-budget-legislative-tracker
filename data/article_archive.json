@@ -12,7 +12,7 @@
       "bottom_line": "Governor-elect Crowley gets the shiny new cabinet while everyday taxpayers foot the bill for the paperwork, so keep your wallet buttoned up tight until the Joint Legislative Audit Committee finishes checking its list twice.",
       "updates": [],
       "first_published_cst": "11:53 AM CST",
-      "last_checked_cst": "5:13 PM CST",
+      "last_checked_cst": "9:07 PM CST",
       "author_mode": "gemini_api",
       "columnist": "Auggie Kowalski",
       "writing_style": "Velvet Scalpel"
@@ -139,6 +139,45 @@
     }
   ],
   "specials": [
+    {
+      "slug": "christmas-2026-evening-night-after-finance",
+      "date": "2026-12-25",
+      "category": "Holiday Edition",
+      "subject": "Evening Closing Dispatch: The Night After Finance",
+      "headline": "The Night After Finance: Omnibus Casserole Carryovers, Pie Motions, and Adjournment to the Couch",
+      "subhead": "Evening floor session yields bipartisan agreement on leftover turkey sandwiches and unanimous consent for a second cup of decaf.",
+      "sections": [
+        {
+          "heading": "Leftover Budget Balances",
+          "paragraphs": [
+            "As dusk settles over Wisconsin, holiday households across the state have convened their traditional evening conference committee over the kitchen counter. At stake: a surprisingly healthy carryover balance of mashed potatoes, two contested corners of pecan pie, and an unspent reserve of cranberry sauce that nobody remembers authorizing in November.",
+            "Floor leaders reported brisk negotiations around the aluminum foil drawer. A late substitute amendment proposed sending the last dinner roll to the morning toaster account, while rank-and-file diners pressed firmly for immediate distribution alongside sliced turkey. After brief caucus deliberations near the refrigerator, the matter passed on a crisp voice vote."
+          ]
+        },
+        {
+          "heading": "Adjournment Sine Die",
+          "paragraphs": [
+            "By 8:00 PM, the gavel is expected to fall quietly in favor of flannel blankets, dimmed tree lights, and the uncontested right to stop keeping score for one evening. Wrapping paper sits recycled by the back porch, the kettle cools on the stove, and Madison waits patiently for sunrise.",
+            "Thank you for reading The King Street Desk throughout the year. Have a peaceful, warm Christmas night, Wisconsin."
+          ]
+        }
+      ],
+      "paragraphs": [
+        "As dusk settles over Wisconsin, holiday households across the state have convened their traditional evening conference committee over the kitchen counter. At stake: a surprisingly healthy carryover balance of mashed potatoes, two contested corners of pecan pie, and an unspent reserve of cranberry sauce that nobody remembers authorizing in November.",
+        "Floor leaders reported brisk negotiations around the aluminum foil drawer. A late substitute amendment proposed sending the last dinner roll to the morning toaster account, while rank-and-file diners pressed firmly for immediate distribution alongside sliced turkey. After brief caucus deliberations near the refrigerator, the matter passed on a crisp voice vote.",
+        "By 8:00 PM, the gavel is expected to fall quietly in favor of flannel blankets, dimmed tree lights, and the uncontested right to stop keeping score for one evening. Wrapping paper sits recycled by the back porch, the kettle cools on the stove, and Madison waits patiently for sunrise.",
+        "Thank you for reading The King Street Desk throughout the year. Have a peaceful, warm Christmas night, Wisconsin."
+      ],
+      "bottom_line": "Motion carried: leftover pie to the kitchen table, everybody else to the couch.",
+      "source_urls": [],
+      "generated_by": "holiday_preseed_christmas_2026",
+      "is_cabinet_change": false,
+      "is_holiday_edition": true,
+      "holiday_key": "christmas_day",
+      "holiday_name": "Christmas Day",
+      "holiday_slot": "evening",
+      "published_cst": "2026-12-25 09:07 PM CST"
+    },
     {
       "slug": "christmas-2026-afternoon-lab-north-pole-audit",
       "date": "2026-12-25",
