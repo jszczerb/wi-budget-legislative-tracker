@@ -1,6 +1,22 @@
 {
   "editions": [
     {
+      "date": "2026-12-27",
+      "headline": "Crowley Lines Up the Dairy State Dominoes While Romanski Hangs Up the Farm Hat",
+      "story_paragraphs": [
+        "Madison is shaking off the holiday snow globe and lining up the chess pieces for the 2027 through 2029 budget dance. Governor-elect Crowley just stacked another round of key cabinet appointments, bringing the total to fourteen secured chairs out of eighteen, featuring eleven fresh faces and three seasoned veterans holding the line. Meanwhile, over at Agriculture, Trade and Consumer Protection, Secretary Romanski is officially hanging up the plow after decades of public service, leaving a legacy behind just as the department queues up its brand new spending requests.",
+        "While the cabinet gets a fresh coat of paint, the ledger books are already open wide across state agencies. The Department of Agriculture, Trade and Consumer Protection, the Department of Financial Institutions, and the Office of the Commissioner of Insurance have all tossed their 2027 through 2029 budget demands onto the pile, mapping out where the state ledger needs a heavy injection of cash. If you are tracking the paper trail, nearly nine hundred and thirty-four lobbying principals are currently pacing the marble hallways trying to whisper in the right ears.",
+        "Down in the legislative trenches, lawmakers left a graveyard of paper behind before the recess. Assembly Bill thirty-seven tried to offer some financial breathing room on personalized registration plate fees for Gold Star families before getting tabled. Meanwhile, Assembly Bill forty sought to grease the wheels for school safety grants with a fresh appropriation, and Assembly Bill forty-seven aimed to shore up tuition and fee remissions for veterans who traded their combat boots for backpacks."
+      ],
+      "bottom_line": "Crowley gets to shuffle the cabinet deck and set the budget table, while taxpayers and veterans wait to see whose wallet takes the brunt of the final legislative bargain.",
+      "updates": [],
+      "first_published_cst": "4:28 PM CST",
+      "last_checked_cst": "4:28 PM CST",
+      "author_mode": "gemini_api",
+      "columnist": "Auggie Kowalski",
+      "writing_style": "Velvet Scalpel"
+    },
+    {
       "date": "2026-12-26",
       "headline": "Madison Plays Musical Chairs While the Cheese Curds Sizzle",
       "story_paragraphs": [
@@ -13,7 +29,6 @@
       "updates": [],
       "first_published_cst": "11:06 AM CST",
       "last_checked_cst": "4:04 PM CST",
-      "author_mode": "gemini_api",
       "columnist": "Auggie Kowalski",
       "writing_style": "Velvet Scalpel"
     },
@@ -155,6 +170,29 @@
     }
   ],
   "specials": [
+    {
+      "slug": "governor-updates-press-release-gov-evers-supports-farmers-farm",
+      "date": "2026-12-27",
+      "category": "Cabinet & Transition",
+      "subject": "Press Release: Gov. Evers Supports Farmers, Farm Families, Producers, and Processors Throughout Eight Years in Office, Secures Billions to S",
+      "headline": "Evers Touts Eight-Year Agricultural Legacy, Pointing to Billions in Sector Support",
+      "subhead": "As Governor Tony Evers wraps up two terms, his administration highlights billions directed toward Wisconsin's $116 billion agricultural industry, even as fiscal hawks eye long-term spending sustainability.",
+      "paragraphs": [
+        "Governor Tony Evers is marking the close of his two terms in office by pointing to a sweeping package of investments aimed at safeguarding Wisconsin’s $116 billion agricultural sector. In a year-end review released by the administration, the governor emphasized that agriculture remains the economic and cultural backbone of the state, noting that under his tenure, Wisconsin has climbed to the 10th-largest exporter of agricultural products in the nation.",
+        "Supporters of the governor's items point to tangible milestones achieved since 2019, particularly in market diversification and supply chain resilience. Chief among these is the Wisconsin Initiative for Agricultural Exports, which was codified through 2021 Wisconsin Act 92 after initial proposals stalled. The initiative helped drive state agricultural exports to a items-breaking $2.13 billion in the first half of 2026 alone, providing critical overseas markets for dairy, meat, and crop producers.",
+        "Supporters also highlight targeted pandemic-era and post-pandemic interventions that kept family farms afloat during severe market shocks. Through the federally funded Wisconsin Farm Support Program, the administration distributed $100 million across more than half of the state's 72 counties. Proponents argue these direct payments served as an essential lifeline for producers hit by sudden supply chain disruptions, contrasting sharply with federal inaction during the height of the crisis.",
+        "Meat processors and dairy operators have similarly benefited from recurring state grants championed by the governor. The Meat Processor Infrastructure Grant Program, created in the 2021-23 biennial budget with an initial $200,000 annual investment, saw subsequent infusions of $1.6 million and $1 million in later budgets. An additional $10 million in federal funds was directed into the Meat and Poultry Supply Chain Resiliency Grant Program in 2022 to modernize local facilities and boost long-term livestock viability.",
+        "Rural infrastructure improvements have received a massive financial push as well, most notably through the creation of the Agricultural Road Improvements Program via 2023 Wisconsin Act 13. Backed by $150 million in the 2023-25 budget and another $150 million in the 2025-27 budget, including $30 million dedicated to local culverts, the program has funded 161 projects across 60 counties. The administration notes that these upgraded routes facilitate the transport of more than 30 million tons of agricultural products valued at $14.8 billion annually.",
+        "On the flip side, fiscal hawks and legislative skeptics have historically questioned the reliance on one-time federal injections and the steady expansion of state grant programs. While few dispute the economic weight of America's Dairyland, conservative critics have repeatedly pushed back against executive spending priorities, arguing that heavy state intervention can distort natural market adjustments and create long-term funding obligations that future budgets will struggle to maintain without raising broader tax burdens.",
+        "Beyond balance sheets, the administration’s items includes notable social investments aimed at rural communities, including roughly $600,000 across four biennial budgets for the Wisconsin Farm Center. The Farmer Wellness Program, launched in 2020, has experienced rising demand; fiscal year 2026 data shows a 40 percent increase in people supported by counseling vouchers and 590 sessions utilized. Since the program's inception, 2,528 counseling vouchers have been issued to farmers and their families.",
+        "Finally, the governor's agricultural agenda heavily intertwined with nutrition and food security initiatives. Evers deployed $15 million in federal funds in 2020 to create the Food Security Initiative, eventually totaling $65 million, which mandated that participating food pantries purchase food products where at least 51 percent were produced or processed in Wisconsin. That effort was followed by a $10 million state investment in the 2025-27 budget for the Food Security and Wisconsin Products Grant Program, alongside a $3 million allocation for the Tribal Elder Food Box Program."
+      ],
+      "bottom_line": "Watch how the incoming legislative session and future budget cycles handle the transition of these multi-million-dollar agricultural grant programs, specifically whether lawmakers sustain funding levels for the Agricultural Road Improvements Program and the Wisconsin Initiative for Agricultural Exports.",
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/WIGOV/bulletins/436aeda"
+      ],
+      "generated_by": "gemini_api"
+    },
     {
       "slug": "governor-updates-press-release-gov-evers-concludes-final-state",
       "date": "2026-12-26",
