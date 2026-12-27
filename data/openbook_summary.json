@@ -1,6 +1,6 @@
 {
   "version": "7.9.24",
-  "generated_at_utc": "2026-12-26T19:45:02+00:00",
+  "generated_at_utc": "2026-12-27T20:02:14+00:00",
   "data_origin": "live",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
   "crawl_state": {
@@ -12,603 +12,603 @@
       2023,
       2022
     ],
-    "agency_cursor": 36,
+    "agency_cursor": 48,
     "total_agencies": 67,
     "completed_years": [],
-    "total_rows": 4356,
+    "total_rows": 4474,
     "status": "in_progress",
-    "last_run_utc": "2026-12-26T19:45:02+00:00",
-    "last_note": "FY2026 36/67 agencies processed (+4356 new rows in 234.4s); 6 errors (e.g. 435 - Health Services, Department of: ReadTimeout: HTTPSConnectionPool(host='ope)."
+    "last_run_utc": "2026-12-27T20:02:14+00:00",
+    "last_note": "FY2026 48/67 agencies processed (+4474 new rows in 173.1s); 5 errors (e.g. 510 - Elections Commission: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.g)."
   },
   "totals": {
-    "rows": 4356,
-    "spend": 669149820718.95,
+    "rows": 4474,
+    "spend": 261774205908.63,
     "lobbying_vendor_matches": 0
   },
   "by_fiscal_year": [
     {
       "fiscal_year": 2026,
-      "rows": 1452,
-      "total_amount": 245113324517.39
+      "rows": 1488,
+      "total_amount": 74099354634.73
     },
     {
       "fiscal_year": 2025,
-      "rows": 1452,
-      "total_amount": 215346092497.77
+      "rows": 1488,
+      "total_amount": 81681041319.96
     },
     {
       "fiscal_year": 2024,
-      "rows": 1452,
-      "total_amount": 208690403703.79
+      "rows": 1498,
+      "total_amount": 105993809953.94
     }
   ],
   "by_agency": [
     {
-      "agency_code": "DOT",
-      "rows": 2616,
-      "total_amount": 442946418839.18,
+      "agency_code": "DOA/DET",
+      "rows": 1764,
+      "total_amount": 223075041316.18,
       "is_focus": true
     },
     {
-      "agency_code": "DOC",
-      "rows": 1416,
-      "total_amount": 225868514249.78,
+      "agency_code": "465 - Military Affairs, Department of",
+      "rows": 1284,
+      "total_amount": 25553034425.45,
+      "is_focus": false
+    },
+    {
+      "agency_code": "DVA",
+      "rows": 1236,
+      "total_amount": 8464677851.79,
       "is_focus": true
     },
     {
-      "agency_code": "433 - Child Abuse and Neglect Prevention",
-      "rows": 144,
-      "total_amount": 231179230.44,
+      "agency_code": "490 - Wisconsin Housing and Economic Dev",
+      "rows": 10,
+      "total_amount": 2625000000.0,
       "is_focus": false
     },
     {
-      "agency_code": "432 - Board on Aging and Long-Term Care",
+      "agency_code": "475 - District Attorneys",
+      "rows": 108,
+      "total_amount": 2024523948.51,
+      "is_focus": false
+    },
+    {
+      "agency_code": "507 - Board of Commissioners of Public L",
       "rows": 72,
-      "total_amount": 61511784.32,
-      "is_focus": false
-    },
-    {
-      "agency_code": "427 - Labor and Industry Review Commissi",
-      "rows": 72,
-      "total_amount": 32810518.32,
-      "is_focus": false
-    },
-    {
-      "agency_code": "425 - Employment Relations Commission",
-      "rows": 36,
-      "total_amount": 9386096.91,
+      "total_amount": 31928366.7,
       "is_focus": false
     }
   ],
   "by_category": [
     {
-      "category": "Fund SEG",
-      "rows": 2232,
-      "total_amount": 313597780832.75
-    },
-    {
       "category": "Fund PR",
-      "rows": 984,
-      "total_amount": 179451950857.86
+      "rows": 1320,
+      "total_amount": 160594670313.49
     },
     {
       "category": "Fund GPR",
-      "rows": 408,
-      "total_amount": 86846283038.57
+      "rows": 682,
+      "total_amount": 56406216630.18
+    },
+    {
+      "category": "Fund SEG",
+      "rows": 1908,
+      "total_amount": 26483323642.16
     },
     {
       "category": "Fund FED",
-      "rows": 360,
-      "total_amount": 77284324009.41
+      "rows": 276,
+      "total_amount": 16570785409.51
     },
     {
       "category": "Fund CLR",
-      "rows": 336,
-      "total_amount": 10813308321.2
+      "rows": 204,
+      "total_amount": 1244822989.88
     },
     {
       "category": "Fund CUST",
-      "rows": 36,
-      "total_amount": 1156173659.16
+      "rows": 84,
+      "total_amount": 474386923.41
     }
   ],
   "top_vendors": [
     {
-      "vendor": "State highway facilities",
-      "agency_code": "DOT",
-      "category": "Fund SEG",
-      "is_it": true,
-      "tx_count": 324,
-      "total_amount": 158482866200.4,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Adult correctional services",
-      "agency_code": "DOC",
+      "vendor": "Supervision and management",
+      "agency_code": "DOA/DET",
       "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 300,
-      "total_amount": 127503286848.25,
+      "is_it": true,
+      "tx_count": 408,
+      "total_amount": 143115279928.38,
       "lobbying_principal": null
     },
     {
-      "vendor": "Adult correctional services",
-      "agency_code": "DOC",
+      "vendor": "Supervision and management",
+      "agency_code": "DOA/DET",
       "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 168,
-      "total_amount": 71401840635.02,
+      "is_it": true,
+      "tx_count": 120,
+      "total_amount": 42092729390.7,
       "lobbying_principal": null
     },
     {
-      "vendor": "Local transportation assistance",
-      "agency_code": "DOT",
-      "category": "Fund SEG",
-      "is_it": false,
-      "tx_count": 480,
-      "total_amount": 70617667196.0,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "State highway facilities",
-      "agency_code": "DOT",
+      "vendor": "Supervision and management",
+      "agency_code": "DOA/DET",
       "category": "Fund FED",
-      "is_it": true,
-      "tx_count": 96,
-      "total_amount": 46957886281.6,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Aids",
-      "agency_code": "DOT",
-      "category": "Fund SEG",
-      "is_it": true,
-      "tx_count": 228,
-      "total_amount": 42409740698.49,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Motor vehicle services and enforcement",
-      "agency_code": "DOT",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 312,
-      "total_amount": 24119015452.74,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "State highway facilities",
-      "agency_code": "DOT",
-      "category": "Fund PR",
       "is_it": false,
       "tx_count": 36,
-      "total_amount": 17609207355.6,
+      "total_amount": 12627818817.21,
       "lobbying_principal": null
     },
     {
-      "vendor": "Local transportation assistance",
-      "agency_code": "DOT",
-      "category": "Fund FED",
+      "vendor": "Supervision and management",
+      "agency_code": "DOA/DET",
+      "category": "Fund SEG",
       "is_it": false,
-      "tx_count": 96,
-      "total_amount": 14123533439.2,
+      "tx_count": 36,
+      "total_amount": 12627818817.21,
       "lobbying_principal": null
     },
     {
-      "vendor": "Aids",
-      "agency_code": "DOT",
+      "vendor": "Emergency management services",
+      "agency_code": "465 - Military Affairs, Department of",
       "category": "Fund GPR",
-      "is_it": true,
-      "tx_count": 48,
-      "total_amount": 8928366462.84,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Motor vehicle services and enforcement",
-      "agency_code": "DOT",
-      "category": "Fund SEG",
-      "is_it": false,
-      "tx_count": 108,
-      "total_amount": 8348889964.41,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "General transportation operations",
-      "agency_code": "DOT",
-      "category": "Fund SEG",
       "is_it": true,
       "tx_count": 192,
-      "total_amount": 6976183682.4,
+      "total_amount": 6844232252.96,
       "lobbying_principal": null
     },
     {
-      "vendor": "Aids",
-      "agency_code": "DOT",
-      "category": "Fund FED",
-      "is_it": true,
-      "tx_count": 36,
-      "total_amount": 6696274847.13,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Aids",
-      "agency_code": "DOT",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 36,
-      "total_amount": 6696274847.13,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Adult correctional services",
-      "agency_code": "DOC",
-      "category": "Fund FED",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 5100131473.93,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Juvenile correctional services",
-      "agency_code": "DOC",
+      "vendor": "Emergency management services",
+      "agency_code": "465 - Military Affairs, Department of",
       "category": "Fund PR",
       "is_it": false,
       "tx_count": 144,
-      "total_amount": 3323644006.68,
+      "total_amount": 5133174189.72,
       "lobbying_principal": null
     },
     {
-      "vendor": "Debt services",
-      "agency_code": "DOT",
+      "vendor": "Veterans homes",
+      "agency_code": "DVA",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 168,
+      "total_amount": 4394573563.52,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Emergency management services",
+      "agency_code": "465 - Military Affairs, Department of",
       "category": "Fund SEG",
       "is_it": false,
-      "tx_count": 48,
-      "total_amount": 2817842762.12,
+      "tx_count": 108,
+      "total_amount": 3849880642.29,
       "lobbying_principal": null
     },
     {
-      "vendor": "Motor vehicle services and enforcement",
-      "agency_code": "DOT",
+      "vendor": "Funds",
+      "agency_code": "490 - Wisconsin Housing and Economic Dev",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 10,
+      "total_amount": 2625000000.0,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "National guard operations",
+      "agency_code": "465 - Military Affairs, Department of",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 84,
+      "total_amount": 1758945835.36,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Facilities management",
+      "agency_code": "DOA/DET",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 84,
+      "total_amount": 1743629100.5,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Emergency management services",
+      "agency_code": "465 - Military Affairs, Department of",
       "category": "Fund FED",
       "is_it": false,
-      "tx_count": 36,
-      "total_amount": 2782963321.47,
+      "tx_count": 48,
+      "total_amount": 1711058063.24,
       "lobbying_principal": null
     },
     {
-      "vendor": "Debt services",
-      "agency_code": "DOT",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 36,
-      "total_amount": 2113382071.59,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Local transportation assistance",
-      "agency_code": "DOT",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 1765441679.9,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Juvenile correctional services",
-      "agency_code": "DOC",
-      "category": "Fund GPR",
+      "vendor": "National guard operations",
+      "agency_code": "465 - Military Affairs, Department of",
+      "category": "Fund PR",
       "is_it": false,
       "tx_count": 72,
-      "total_amount": 1661822003.34,
+      "total_amount": 1507667858.88,
       "lobbying_principal": null
     },
     {
-      "vendor": "General transportation operations",
-      "agency_code": "DOT",
-      "category": "Fund FED",
+      "vendor": "Loans and aids to veterans",
+      "agency_code": "DVA",
+      "category": "Fund SEG",
       "is_it": true,
-      "tx_count": 36,
-      "total_amount": 1308034440.45,
+      "tx_count": 264,
+      "total_amount": 1371366993.92,
       "lobbying_principal": null
     },
     {
-      "vendor": "Motor vehicle services and enforcement",
-      "agency_code": "DOT",
+      "vendor": "Housing and community development",
+      "agency_code": "DOA/DET",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 60,
+      "total_amount": 1239923031.95,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "District attorneys",
+      "agency_code": "475 - District Attorneys",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 60,
+      "total_amount": 1124735526.95,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Attached divisions and other bodies",
+      "agency_code": "DOA/DET",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 108,
+      "total_amount": 1018264727.7,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Risk management",
+      "agency_code": "DOA/DET",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 48,
+      "total_amount": 1016560342.28,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Housing and community development",
+      "agency_code": "DOA/DET",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 48,
+      "total_amount": 991938425.56,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Attached divisions and other bodies",
+      "agency_code": "DOA/DET",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 96,
+      "total_amount": 905124202.4,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Risk management",
+      "agency_code": "DOA/DET",
+      "category": "Fund SEG",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 762420256.71,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "National guard operations",
+      "agency_code": "465 - Military Affairs, Department of",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 753833929.44,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Housing and community development",
+      "agency_code": "DOA/DET",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 743953819.17,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Utility public benefits and air quality improvement",
+      "agency_code": "DOA/DET",
+      "category": "Fund SEG",
+      "is_it": true,
+      "tx_count": 24,
+      "total_amount": 645500176.82,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "District attorneys",
+      "agency_code": "475 - District Attorneys",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 24,
+      "total_amount": 449894210.78,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Attached divisions and other bodies",
+      "agency_code": "DOA/DET",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 339421575.9,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Veterans homes",
+      "agency_code": "DVA",
       "category": "Fund GPR",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 927654440.49,
+      "total_amount": 313898111.68,
       "lobbying_principal": null
     },
     {
-      "vendor": "902 - 902-SALES TAX PAYABLE",
-      "agency_code": "DOT",
-      "category": "Fund CUST",
+      "vendor": "Facilities management",
+      "agency_code": "DOA/DET",
+      "category": "Fund GPR",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 583793748.34,
+      "total_amount": 249089871.5,
       "lobbying_principal": null
     },
     {
-      "vendor": "905 - 905-LOASCLEARING-HARBOR BF4",
-      "agency_code": "DOT",
+      "vendor": "971 - InterUnit Billing Clearing",
+      "agency_code": "475 - District Attorneys",
       "category": "Fund CLR",
-      "is_it": false,
+      "is_it": true,
       "tx_count": 12,
-      "total_amount": 583793748.34,
+      "total_amount": 224947105.39,
       "lobbying_principal": null
     },
     {
-      "vendor": "907 - 907-RAILS-ACQ&IMP-GOBONDS",
-      "agency_code": "DOT",
-      "category": "Fund CLR",
+      "vendor": "District attorneys",
+      "agency_code": "475 - District Attorneys",
+      "category": "Fund FED",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 583793748.34,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "911 - RAIL PASSENGER BONDS-BALANCE S",
-      "agency_code": "DOT",
-      "category": "Fund CLR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 583793748.34,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "932 - ZOO INTERCHANGE (GO BONDS)",
-      "agency_code": "DOT",
-      "category": "Fund CLR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 583793748.34,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "933 - HI COST ST HWY BRIDGE GO BONDS",
-      "agency_code": "DOT",
-      "category": "Fund CLR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 583793748.34,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "935 - SHR CONTINGENT BOND (GPR)",
-      "agency_code": "DOT",
-      "category": "Fund CLR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 583793748.34,
+      "total_amount": 224947105.39,
       "lobbying_principal": null
     }
   ],
   "sample_rows": [
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | AQ | 374 - Southeast Wisconsin freeway megaprojects, state fu | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund GPR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | A | 101 - General program operations | GPR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | AV | 376 - Southeast Wisconsin freeway megaprojects, local fu | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund GPR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | AJ | 189 - Grant to Wisconsin Maritime Museum, Inc. | GPR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund FED",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | AX | 378 - Southeast Wisconsin freeway megaprojects, federal | FED | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund GPR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | AU | 116 - Grant to local professional baseball park district | GPR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | AX | 378 - Southeast Wisconsin freeway megaprojects, federal | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund GPR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | BQ | 107 - Appropriation obligations repayment; tobacco settl | GPR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | BQ | 362 - Major highway development, state funds | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund GPR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | BR | 108 - Appropriation obligations repayment; unfunded liab | GPR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | BR | 392 - Major highway development, service funds | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund GPR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | D | 104 - Special counsel | GPR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | BV | 372 - Major highway development, local funds | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund GPR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | DM | 114 - Justice information systems; general purpose reven | GPR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund FED",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | BX | 382 - Major highway development, federal funds | FED | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund GPR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | FM | 157 - Fund of funds investment program | GPR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | BX | 382 - Major highway development, federal funds | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund GPR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | FP | 118 - Walter Schroeder Aquatic Center | GPR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | CQ | 363 - State highway rehabilitation, state funds | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund GPR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | FY | 184 - Harbor commission of the town of La Pointe | GPR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | CV | 373 - State highway rehabilitation, local funds | SEG | Q4"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund FED",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | CX | 383 - State highway rehabilitation, federal funds | FED | Q4"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | CX | 383 - State highway rehabilitation, federal funds | SEG | Q4"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | DQ | 367 - Major interstate bridge construction, state funds | SEG | Q4"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | DR | 357 - High--cost state highway bridge projects, state fu | SEG | Q4"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | DV | 377 - Major interstate bridge construction, local funds | SEG | Q4"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | DW | 358 - High--cost state highway bridge projects, local fu | SEG | Q4"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund FED",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | DX | 387 - Major interstate bridge construction, federal fund | FED | Q4"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund FED",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | DY | 359 - High--cost state highway bridge projects, federal | FED | Q4"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
       "category": "Fund PR",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | EG | 345 - Supplement from sponsorship agreements, state fund | PR | Q4"
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | GC | 119 - Processing services | PR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | EQ | 365 - Highway system management and operations, state fu | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | GE | 174 - High-voltage transmission line annual impact fee d | PR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | ER | 366 - State-owned lift bridge operations and maintenance | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | GM | 193 - Federal resource acquisition | PR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | ES | 368 - Routine maintenance activities, state funds | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | GR | 146 - Disabled veteran-owned, woman-owned, and minority | PR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | ET | 352 - Intelligent transportation systems and traffic con | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | GS | 175 - High-voltage transmission line environmental impac | PR | Q3"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOT",
-      "vendor": "State highway facilities",
-      "category": "Fund SEG",
-      "tx_date": "Q4",
-      "amount": 677585654.64,
-      "description": "03 | EU | 354 - Intelligent transportation systems and traffic con | SEG | Q4"
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | IC | 120 - Services to nonstate governmental units | PR | Q3"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | IM | 128 - Services to nonstate governmental units; entity co | PR | Q3"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | IP | 151 - Information technology and communication services; | PR | Q3"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | IS | 176 - Information technology and communications services | PR | Q3"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | IU | 129 - Plat and proposed incorporation and annexation rev | PR | Q3"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | J | 131 - Gifts, grants, and bequests | PR | Q3"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | JC | 147 - Employee development and training services | PR | Q3"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | KA | 133 - Materials and services to state agencies and certa | PR | Q3"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | KB | 134 - Transportation, records, and document services | PR | Q3"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOA/DET",
+      "vendor": "Supervision and management",
+      "category": "Fund PR",
+      "tx_date": "Q3",
+      "amount": 706641752.39,
+      "description": "01 | KC | 135 - Capital planning and building construction service | PR | Q3"
     }
   ]
 }

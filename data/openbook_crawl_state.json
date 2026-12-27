@@ -8,13 +8,13 @@
     2023,
     2022
   ],
-  "agency_cursor": 36,
+  "agency_cursor": 48,
   "page_cursor": 1,
   "completed_years": [],
-  "last_run_utc": "2026-12-27T10:42:52+00:00",
-  "total_rows": 4356,
-  "status": "endpoint_unreachable",
+  "last_run_utc": "2026-12-27T20:02:14+00:00",
+  "total_rows": 4474,
+  "status": "in_progress",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "GET failed: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov', port=443): Read timed out. (read timeout=30). Preserved archive.",
+  "last_note": "FY2026 48/67 agencies processed (+4474 new rows in 173.1s); 5 errors (e.g. 510 - Elections Commission: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.g).",
   "total_agencies": 67
 }
