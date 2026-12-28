@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-27",
   "first_published_cst": "4:28 PM CST",
-  "last_checked_cst": "4:28 PM CST",
+  "last_checked_cst": "8:58 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -255,10 +255,15 @@
     "bottom_line": "Crowley gets to shuffle the cabinet deck and set the budget table, while taxpayers and veterans wait to see whose wallet takes the brunt of the final legislative bargain.",
     "updates": [],
     "first_published_cst": "4:28 PM CST",
-    "last_checked_cst": "4:28 PM CST",
+    "last_checked_cst": "8:58 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "notice": null
+    "notice": {
+      "type": "no_change",
+      "since_cst": "4:28 PM CST",
+      "message": "No new developments since 4:28 PM CST. Morning edition stands as written.",
+      "target_id": ""
+    }
   }
 }
