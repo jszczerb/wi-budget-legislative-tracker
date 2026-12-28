@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-28",
   "first_published_cst": "9:49 AM CST",
-  "last_checked_cst": "12:04 PM CST",
+  "last_checked_cst": "3:44 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -215,6 +215,7 @@
     "governor_updates:gov-gd-25|press release: gov. evers supports farmers, farm families, producers, and processors throu",
     "governor_updates:gov-gd-25|press release: gov. evers, datcp announce grants to support meat processors across the sta",
     "governor_updates:gov-gd-25|press release: icymi: gov. evers, wedc celebrate groundbreaking of realta’s new corporate ",
+    "governor_updates:gov-gd-25|women’s council launches status of women in wisconsin dashboard",
     "governor_updates:gov-gd-2|press release: gov. evers announces wisconsin’s first climate resilience framework, develo",
     "governor_updates:gov-gd-2|press release: gov. evers, dnr announce 14 percent decrease in greenhouse gas emissions in",
     "governor_updates:gov-gd-2|press release: gov. evers, first lady celebrate kwanzaa in wisconsin",
@@ -273,18 +274,28 @@
     "public_meetings:pm-pm-2|https://teams.microsoft.com/meet/266698949936740?p=xa0hnlmuxpkwnawpbp",
     "public_meetings:pm-pm-3|https://teams.microsoft.com/meet/243537241565631?p=lrkcmgjsbxpfas1vhe",
     "public_meetings:pm-pm-4|https://teams.microsoft.com/meet/216640460692209?p=bqfgdzubufzcsbbe3s",
+    "public_meetings:pm-pm-5|appleton & green bay apprenticeship advisory committee",
     "public_meetings:pm-pm-5|wisconsin state public defender board meeting",
+    "public_meetings:pm-pm-6|wisconsin state public defender board meeting",
+    "public_meetings:pm-pm-7|boaltc board meeting",
+    "public_meetings:pm-pm-8|boaltc executive committee meeting",
     "public_meetings:pm-pm-8|retail food safety advisory council",
+    "public_meetings:pm-pm-9|wisconsin elections commission meeting january 7, 2026",
     "public_notices:pn-view|alternative cooling tower fill material (uag-0042)",
     "public_notices:pn-view|arts & health | wisconsin social prescription",
     "public_notices:pn-view|electron energy filter",
     "public_notices:pn-view|enterprise security system",
+    "public_notices:pn-view|fitchrona road reconstruction",
     "public_notices:pn-view|keck farm groundwater and potable well sampling services",
     "public_notices:pn-view|lottery extension for lottery gaming system",
+    "public_notices:pn-view|procurement of professional laboratory services for recombinant adeno-associated virus (aa",
     "public_notices:pn-view|procurement of professional services for connecting adult smokers to the wisconsin tobacco",
     "public_notices:pn-view|r3 educational partners",
     "public_notices:pn-view|revolution bike sharing rental service (uag-0038)",
     "public_notices:pn-view|state patrol motorcycle buy - fltrxp road king - total of 3",
+    "public_notices:pn-view|supplemental cleaning services for public library",
+    "solicitations:vn-10485144|fitchrona road reconstruction",
+    "solicitations:vn-16003-0-2027|supplemental cleaning services for public library",
     "solicitations:vn-2026-21|fleet fuel management system w/ dispenser",
     "solicitations:vn-2027-01|enterprise security system",
     "solicitations:vn-400-5766-266|mckee farms park shelter",
@@ -323,18 +334,29 @@
         "summary_1line": "24 new item(s) led by Press Release: Gov. Evers Bolsters Healthcare Industry, Inve",
         "item_count": 24,
         "id": "update-2"
+      },
+      {
+        "timestamp_cst": "3:44 PM CST",
+        "headline": "3:44 PM CST Update: Women’s Council Launches Status of Women in Wisconsin Dashboard",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 3:44 PM CST: Women’s Council Launches Status of Women in Wisconsin Dashboard; Appleton & Green Bay Apprenticeship Advisory Committee; Wisconsin State Public Defender Board Meeting (plus 8 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "11 new item(s) led by Women’s Council Launches Status of Women in Wisconsin Dashbo",
+        "item_count": 11,
+        "id": "update-3"
       }
     ],
     "first_published_cst": "9:49 AM CST",
-    "last_checked_cst": "12:04 PM CST",
+    "last_checked_cst": "3:44 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "10:34 AM CST",
-      "message": "New since 10:34 AM CST: 24 new item(s) led by Press Release: Gov. Evers Bolsters Healthcare Industry, Inve",
-      "target_id": "update-2"
+      "since_cst": "12:04 PM CST",
+      "message": "New since 12:04 PM CST: 11 new item(s) led by Women’s Council Launches Status of Women in Wisconsin Dashbo",
+      "target_id": "update-3"
     }
   }
 }
