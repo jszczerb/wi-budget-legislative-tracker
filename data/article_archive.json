@@ -21,10 +21,21 @@
             "summary_1line": "24 new item(s) led by Press Release: DATCP Secretary Romanski Concludes Decades of",
             "item_count": 24,
             "id": "update-1"
+          },
+          {
+            "timestamp_cst": "12:04 PM CST",
+            "headline": "12:04 PM CST Update: Press Release: Gov. Evers Bolsters Healthcare Industry, Invests in H",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 12:04 PM CST: Press Release: Gov. Evers Bolsters Healthcare Industry, Invests in Healthier Communities, Defends Wisconsinite; Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with; Press Release: EDUCATION GOVERNOR: Gov. Evers Celebrates Administration’s Efforts to Do What’s Best for Kids S (plus 21 more).",
+              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+            ],
+            "summary_1line": "24 new item(s) led by Press Release: Gov. Evers Bolsters Healthcare Industry, Inve",
+            "item_count": 24,
+            "id": "update-2"
           }
         ],
         "first_published_cst": "9:49 AM CST",
-        "last_checked_cst": "10:34 AM CST",
+        "last_checked_cst": "12:04 PM CST",
         "author_mode": "gemini_api",
         "columnist": "Auggie Kowalski",
         "writing_style": "Velvet Scalpel"
