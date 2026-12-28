@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-28T15:49:09+00:00",
+    "generated_at_utc": "2026-12-28T16:34:11+00:00",
     "officials_refreshed_at_utc": "2026-12-26T22:04:57+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -37,8 +37,8 @@
       "carryover": 3
     },
     "gemini_status": {
-      "daily": "ok",
-      "special": "ok (530w)"
+      "daily": "not_called",
+      "special": "not_called"
     },
     "lab_summary_status": "ok (created=0, reused=23)",
     "counts": {
@@ -55,7 +55,7 @@
       "solicitations": 6,
       "public_notices": 10,
       "public_meetings": 6,
-      "governor_updates": 28,
+      "governor_updates": 29,
       "cabinet_tracker": 18,
       "lobbyists": 820,
       "governors_office": 6
@@ -272,10 +272,10 @@
         "ok": true,
         "http_status": 200,
         "raw_links_found": 25,
-        "matched_count": 28,
-        "count": 28,
+        "matched_count": 29,
+        "count": 29,
         "error": "",
-        "checked_at_utc": "2026-12-28T15:49:09+00:00"
+        "checked_at_utc": "2026-12-28T16:34:11+00:00"
       },
       {
         "source": "Eye on Lobbying - Lobbyists (2025REG)",
@@ -292,13 +292,13 @@
       }
     ],
     "breaking_refresh": {
-      "checked_at_utc": "2026-12-28T15:49:09+00:00",
-      "subject": "Press Release: Gov. Evers, DNR Announce 14 Percent Decrease in Greenhouse Gas Emissions in Wisconsin",
+      "checked_at_utc": "2026-12-28T16:34:11+00:00",
+      "subject": "Press Release: Gov. Evers Announces Wisconsin’s First Climate Resilience Framework, Developed in Partnership with Local Communities and Tribal Nations Across the State",
       "sender": "Gov Evers Press <GovPress@evers.wi.gov>",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/41cd803",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/436814d",
       "new_bulletins": 1,
       "new_cabinet_changes": 0,
-      "elapsed_s": 2.65
+      "elapsed_s": 4.28
     }
   },
   "digest": {
@@ -310,13 +310,30 @@
       "Down in the engine room of state finance, the Legislative Fiscal Bureau and Joint Finance Committee are staring down a mountain of future math. Beyond the agricultural ledger, the Department of Financial Institutions filed budget request 144, and the Office of the Commissioner of Insurance submitted request 145, while administrative rule CR 26-060 from the Department of Health Services tackles certification for toxic remediation. Add in some pricey enterprise security procurement, groundwater sampling at Keck Farm, and a bright-and-early 9:00 AM Joint Legislative Audit Committee hearing in room 411 South, and you realize the state is spending plenty of coin before anyone even orders a celebratory brandy old fashioned."
     ],
     "bottom_line": "Governor-elect Crowley gets the corner office keys, the retiring bureaucrats get a gold watch, and your tax dollars get stretched across a brand-new budget guessing game.",
-    "updates": [],
+    "updates": [
+      {
+        "timestamp_cst": "10:34 AM CST",
+        "headline": "10:34 AM CST Update: Press Release: DATCP Secretary Romanski Concludes Decades of Public ",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 10:34 AM CST: Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with; Press Release: EDUCATION GOVERNOR: Gov. Evers Celebrates Administration’s Efforts to Do What’s Best for Kids S; A/E Selection Opportunity Notice (plus 21 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "24 new item(s) led by Press Release: DATCP Secretary Romanski Concludes Decades of",
+        "item_count": 24,
+        "id": "update-1"
+      }
+    ],
     "first_published_cst": "9:49 AM CST",
-    "last_checked_cst": "9:49 AM CST",
+    "last_checked_cst": "10:34 AM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "notice": null
+    "notice": {
+      "type": "new_items",
+      "since_cst": "9:49 AM CST",
+      "message": "New since 9:49 AM CST: 24 new item(s) led by Press Release: DATCP Secretary Romanski Concludes Decades of",
+      "target_id": "update-1"
+    }
   },
   "article_archive": {
     "editions": [
@@ -329,177 +346,22 @@
           "Down in the engine room of state finance, the Legislative Fiscal Bureau and Joint Finance Committee are staring down a mountain of future math. Beyond the agricultural ledger, the Department of Financial Institutions filed budget request 144, and the Office of the Commissioner of Insurance submitted request 145, while administrative rule CR 26-060 from the Department of Health Services tackles certification for toxic remediation. Add in some pricey enterprise security procurement, groundwater sampling at Keck Farm, and a bright-and-early 9:00 AM Joint Legislative Audit Committee hearing in room 411 South, and you realize the state is spending plenty of coin before anyone even orders a celebratory brandy old fashioned."
         ],
         "bottom_line": "Governor-elect Crowley gets the corner office keys, the retiring bureaucrats get a gold watch, and your tax dollars get stretched across a brand-new budget guessing game.",
-        "updates": [],
-        "first_published_cst": "9:49 AM CST",
-        "last_checked_cst": "9:49 AM CST",
-        "author_mode": "gemini_api",
-        "columnist": "Auggie Kowalski",
-        "writing_style": "Velvet Scalpel"
-      },
-      {
-        "date": "2026-12-27",
-        "headline": "Crowley Lines Up the Dairy State Dominoes While Romanski Hangs Up the Farm Hat",
-        "story_paragraphs": [
-          "Madison is shaking off the holiday snow globe and lining up the chess pieces for the 2027 through 2029 budget dance. Governor-elect Crowley just stacked another round of key cabinet appointments, bringing the total to fourteen secured chairs out of eighteen, featuring eleven fresh faces and three seasoned veterans holding the line. Meanwhile, over at Agriculture, Trade and Consumer Protection, Secretary Romanski is officially hanging up the plow after decades of public service, leaving a legacy behind just as the department queues up its brand new spending requests.",
-          "While the cabinet gets a fresh coat of paint, the ledger books are already open wide across state agencies. The Department of Agriculture, Trade and Consumer Protection, the Department of Financial Institutions, and the Office of the Commissioner of Insurance have all tossed their 2027 through 2029 budget demands onto the pile, mapping out where the state ledger needs a heavy injection of cash. If you are tracking the paper trail, nearly nine hundred and thirty-four lobbying principals are currently pacing the marble hallways trying to whisper in the right ears.",
-          "Down in the legislative trenches, lawmakers left a graveyard of paper behind before the recess. Assembly Bill thirty-seven tried to offer some financial breathing room on personalized registration plate fees for Gold Star families before getting tabled. Meanwhile, Assembly Bill forty sought to grease the wheels for school safety grants with a fresh appropriation, and Assembly Bill forty-seven aimed to shore up tuition and fee remissions for veterans who traded their combat boots for backpacks."
-        ],
-        "bottom_line": "Crowley gets to shuffle the cabinet deck and set the budget table, while taxpayers and veterans wait to see whose wallet takes the brunt of the final legislative bargain.",
-        "updates": [],
-        "first_published_cst": "4:28 PM CST",
-        "last_checked_cst": "8:58 PM CST",
-        "columnist": "Auggie Kowalski",
-        "writing_style": "Velvet Scalpel"
-      },
-      {
-        "date": "2026-12-26",
-        "headline": "Madison Plays Musical Chairs While the Cheese Curds Sizzle",
-        "story_paragraphs": [
-          "December rolled into Wisconsin with the kind of frosty snap that makes your nose hair freeze instantly, and down in Madison, the political chessboard is looking remarkably crowded. Governor-elect Crowley is busy stacking the deck for the 2027-29 budget cycle, locking down 14 of 18 cabinet chairs by late December 2026. This includes 11 fresh announcements alongside three trusty carryovers, while DATCP Secretary Romanski finally hung up his hat after decades of public service, leaving a legacy that smells faintly of silo sealant and bureaucratic endurance.",
-          "While the executive branch plays executive musical chairs, the legislative workshop is collecting dust and good intentions. Lawmakers recently slammed the brakes on 2025 Assembly Bill 37 relating to personalized registration plate fees for Gold Star families, leaving it tabled alongside school safety grants in 2025 Assembly Bill 40. Meanwhile, veterans looking at the fine print of 2025 Assembly Bill 47 are still waiting on tuition and fee remission promises to actually clear the runway, stretching all the way back to the shadow of 2025 Wisconsin Act 192.",
-          "Follow the paper trail and you will find state agencies sharpening their pencils for the upcoming biennium. Agriculture, Trade and Consumer Protection filed budget request 115, tagging along with Financial Institutions request 144 and the Office of the Commissioner of Insurance request 145. Down in the trenches, 934 lobbying principals are buzzing around the Capitol like June bugs on a screen door, while the Joint Legislative Audit Committee preps its gavel for a bright and early 9:00 AM public hearing in room 411 South.",
-          "Out in the counties, the bills always find the local pocketbook whether Madison finishes its homework or not. Between enterprise security system upgrades and Keck Farm groundwater and potable well sampling services making the public notice columns, taxpayers are funding the whole circus. Even as administrative rules like DHS CR 26-060 drop to police lead removal, the average folks from Eau Claire to Milwaukee are left footing the administrative bar tab while waiting to see if any actual reforms survive the Friday fish fry."
-        ],
-        "bottom_line": "The state cabinet is getting a fresh coat of paint while your property taxes pay for the rollers, so keep one hand on your wallet and the other on a brandy old fashioned.",
-        "updates": [],
-        "first_published_cst": "11:06 AM CST",
-        "last_checked_cst": "4:04 PM CST",
-        "columnist": "Auggie Kowalski",
-        "writing_style": "Velvet Scalpel"
-      },
-      {
-        "date": "2026-12-25",
-        "headline": "Cabinets, Cash, and Capitol Chaos Just in Time for Christmas",
-        "story_paragraphs": [
-          "While the rest of the Badger State was untangling string lights on Friday, December 25, 2026, the folks in Madison were busy playing musical chairs with the state's highest offices. Governor-elect Crowley rolled out a fresh batch of key cabinet appointments, locking down 14 of 18 leadership seats while Agriculture, Trade and Consumer Protection Secretary Romanski closed the book on a long run of public service that left the outgoing Evers administration tipping its hat to a legacy of heavy lifting.",
-          "Down in the legislative trenches, the paperwork machine was spinning faster than a polka items at a Kieler wedding. Lawmakers shelved 2025 Assembly Bill 37 regarding Gold Star family license plate fees, while keeping a watchful eye on 2025 Assembly Bill 40 for school safety grants and 2025 Assembly Bill 47 aimed at tuition remissions for our veterans. Meanwhile, state agencies were already sharpening their pencils for the upcoming 2027-29 budget cycle, with the Department of Agriculture, Trade and Consumer Protection, the Department of Financial Institutions, and the Office of the Commissioner of Insurance submitting their ledger wishes.",
-          "This sprawling paper chase eventually finds its way straight to the family checkbook, whether you are filling up a cart in Eau Claire or paying property taxes in Green Bay. With 934 lobbying principals prowling the halls and public notices rolling out for everything from Keck Farm groundwater sampling to enterprise security upgrades, the machinery of state government keeps humming along at taxpayer expense.",
-          "If you want to track where the actual dollars are heading next, circle your calendar for the Joint Legislative Audit Committee public hearing in room 411 South at 9:00 AM, where lawmakers will start digging through the receipts."
-        ],
-        "bottom_line": "Governor-elect Crowley gets the shiny new cabinet while everyday taxpayers foot the bill for the paperwork, so keep your wallet buttoned up tight until the Joint Legislative Audit Committee finishes checking its list twice.",
-        "updates": [],
-        "first_published_cst": "11:53 AM CST",
-        "last_checked_cst": "9:07 PM CST",
-        "columnist": "Auggie Kowalski",
-        "writing_style": "Velvet Scalpel"
-      },
-      {
-        "date": "2026-12-24",
-        "headline": "Cabinet Shuffles and Farm Wells While Madison Keeps the Lights On for Christmas",
-        "story_paragraphs": [
-          "Here we are on Thursday, December 24, 2026, staring down the barrel of Christmas Eve while the good folks in Madison are still elbow-deep in organizational charts and ledger books. Governor-elect Crowley is busy rolling out the third wave of key cabinet appointments, locking in 14 of 18 agency chairs with eleven fresh faces announced, three trusty carryovers staying put, and four seats still warm waiting on a tenant. Meanwhile, over at the Department of Agriculture, Trade and Consumer Protection, Secretary Romanski is hanging up the boots after decades of public service, leaving a mighty big pair of barn boots to fill as the agency maps out its 2027-29 budget requests alongside Financial Institutions and the Insurance Commissioner.",
-          "While the executive branch plays musical chairs, the legislative boneyard is full of ghosts from the 2025-26 session. Assembly Bill 37 got quietly tucked away on the table instead of cutting a break on personalized Gold Star family license plates, while Assembly Bill 40 left school safety grants hanging in the fiscal balance and Assembly Bill 47 hovered over tuition fee remissions for our veterans. Way out in the country, the bureaucratic gears keep grinding away on administrative rules like DHS certification CR 26-060, public notices for Keck Farm groundwater sampling, and a lonely enterprise security procurement request looking for a digital watchdog.",
-          "All of this Capitol brass-polishing and committee shuffling funnels straight down to the folks sitting in the booths at the local supper club ordering the Friday perch fry. When 934 lobbying principals are swarming the halls and the Joint Legislative Audit Committee is hammering out public hearings in room 411 South, you can bet every dollar of the upcoming biennial budget is already spoken for by someone holding a clipboard."
-        ],
-        "bottom_line": "The politicians get the titles, the lobbyists get the ear, and the taxpayers get the bill before the gravy even cools.",
-        "updates": [],
-        "first_published_cst": "11:56 AM CST",
-        "last_checked_cst": "5:21 PM CST",
-        "columnist": "Auggie Kowalski",
-        "writing_style": "Velvet Scalpel"
-      },
-      {
-        "date": "2026-12-23",
-        "headline": "Crowley Swings the Cabinet Door While Romanski Hangs Up the Clipboard",
-        "story_paragraphs": [
-          "Over on the Capitol square, where the air smells faintly of damp wool and political ambition, Governor-elect Crowley is playing musical chairs with the executive branch on this crisp Wednesday, December 23, 2026, dropping his third round of key cabinet appointments for the 2027-29 shift. This comes hot on the heels of a genuine era-ender: DATCP Secretary Romanski closing the ledger on decades of public service and leaving the Evers administration with a hefty legacy of rural grit.",
-          "Down in the weeds of the 2027-29 budget ledger, state agencies are already lining up with their hands out for a fresh slice of taxpayer pie, led by the Department of Agriculture, Trade and Consumer Protection putting in request number 115, right alongside the Department of Financial Institutions and the Office of the Commissioner of Insurance looking for their own fiscal oxygen.",
-          "Meanwhile, Governor Evers fired a sharp warning shot across the federal bow, penning a direct letter to the Trump administration demanding the USDA yank a shiny new rule that threatens to kick mil off the table, proving that even during the holiday lull, Madison loves a good bureaucratic street fight over our morning bowl of cereal.",
-          "If you are keeping score at home around the Friday fish fry table, the Joint Legislative Audit Committee is hammering out a public hearing in room 411 South at nine in the morning, while state agencies keep the lights on buying air sampling tubes and analytical filter cassettes to test whatever the wind blows in next."
-        ],
-        "bottom_line": "Governor-elect Crowley gets the shiny new corner office furniture, Romanski gets a well-earned retirement, and your wallet gets to foot the bill for the next two years of agricultural bookkeeping.",
         "updates": [
           {
-            "timestamp_cst": "8:54 AM CST",
-            "headline": "8:54 AM CST Update: December 2026 WDVA eNews",
+            "timestamp_cst": "10:34 AM CST",
+            "headline": "10:34 AM CST Update: Press Release: DATCP Secretary Romanski Concludes Decades of Public ",
             "paragraphs": [
-              "Fresh movement crossed the Capitol desk before 8:54 AM CST: December 2026 WDVA eNews.",
-              "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+              "Fresh movement crossed the Capitol desk before 10:34 AM CST: Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with; Press Release: EDUCATION GOVERNOR: Gov. Evers Celebrates Administration’s Efforts to Do What’s Best for Kids S; A/E Selection Opportunity Notice (plus 21 more).",
+              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
             ],
-            "summary_1line": "1 new item(s) led by December 2026 WDVA eNews",
-            "item_count": 1,
+            "summary_1line": "24 new item(s) led by Press Release: DATCP Secretary Romanski Concludes Decades of",
+            "item_count": 24,
             "id": "update-1"
-          },
-          {
-            "timestamp_cst": "9:39 AM CST",
-            "headline": "9:39 AM CST Update: Press Release: Gov. Evers Celebrates Eight Years of Evers Administra",
-            "paragraphs": [
-              "Fresh movement crossed the Capitol desk before 9:39 AM CST: Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce ; Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his ; Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building (plus 21 more).",
-              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-            ],
-            "summary_1line": "24 new item(s) led by Press Release: Gov. Evers Celebrates Eight Years of Evers Ad",
-            "item_count": 24,
-            "id": "update-2"
-          },
-          {
-            "timestamp_cst": "11:59 AM CST",
-            "headline": "11:59 AM CST Update: Women’s Council Launches Status of Women in Wisconsin Dashboard",
-            "paragraphs": [
-              "Fresh movement crossed the Capitol desk before 11:59 AM CST: Women’s Council Launches Status of Women in Wisconsin Dashboard; Cross Connection Inspection RFP 2026; 2027 Reservoir Recoating and Maintenance (plus 3 more).",
-              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-            ],
-            "summary_1line": "6 new item(s) led by Women’s Council Launches Status of Women in Wisconsin Dashbo",
-            "item_count": 6,
-            "id": "update-3"
-          },
-          {
-            "timestamp_cst": "12:04 PM CST",
-            "headline": "12:04 PM CST Update: Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards",
-            "paragraphs": [
-              "Fresh movement crossed the Capitol desk before 12:04 PM CST: Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities; Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce ; Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his (plus 20 more).",
-              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-            ],
-            "summary_1line": "23 new item(s) led by Press Release: Gov. Evers, WHEDA Announce $2 Million in Gran",
-            "item_count": 23,
-            "id": "update-4"
-          },
-          {
-            "timestamp_cst": "12:34 PM CST",
-            "headline": "12:34 PM CST Update: DET Connections - 2027 Governor's Cybersecurity Summit/Government Ex",
-            "paragraphs": [
-              "Fresh movement crossed the Capitol desk before 12:34 PM CST: DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin; Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities; Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce (plus 21 more).",
-              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-            ],
-            "summary_1line": "24 new item(s) led by DET Connections - 2027 Governor's Cybersecurity Summit/Gover",
-            "item_count": 24,
-            "id": "update-5"
-          },
-          {
-            "timestamp_cst": "1:54 PM CST",
-            "headline": "1:54 PM CST Update: WisconsinEye WisEye Membership Activation",
-            "paragraphs": [
-              "Fresh movement crossed the Capitol desk before 1:54 PM CST: WisconsinEye WisEye Membership Activation.",
-              "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
-            ],
-            "summary_1line": "1 new item(s) led by WisconsinEye WisEye Membership Activation",
-            "item_count": 1,
-            "id": "update-6"
-          },
-          {
-            "timestamp_cst": "2:04 PM CST",
-            "headline": "2:04 PM CST Update: A/E Selection Opportunity Notice",
-            "paragraphs": [
-              "Fresh movement crossed the Capitol desk before 2:04 PM CST: A/E Selection Opportunity Notice; DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin; Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities (plus 21 more).",
-              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-            ],
-            "summary_1line": "24 new item(s) led by A/E Selection Opportunity Notice",
-            "item_count": 24,
-            "id": "update-7"
-          },
-          {
-            "timestamp_cst": "5:04 PM CST",
-            "headline": "5:04 PM CST Update: Women’s Council Launches Status of Women in Wisconsin Dashboard",
-            "paragraphs": [
-              "Fresh movement crossed the Capitol desk before 5:04 PM CST: Women’s Council Launches Status of Women in Wisconsin Dashboard; Motion 84 , Higher Educational Aids Board; Motion 89 , Corrections Juvenile Corrections (plus 32 more).",
-              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
-            ],
-            "summary_1line": "35 new item(s) led by Women’s Council Launches Status of Women in Wisconsin Dashbo",
-            "item_count": 35,
-            "id": "update-8"
           }
         ],
-        "first_published_cst": "5:04 AM CST",
-        "last_checked_cst": "5:04 PM CST",
+        "first_published_cst": "9:49 AM CST",
+        "last_checked_cst": "10:34 AM CST",
+        "author_mode": "gemini_api",
         "columnist": "Auggie Kowalski",
         "writing_style": "Velvet Scalpel"
       }
@@ -511,18 +373,18 @@
         "category": "Cabinet & Transition",
         "subject": "Press Release: Gov. Evers, DNR Announce 14 Percent Decrease in Greenhouse Gas Emissions in Wisconsin",
         "headline": "Wisconsin Emissions Drop 14 Percent as State Utility Shifts Away From Coal",
-        "subhead": "A new Department of Natural Resources inventory shows statewide greenhouse gas emissions fell between 2005 and 2023, driven largely by the electricity sector moving away from coal.",
+        "subhead": "A new Department of Natural Resources report shows statewide greenhouse gas emissions fell between 2005 and 2023, led by a steep decline in the electricity sector.",
         "paragraphs": [
-          "State officials in Madison released the latest Wisconsin Greenhouse Gas Emissions Inventory Report, showing that overall statewide greenhouse gas emissions decreased by 14 percent between 2005 and 2023. The figures, compiled by the Wisconsin Department of Natural Resources Air Management Program using the U.S. Environmental Protection Agency’s State Inventory Tool alongside state-specific data, cover a broad expanse of local economic sectors from agriculture and waste to residential and industrial usage.",
-          "Gov. Tony Evers pointed to the numbers as evidence of progress during his tenure, tying the decline to policy choices made since 2019. \"Especially over the past eight years, we’ve worked hard to leave Wisconsin in a better place than when I came into office and in a stronger, more sustainable position than we found it,\" Evers said in the release accompanying the data. The administration highlighted several milestones from recent years, including joining the U.S. Climate Alliance, launching the state’s first Clean Energy Plan, and expanding electric vehicle infrastructure.",
-          "The bulk of the shift away from past emission levels came directly from the state's power grid. According to the Department of Natural Resources report, the electricity sector achieved the single largest decrease from 2005 to 2023, dropping by 35 percent. State analysts attribute this sharp decline to changes in fuel use as utilities transition away from coal toward natural gas and renewable sources.",
-          "The Public Service Commission has backed that transition substantially. Under the Evers administration since 2019, the commission has approved over 7,500 megawatts of new solar generation, 118 megawatts of new wind generation, and 2,441 megawatts of additional energy storage across Wisconsin.",
-          "Despite the gains in the electricity sector, the inventory underscores persistent challenges elsewhere in the state's economy. The transportation sector emerged as the largest greenhouse gas emitter in 2023, accounting for 29 percent of gross emissions statewide. To address vehicle-related output, the administration rolled out a Clean Fleet Policy earlier this year in partnership with the Office of Sustainability and Clean Energy, aiming to cut emissions and fuel costs for state-owned vehicles amid shifting federal standards.",
-          "Supporters of the administration's environmental strategy argue these coordinated measures are essential for protecting Wisconsin's natural resources and public health while fostering a modern energy economy. They point to parallel initiatives like the Office of Environmental Justice, launched in 2022, a commitment to plant 100 million trees by the end of 2030, and the completion of a major conservation project as proof of comprehensive stewardship.",
-          "On the other hand, fiscal hawks and skeptics often raise concerns over the long-term economic costs and state expenditures tied to aggressive clean energy mandates and large-scale procurement plans. Critics question whether heavy reliance on subsidized renewable buildouts could strain utility ratepayers or disrupt traditional baseload reliability, particularly as the state moves toward its stated goal of 100-percent carbon-free electricity consumption by 2050.",
-          "To help lock in future reductions, the state is also pursuing long-term renewable energy certificates. Announced during the 2026 State of the State address, a request for proposals seeks to purchase approximately 225,000 renewable energy certificates every year for a 20-year term starting in January 2031, representing enough megawatt-hours to power more than half a million Wisconsin homes over two decades."
+          "Here in Madison, the numbers landing on our desks right after the Christmas holiday tend to get lost in the cold shuffle of year-end wind-downs. But on December 28, 2026, Governor Tony Evers and the Wisconsin Department of Natural Resources dropped a fresh Greenhouse Gas Emissions Inventory Report that gives us actual data to chew on instead of the usual round of holiday political cheer. According to the findings, Wisconsin’s overall greenhouse gas emissions decreased by 14 percent between 2005 and 2023, tracking the state's output across multiple sectors including agriculture, commercial operations, electricity generation, industrial work, natural gas and oil, residential use, transportation, and waste.",
+          "The administration is pointing to this 14 percent drop as proof that years of policy pivots are bearing fruit. Governor Evers framed the inventory as a milestone for his tenure, highlighting actions taken since taking office in 2019. Those steps include joining the U.S. Climate Alliance, where he served as co-chair and on the executive board, launching the state's first-ever Clean Energy Plan, setting up the Office of Sustainability and Clean Energy and the Office of Environmental Justice, and pushing to plant 100 million trees by the end of 2030. Under his watch, the Public Service Commission has also approved over 7,500 megawatts of new solar generation, 118 megawatts of new wind generation, and 2,441 megawatts of additional energy storage.",
+          "If you look at where the reductions actually happened, the heavy lifting came from the power plants keeping our lights on. The report shows that the single largest decrease in emissions from 2005 to 2023 came from the electricity sector, plunging by 35 percent. DNR air management officials, who put the report together using the U.S. Environmental Protection Agency's State Inventory Tool alongside local data, attribute that massive drop directly to utilities shifting their fuel sources away from coal and toward natural gas and renewable alternatives.",
+          "Yet, looking at the other side of the ledger, our daily commutes and freight hauling remain stubborn hurdles. The transportation sector was the single largest emitter of greenhouse gases in 2023, accounting for 29 percent of the state's gross emissions. To chip away at that specific problem, the Evers administration rolled out a Clean Fleet Policy earlier this year in partnership with the Office of Sustainability and Clean Energy. Designed to cut fuel costs and emissions for state vehicles, making Wisconsin one of the largest employers to take such a step, the policy aims to curb local air pollutants while operating against a backdrop of federal efforts to roll back clean vehicle standards nationwide.",
+          "Supporters of the administration's trajectory argue that these policies are not just about environmental conservation, but about economic positioning. They point out that proactive investments protect natural resources, improve public health by cleaning up the air, and build out a 21st-century workforce capable of handling modern energy grids. Proponents see the 14 percent drop as tangible proof that environmental targets can be met while the state economy continues to function and grow.",
+          "On the flip side, fiscal hawks and skeptics look at these same initiatives with a wary eye on the long-term price tag and government overreach. Critics question whether centralized state mandates and aggressive targets unduly burden traditional energy markets and industrial ratepayers. They argue that market forces were already pushing utilities away from older coal plants toward cheaper natural gas without requiring heavy-handed executive branch steering, and they remain cautious about state commitments that span decades into the future.",
+          "That long-term horizon brings us to the administration's next major financial and policy commitment. In his 2026 State of the State address, Governor Evers kicked off plans to purchase renewable energy certificates from Wisconsin utilities and renewable projects for the next two decades. The state plans to buy approximately 225,000 certificates every single year starting in January 2031. Each certificate represents one megawatt-hour of renewable energy, adding up to 225,000 megawatt-hours annually, enough juice to power more than half a million Wisconsin homes over that 20-year span, building on a practice the state has used since 2007 to support local green jobs and offset net emissions.",
+          "Whether you view these developments as a necessary defense of Wisconsin's lakes and forests or an expensive exercise in executive goal-setting, the numbers are now officially on the items. The DNR inventory gives lawmakers, utility regulators, and taxpayers a baseline to measure just how far the state has traveled since 2005, and how much farther the state government wants to go before the middle of the century."
         ],
-        "bottom_line": "Watch for the upcoming results of the state's 20-year renewable energy certificate procurement, which will seek proposals to supply 225,000 megawatt-hours annually starting in January 2031.",
+        "bottom_line": "Watch for the rollout of the state's formal request for proposals for renewable energy certificates, which seeks to lock in contracts starting in January 2031 to push agencies toward 100-percent carbon-free electricity consumption by 2050.",
         "source_urls": [
           "https://content.govdelivery.com/accounts/WIGOV/bulletins/4376976"
         ],
@@ -2934,8 +2796,8 @@
   "digest_state": {
     "date_cst": "2026-12-28",
     "first_published_cst": "9:49 AM CST",
-    "last_checked_cst": "9:49 AM CST",
-    "seen_count": 240
+    "last_checked_cst": "10:34 AM CST",
+    "seen_count": 264
   },
   "budget_requests": [
     {
@@ -61753,7 +61615,7 @@
   ],
   "governor_updates": [
     {
-      "id": "gov-gd-1",
+      "id": "gov-gd-2",
       "title": "Press Release: Gov. Evers, DNR Announce 14 Percent Decrease in Greenhouse Gas Emissions in Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -61773,7 +61635,27 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-5",
+      "id": "gov-gd-1",
+      "title": "Press Release: Gov. Evers Announces Wisconsin’s First Climate Resilience Framework, Developed in Partnership with Local Communities and Tribal Nations Across the State",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-28",
+      "published_cst": "10:28 AM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 28, 2026 Contact: GovPress@wisconsin.gov Gov. Evers Announces Wisconsin’s First Climate Resilience Framework, Developed in Partnership with Local Communities and Tribal Nations A cross the State Innovative government-to-government collaboration builds on Evers Administration efforts to bolster Wisconsin’s climate resilience for generations to come MADISON — Gov. Tony Evers today announ",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/437852b",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-6",
       "title": "Press Release: Gov. Evers Delivers Over $12 Billion in Real, Meaningful Tax Relief for Wisconsinites During His Time in Office",
       "category": "Press Release",
       "agencies": [
@@ -61817,7 +61699,7 @@
       "cabinet_extracted": true
     },
     {
-      "id": "gov-gd-6",
+      "id": "gov-gd-7",
       "title": "Press Release: READ: Gov. Evers Sends Letter to Trump Administration Demanding USDA Withdraw New Rule that Will Kick Millions of Families, Kids, and Seniors Off Critical Food Assistance",
       "category": "Press Release",
       "agencies": [
@@ -61837,7 +61719,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-2",
+      "id": "gov-gd-3",
       "title": "Press Release: Gov. Evers, First Lady Celebrate Kwanzaa in Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -61878,7 +61760,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-3",
+      "id": "gov-gd-4",
       "title": "Press Release: Gov. Evers, First Lady Welcome Wisconsinites for a Virtual Tour of 2026 Holiday Decorations at the Wisconsin Executive Residence",
       "category": "Press Release",
       "agencies": [
@@ -61898,7 +61780,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-4",
+      "id": "gov-gd-5",
       "title": "Press Release: Gov. Evers, First Lady Celebrate Christmas in Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -61946,7 +61828,7 @@
       "cabinet_extracted": true
     },
     {
-      "id": "gov-gd-9",
+      "id": "gov-gd-10",
       "title": "Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with a Legacy of Investing in Agriculture and Connecting the Dots between Farmers, Businesses, and Consumers",
       "category": "Cabinet Departure",
       "agencies": [
@@ -61967,7 +61849,7 @@
       "cabinet_extracted": true
     },
     {
-      "id": "gov-gd-10",
+      "id": "gov-gd-11",
       "title": "Press Release: EDUCATION GOVERNOR: Gov. Evers Celebrates Administration’s Efforts to Do What’s Best for Kids Since Day One",
       "category": "Press Release",
       "agencies": [
@@ -61987,7 +61869,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-7",
+      "id": "gov-gd-8",
       "title": "Press Release: Gov. Evers, Evers Administration Celebrate Vision 2030 Initiative’s Success Modernizing Statewide Workforce and Workplaces",
       "category": "Press Release",
       "agencies": [
@@ -62007,7 +61889,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-8",
+      "id": "gov-gd-9",
       "title": "Press Release: Gov. Evers Bolsters Healthcare Industry, Invests in Healthier Communities, Defends Wisconsinites’ Basic Freedoms and Access to Healthcare Over Eight Years in Office",
       "category": "Press Release",
       "agencies": [
@@ -62027,7 +61909,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-15",
+      "id": "gov-gd-16",
       "title": "Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his Time in Office",
       "category": "Press Release",
       "agencies": [
@@ -62049,7 +61931,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-11",
+      "id": "gov-gd-12",
       "title": "A/E Selection Opportunity Notice",
       "category": "Press Release",
       "agencies": [
@@ -62071,7 +61953,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-12",
+      "id": "gov-gd-13",
       "title": "DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin Schools and Libraries Through the TEACH Program/Tech Corner - December 2026",
       "category": "Press Release",
       "agencies": [
@@ -62093,7 +61975,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-13",
+      "id": "gov-gd-14",
       "title": "Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities Across Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -62113,7 +61995,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-14",
+      "id": "gov-gd-15",
       "title": "Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce Challenges, Bolster Statewide Economy",
       "category": "Press Release",
       "agencies": [
@@ -62133,7 +62015,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-19",
+      "id": "gov-gd-20",
       "title": "Press Release: Gov. Evers Does More to Expand High-Speed Internet Access in Wisconsin than Any Other Administration in State History",
       "category": "Press Release",
       "agencies": [
@@ -62153,7 +62035,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-16",
+      "id": "gov-gd-17",
       "title": "Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building Commission Approves $90 Million in Projects Across Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -62173,7 +62055,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-17",
+      "id": "gov-gd-18",
       "title": "Press Release: Gov. Evers Grants 135 Pardons, Bringing Total Pardons Granted to 2,653",
       "category": "Press Release",
       "agencies": [
@@ -62193,7 +62075,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-18",
+      "id": "gov-gd-19",
       "title": "Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's Long-Standing PFAS Contamination",
       "category": "Press Release",
       "agencies": [
@@ -62253,7 +62135,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-20",
+      "id": "gov-gd-21",
       "title": "Press Release: Gov. Evers Delivers Radio Address, Celebrates Eight Years of Accomplishments",
       "category": "Press Release",
       "agencies": [
@@ -62273,7 +62155,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-21",
+      "id": "gov-gd-22",
       "title": "Press Release: Gov. Evers Recognizes WHEFA’s 2026 Impact in Expanding Affordable Capital Access for Wisconsin Nonprofits",
       "category": "Press Release",
       "agencies": [
@@ -62293,7 +62175,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-22",
+      "id": "gov-gd-23",
       "title": "Women’s Council Launches Status of Women in Wisconsin Dashboard",
       "category": "Boards & Commissions",
       "agencies": [
@@ -62313,7 +62195,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-24",
+      "id": "gov-gd-25",
       "title": "Press Release: ICYMI: Gov. Evers, WEDC Celebrate Groundbreaking of Realta’s New Corporate Headquarters and Research and Development Facility in Madison",
       "category": "Press Release",
       "agencies": [
@@ -62524,7 +62406,7 @@
       "status": "Announced",
       "announced_date": "2026-12-22",
       "source_url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/43749ac",
-      "background": "DATCP Secretary whose tenure under the Evers Administration was marked by record growth in agriculture exports, strengthening agency services, and creating innovative programs, concluding decades of public service.",
+      "background": "Concluded decades of public service leaving the Evers Administration with a legacy of investing in agriculture, connecting farmers, businesses, and consumers, achieving record growth in agriculture exports, strengthening agency services, and creating innovative initiatives.",
       "data_origin": "auto_extracted"
     },
     {
