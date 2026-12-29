@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-29",
   "first_published_cst": "5:04 AM CST",
-  "last_checked_cst": "5:04 AM CST",
+  "last_checked_cst": "12:59 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -225,11 +225,18 @@
     "public_meetings:pm-pm-2|https://teams.microsoft.com/meet/266698949936740?p=xa0hnlmuxpkwnawpbp",
     "public_meetings:pm-pm-3|https://teams.microsoft.com/meet/243537241565631?p=lrkcmgjsbxpfas1vhe",
     "public_meetings:pm-pm-4|https://teams.microsoft.com/meet/216640460692209?p=bqfgdzubufzcsbbe3s",
+    "public_meetings:pm-pm-5|psychology examining board screening panel teleconference",
+    "public_meetings:pm-pm-6|dentistry examining board virtual/teleconference",
+    "public_meetings:pm-pm-7|dentistry examining board screening panel hybrid/teleconference",
+    "public_meetings:pm-pm-8|board of nursing screening panel teleconference",
+    "public_meetings:pm-pm-9|members loan committee meeting",
     "public_notices:pn-view|alternative cooling tower fill material (uag-0042)",
     "public_notices:pn-view|arts & health | wisconsin social prescription",
+    "public_notices:pn-view|communication management services for envision's community health worker activities (uag-0",
     "public_notices:pn-view|enterprise security system",
     "public_notices:pn-view|fitchrona road reconstruction",
     "public_notices:pn-view|keck farm groundwater and potable well sampling services",
+    "public_notices:pn-view|kenosha county detention center building envelope project phase ii",
     "public_notices:pn-view|lottery extension for lottery gaming system",
     "public_notices:pn-view|procurement of professional laboratory services for recombinant adeno-associated virus (aa",
     "public_notices:pn-view|procurement of professional services for connecting adult smokers to the wisconsin tobacco",
@@ -239,6 +246,7 @@
     "solicitations:vn-16003-0-2027|supplemental cleaning services for public library",
     "solicitations:vn-2026-21|fleet fuel management system w/ dispenser",
     "solicitations:vn-2027-01|enterprise security system",
+    "solicitations:vn-2703|kenosha county detention center building envelope project phase ii",
     "solicitations:vn-400-5766-266|mckee farms park shelter",
     "solicitations:vn-uwmsn-01569-rfb|university of wisconsin madison"
   ],
@@ -252,12 +260,29 @@
       "If you want to see where the sausage is actually ground, look no further than the statehouse docket. The Joint Legislative Audit Committee scheduled a public hearing in room 411 South, right alongside agency shops putting out procurement calls for laboratory services and enterprise security systems to keep the lights on and the hackers out."
     ],
     "bottom_line": "Crowley wins the staffing shuffle, taxpayers foot the upcoming 2027-29 budget bill, and watch that audit committee hearing if you want to know who really holds the checkbook.",
-    "updates": [],
+    "updates": [
+      {
+        "timestamp_cst": "12:59 PM CST",
+        "headline": "12:59 PM CST Update: Psychology Examining Board Screening Panel Teleconference",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 12:59 PM CST: Psychology Examining Board Screening Panel Teleconference; Dentistry Examining Board Virtual/Teleconference; Dentistry Examining Board Screening Panel Hybrid/Teleconference (plus 5 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "8 new item(s) led by Psychology Examining Board Screening Panel Teleconference",
+        "item_count": 8,
+        "id": "update-1"
+      }
+    ],
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "5:04 AM CST",
+    "last_checked_cst": "12:59 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "notice": null
+    "notice": {
+      "type": "new_items",
+      "since_cst": "5:04 AM CST",
+      "message": "New since 5:04 AM CST: 8 new item(s) led by Psychology Examining Board Screening Panel Teleconference",
+      "target_id": "update-1"
+    }
   }
 }
