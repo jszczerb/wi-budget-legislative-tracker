@@ -8,13 +8,13 @@
     2023,
     2022
   ],
-  "agency_cursor": 48,
+  "agency_cursor": 60,
   "page_cursor": 1,
   "completed_years": [],
-  "last_run_utc": "2026-12-28T12:24:12+00:00",
-  "total_rows": 4474,
-  "status": "endpoint_unreachable",
+  "last_run_utc": "2026-12-29T00:21:07+00:00",
+  "total_rows": 876,
+  "status": "in_progress",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "GET failed: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov', port=443): Read timed out. (read timeout=30). Preserved archive.",
+  "last_note": "FY2026 60/67 agencies processed (+876 new rows in 202.5s); 6 errors (e.g. 585 - Treasurer, State: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov',).",
   "total_agencies": 67
 }

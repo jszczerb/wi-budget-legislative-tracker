@@ -1,6 +1,6 @@
 {
   "version": "7.9.24",
-  "generated_at_utc": "2026-12-27T20:02:14+00:00",
+  "generated_at_utc": "2026-12-29T00:21:07+00:00",
   "data_origin": "live",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
   "crawl_state": {
@@ -12,603 +12,579 @@
       2023,
       2022
     ],
-    "agency_cursor": 48,
+    "agency_cursor": 60,
     "total_agencies": 67,
     "completed_years": [],
-    "total_rows": 4474,
+    "total_rows": 876,
     "status": "in_progress",
-    "last_run_utc": "2026-12-27T20:02:14+00:00",
-    "last_note": "FY2026 48/67 agencies processed (+4474 new rows in 173.1s); 5 errors (e.g. 510 - Elections Commission: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.g)."
+    "last_run_utc": "2026-12-29T00:21:07+00:00",
+    "last_note": "FY2026 60/67 agencies processed (+876 new rows in 202.5s); 6 errors (e.g. 585 - Treasurer, State: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov',)."
   },
   "totals": {
-    "rows": 4474,
-    "spend": 261774205908.63,
+    "rows": 876,
+    "spend": 26830534992.12,
     "lobbying_vendor_matches": 0
   },
   "by_fiscal_year": [
     {
       "fiscal_year": 2026,
-      "rows": 1488,
-      "total_amount": 74099354634.73
+      "rows": 292,
+      "total_amount": 8985493269.77
     },
     {
       "fiscal_year": 2025,
-      "rows": 1488,
-      "total_amount": 81681041319.96
+      "rows": 292,
+      "total_amount": 8827376712.46
     },
     {
       "fiscal_year": 2024,
-      "rows": 1498,
-      "total_amount": 105993809953.94
+      "rows": 292,
+      "total_amount": 9017665009.89
     }
   ],
   "by_agency": [
     {
-      "agency_code": "DOA/DET",
-      "rows": 1764,
-      "total_amount": 223075041316.18,
+      "agency_code": "DOR",
+      "rows": 624,
+      "total_amount": 20777729274.4,
       "is_focus": true
     },
     {
-      "agency_code": "465 - Military Affairs, Department of",
-      "rows": 1284,
-      "total_amount": 25553034425.45,
+      "agency_code": "550 - Public Defender Board",
+      "rows": 168,
+      "total_amount": 5390985674.62,
       "is_focus": false
     },
     {
-      "agency_code": "DVA",
-      "rows": 1236,
-      "total_amount": 8464677851.79,
-      "is_focus": true
-    },
-    {
-      "agency_code": "490 - Wisconsin Housing and Economic Dev",
-      "rows": 10,
-      "total_amount": 2625000000.0,
+      "agency_code": "536 - Investment Board",
+      "rows": 24,
+      "total_amount": 656125232.08,
       "is_focus": false
     },
     {
-      "agency_code": "475 - District Attorneys",
-      "rows": 108,
-      "total_amount": 2024523948.51,
+      "agency_code": "575 - Secretary of State",
+      "rows": 36,
+      "total_amount": 2854343.28,
       "is_focus": false
     },
     {
-      "agency_code": "507 - Board of Commissioners of Public L",
-      "rows": 72,
-      "total_amount": 31928366.7,
+      "agency_code": "540 - Lieutenant Governor, Office of the",
+      "rows": 24,
+      "total_amount": 2840467.74,
       "is_focus": false
     }
   ],
   "by_category": [
     {
-      "category": "Fund PR",
-      "rows": 1320,
-      "total_amount": 160594670313.49
+      "category": "Fund SEG",
+      "rows": 156,
+      "total_amount": 9837391920.03
     },
     {
       "category": "Fund GPR",
-      "rows": 682,
-      "total_amount": 56406216630.18
+      "rows": 204,
+      "total_amount": 9327280139.88
     },
     {
-      "category": "Fund SEG",
-      "rows": 1908,
-      "total_amount": 26483323642.16
+      "category": "Fund PR",
+      "rows": 420,
+      "total_amount": 6915423369.08
     },
     {
       "category": "Fund FED",
-      "rows": 276,
-      "total_amount": 16570785409.51
+      "rows": 12,
+      "total_amount": 414691205.74
     },
     {
       "category": "Fund CLR",
-      "rows": 204,
-      "total_amount": 1244822989.88
+      "rows": 60,
+      "total_amount": 332615603.65
     },
     {
       "category": "Fund CUST",
-      "rows": 84,
-      "total_amount": 474386923.41
+      "rows": 24,
+      "total_amount": 3132753.74
     }
   ],
   "top_vendors": [
     {
-      "vendor": "Supervision and management",
-      "agency_code": "DOA/DET",
-      "category": "Fund PR",
-      "is_it": true,
-      "tx_count": 408,
-      "total_amount": 143115279928.38,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Supervision and management",
-      "agency_code": "DOA/DET",
-      "category": "Fund GPR",
-      "is_it": true,
-      "tx_count": 120,
-      "total_amount": 42092729390.7,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Supervision and management",
-      "agency_code": "DOA/DET",
-      "category": "Fund FED",
-      "is_it": false,
-      "tx_count": 36,
-      "total_amount": 12627818817.21,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Supervision and management",
-      "agency_code": "DOA/DET",
+      "vendor": "Lottery",
+      "agency_code": "DOR",
       "category": "Fund SEG",
       "is_it": false,
-      "tx_count": 36,
-      "total_amount": 12627818817.21,
+      "tx_count": 48,
+      "total_amount": 8129593407.72,
       "lobbying_principal": null
     },
     {
-      "vendor": "Emergency management services",
-      "agency_code": "465 - Military Affairs, Department of",
+      "vendor": "Lottery",
+      "agency_code": "DOR",
       "category": "Fund GPR",
-      "is_it": true,
-      "tx_count": 192,
-      "total_amount": 6844232252.96,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Emergency management services",
-      "agency_code": "465 - Military Affairs, Department of",
-      "category": "Fund PR",
       "is_it": false,
-      "tx_count": 144,
-      "total_amount": 5133174189.72,
+      "tx_count": 36,
+      "total_amount": 6097195055.79,
       "lobbying_principal": null
     },
     {
-      "vendor": "Veterans homes",
-      "agency_code": "DVA",
+      "vendor": "Collection of taxes",
+      "agency_code": "DOR",
       "category": "Fund PR",
       "is_it": false,
       "tx_count": 168,
-      "total_amount": 4394573563.52,
+      "total_amount": 3673242823.74,
       "lobbying_principal": null
     },
     {
-      "vendor": "Emergency management services",
-      "agency_code": "465 - Military Affairs, Department of",
-      "category": "Fund SEG",
-      "is_it": false,
-      "tx_count": 108,
-      "total_amount": 3849880642.29,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Funds",
-      "agency_code": "490 - Wisconsin Housing and Economic Dev",
+      "vendor": "Legal assistance",
+      "agency_code": "550 - Public Defender Board",
       "category": "Fund GPR",
       "is_it": false,
-      "tx_count": 10,
-      "total_amount": 2625000000.0,
+      "tx_count": 72,
+      "total_amount": 2488147234.44,
       "lobbying_principal": null
     },
     {
-      "vendor": "National guard operations",
-      "agency_code": "465 - Military Affairs, Department of",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 84,
-      "total_amount": 1758945835.36,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Facilities management",
-      "agency_code": "DOA/DET",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 84,
-      "total_amount": 1743629100.5,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Emergency management services",
-      "agency_code": "465 - Military Affairs, Department of",
-      "category": "Fund FED",
-      "is_it": false,
-      "tx_count": 48,
-      "total_amount": 1711058063.24,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "National guard operations",
-      "agency_code": "465 - Military Affairs, Department of",
+      "vendor": "Legal assistance",
+      "agency_code": "550 - Public Defender Board",
       "category": "Fund PR",
       "is_it": false,
       "tx_count": 72,
-      "total_amount": 1507667858.88,
+      "total_amount": 2488147234.44,
       "lobbying_principal": null
     },
     {
-      "vendor": "Loans and aids to veterans",
-      "agency_code": "DVA",
-      "category": "Fund SEG",
-      "is_it": true,
-      "tx_count": 264,
-      "total_amount": 1371366993.92,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Housing and community development",
-      "agency_code": "DOA/DET",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 60,
-      "total_amount": 1239923031.95,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "District attorneys",
-      "agency_code": "475 - District Attorneys",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 60,
-      "total_amount": 1124735526.95,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Attached divisions and other bodies",
-      "agency_code": "DOA/DET",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 108,
-      "total_amount": 1018264727.7,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Risk management",
-      "agency_code": "DOA/DET",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 48,
-      "total_amount": 1016560342.28,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Housing and community development",
-      "agency_code": "DOA/DET",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 48,
-      "total_amount": 991938425.56,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Attached divisions and other bodies",
-      "agency_code": "DOA/DET",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 96,
-      "total_amount": 905124202.4,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Risk management",
-      "agency_code": "DOA/DET",
+      "vendor": "Collection of taxes",
+      "agency_code": "DOR",
       "category": "Fund SEG",
       "is_it": false,
-      "tx_count": 36,
-      "total_amount": 762420256.71,
+      "tx_count": 72,
+      "total_amount": 1574246924.46,
       "lobbying_principal": null
     },
     {
-      "vendor": "National guard operations",
-      "agency_code": "465 - Military Affairs, Department of",
+      "vendor": "Legal assistance",
+      "agency_code": "550 - Public Defender Board",
       "category": "Fund FED",
-      "is_it": false,
-      "tx_count": 36,
-      "total_amount": 753833929.44,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Housing and community development",
-      "agency_code": "DOA/DET",
-      "category": "Fund FED",
-      "is_it": false,
-      "tx_count": 36,
-      "total_amount": 743953819.17,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Utility public benefits and air quality improvement",
-      "agency_code": "DOA/DET",
-      "category": "Fund SEG",
-      "is_it": true,
-      "tx_count": 24,
-      "total_amount": 645500176.82,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "District attorneys",
-      "agency_code": "475 - District Attorneys",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 24,
-      "total_amount": 449894210.78,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Attached divisions and other bodies",
-      "agency_code": "DOA/DET",
-      "category": "Fund FED",
-      "is_it": false,
-      "tx_count": 36,
-      "total_amount": 339421575.9,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Veterans homes",
-      "agency_code": "DVA",
-      "category": "Fund GPR",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 313898111.68,
+      "total_amount": 414691205.74,
       "lobbying_principal": null
     },
     {
-      "vendor": "Facilities management",
-      "agency_code": "DOA/DET",
+      "vendor": "Administrative services and space rental",
+      "agency_code": "DOR",
       "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 249089871.5,
+      "is_it": true,
+      "tx_count": 36,
+      "total_amount": 344591540.52,
       "lobbying_principal": null
     },
     {
       "vendor": "971 - InterUnit Billing Clearing",
-      "agency_code": "475 - District Attorneys",
+      "agency_code": "536 - Investment Board",
       "category": "Fund CLR",
       "is_it": true,
       "tx_count": 12,
-      "total_amount": 224947105.39,
+      "total_amount": 328062616.04,
       "lobbying_principal": null
     },
     {
-      "vendor": "District attorneys",
-      "agency_code": "475 - District Attorneys",
-      "category": "Fund FED",
+      "vendor": "Investment of funds",
+      "agency_code": "536 - Investment Board",
+      "category": "Fund PR",
       "is_it": false,
       "tx_count": 12,
-      "total_amount": 224947105.39,
+      "total_amount": 328062616.04,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Collection of taxes",
+      "agency_code": "DOR",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 262374487.41,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Administrative services and space rental",
+      "agency_code": "DOR",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 24,
+      "total_amount": 229727693.68,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "State and local finance",
+      "agency_code": "DOR",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 48,
+      "total_amount": 178068783.8,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "State and local finance",
+      "agency_code": "DOR",
+      "category": "Fund GPR",
+      "is_it": true,
+      "tx_count": 36,
+      "total_amount": 133551587.85,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "State and local finance",
+      "agency_code": "DOR",
+      "category": "Fund SEG",
+      "is_it": true,
+      "tx_count": 36,
+      "total_amount": 133551587.85,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Unclaimed property program",
+      "agency_code": "DOR",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 7840886.75,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Division of alcohol beverages",
+      "agency_code": "DOR",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 2837964.93,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "902 - CLEARING-SALES TAX",
+      "agency_code": "DOR",
+      "category": "Fund CUST",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 2181305.98,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "919 - Administration of liquor tax and alcohol beverages",
+      "agency_code": "DOR",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 2181305.98,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "921 - General program operations",
+      "agency_code": "DOR",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 2181305.98,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "931 - Administration of liquor tax and alcohol beverages",
+      "agency_code": "DOR",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 2181305.98,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "971 - InterUnit Billing Clearing",
+      "agency_code": "DOR",
+      "category": "Fund CLR",
+      "is_it": true,
+      "tx_count": 12,
+      "total_amount": 2181305.98,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "971 - InterUnit Billing Clearing",
+      "agency_code": "540 - Lieutenant Governor, Office of the",
+      "category": "Fund CLR",
+      "is_it": true,
+      "tx_count": 12,
+      "total_amount": 1420233.87,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Executive coordination",
+      "agency_code": "540 - Lieutenant Governor, Office of the",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 1420233.87,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "945 - CREDIT CARD FEES",
+      "agency_code": "575 - Secretary of State",
+      "category": "Fund CUST",
+      "is_it": true,
+      "tx_count": 12,
+      "total_amount": 951447.76,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "971 - InterUnit Billing Clearing",
+      "agency_code": "575 - Secretary of State",
+      "category": "Fund CLR",
+      "is_it": true,
+      "tx_count": 12,
+      "total_amount": 951447.76,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Managing and operating program responsibilities",
+      "agency_code": "575 - Secretary of State",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 951447.76,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "971 - InterUnit Billing Clearing",
+      "agency_code": "550 - Public Defender Board",
+      "category": "Fund CLR",
+      "is_it": true,
+      "tx_count": 12,
+      "total_amount": 0.0,
       "lobbying_principal": null
     }
   ],
   "sample_rows": [
     {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
+      "fiscal_year": 2026,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
       "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | A | 101 - General program operations | GPR | Q3"
+      "tx_date": "Q2",
+      "amount": 190992389.02,
+      "description": "08 | A | 801 - General program operations; ge | GPR | Q2"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
+      "fiscal_year": 2026,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
       "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | AJ | 189 - Grant to Wisconsin Maritime Museum, Inc. | GPR | Q3"
+      "tx_date": "Q2",
+      "amount": 190992389.02,
+      "description": "08 | B | 802 - Retailer compensation | GPR | Q2"
     },
     {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
+      "fiscal_year": 2026,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
       "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | AU | 116 - Grant to local professional baseball park district | GPR | Q3"
+      "tx_date": "Q2",
+      "amount": 190992389.02,
+      "description": "08 | C | 803 - Vendor fees; general purpose r | GPR | Q2"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q2",
+      "amount": 190992389.02,
+      "description": "08 | Q | 860 - General program operations | SEG | Q2"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q2",
+      "amount": 190992389.02,
+      "description": "08 | R | 861 - Retailer compensation | SEG | Q2"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q2",
+      "amount": 190992389.02,
+      "description": "08 | S | 862 - Prizes | SEG | Q2"
+    },
+    {
+      "fiscal_year": 2026,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q2",
+      "amount": 190992389.02,
+      "description": "08 | V | 865 - Vendor fees | SEG | Q2"
     },
     {
       "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
+      "agency_code": "DOR",
+      "vendor": "Lottery",
       "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | BQ | 107 - Appropriation obligations repayment; tobacco settl | GPR | Q3"
+      "tx_date": "Q1",
+      "amount": 182083661.73,
+      "description": "08 | A | 801 - General program operations; ge | GPR | Q1"
     },
     {
       "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
+      "agency_code": "DOR",
+      "vendor": "Lottery",
       "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | BR | 108 - Appropriation obligations repayment; unfunded liab | GPR | Q3"
+      "tx_date": "Q1",
+      "amount": 182083661.73,
+      "description": "08 | B | 802 - Retailer compensation | GPR | Q1"
     },
     {
       "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
+      "agency_code": "DOR",
+      "vendor": "Lottery",
       "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | D | 104 - Special counsel | GPR | Q3"
+      "tx_date": "Q1",
+      "amount": 182083661.73,
+      "description": "08 | C | 803 - Vendor fees; general purpose r | GPR | Q1"
     },
     {
       "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 182083661.73,
+      "description": "08 | Q | 860 - General program operations | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 182083661.73,
+      "description": "08 | R | 861 - Retailer compensation | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 182083661.73,
+      "description": "08 | S | 862 - Prizes | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 182083661.73,
+      "description": "08 | V | 865 - Vendor fees | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
       "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | DM | 114 - Justice information systems; general purpose reven | GPR | Q3"
+      "tx_date": "Q2",
+      "amount": 177748606.62,
+      "description": "08 | A | 801 - General program operations; ge | GPR | Q2"
     },
     {
       "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
+      "agency_code": "DOR",
+      "vendor": "Lottery",
       "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | FM | 157 - Fund of funds investment program | GPR | Q3"
+      "tx_date": "Q2",
+      "amount": 177748606.62,
+      "description": "08 | B | 802 - Retailer compensation | GPR | Q2"
     },
     {
       "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
+      "agency_code": "DOR",
+      "vendor": "Lottery",
       "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | FP | 118 - Walter Schroeder Aquatic Center | GPR | Q3"
+      "tx_date": "Q2",
+      "amount": 177748606.62,
+      "description": "08 | C | 803 - Vendor fees; general purpose r | GPR | Q2"
     },
     {
       "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q2",
+      "amount": 177748606.62,
+      "description": "08 | Q | 860 - General program operations | SEG | Q2"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q2",
+      "amount": 177748606.62,
+      "description": "08 | R | 861 - Retailer compensation | SEG | Q2"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q2",
+      "amount": 177748606.62,
+      "description": "08 | S | 862 - Prizes | SEG | Q2"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q2",
+      "amount": 177748606.62,
+      "description": "08 | V | 865 - Vendor fees | SEG | Q2"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "DOR",
+      "vendor": "Lottery",
       "category": "Fund GPR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | FY | 184 - Harbor commission of the town of La Pointe | GPR | Q3"
+      "tx_date": "Q4",
+      "amount": 173522299.27,
+      "description": "08 | A | 801 - General program operations; ge | GPR | Q4"
     },
     {
       "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | GC | 119 - Processing services | PR | Q3"
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund GPR",
+      "tx_date": "Q4",
+      "amount": 173522299.27,
+      "description": "08 | B | 802 - Retailer compensation | GPR | Q4"
     },
     {
       "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | GE | 174 - High-voltage transmission line annual impact fee d | PR | Q3"
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund GPR",
+      "tx_date": "Q4",
+      "amount": 173522299.27,
+      "description": "08 | C | 803 - Vendor fees; general purpose r | GPR | Q4"
     },
     {
       "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | GM | 193 - Federal resource acquisition | PR | Q3"
-    },
-    {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | GR | 146 - Disabled veteran-owned, woman-owned, and minority | PR | Q3"
-    },
-    {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | GS | 175 - High-voltage transmission line environmental impac | PR | Q3"
-    },
-    {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | IC | 120 - Services to nonstate governmental units | PR | Q3"
-    },
-    {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | IM | 128 - Services to nonstate governmental units; entity co | PR | Q3"
-    },
-    {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | IP | 151 - Information technology and communication services; | PR | Q3"
-    },
-    {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | IS | 176 - Information technology and communications services | PR | Q3"
-    },
-    {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | IU | 129 - Plat and proposed incorporation and annexation rev | PR | Q3"
-    },
-    {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | J | 131 - Gifts, grants, and bequests | PR | Q3"
-    },
-    {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | JC | 147 - Employee development and training services | PR | Q3"
-    },
-    {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | KA | 133 - Materials and services to state agencies and certa | PR | Q3"
-    },
-    {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | KB | 134 - Transportation, records, and document services | PR | Q3"
-    },
-    {
-      "fiscal_year": 2024,
-      "agency_code": "DOA/DET",
-      "vendor": "Supervision and management",
-      "category": "Fund PR",
-      "tx_date": "Q3",
-      "amount": 706641752.39,
-      "description": "01 | KC | 135 - Capital planning and building construction service | PR | Q3"
+      "agency_code": "DOR",
+      "vendor": "Lottery",
+      "category": "Fund SEG",
+      "tx_date": "Q4",
+      "amount": 173522299.27,
+      "description": "08 | Q | 860 - General program operations | SEG | Q4"
     }
   ]
 }
