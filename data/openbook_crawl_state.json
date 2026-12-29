@@ -1,6 +1,6 @@
 {
   "version": "7.9.24",
-  "current_year": 2026,
+  "current_year": 2025,
   "year_order": [
     2026,
     2025,
@@ -8,13 +8,15 @@
     2023,
     2022
   ],
-  "agency_cursor": 60,
+  "agency_cursor": 0,
   "page_cursor": 1,
-  "completed_years": [],
-  "last_run_utc": "2026-12-29T00:21:07+00:00",
-  "total_rows": 876,
+  "completed_years": [
+    2026
+  ],
+  "last_run_utc": "2026-12-29T11:37:15+00:00",
+  "total_rows": 1532,
   "status": "in_progress",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "FY2026 60/67 agencies processed (+876 new rows in 202.5s); 6 errors (e.g. 585 - Treasurer, State: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov',).",
+  "last_note": "Completed FY2026 (67 agencies). Next run starts FY2025.",
   "total_agencies": 67
 }
