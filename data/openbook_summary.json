@@ -1,6 +1,6 @@
 {
   "version": "7.9.24",
-  "generated_at_utc": "2026-12-29T11:37:15+00:00",
+  "generated_at_utc": "2026-12-29T21:58:18+00:00",
   "data_origin": "live",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
   "crawl_state": {
@@ -12,598 +12,629 @@
       2023,
       2022
     ],
-    "agency_cursor": 0,
+    "agency_cursor": 12,
     "total_agencies": 67,
     "completed_years": [
       2026
     ],
-    "total_rows": 1532,
+    "total_rows": 2436,
     "status": "in_progress",
-    "last_run_utc": "2026-12-29T11:37:15+00:00",
-    "last_note": "Completed FY2026 (67 agencies). Next run starts FY2025."
+    "last_run_utc": "2026-12-29T21:58:18+00:00",
+    "last_note": "FY2025 12/67 agencies processed (+2436 new rows in 174.8s); 5 errors (e.g. 192 - Wisconsin Economic Development Corporation: ReadTimeout: HTTPSConnectionPo)."
   },
   "totals": {
-    "rows": 1532,
-    "spend": 453284317491.21,
-    "lobbying_vendor_matches": 1
+    "rows": 2436,
+    "spend": 26609863016.57,
+    "lobbying_vendor_matches": 6
   },
   "by_fiscal_year": [
     {
-      "fiscal_year": 2026,
-      "rows": 510,
-      "total_amount": 160720567344.84
-    },
-    {
       "fiscal_year": 2025,
-      "rows": 512,
-      "total_amount": 156917666147.2
+      "rows": 812,
+      "total_amount": 9594747411.16
     },
     {
       "fiscal_year": 2024,
-      "rows": 510,
-      "total_amount": 135646083999.17
+      "rows": 812,
+      "total_amount": 8830683722.97
+    },
+    {
+      "fiscal_year": 2023,
+      "rows": 812,
+      "total_amount": 8184431882.44
     }
   ],
   "by_agency": [
     {
-      "agency_code": "DOR",
-      "rows": 456,
-      "total_amount": 415815217056.38,
+      "agency_code": "OCI",
+      "rows": 156,
+      "total_amount": 10778395145.18,
       "is_focus": true
     },
     {
-      "agency_code": "855 - Miscellaneous Appropriations",
+      "agency_code": "DATCP",
+      "rows": 1296,
+      "total_amount": 9175065117.0,
+      "is_focus": true
+    },
+    {
+      "agency_code": "PSC",
+      "rows": 204,
+      "total_amount": 2491787875.85,
+      "is_focus": true
+    },
+    {
+      "agency_code": "DSPS",
       "rows": 276,
-      "total_amount": 16188621941.24,
+      "total_amount": 2245987991.99,
+      "is_focus": true
+    },
+    {
+      "agency_code": "190 - State Fair Park Board",
+      "rows": 420,
+      "total_amount": 1668221177.02,
       "is_focus": false
     },
     {
-      "agency_code": "866 - Public Debt",
-      "rows": 20,
-      "total_amount": 9325957036.14,
-      "is_focus": false
-    },
-    {
-      "agency_code": "867 - Building Commission",
-      "rows": 624,
-      "total_amount": 8324805297.64,
-      "is_focus": false
-    },
-    {
-      "agency_code": "765 - Legislature",
-      "rows": 156,
-      "total_amount": 3629716159.81,
-      "is_focus": false
+      "agency_code": "DFI",
+      "rows": 84,
+      "total_amount": 250405709.53,
+      "is_focus": true
     }
   ],
   "by_category": [
     {
-      "category": "Fund GPR",
-      "rows": 924,
-      "total_amount": 235691675463.41
+      "category": "Fund PR",
+      "rows": 1044,
+      "total_amount": 12384301595.81
     },
     {
       "category": "Fund SEG",
-      "rows": 440,
-      "total_amount": 159994410767.6
+      "rows": 636,
+      "total_amount": 7112185479.29
     },
     {
-      "category": "Fund PR",
-      "rows": 96,
-      "total_amount": 45192386256.23
+      "category": "Fund FED",
+      "rows": 204,
+      "total_amount": 3473181014.15
+    },
+    {
+      "category": "Fund GPR",
+      "rows": 312,
+      "total_amount": 2465536652.77
     },
     {
       "category": "Fund CLR",
-      "rows": 60,
-      "total_amount": 11701991876.09
+      "rows": 132,
+      "total_amount": 1045405292.32
     },
     {
       "category": "Fund CUST",
-      "rows": 12,
-      "total_amount": 703853127.88
+      "rows": 108,
+      "total_amount": 129252982.23
     }
   ],
   "top_vendors": [
     {
-      "vendor": "Tax relief",
-      "agency_code": "DOR",
-      "category": "Fund GPR",
-      "is_it": true,
-      "tx_count": 132,
-      "total_amount": 120367562832.11,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Shared revenue payments",
-      "agency_code": "DOR",
+      "vendor": "Injured patients and families compensation fund",
+      "agency_code": "OCI",
       "category": "Fund SEG",
       "is_it": false,
-      "tx_count": 120,
-      "total_amount": 109425057120.1,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Shared revenue payments",
-      "agency_code": "DOR",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 72,
-      "total_amount": 65655034272.06,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "State property tax relief",
-      "agency_code": "DOR",
-      "category": "Fund GPR",
-      "is_it": true,
-      "tx_count": 24,
-      "total_amount": 21885011424.02,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "State property tax relief",
-      "agency_code": "DOR",
-      "category": "Fund SEG",
-      "is_it": true,
-      "tx_count": 24,
-      "total_amount": 21885011424.02,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "160 - State aid; nontaxable tribal land",
-      "agency_code": "DOR",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 10942505712.01,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "990 - CLEARING-LOTTERY CREDIT",
-      "agency_code": "DOR",
-      "category": "Fund CLR",
-      "is_it": true,
-      "tx_count": 12,
-      "total_amount": 10942505712.01,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "County and local taxes",
-      "agency_code": "DOR",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 10942505712.01,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Payments in lieu of taxes",
-      "agency_code": "DOR",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 10942505712.01,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Payments in lieu of taxes",
-      "agency_code": "DOR",
-      "category": "Fund SEG",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 10942505712.01,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Shared revenue payments",
-      "agency_code": "DOR",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 10942505712.01,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Tax relief",
-      "agency_code": "DOR",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 10942505712.01,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Tax, assistance and transfer payments",
-      "agency_code": "855 - Miscellaneous Appropriations",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 108,
-      "total_amount": 6334678150.92,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Tax, assistance and transfer payments",
-      "agency_code": "855 - Miscellaneous Appropriations",
-      "category": "Fund SEG",
-      "is_it": false,
-      "tx_count": 96,
-      "total_amount": 5630825023.04,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "State building program",
-      "agency_code": "867 - Building Commission",
-      "category": "Fund GPR",
-      "is_it": true,
-      "tx_count": 396,
-      "total_amount": 5283049515.81,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "260 - OPERATION - FUND 495",
-      "agency_code": "866 - Public Debt",
-      "category": "Fund SEG",
-      "is_it": false,
-      "tx_count": 10,
-      "total_amount": 4662978518.07,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Bond security and redemption fund",
-      "agency_code": "866 - Public Debt",
-      "category": "Fund SEG",
-      "is_it": false,
-      "tx_count": 10,
-      "total_amount": 4662978518.07,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Service agencies and national associations",
-      "agency_code": "765 - Legislature",
-      "category": "Fund GPR",
-      "is_it": true,
-      "tx_count": 84,
-      "total_amount": 1954462547.59,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Cash management expenses; interest and principal repayment",
-      "agency_code": "855 - Miscellaneous Appropriations",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 24,
-      "total_amount": 1407706255.76,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Enactment of state laws",
-      "agency_code": "765 - Legislature",
-      "category": "Fund GPR",
-      "is_it": true,
       "tx_count": 36,
-      "total_amount": 837626806.11,
+      "total_amount": 2487321956.58,
       "lobbying_principal": null
     },
     {
-      "vendor": "992 - BANKING SERVICES",
-      "agency_code": "855 - Miscellaneous Appropriations",
-      "category": "Fund CUST",
+      "vendor": "Supervision of the insurance industry",
+      "agency_code": "OCI",
+      "category": "Fund PR",
       "is_it": false,
-      "tx_count": 12,
-      "total_amount": 703853127.88,
+      "tx_count": 36,
+      "total_amount": 2487321956.58,
       "lobbying_principal": null
     },
     {
-      "vendor": "Cash management expenses; interest and principal repayment",
-      "agency_code": "855 - Miscellaneous Appropriations",
-      "category": "Fund SEG",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 703853127.88,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Marquette University",
-      "agency_code": "855 - Miscellaneous Appropriations",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 703853127.88,
+      "vendor": "Food safety and consumer protection",
+      "agency_code": "DATCP",
+      "category": "Fund PR",
+      "is_it": true,
+      "tx_count": 180,
+      "total_amount": 1989074846.7,
       "lobbying_principal": {
-        "principal": "Marquette University",
-        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/11326",
+        "principal": "SAFE",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/12803",
         "total_spent": null
       }
     },
     {
-      "vendor": "Tax, assistance and transfer payments",
-      "agency_code": "855 - Miscellaneous Appropriations",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 703853127.88,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Service agencies and national associations",
-      "agency_code": "765 - Legislature",
-      "category": "Fund PR",
-      "is_it": true,
-      "tx_count": 24,
-      "total_amount": 558417870.74,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "971 - InterUnit Billing Clearing",
-      "agency_code": "765 - Legislature",
-      "category": "Fund CLR",
-      "is_it": true,
-      "tx_count": 12,
-      "total_amount": 279208935.37,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "943 - DFD FD Clearing",
-      "agency_code": "867 - Building Commission",
-      "category": "Fund CLR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 160092409.57,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "971 - InterUnit Billing Clearing",
-      "agency_code": "867 - Building Commission",
-      "category": "Fund CLR",
-      "is_it": true,
-      "tx_count": 12,
-      "total_amount": 160092409.57,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "994 - FUNDS DISTRIBUTION CLEARING",
-      "agency_code": "867 - Building Commission",
-      "category": "Fund CLR",
-      "is_it": false,
-      "tx_count": 12,
-      "total_amount": 160092409.57,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "AGF - AGENCY FUNDING - DUE TO 490",
-      "agency_code": "867 - Building Commission",
+      "vendor": "State life insurance fund",
+      "agency_code": "OCI",
       "category": "Fund SEG",
       "is_it": false,
+      "tx_count": 24,
+      "total_amount": 1658214637.72,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Central administrative services",
+      "agency_code": "DATCP",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 156,
+      "total_amount": 1635846975.49,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Regulation of public utilities",
+      "agency_code": "PSC",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 84,
+      "total_amount": 1443091265.28,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Regulation of industry, safety and buildings",
+      "agency_code": "DSPS",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 96,
+      "total_amount": 1343764915.12,
+      "lobbying_principal": {
+        "principal": "SAFE",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/12803",
+        "total_spent": null
+      }
+    },
+    {
+      "vendor": "Agricultural resource management",
+      "agency_code": "DATCP",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 108,
+      "total_amount": 1100015627.22,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Agricultural resource management",
+      "agency_code": "DATCP",
+      "category": "Fund SEG",
+      "is_it": false,
+      "tx_count": 108,
+      "total_amount": 1100015627.22,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "971 - InterUnit Billing Clearing",
+      "agency_code": "OCI",
+      "category": "Fund CLR",
+      "is_it": true,
       "tx_count": 12,
-      "total_amount": 160092409.57,
+      "total_amount": 829107318.86,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Supervision of the insurance industry",
+      "agency_code": "OCI",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 829107318.86,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "agency_code": "OCI",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 829107318.86,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "agency_code": "OCI",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 829107318.86,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "agency_code": "OCI",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 829107318.86,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Food safety and consumer protection",
+      "agency_code": "DATCP",
+      "category": "Fund SEG",
+      "is_it": false,
+      "tx_count": 60,
+      "total_amount": 663024948.9,
+      "lobbying_principal": {
+        "principal": "SAFE",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/12803",
+        "total_spent": null
+      }
+    },
+    {
+      "vendor": "Regulation of public utilities",
+      "agency_code": "PSC",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 618467685.12,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Professional regulation and administrative services",
+      "agency_code": "DSPS",
+      "category": "Fund PR",
+      "is_it": true,
+      "tx_count": 96,
+      "total_amount": 582162393.76,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Agricultural resource management",
+      "agency_code": "DATCP",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 48,
+      "total_amount": 488895834.32,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "State Fair Park",
+      "agency_code": "190 - State Fair Park Board",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 48,
+      "total_amount": 451768590.6,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Food safety and consumer protection",
+      "agency_code": "DATCP",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 397814969.34,
+      "lobbying_principal": {
+        "principal": "SAFE",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/12803",
+        "total_spent": null
+      }
+    },
+    {
+      "vendor": "Food safety and consumer protection",
+      "agency_code": "DATCP",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 36,
+      "total_amount": 397814969.34,
+      "lobbying_principal": {
+        "principal": "SAFE",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/12803",
+        "total_spent": null
+      }
+    },
+    {
+      "vendor": "Central administrative services",
+      "agency_code": "DATCP",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 24,
+      "total_amount": 251668765.46,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Central administrative services",
+      "agency_code": "DATCP",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 24,
+      "total_amount": 251668765.46,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Supervision of financial institutions, securities regulation and other functions",
+      "agency_code": "DFI",
+      "category": "Fund PR",
+      "is_it": true,
+      "tx_count": 48,
+      "total_amount": 245184375.04,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Agricultural resource management",
+      "agency_code": "DATCP",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 24,
+      "total_amount": 244447917.16,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "State Fair Park",
+      "agency_code": "190 - State Fair Park Board",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 24,
+      "total_amount": 225884295.3,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Regulation of public utilities",
+      "agency_code": "PSC",
+      "category": "Fund SEG",
+      "is_it": true,
+      "tx_count": 12,
+      "total_amount": 206155895.04,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Regulation of industry, safety and buildings",
+      "agency_code": "DSPS",
+      "category": "Fund FED",
+      "is_it": false,
+      "tx_count": 12,
+      "total_amount": 167970614.39,
+      "lobbying_principal": {
+        "principal": "SAFE",
+        "url": "https://lobbying.wi.gov/Who/PrincipalInformation/2025REG/Information/12803",
+        "total_spent": null
+      }
+    },
+    {
+      "vendor": "Agricultural development services",
+      "agency_code": "DATCP",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 96,
+      "total_amount": 163463599.28,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Animal health services",
+      "agency_code": "DATCP",
+      "category": "Fund PR",
+      "is_it": false,
+      "tx_count": 60,
+      "total_amount": 104801129.6,
       "lobbying_principal": null
     }
   ],
   "sample_rows": [
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "990 - CLEARING-LOTTERY CREDIT",
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "971 - InterUnit Billing Clearing",
       "category": "Fund CLR",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "990 - CLEARING-LOTTERY CREDIT | CLR | Q1"
+      "amount": 237405461.41,
+      "description": "971 - InterUnit Billing Clearing | CLR | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "160 - State aid; nontaxable tribal land",
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
       "category": "Fund PR",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "K | 160 - State aid; nontaxable tribal land | PR | Q1"
+      "amount": 237405461.41,
+      "description": "01 | G | 131 - General program operations | PR | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
-      "category": "Fund GPR",
-      "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | C | 101 - Expenditure restraint program account | GPR | Q1"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
-      "category": "Fund GPR",
-      "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | DB | 105 - County and municipal aid account | GPR | Q1"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
-      "category": "Fund GPR",
-      "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | DM | 110 - Public utility distribution account | GPR | Q1"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
-      "category": "Fund GPR",
-      "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | E | 109 - State aid; tax exempt property | GPR | Q1"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
-      "category": "Fund GPR",
-      "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | F | 111 - State aid; personal property tax exemption | GPR | Q1"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
-      "category": "Fund GPR",
-      "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | FA | 112 - State aid; video service provider fee | GPR | Q1"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
       "category": "Fund PR",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | K | 160 - State aid; nontaxable tribal land | PR | Q1"
+      "amount": 237405461.41,
+      "description": "01 | KM | 142 - Interagency and intraagency operations. | PR | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
+      "category": "Fund FED",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "01 | M | 141 - Federal funds | FED | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
+      "category": "Fund PR",
+      "tx_date": "Q1",
+      "amount": 237405461.41,
+      "description": "01 | M | 141 - Federal funds | PR | Q1"
+    },
+    {
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Injured patients and families compensation fund",
       "category": "Fund SEG",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | R | 166 - County and municipal aid account; police and fire | SEG | Q1"
+      "amount": 237405461.41,
+      "description": "02 | U | 261 - Administration | SEG | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Injured patients and families compensation fund",
       "category": "Fund SEG",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | S | 161 - Expenditure Restraint Incentive Program Account | SEG | Q1"
+      "amount": 237405461.41,
+      "description": "02 | UM | 262 - Peer review council | SEG | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Injured patients and families compensation fund",
       "category": "Fund SEG",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | T | 162 - County and municipal aid account | SEG | Q1"
+      "amount": 237405461.41,
+      "description": "02 | V | 276 - Specified responsibilities, investment board payme | SEG | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "State life insurance fund",
       "category": "Fund SEG",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | U | 163 - State Aid, local government fund; tax exempt prope | SEG | Q1"
+      "amount": 237405461.41,
+      "description": "04 | U | 461 - Administration | SEG | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "State life insurance fund",
       "category": "Fund SEG",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | V | 165 - State Aid, Local Government fund; Repeal of Person | SEG | Q1"
+      "amount": 237405461.41,
+      "description": "04 | V | 476 - Specified payments and losses | SEG | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
-      "category": "Fund SEG",
-      "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | W | 167 - State Aid, Local Government Fund; Personal Propert | SEG | Q1"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
-      "category": "Fund SEG",
-      "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | X | 168 - State Aid, Local Government Fund; Video Service Pr | SEG | Q1"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
-      "category": "Fund SEG",
-      "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | Y | 169 - Supplemental County and Municipal Aid Acct | SEG | Q1"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
-      "category": "Fund SEG",
-      "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | ZA | 170 - Innovation Account | SEG | Q1"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Shared revenue payments",
-      "category": "Fund SEG",
-      "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "01 | ZB | 171 - Innovation Planning Grants | SEG | Q1"
-    },
-    {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Tax relief",
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Wisconsin Healthcare Stability Plan",
       "category": "Fund GPR",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "02 | B | 202 - Claim of right credit | GPR | Q1"
+      "amount": 237405461.41,
+      "description": "05 | B | 502 - Reinsurance plan; state subsidy | GPR | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Tax relief",
-      "category": "Fund GPR",
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "category": "Fund FED",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "02 | BB | 225 - Jobs tax credit | GPR | Q1"
+      "amount": 237405461.41,
+      "description": "05 | M | 540 - Federal funds; reinsurance plan | FED | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Tax relief",
-      "category": "Fund GPR",
+      "fiscal_year": 2024,
+      "agency_code": "OCI",
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "category": "Fund PR",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "02 | BG | 207 - Business development credit | GPR | Q1"
+      "amount": 237405461.41,
+      "description": "05 | M | 540 - Federal funds; reinsurance plan | PR | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Tax relief",
-      "category": "Fund GPR",
+      "fiscal_year": 2023,
+      "agency_code": "OCI",
+      "vendor": "971 - InterUnit Billing Clearing",
+      "category": "Fund CLR",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "02 | C | 203 - Homestead tax credit | GPR | Q1"
+      "amount": 223421461.78,
+      "description": "971 - InterUnit Billing Clearing | CLR | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Tax relief",
-      "category": "Fund GPR",
+      "fiscal_year": 2023,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
+      "category": "Fund PR",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "02 | CO | 211 - Enterprise zone jobs credit | GPR | Q1"
+      "amount": 223421461.78,
+      "description": "01 | G | 131 - General program operations | PR | Q1"
     },
     {
-      "fiscal_year": 2026,
-      "agency_code": "DOR",
-      "vendor": "Tax relief",
+      "fiscal_year": 2023,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
+      "category": "Fund PR",
+      "tx_date": "Q1",
+      "amount": 223421461.78,
+      "description": "01 | KM | 142 - Interagency and intraagency operations. | PR | Q1"
+    },
+    {
+      "fiscal_year": 2023,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
+      "category": "Fund FED",
+      "tx_date": "Q1",
+      "amount": 223421461.78,
+      "description": "01 | M | 141 - Federal funds | FED | Q1"
+    },
+    {
+      "fiscal_year": 2023,
+      "agency_code": "OCI",
+      "vendor": "Supervision of the insurance industry",
+      "category": "Fund PR",
+      "tx_date": "Q1",
+      "amount": 223421461.78,
+      "description": "01 | M | 141 - Federal funds | PR | Q1"
+    },
+    {
+      "fiscal_year": 2023,
+      "agency_code": "OCI",
+      "vendor": "Injured patients and families compensation fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 223421461.78,
+      "description": "02 | U | 261 - Administration | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2023,
+      "agency_code": "OCI",
+      "vendor": "Injured patients and families compensation fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 223421461.78,
+      "description": "02 | UM | 262 - Peer review council | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2023,
+      "agency_code": "OCI",
+      "vendor": "Injured patients and families compensation fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 223421461.78,
+      "description": "02 | V | 276 - Specified responsibilities, investment board payme | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2023,
+      "agency_code": "OCI",
+      "vendor": "State life insurance fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 223421461.78,
+      "description": "04 | U | 461 - Administration | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2023,
+      "agency_code": "OCI",
+      "vendor": "State life insurance fund",
+      "category": "Fund SEG",
+      "tx_date": "Q1",
+      "amount": 223421461.78,
+      "description": "04 | V | 476 - Specified payments and losses | SEG | Q1"
+    },
+    {
+      "fiscal_year": 2023,
+      "agency_code": "OCI",
+      "vendor": "Wisconsin Healthcare Stability Plan",
       "category": "Fund GPR",
       "tx_date": "Q1",
-      "amount": 1445857896.16,
-      "description": "02 | CP | 231 - Electronics and information technology manufacturi | GPR | Q1"
+      "amount": 223421461.78,
+      "description": "05 | B | 502 - Reinsurance plan; state subsidy | GPR | Q1"
+    },
+    {
+      "fiscal_year": 2023,
+      "agency_code": "OCI",
+      "vendor": "Wisconsin Healthcare Stability Plan",
+      "category": "Fund FED",
+      "tx_date": "Q1",
+      "amount": 223421461.78,
+      "description": "05 | M | 540 - Federal funds; reinsurance plan | FED | Q1"
     }
   ]
 }

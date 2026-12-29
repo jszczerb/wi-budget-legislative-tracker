@@ -8,15 +8,15 @@
     2023,
     2022
   ],
-  "agency_cursor": 0,
+  "agency_cursor": 12,
   "page_cursor": 1,
   "completed_years": [
     2026
   ],
-  "last_run_utc": "2026-12-29T11:37:15+00:00",
-  "total_rows": 1532,
+  "last_run_utc": "2026-12-29T21:58:18+00:00",
+  "total_rows": 2436,
   "status": "in_progress",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "Completed FY2026 (67 agencies). Next run starts FY2025.",
+  "last_note": "FY2025 12/67 agencies processed (+2436 new rows in 174.8s); 5 errors (e.g. 192 - Wisconsin Economic Development Corporation: ReadTimeout: HTTPSConnectionPo).",
   "total_agencies": 67
 }
