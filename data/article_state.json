@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-29",
   "first_published_cst": "5:04 AM CST",
-  "last_checked_cst": "4:14 PM CST",
+  "last_checked_cst": "9:54 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -250,10 +250,15 @@
     "public_meetings:pm-pm-2|https://teams.microsoft.com/meet/266698949936740?p=xa0hnlmuxpkwnawpbp",
     "public_meetings:pm-pm-3|https://teams.microsoft.com/meet/243537241565631?p=lrkcmgjsbxpfas1vhe",
     "public_meetings:pm-pm-4|https://teams.microsoft.com/meet/216640460692209?p=bqfgdzubufzcsbbe3s",
+    "public_meetings:pm-pm-5|certified peer specialist advisory committee (cpsac) membership subcommittee meeting",
     "public_meetings:pm-pm-5|psychology examining board screening panel teleconference",
     "public_meetings:pm-pm-6|dentistry examining board virtual/teleconference",
+    "public_meetings:pm-pm-6|executive committee (ec) of the wisconsin council on mental health",
     "public_meetings:pm-pm-7|dentistry examining board screening panel hybrid/teleconference",
+    "public_meetings:pm-pm-7|psychology examining board screening panel teleconference",
     "public_meetings:pm-pm-8|board of nursing screening panel teleconference",
+    "public_meetings:pm-pm-8|dentistry examining board virtual/teleconference",
+    "public_meetings:pm-pm-9|dentistry examining board screening panel hybrid/teleconference",
     "public_meetings:pm-pm-9|members loan committee meeting",
     "public_notices:pn-view|alternative cooling tower fill material (uag-0042)",
     "public_notices:pn-view|arts & health | wisconsin social prescription",
@@ -267,6 +272,7 @@
     "public_notices:pn-view|procurement of professional services for connecting adult smokers to the wisconsin tobacco",
     "public_notices:pn-view|revolution bike sharing rental service (uag-0038)",
     "public_notices:pn-view|supplemental cleaning services for public library",
+    "public_notices:pn-view|tourism digital tool development, website hosting, and related maintenance",
     "solicitations:vn-10485144|fitchrona road reconstruction",
     "solicitations:vn-16003-0-2027|supplemental cleaning services for public library",
     "solicitations:vn-2026-21|fleet fuel management system w/ dispenser",
@@ -307,18 +313,29 @@
         "summary_1line": "25 new item(s) led by Press Release: READ: Gov. Evers Sends Letter to Trump Admini",
         "item_count": 25,
         "id": "update-2"
+      },
+      {
+        "timestamp_cst": "9:54 PM CST",
+        "headline": "9:54 PM CST Update: Certified Peer Specialist Advisory Committee (CPSAC) Membership Subc",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 9:54 PM CST: Certified Peer Specialist Advisory Committee (CPSAC) Membership Subcommittee Meeting; Executive Committee (EC) of the Wisconsin Council on Mental Health; Psychology Examining Board Screening Panel Teleconference (plus 3 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "6 new item(s) led by Certified Peer Specialist Advisory Committee (CPSAC) Members",
+        "item_count": 6,
+        "id": "update-3"
       }
     ],
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "4:14 PM CST",
+    "last_checked_cst": "9:54 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "12:59 PM CST",
-      "message": "New since 12:59 PM CST: 25 new item(s) led by Press Release: READ: Gov. Evers Sends Letter to Trump Admini",
-      "target_id": "update-2"
+      "since_cst": "4:14 PM CST",
+      "message": "New since 4:14 PM CST: 6 new item(s) led by Certified Peer Specialist Advisory Committee (CPSAC) Members",
+      "target_id": "update-3"
     }
   }
 }
