@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-30",
   "first_published_cst": "5:04 AM CST",
-  "last_checked_cst": "5:04 AM CST",
+  "last_checked_cst": "12:36 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -227,12 +227,18 @@
     "public_meetings:pm-pm-3|https://teams.microsoft.com/meet/243537241565631?p=lrkcmgjsbxpfas1vhe",
     "public_meetings:pm-pm-4|https://teams.microsoft.com/meet/216640460692209?p=bqfgdzubufzcsbbe3s",
     "public_meetings:pm-pm-5|certified peer specialist advisory committee (cpsac) membership subcommittee meeting",
+    "public_meetings:pm-pm-5|physician assistant affiliated credentialing board screening panel teleconference",
     "public_meetings:pm-pm-6|executive committee (ec) of the wisconsin council on mental health",
+    "public_meetings:pm-pm-6|pharmacy examining board screening panel teleconference",
+    "public_meetings:pm-pm-7|massage therapy and bodywork therapy affiliated credentialing board screening panel teleco",
     "public_meetings:pm-pm-7|psychology examining board screening panel teleconference",
+    "public_meetings:pm-pm-8|cosmetology examining board screening panel teleconference",
     "public_meetings:pm-pm-8|dentistry examining board virtual/teleconference",
     "public_meetings:pm-pm-9|dentistry examining board screening panel hybrid/teleconference",
+    "public_meetings:pm-pm-9|psychology examining board virtual/teleconference",
     "public_notices:pn-view|alternative cooling tower fill material (uag-0042)",
     "public_notices:pn-view|arts & health | wisconsin social prescription",
+    "public_notices:pn-view|audit services",
     "public_notices:pn-view|communication management services for envision's community health worker activities (uag-0",
     "public_notices:pn-view|fitchrona road reconstruction",
     "public_notices:pn-view|keck farm groundwater and potable well sampling services",
@@ -246,6 +252,7 @@
     "solicitations:vn-2027-01|enterprise security system",
     "solicitations:vn-2703|kenosha county detention center building envelope project phase ii",
     "solicitations:vn-400-5766-266|mckee farms park shelter",
+    "solicitations:vn-4166|madison metropolitan school district",
     "solicitations:vn-uwmsn-01569-rfb|university of wisconsin madison"
   ],
   "edition": {
@@ -258,12 +265,29 @@
       "When you trace the ink from Governor-elect Crowley's appointment list straight down to the agency ledger requests, you realize this isn't just about high-altitude titles in Madison. It translates directly to the enterprise security systems and cooling tower fill materials keeping state operations humming, paid for by the hardworking folks from Milwaukee up to Eau Claire who just want their government to run smoother than a fresh tub of butter."
     ],
     "bottom_line": "Governor-elect Crowley gets the corner office keys, state agencies get their budget wishlists ready for 2027, and the taxpayer gets to foot the bill for keeping the lights on in Room 411 South.",
-    "updates": [],
+    "updates": [
+      {
+        "timestamp_cst": "12:36 PM CST",
+        "headline": "12:36 PM CST Update: Physician Assistant Affiliated Credentialing Board Screening Panel T",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 12:36 PM CST: Physician Assistant Affiliated Credentialing Board Screening Panel Teleconference; Pharmacy Examining Board Screening Panel Teleconference; Massage Therapy and Bodywork Therapy Affiliated Credentialing Board Screening Panel Teleconference (plus 4 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "7 new item(s) led by Physician Assistant Affiliated Credentialing Board Screening",
+        "item_count": 7,
+        "id": "update-1"
+      }
+    ],
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "5:04 AM CST",
+    "last_checked_cst": "12:36 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "notice": null
+    "notice": {
+      "type": "new_items",
+      "since_cst": "5:04 AM CST",
+      "message": "New since 5:04 AM CST: 7 new item(s) led by Physician Assistant Affiliated Credentialing Board Screening",
+      "target_id": "update-1"
+    }
   }
 }
