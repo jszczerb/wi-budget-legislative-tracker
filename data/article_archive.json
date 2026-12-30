@@ -33,10 +33,21 @@
             "summary_1line": "25 new item(s) led by Press Release: Gov. Evers, First Lady Celebrate Christmas in",
             "item_count": 25,
             "id": "update-2"
+          },
+          {
+            "timestamp_cst": "5:10 PM CST",
+            "headline": "5:10 PM CST Update: Press Release: Gov. Evers, First Lady Welcome Wisconsinites for a Vi",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 5:10 PM CST: Press Release: Gov. Evers, First Lady Welcome Wisconsinites for a Virtual Tour of 2026 Holiday Decorations at ; Press Release: Gov. Evers, First Lady Celebrate Christmas in Wisconsin; Press Release: Gov. Evers Delivers Over $12 Billion in Real, Meaningful Tax Relief for Wisconsinites During Hi (plus 22 more).",
+              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+            ],
+            "summary_1line": "25 new item(s) led by Press Release: Gov. Evers, First Lady Welcome Wisconsinites ",
+            "item_count": 25,
+            "id": "update-3"
           }
         ],
         "first_published_cst": "5:04 AM CST",
-        "last_checked_cst": "1:04 PM CST",
+        "last_checked_cst": "5:10 PM CST",
         "author_mode": "gemini_api",
         "columnist": "Auggie Kowalski",
         "writing_style": "Velvet Scalpel"

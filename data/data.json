@@ -9,7 +9,7 @@
     ],
     "primary_session": "2025",
     "lobbying_session": "2025REG",
-    "generated_at_utc": "2026-12-30T19:04:11+00:00",
+    "generated_at_utc": "2026-12-30T23:10:25+00:00",
     "officials_refreshed_at_utc": "2026-12-26T22:04:57+00:00",
     "run_mode": "hybrid",
     "contains_seeded_data": true,
@@ -55,7 +55,7 @@
       "solicitations": 6,
       "public_notices": 10,
       "public_meetings": 9,
-      "governor_updates": 29,
+      "governor_updates": 30,
       "cabinet_tracker": 18,
       "lobbyists": 820,
       "governors_office": 6
@@ -272,10 +272,10 @@
         "ok": true,
         "http_status": 200,
         "raw_links_found": 25,
-        "matched_count": 29,
-        "count": 29,
+        "matched_count": 30,
+        "count": 30,
         "error": "",
-        "checked_at_utc": "2026-12-30T19:04:11+00:00"
+        "checked_at_utc": "2026-12-30T23:10:25+00:00"
       },
       {
         "source": "Eye on Lobbying - Lobbyists (2025REG)",
@@ -292,13 +292,13 @@
       }
     ],
     "breaking_refresh": {
-      "checked_at_utc": "2026-12-30T19:04:11+00:00",
-      "subject": "Press Release: Gov. Evers Grants 125 Pardons, Bringing Total Pardons Granted to 2,778",
+      "checked_at_utc": "2026-12-30T23:10:25+00:00",
+      "subject": "Press Release: Gov. Evers Grants 21 Commutations",
       "sender": "Gov Evers Press <GovPress@evers.wi.gov>",
-      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4380faa",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/411672b",
       "new_bulletins": 1,
       "new_cabinet_changes": 0,
-      "elapsed_s": 2.95
+      "elapsed_s": 4.01
     }
   },
   "digest": {
@@ -333,18 +333,29 @@
         "summary_1line": "25 new item(s) led by Press Release: Gov. Evers, First Lady Celebrate Christmas in",
         "item_count": 25,
         "id": "update-2"
+      },
+      {
+        "timestamp_cst": "5:10 PM CST",
+        "headline": "5:10 PM CST Update: Press Release: Gov. Evers, First Lady Welcome Wisconsinites for a Vi",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 5:10 PM CST: Press Release: Gov. Evers, First Lady Welcome Wisconsinites for a Virtual Tour of 2026 Holiday Decorations at ; Press Release: Gov. Evers, First Lady Celebrate Christmas in Wisconsin; Press Release: Gov. Evers Delivers Over $12 Billion in Real, Meaningful Tax Relief for Wisconsinites During Hi (plus 22 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "25 new item(s) led by Press Release: Gov. Evers, First Lady Welcome Wisconsinites ",
+        "item_count": 25,
+        "id": "update-3"
       }
     ],
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "1:04 PM CST",
+    "last_checked_cst": "5:10 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "12:36 PM CST",
-      "message": "New since 12:36 PM CST: 25 new item(s) led by Press Release: Gov. Evers, First Lady Celebrate Christmas in",
-      "target_id": "update-2"
+      "since_cst": "1:04 PM CST",
+      "message": "New since 1:04 PM CST: 25 new item(s) led by Press Release: Gov. Evers, First Lady Welcome Wisconsinites ",
+      "target_id": "update-3"
     }
   },
   "article_archive": {
@@ -381,10 +392,21 @@
             "summary_1line": "25 new item(s) led by Press Release: Gov. Evers, First Lady Celebrate Christmas in",
             "item_count": 25,
             "id": "update-2"
+          },
+          {
+            "timestamp_cst": "5:10 PM CST",
+            "headline": "5:10 PM CST Update: Press Release: Gov. Evers, First Lady Welcome Wisconsinites for a Vi",
+            "paragraphs": [
+              "Fresh movement crossed the Capitol desk before 5:10 PM CST: Press Release: Gov. Evers, First Lady Welcome Wisconsinites for a Virtual Tour of 2026 Holiday Decorations at ; Press Release: Gov. Evers, First Lady Celebrate Christmas in Wisconsin; Press Release: Gov. Evers Delivers Over $12 Billion in Real, Meaningful Tax Relief for Wisconsinites During Hi (plus 22 more).",
+              "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+            ],
+            "summary_1line": "25 new item(s) led by Press Release: Gov. Evers, First Lady Welcome Wisconsinites ",
+            "item_count": 25,
+            "id": "update-3"
           }
         ],
         "first_published_cst": "5:04 AM CST",
-        "last_checked_cst": "1:04 PM CST",
+        "last_checked_cst": "5:10 PM CST",
         "author_mode": "gemini_api",
         "columnist": "Auggie Kowalski",
         "writing_style": "Velvet Scalpel"
@@ -2910,8 +2932,8 @@
   "digest_state": {
     "date_cst": "2026-12-30",
     "first_published_cst": "5:04 AM CST",
-    "last_checked_cst": "1:04 PM CST",
-    "seen_count": 276
+    "last_checked_cst": "5:10 PM CST",
+    "seen_count": 301
   },
   "budget_requests": [
     {
@@ -61781,7 +61803,7 @@
   ],
   "governor_updates": [
     {
-      "id": "gov-gd-2",
+      "id": "gov-gd-3",
       "title": "Press Release: 2026 Wrap Up: Gov. Evers Highlights 2026 Accomplishments",
       "category": "Press Release",
       "agencies": [
@@ -61802,6 +61824,26 @@
     },
     {
       "id": "gov-gd-1",
+      "title": "Press Release: Gov. Evers Grants 21 Commutations",
+      "category": "Press Release",
+      "agencies": [
+        "Executive"
+      ],
+      "focus_agencies": [],
+      "is_focus_agency": false,
+      "date": "2026-12-30",
+      "published_cst": "4:11 PM CST",
+      "status": "Press Release",
+      "summary": "FOR IMMEDIATE RELEASE: December 30, 2026 Contact: GovPress@wisconsin.gov G ov. Evers Grants 2 1 Commu t ations MADISON — Gov. Tony Evers, who reinstated the state’s commutation process earlier this year for the first time in decades, becoming the first governor since former Republican Gov. Tommy Thompson to issue commutations, today announced he’s granted an additional 21 commutations. The governor’s announcement bri",
+      "url": "https://content.govdelivery.com/accounts/WIGOV/bulletins/4380ce0",
+      "source_host": "content.govdelivery.com",
+      "source": "govdelivery_rss",
+      "data_origin": "live",
+      "is_cabinet_change": false,
+      "cabinet_change_type": ""
+    },
+    {
+      "id": "gov-gd-2",
       "title": "Press Release: Gov. Evers Grants 125 Pardons, Bringing Total Pardons Granted to 2,778",
       "category": "Press Release",
       "agencies": [
@@ -61821,7 +61863,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-4",
+      "id": "gov-gd-5",
       "title": "Press Release: 2026 Roundup: Gov. Evers Completes Final 72-County Tour of Wisconsin as Governor",
       "category": "Press Release",
       "agencies": [
@@ -61841,7 +61883,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-3",
+      "id": "gov-gd-4",
       "title": "Press Release: Gov. Evers Signs Executive Order Calling Special Election for the 15th Assembly District",
       "category": "Press Release",
       "agencies": [
@@ -61861,7 +61903,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-7",
+      "id": "gov-gd-8",
       "title": "Press Release: Gov. Evers, DNR Announce 14 Percent Decrease in Greenhouse Gas Emissions in Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -61881,7 +61923,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-5",
+      "id": "gov-gd-6",
       "title": "Press Release: Gov. Evers, DNR Announce $638 Million to Improve Water Infrastructure in 70 Communities Statewide",
       "category": "Press Release",
       "agencies": [
@@ -61901,7 +61943,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-6",
+      "id": "gov-gd-7",
       "title": "Press Release: Gov. Evers Announces Wisconsin’s First Climate Resilience Framework, Developed in Partnership with Local Communities and Tribal Nations Across the State",
       "category": "Press Release",
       "agencies": [
@@ -61921,7 +61963,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-11",
+      "id": "gov-gd-12",
       "title": "Press Release: Gov. Evers Delivers Over $12 Billion in Real, Meaningful Tax Relief for Wisconsinites During His Time in Office",
       "category": "Press Release",
       "agencies": [
@@ -61965,7 +62007,7 @@
       "cabinet_extracted": true
     },
     {
-      "id": "gov-gd-12",
+      "id": "gov-gd-13",
       "title": "Press Release: READ: Gov. Evers Sends Letter to Trump Administration Demanding USDA Withdraw New Rule that Will Kick Millions of Families, Kids, and Seniors Off Critical Food Assistance",
       "category": "Press Release",
       "agencies": [
@@ -61985,7 +62027,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-8",
+      "id": "gov-gd-9",
       "title": "Press Release: Gov. Evers, First Lady Celebrate Kwanzaa in Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -62026,7 +62068,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-9",
+      "id": "gov-gd-10",
       "title": "Press Release: Gov. Evers, First Lady Welcome Wisconsinites for a Virtual Tour of 2026 Holiday Decorations at the Wisconsin Executive Residence",
       "category": "Press Release",
       "agencies": [
@@ -62046,7 +62088,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-10",
+      "id": "gov-gd-11",
       "title": "Press Release: Gov. Evers, First Lady Celebrate Christmas in Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -62094,7 +62136,7 @@
       "cabinet_extracted": true
     },
     {
-      "id": "gov-gd-15",
+      "id": "gov-gd-16",
       "title": "Press Release: DATCP Secretary Romanski Concludes Decades of Public Service, Leaving Evers Administration with a Legacy of Investing in Agriculture and Connecting the Dots between Farmers, Businesses, and Consumers",
       "category": "Cabinet Departure",
       "agencies": [
@@ -62115,7 +62157,7 @@
       "cabinet_extracted": true
     },
     {
-      "id": "gov-gd-16",
+      "id": "gov-gd-17",
       "title": "Press Release: EDUCATION GOVERNOR: Gov. Evers Celebrates Administration’s Efforts to Do What’s Best for Kids Since Day One",
       "category": "Press Release",
       "agencies": [
@@ -62135,7 +62177,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-13",
+      "id": "gov-gd-14",
       "title": "Press Release: Gov. Evers, Evers Administration Celebrate Vision 2030 Initiative’s Success Modernizing Statewide Workforce and Workplaces",
       "category": "Press Release",
       "agencies": [
@@ -62155,7 +62197,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-14",
+      "id": "gov-gd-15",
       "title": "Press Release: Gov. Evers Bolsters Healthcare Industry, Invests in Healthier Communities, Defends Wisconsinites’ Basic Freedoms and Access to Healthcare Over Eight Years in Office",
       "category": "Press Release",
       "agencies": [
@@ -62175,7 +62217,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-21",
+      "id": "gov-gd-22",
       "title": "Press Release: Gov. Evers Improves Thousands of Miles of Roads, Highways, and Local Infrastructure During his Time in Office",
       "category": "Press Release",
       "agencies": [
@@ -62197,7 +62239,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-17",
+      "id": "gov-gd-18",
       "title": "A/E Selection Opportunity Notice",
       "category": "Press Release",
       "agencies": [
@@ -62219,7 +62261,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-18",
+      "id": "gov-gd-19",
       "title": "DET Connections - 2027 Governor's Cybersecurity Summit/Government Experience Award Winner/Connecting Wisconsin Schools and Libraries Through the TEACH Program/Tech Corner - December 2026",
       "category": "Press Release",
       "agencies": [
@@ -62241,7 +62283,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-19",
+      "id": "gov-gd-20",
       "title": "Press Release: Gov. Evers, WHEDA Announce $2 Million in Grant Awards to Improve Housing and Shelter Facilities Across Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -62261,7 +62303,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-20",
+      "id": "gov-gd-21",
       "title": "Press Release: Gov. Evers Celebrates Eight Years of Evers Administration Efforts to Address State’s Workforce Challenges, Bolster Statewide Economy",
       "category": "Press Release",
       "agencies": [
@@ -62301,7 +62343,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-22",
+      "id": "gov-gd-23",
       "title": "Press Release: Gov. Evers Concludes Final State Building Commission Meeting as Chair, Announces State Building Commission Approves $90 Million in Projects Across Wisconsin",
       "category": "Press Release",
       "agencies": [
@@ -62321,7 +62363,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-23",
+      "id": "gov-gd-24",
       "title": "Press Release: Gov. Evers Grants 135 Pardons, Bringing Total Pardons Granted to 2,653",
       "category": "Press Release",
       "agencies": [
@@ -62341,7 +62383,7 @@
       "cabinet_change_type": ""
     },
     {
-      "id": "gov-gd-24",
+      "id": "gov-gd-25",
       "title": "Press Release: Gov. Evers, PSC Announce Establishment of New French Island Water Utility to Fight Community's Long-Standing PFAS Contamination",
       "category": "Press Release",
       "agencies": [
