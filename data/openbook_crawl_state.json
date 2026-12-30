@@ -8,15 +8,15 @@
     2023,
     2022
   ],
-  "agency_cursor": 24,
+  "agency_cursor": 36,
   "page_cursor": 1,
   "completed_years": [
     2026
   ],
-  "last_run_utc": "2026-12-30T11:16:42+00:00",
-  "total_rows": 11727,
+  "last_run_utc": "2026-12-30T21:42:48+00:00",
+  "total_rows": 20151,
   "status": "in_progress",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "FY2025 24/67 agencies processed (+9291 new rows in 128.0s); 1 errors (e.g. 360 - Lower Wisconsin State Riverway Board: ReadTimeout: HTTPSConnectionPool(hos).",
+  "last_note": "FY2025 36/67 agencies processed (+8424 new rows in 173.3s); 5 errors (e.g. 437 - Children and Families, Department of: ReadTimeout: HTTPSConnectionPool(hos).",
   "total_agencies": 67
 }
