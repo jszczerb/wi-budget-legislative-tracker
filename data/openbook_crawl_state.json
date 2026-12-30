@@ -8,15 +8,15 @@
     2023,
     2022
   ],
-  "agency_cursor": 12,
+  "agency_cursor": 24,
   "page_cursor": 1,
   "completed_years": [
     2026
   ],
-  "last_run_utc": "2026-12-29T21:58:18+00:00",
-  "total_rows": 2436,
+  "last_run_utc": "2026-12-30T11:16:42+00:00",
+  "total_rows": 11727,
   "status": "in_progress",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "FY2025 12/67 agencies processed (+2436 new rows in 174.8s); 5 errors (e.g. 192 - Wisconsin Economic Development Corporation: ReadTimeout: HTTPSConnectionPo).",
+  "last_note": "FY2025 24/67 agencies processed (+9291 new rows in 128.0s); 1 errors (e.g. 360 - Lower Wisconsin State Riverway Board: ReadTimeout: HTTPSConnectionPool(hos).",
   "total_agencies": 67
 }
