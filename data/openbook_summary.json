@@ -1,6 +1,6 @@
 {
   "version": "7.9.24",
-  "generated_at_utc": "2026-12-30T21:42:48+00:00",
+  "generated_at_utc": "2026-12-31T11:34:24+00:00",
   "data_origin": "live",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
   "crawl_state": {
@@ -12,36 +12,36 @@
       2023,
       2022
     ],
-    "agency_cursor": 36,
+    "agency_cursor": 48,
     "total_agencies": 67,
     "completed_years": [
       2026
     ],
-    "total_rows": 20151,
+    "total_rows": 24997,
     "status": "in_progress",
-    "last_run_utc": "2026-12-30T21:42:48+00:00",
-    "last_note": "FY2025 36/67 agencies processed (+8424 new rows in 173.3s); 5 errors (e.g. 437 - Children and Families, Department of: ReadTimeout: HTTPSConnectionPool(hos)."
+    "last_run_utc": "2026-12-31T11:34:23+00:00",
+    "last_note": "FY2025 48/67 agencies processed (+4846 new rows in 133.0s); 1 errors (e.g. 507 - Board of Commissioners of Public Lands: ReadTimeout: HTTPSConnectionPool(h)."
   },
   "totals": {
-    "rows": 20151,
-    "spend": 7465792729337.66,
+    "rows": 24997,
+    "spend": 8612394744836.46,
     "lobbying_vendor_matches": 0
   },
   "by_fiscal_year": [
     {
       "fiscal_year": 2025,
-      "rows": 6717,
-      "total_amount": 2566631559577.69
+      "rows": 8329,
+      "total_amount": 2950075145918.05
     },
     {
       "fiscal_year": 2024,
-      "rows": 6717,
-      "total_amount": 2472666434662.21
+      "rows": 8339,
+      "total_amount": 2861844466311.01
     },
     {
       "fiscal_year": 2023,
-      "rows": 6717,
-      "total_amount": 2426494735097.76
+      "rows": 8329,
+      "total_amount": 2800475132607.4
     }
   ],
   "by_agency": [
@@ -58,6 +58,12 @@
       "is_focus": true
     },
     {
+      "agency_code": "ETF",
+      "rows": 336,
+      "total_amount": 854032861815.84,
+      "is_focus": true
+    },
+    {
       "agency_code": "UW System",
       "rows": 1740,
       "total_amount": 808683086363.88,
@@ -67,6 +73,12 @@
       "agency_code": "DOT",
       "rows": 2580,
       "total_amount": 411143253844.39,
+      "is_focus": true
+    },
+    {
+      "agency_code": "DOA/DET",
+      "rows": 1752,
+      "total_amount": 248267877443.17,
       "is_focus": true
     },
     {
@@ -88,6 +100,12 @@
       "is_focus": false
     },
     {
+      "agency_code": "465 - Military Affairs, Department of",
+      "rows": 1176,
+      "total_amount": 31348791525.66,
+      "is_focus": false
+    },
+    {
       "agency_code": "OCI",
       "rows": 156,
       "total_amount": 10778395145.18,
@@ -100,6 +118,12 @@
       "is_focus": true
     },
     {
+      "agency_code": "DVA",
+      "rows": 1128,
+      "total_amount": 7269713661.17,
+      "is_focus": true
+    },
+    {
       "agency_code": "320 - Environmental Improvement Program",
       "rows": 96,
       "total_amount": 2872678329.84,
@@ -109,6 +133,12 @@
       "agency_code": "245 - Historical Society",
       "rows": 528,
       "total_amount": 2822008869.92,
+      "is_focus": false
+    },
+    {
+      "agency_code": "490 - Wisconsin Housing and Economic Dev",
+      "rows": 10,
+      "total_amount": 2625000000.0,
       "is_focus": false
     },
     {
@@ -130,9 +160,21 @@
       "is_focus": true
     },
     {
+      "agency_code": "475 - District Attorneys",
+      "rows": 108,
+      "total_amount": 1854662201.1,
+      "is_focus": false
+    },
+    {
       "agency_code": "190 - State Fair Park Board",
       "rows": 420,
       "total_amount": 1668221177.02,
+      "is_focus": false
+    },
+    {
+      "agency_code": "525 - Governor, Office of the",
+      "rows": 96,
+      "total_amount": 976434722.4,
       "is_focus": false
     },
     {
@@ -154,6 +196,12 @@
       "is_focus": true
     },
     {
+      "agency_code": "510 - Elections Commission",
+      "rows": 144,
+      "total_amount": 194309196.66,
+      "is_focus": false
+    },
+    {
       "agency_code": "432 - Board on Aging and Long-Term Care",
       "rows": 72,
       "total_amount": 84486570.18,
@@ -163,6 +211,12 @@
       "agency_code": "427 - Labor and Industry Review Commissi",
       "rows": 72,
       "total_amount": 32782786.2,
+      "is_focus": false
+    },
+    {
+      "agency_code": "521 - Ethics Commission",
+      "rows": 96,
+      "total_amount": 32364932.8,
       "is_focus": false
     },
     {
@@ -187,33 +241,33 @@
   "by_category": [
     {
       "category": "Fund PR",
-      "rows": 5256,
-      "total_amount": 2817354322994.63
+      "rows": 6684,
+      "total_amount": 3003225566825.55
     },
     {
       "category": "Fund GPR",
-      "rows": 3312,
-      "total_amount": 2328640931722.25
-    },
-    {
-      "category": "Fund FED",
-      "rows": 1896,
-      "total_amount": 1381804743426.66
+      "rows": 4078,
+      "total_amount": 2419850242866.57
     },
     {
       "category": "Fund SEG",
-      "rows": 8547,
-      "total_amount": 919560984718.46
+      "rows": 10551,
+      "total_amount": 1737690189786.7
+    },
+    {
+      "category": "Fund FED",
+      "rows": 2184,
+      "total_amount": 1401062488495.52
     },
     {
       "category": "Fund CLR",
-      "rows": 876,
-      "total_amount": 15533181922.19
+      "rows": 1140,
+      "total_amount": 47299109936.04
     },
     {
       "category": "Fund CUST",
-      "rows": 264,
-      "total_amount": 2898564553.47
+      "rows": 360,
+      "total_amount": 3267146926.08
     }
   ],
   "top_vendors": [
@@ -254,6 +308,15 @@
       "lobbying_principal": null
     },
     {
+      "vendor": "Employee benefit plans",
+      "agency_code": "ETF",
+      "category": "Fund SEG",
+      "is_it": true,
+      "tx_count": 312,
+      "total_amount": 793030514543.28,
+      "lobbying_principal": null
+    },
+    {
       "vendor": "University education, research and public service",
       "agency_code": "UW System",
       "category": "Fund PR",
@@ -287,6 +350,15 @@
       "is_it": true,
       "tx_count": 96,
       "total_amount": 186430192256.64,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Supervision and management",
+      "agency_code": "DOA/DET",
+      "category": "Fund PR",
+      "is_it": true,
+      "tx_count": 420,
+      "total_amount": 165785558828.75,
       "lobbying_principal": null
     },
     {
@@ -371,6 +443,15 @@
       "lobbying_principal": null
     },
     {
+      "vendor": "Supervision and management",
+      "agency_code": "DOA/DET",
+      "category": "Fund GPR",
+      "is_it": true,
+      "tx_count": 108,
+      "total_amount": 42630572270.25,
+      "lobbying_principal": null
+    },
+    {
       "vendor": "Public health services planning, regulation and delivery",
       "agency_code": "DHS",
       "category": "Fund PR",
@@ -386,6 +467,24 @@
       "is_it": false,
       "tx_count": 240,
       "total_amount": 37561566030.8,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "971 - InterUnit Billing Clearing",
+      "agency_code": "ETF",
+      "category": "Fund CLR",
+      "is_it": true,
+      "tx_count": 12,
+      "total_amount": 30501173636.28,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Employee benefit plans",
+      "agency_code": "ETF",
+      "category": "Fund GPR",
+      "is_it": true,
+      "tx_count": 12,
+      "total_amount": 30501173636.28,
       "lobbying_principal": null
     },
     {
@@ -440,51 +539,6 @@
       "is_it": false,
       "tx_count": 36,
       "total_amount": 17148601806.09,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Technical college system",
-      "agency_code": "292 - Wisconsin Technical College System",
-      "category": "Fund FED",
-      "is_it": false,
-      "tx_count": 96,
-      "total_amount": 15024626412.32,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Public health services planning, regulation and delivery",
-      "agency_code": "DHS",
-      "category": "Fund FED",
-      "is_it": false,
-      "tx_count": 132,
-      "total_amount": 14765479800.94,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Technical college system",
-      "agency_code": "292 - Wisconsin Technical College System",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 84,
-      "total_amount": 13146548110.78,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Local transportation assistance",
-      "agency_code": "DOT",
-      "category": "Fund FED",
-      "is_it": false,
-      "tx_count": 96,
-      "total_amount": 13124009697.68,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "General administration",
-      "agency_code": "DHS",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 264,
-      "total_amount": 13023584383.92,
       "lobbying_principal": null
     }
   ],

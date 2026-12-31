@@ -8,15 +8,15 @@
     2023,
     2022
   ],
-  "agency_cursor": 36,
+  "agency_cursor": 48,
   "page_cursor": 1,
   "completed_years": [
     2026
   ],
-  "last_run_utc": "2026-12-30T21:42:48+00:00",
-  "total_rows": 20151,
+  "last_run_utc": "2026-12-31T11:34:23+00:00",
+  "total_rows": 24997,
   "status": "in_progress",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "FY2025 36/67 agencies processed (+8424 new rows in 173.3s); 5 errors (e.g. 437 - Children and Families, Department of: ReadTimeout: HTTPSConnectionPool(hos).",
+  "last_note": "FY2025 48/67 agencies processed (+4846 new rows in 133.0s); 1 errors (e.g. 507 - Board of Commissioners of Public Lands: ReadTimeout: HTTPSConnectionPool(h).",
   "total_agencies": 67
 }
