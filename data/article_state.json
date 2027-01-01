@@ -1,7 +1,7 @@
 {
   "date_cst": "2026-12-31",
   "first_published_cst": "2:09 PM CST",
-  "last_checked_cst": "2:09 PM CST",
+  "last_checked_cst": "9:56 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -260,10 +260,15 @@
     "bottom_line": "Governor-elect Crowley gets the steering wheel while taxpayers foot the bill for a brand new round of agency wish lists.",
     "updates": [],
     "first_published_cst": "2:09 PM CST",
-    "last_checked_cst": "2:09 PM CST",
+    "last_checked_cst": "9:56 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "notice": null
+    "notice": {
+      "type": "no_change",
+      "since_cst": "2:09 PM CST",
+      "message": "No new developments since 2:09 PM CST. Morning edition stands as written.",
+      "target_id": ""
+    }
   }
 }
