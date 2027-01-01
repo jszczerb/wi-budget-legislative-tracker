@@ -1,6 +1,6 @@
 {
   "version": "7.9.24",
-  "generated_at_utc": "2026-12-31T11:34:24+00:00",
+  "generated_at_utc": "2027-01-01T21:52:25+00:00",
   "data_origin": "live",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
   "crawl_state": {
@@ -12,36 +12,36 @@
       2023,
       2022
     ],
-    "agency_cursor": 48,
+    "agency_cursor": 60,
     "total_agencies": 67,
     "completed_years": [
       2026
     ],
-    "total_rows": 24997,
+    "total_rows": 25897,
     "status": "in_progress",
-    "last_run_utc": "2026-12-31T11:34:23+00:00",
-    "last_note": "FY2025 48/67 agencies processed (+4846 new rows in 133.0s); 1 errors (e.g. 507 - Board of Commissioners of Public Lands: ReadTimeout: HTTPSConnectionPool(h)."
+    "last_run_utc": "2027-01-01T21:52:24+00:00",
+    "last_note": "FY2025 60/67 agencies processed (+900 new rows in 175.2s); 5 errors (e.g. 625 - Circuit Courts: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov', p)."
   },
   "totals": {
-    "rows": 24997,
-    "spend": 8612394744836.46,
+    "rows": 25897,
+    "spend": 8640284024265.79,
     "lobbying_vendor_matches": 0
   },
   "by_fiscal_year": [
     {
       "fiscal_year": 2025,
-      "rows": 8329,
-      "total_amount": 2950075145918.05
+      "rows": 8629,
+      "total_amount": 2959379033873.49
     },
     {
       "fiscal_year": 2024,
-      "rows": 8339,
-      "total_amount": 2861844466311.01
+      "rows": 8639,
+      "total_amount": 2871369443735.67
     },
     {
       "fiscal_year": 2023,
-      "rows": 8329,
-      "total_amount": 2800475132607.4
+      "rows": 8629,
+      "total_amount": 2809535546656.63
     }
   ],
   "by_agency": [
@@ -106,6 +106,12 @@
       "is_focus": false
     },
     {
+      "agency_code": "DOR",
+      "rows": 576,
+      "total_amount": 21217603705.98,
+      "is_focus": true
+    },
+    {
       "agency_code": "OCI",
       "rows": 156,
       "total_amount": 10778395145.18,
@@ -122,6 +128,12 @@
       "rows": 1128,
       "total_amount": 7269713661.17,
       "is_focus": true
+    },
+    {
+      "agency_code": "550 - Public Defender Board",
+      "rows": 192,
+      "total_amount": 5513707689.28,
+      "is_focus": false
     },
     {
       "agency_code": "320 - Environmental Improvement Program",
@@ -169,6 +181,12 @@
       "agency_code": "190 - State Fair Park Board",
       "rows": 420,
       "total_amount": 1668221177.02,
+      "is_focus": false
+    },
+    {
+      "agency_code": "536 - Investment Board",
+      "rows": 48,
+      "total_amount": 1151714630.56,
       "is_focus": false
     },
     {
@@ -232,6 +250,24 @@
       "is_focus": false
     },
     {
+      "agency_code": "540 - Lieutenant Governor, Office of the",
+      "rows": 24,
+      "total_amount": 2796547.64,
+      "is_focus": false
+    },
+    {
+      "agency_code": "575 - Secretary of State",
+      "rows": 36,
+      "total_amount": 2715369.93,
+      "is_focus": false
+    },
+    {
+      "agency_code": "585 - Treasurer, State",
+      "rows": 24,
+      "total_amount": 741485.94,
+      "is_focus": false
+    },
+    {
       "agency_code": "373 - Fox River Navigational System Auth",
       "rows": 3,
       "total_amount": 376200.0,
@@ -241,33 +277,33 @@
   "by_category": [
     {
       "category": "Fund PR",
-      "rows": 6684,
-      "total_amount": 3003225566825.55
+      "rows": 7056,
+      "total_amount": 3010068452655.04
     },
     {
       "category": "Fund GPR",
-      "rows": 4078,
-      "total_amount": 2419850242866.57
+      "rows": 4306,
+      "total_amount": 2429675452407.39
     },
     {
       "category": "Fund SEG",
-      "rows": 10551,
-      "total_amount": 1737690189786.7
+      "rows": 10719,
+      "total_amount": 1747938101003.51
     },
     {
       "category": "Fund FED",
-      "rows": 2184,
-      "total_amount": 1401062488495.52
+      "rows": 2196,
+      "total_amount": 1401456324759.04
     },
     {
       "category": "Fund CLR",
-      "rows": 1140,
-      "total_amount": 47299109936.04
+      "rows": 1236,
+      "total_amount": 47877641391.42
     },
     {
       "category": "Fund CUST",
-      "rows": 360,
-      "total_amount": 3267146926.08
+      "rows": 384,
+      "total_amount": 3268052049.39
     }
   ],
   "top_vendors": [
