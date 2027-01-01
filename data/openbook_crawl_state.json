@@ -13,10 +13,10 @@
   "completed_years": [
     2026
   ],
-  "last_run_utc": "2026-12-31T21:31:31+00:00",
+  "last_run_utc": "2027-01-01T11:49:24+00:00",
   "total_rows": 24997,
   "status": "endpoint_unreachable",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "GET failed: ConnectTimeout: HTTPSConnectionPool(host='openbook.wi.gov', port=443): Max retries exceeded with url: /ExpenditureDetailReport.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='openbook.wi.gov', port=443) at 0x7fdfcc3066d0>, 'Connection to openbook.wi.gov timed out. (connect timeout=15)')). Preserved archive.",
+  "last_note": "GET failed: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov', port=443): Read timed out. (read timeout=30). Preserved archive.",
   "total_agencies": 67
 }
