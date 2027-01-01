@@ -43,6 +43,28 @@
       "themes": "Evening Closing Dispatch: The Night After Finance",
       "generated_by": "holiday_preseed_christmas_2026",
       "published_cst": "2026-12-25 09:07 PM CST"
+    },
+    "2027-01-01:morning": {
+      "slug": "new_years_day-2027-morning",
+      "date": "2027-01-01",
+      "slot": "morning",
+      "holiday_key": "new_years_day",
+      "holiday_name": "New Year's Day",
+      "headline": "Clearing the Slate Beneath the Rotunda Dome",
+      "themes": "New Year Day quiet across Wisconsin Capitol",
+      "generated_by": "gemini:gemini-3.5-flash-lite",
+      "published_cst": "2027-01-01 12:58 PM CST"
+    },
+    "2027-01-01:midday": {
+      "slug": "new_years_day-2027-midday",
+      "date": "2027-01-01",
+      "slot": "midday",
+      "holiday_key": "new_years_day",
+      "holiday_name": "New Year's Day",
+      "headline": "Quiet Halls and Cold Bricks on State Street",
+      "themes": "The Wisconsin Capitol on New Year Day",
+      "generated_by": "gemini:gemini-3.5-flash-lite",
+      "published_cst": "2027-01-01 12:58 PM CST"
     }
   },
   "history_by_holiday": {
@@ -66,6 +88,18 @@
         "date": "2026-12-25",
         "slot": "evening",
         "headline": "The Night After Finance: Omnibus Casserole Carryovers, Pie Motions, and Adjournment to the Couch"
+      }
+    ],
+    "new_years_day": [
+      {
+        "date": "2027-01-01",
+        "slot": "morning",
+        "headline": "Clearing the Slate Beneath the Rotunda Dome"
+      },
+      {
+        "date": "2027-01-01",
+        "slot": "midday",
+        "headline": "Quiet Halls and Cold Bricks on State Street"
       }
     ]
   }
