@@ -768,6 +768,36 @@
   ],
   "special_reports": [
     {
+      "slug": "new_years_day-2027-afternoon",
+      "date": "2027-01-01",
+      "category": "Holiday Edition",
+      "subject": "Afternoon Dispatch from King Street Desk",
+      "headline": "A Quiet Spoonful of Statehouse Brandy",
+      "subhead": "Wisconsin lawmakers nurse their political hangovers while the rotunda sleeps off last night.",
+      "sections": [
+        {
+          "heading": "The Morning After in Madison",
+          "paragraphs": [
+            "Welcome to the first afternoon of twenty twenty seven, dear reader. The air outside is brisk enough to freeze the breath right out of a tourist, and the Capitol is entirely devoid of lobbyists, committee clerks, and frantic chiefs of staff. Down on the marble floors, the only sound is the occasional echo of a janitor pushing a mop, dreaming of warmer weather and shorter floor debates. It is the one day of the year when lawmakers are actually forced to stay home, nursing whatever headaches remain from last night's Old Fashioned toasts.",
+            "Out on the square, the snow banks are pristine and untouched by political protest. Even the most ambitious senators from the Fox Valley have momentarily put down their fundraising ledgers to ponder resolutions they will inevitably abandon by mid-February. Over at the local taverns, the brunch crowd is quietly debating whether to add another splash of bitters to their recovery drinks, whispering about committee assignments that drop next week like sudden winter squalls. Enjoy the stillness, Madison, because the legislative machinery returns tomorrow morning with a vengeance."
+          ]
+        }
+      ],
+      "paragraphs": [
+        "Welcome to the first afternoon of twenty twenty seven, dear reader. The air outside is brisk enough to freeze the breath right out of a tourist, and the Capitol is entirely devoid of lobbyists, committee clerks, and frantic chiefs of staff. Down on the marble floors, the only sound is the occasional echo of a janitor pushing a mop, dreaming of warmer weather and shorter floor debates. It is the one day of the year when lawmakers are actually forced to stay home, nursing whatever headaches remain from last night's Old Fashioned toasts.",
+        "Out on the square, the snow banks are pristine and untouched by political protest. Even the most ambitious senators from the Fox Valley have momentarily put down their fundraising ledgers to ponder resolutions they will inevitably abandon by mid-February. Over at the local taverns, the brunch crowd is quietly debating whether to add another splash of bitters to their recovery drinks, whispering about committee assignments that drop next week like sudden winter squalls. Enjoy the stillness, Madison, because the legislative machinery returns tomorrow morning with a vengeance."
+      ],
+      "bottom_line": "Savor the quiet Wisconsin afternoon before the committee rooms fill up with familiar faces and stale coffee.",
+      "source_urls": [],
+      "generated_by": "gemini:gemini-3.5-flash-lite",
+      "is_cabinet_change": false,
+      "is_holiday_edition": true,
+      "holiday_key": "new_years_day",
+      "holiday_name": "New Year's Day",
+      "holiday_slot": "afternoon",
+      "published_cst": "2027-01-01 01:44 PM CST"
+    },
+    {
       "slug": "new_years_day-2027-midday",
       "date": "2027-01-01",
       "category": "Holiday Edition",
