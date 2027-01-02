@@ -13,10 +13,10 @@
   "completed_years": [
     2026
   ],
-  "last_run_utc": "2027-01-01T21:52:24+00:00",
+  "last_run_utc": "2027-01-02T10:48:27+00:00",
   "total_rows": 25897,
-  "status": "in_progress",
+  "status": "endpoint_unreachable",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "FY2025 60/67 agencies processed (+900 new rows in 175.2s); 5 errors (e.g. 625 - Circuit Courts: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov', p).",
+  "last_note": "GET failed: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov', port=443): Read timed out. (read timeout=30). Preserved archive.",
   "total_agencies": 67
 }
