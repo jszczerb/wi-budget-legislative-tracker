@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The King Street Desk (v7.9.31)</title>
+  <title>The King Street Desk (v7.9.32)</title>
   <meta name="description" content="The King Street Desk — Official public Wisconsin government budget, legislative, audit, lobbying, and Capitol commentary tracker." />
   <meta property="og:site_name" content="The King Street Desk" />
   <meta property="og:title" content="The King Street Desk" />
@@ -1211,7 +1211,7 @@
       }
     }
   </style>
-  <meta name="wi-tracker-asset-version" content="7.9.31" />
+  <meta name="wi-tracker-asset-version" content="7.9.32" />
 </head>
 <body>
   <header>
@@ -1224,7 +1224,7 @@
         <div class="meta-badges">
           <a class="badge badge-neutral header-health-link" id="badgeSchedule" href="#footerHealth" title="Jump to Official Source Health &amp; Diagnostics">Updates 5 AM · 12 PM · 5 PM CST</a>
           <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
-          <span class="badge badge-version" id="badgeVersion">v7.9.31</span>
+          <span class="badge badge-version" id="badgeVersion">v7.9.32</span>
         </div>
       </div>
     </div>
@@ -1617,7 +1617,7 @@
     function renderHeaderAndHealth() {
       const meta = state.data.metadata || {};
       const _bvEl = document.getElementById("badgeVersion");
-      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.31");
+      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.32");
       const _lsEl = document.getElementById("badgeLobSession");
       if (_lsEl) _lsEl.textContent = meta.lobbying_session || "2025REG";
       const rm = String(meta.run_mode || "unknown");
@@ -3050,7 +3050,7 @@
 
       return `${snapHtml}
       <article class="newsletter">
-        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.31" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
+        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.32" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
         <div class="nl-masthead">
           <div>
             <div class="nl-kicker">Auggie Kowalski &bull; Wisconsin Column</div>
@@ -3077,7 +3077,7 @@
             <a href="#archive" class="btn-archive-link" data-open-archive="1" style="background:#0f172a;color:#fff;text-decoration:none;border-radius:999px;padding:0.35rem 0.85rem;font-size:0.82rem;font-weight:600;">Past Articles Archive &rarr;</a>
           </div>
           ${renderAuggieShareBar("daily", (d.digest && d.digest.date_cst) || "", (d.digest && d.digest.long_headline) || "Auggie Kowalski — The King Street Desk")}
-          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.31" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.32" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
         </div>
       </article>`;
     }
@@ -3603,7 +3603,7 @@
             ? `<div style="margin-top:0.9rem;font-size:0.84rem;color:#475569;"><strong>Official sources:</strong> ${sp.source_urls.map(u => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join(" &middot; ")}</div>`
             : "";
           return `<article class="newsletter">
-            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.31" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
+            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.32" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
               <button type="button" class="btn-secondary" data-arch-sub="specials">&larr; All Special Reports</button>
               <button type="button" class="btn-secondary" data-back-home="1">Back to Today's Column</button>
@@ -3622,7 +3622,7 @@
               })()}
               ${srcHtml}
               ${renderAuggieShareBar("special", sp.slug || "", sp.headline || sp.subject || "Auggie Kowalski Special Report")}
-              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.31" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.32" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
             </div>
           </article>`;
         }
@@ -5796,7 +5796,7 @@
   </script>
 
   <script id="ksdLaunchFireworks">
-    /* v7.9.31: Special-occasion, first-visit-only editorial launch fireworks overlay (pure HTML5 Canvas, auto-removes after ~3.9s) */
+    /* v7.9.32: High-contrast, 6.2s special-occasion first-visit-only launch fireworks (pure HTML5 Canvas) */
     (function () {
       try {
         if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -5832,6 +5832,7 @@
           try {
             if (window.localStorage) window.localStorage.setItem(seenKey, "1");
           } catch (_lsWriteErr) {}
+
           var canvas = document.createElement("canvas");
           canvas.setAttribute("aria-hidden", "true");
           canvas.style.position = "fixed";
@@ -5840,7 +5841,7 @@
           canvas.style.height = "100vh";
           canvas.style.pointerEvents = "none";
           canvas.style.zIndex = "9999";
-          canvas.style.transition = "opacity 0.65s ease-out";
+          canvas.style.transition = "opacity 0.9s ease-out";
           canvas.style.opacity = "1";
           document.body.appendChild(canvas);
 
@@ -5862,53 +5863,67 @@
           resize();
           window.addEventListener("resize", resize, { passive: true });
 
-          // Warm King Street Desk editorial palette
+          // High-contrast saturated festive palette engineered to POP on #faf5eb cream
           var PALETTE = [
-            "#d4a64a", // brass gold
-            "#f6e7c1", // champagne cream
-            "#c77b30", // muted amber
-            "#b84a39", // warm terracotta
-            "#1e3a5f", // deep navy sparkle
-            "#fff8e7"  // soft ivory highlight
+            "#c88a00", // rich deep gold
+            "#d95b00", // bright amber/orange
+            "#c0392b", // crimson/terracotta
+            "#132a4c", // deep navy
+            "#1f4e8c", // royal blue
+            "#e6a800"  // bright brass
           ];
 
           var particles = [];
           var rockets = [];
+          var flashes = [];
           var isNarrow = w < 640;
 
-          // 5 staggered launches across the upper viewport
+          // 9 staggered launches across upper & mid viewport, ending with a 3-burst finale (3.6s–4.3s)
           var schedule = [
-            { delay: 80,   xFrac: 0.22, yFrac: 0.26, color: "#d4a64a" },
-            { delay: 420,  xFrac: 0.76, yFrac: 0.22, color: "#b84a39" },
-            { delay: 780,  xFrac: 0.50, yFrac: 0.17, color: "#f6e7c1" },
-            { delay: 1180, xFrac: 0.34, yFrac: 0.32, color: "#c77b30" },
-            { delay: 1520, xFrac: 0.66, yFrac: 0.29, color: "#d4a64a" }
+            { delay: 80,   xFrac: 0.20, yFrac: 0.24, color: "#c0392b", accent: "#e6a800", power: 1.05 },
+            { delay: 460,  xFrac: 0.78, yFrac: 0.20, color: "#132a4c", accent: "#e6a800", power: 1.05 },
+            { delay: 920,  xFrac: 0.50, yFrac: 0.16, color: "#c88a00", accent: "#d95b00", power: 1.15 },
+            { delay: 1480, xFrac: 0.31, yFrac: 0.34, color: "#1f4e8c", accent: "#e6a800", power: 1.00 },
+            { delay: 2040, xFrac: 0.70, yFrac: 0.32, color: "#d95b00", accent: "#c0392b", power: 1.05 },
+            { delay: 2620, xFrac: 0.44, yFrac: 0.26, color: "#c0392b", accent: "#1f4e8c", power: 1.10 },
+            // 3-burst finale
+            { delay: 3600, xFrac: 0.24, yFrac: 0.22, color: "#1f4e8c", accent: "#e6a800", power: 1.25 },
+            { delay: 3950, xFrac: 0.74, yFrac: 0.25, color: "#c0392b", accent: "#c88a00", power: 1.25 },
+            { delay: 4300, xFrac: 0.50, yFrac: 0.19, color: "#e6a800", accent: "#d95b00", power: 1.38 }
           ];
 
-          function burst(x, y, baseColor) {
-            var count = isNarrow ? 34 : 52;
+          function burst(x, y, baseColor, accentColor, power) {
+            flashes.push({ x: x, y: y, r: (isNarrow ? 65 : 105) * power, life: 0, maxLife: 18, color: baseColor });
+            var baseCount = isNarrow ? 54 : 84;
+            var count = Math.round(baseCount * (power > 1.2 ? 1.12 : 1.0));
+            var ringCount = Math.round(count * 0.28);
+
             for (var i = 0; i < count; i++) {
-              var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
-              var speed = (isNarrow ? 1.5 : 2.1) + Math.random() * (isNarrow ? 2.4 : 3.4);
-              var color = (i % 5 === 0) ? "#fff8e7" : (i % 3 === 0 ? PALETTE[i % PALETTE.length] : baseColor);
+              var isInner = i < ringCount;
+              var angle = (Math.PI * 2 * (isInner ? i : (i - ringCount))) / (isInner ? ringCount : (count - ringCount))
+                + (Math.random() - 0.5) * 0.18;
+              var speedBase = isInner ? (isNarrow ? 1.8 : 2.6) : (isNarrow ? 2.8 : 4.2);
+              var speed = (speedBase + Math.random() * (isNarrow ? 2.6 : 3.9)) * power;
+              var color = (i % 6 === 0) ? PALETTE[i % PALETTE.length] : (i % 2 === 0 ? baseColor : accentColor);
               particles.push({
                 x: x,
                 y: y,
                 vx: Math.cos(angle) * speed,
-                vy: Math.sin(angle) * speed - 0.35,
+                vy: Math.sin(angle) * speed - 0.45,
                 life: 0,
-                maxLife: 48 + Math.random() * 28,
-                size: 1.5 + Math.random() * 1.9,
+                maxLife: 62 + Math.random() * 34,
+                size: (isInner ? 2.2 : 2.6) + Math.random() * 2.0,
                 color: color,
-                twinkle: Math.random() * Math.PI * 2
+                twinkle: Math.random() * Math.PI * 2,
+                trail: []
               });
             }
           }
 
           var t0 = performance.now();
           var launched = schedule.map(function () { return false; });
-          var TOTAL_MS = 3900;
-          var FADE_MS = 3250;
+          var TOTAL_MS = 6200;
+          var FADE_MS = 5300;
           var fading = false;
           var rafId = null;
 
@@ -5922,52 +5937,107 @@
             var elapsed = now - t0;
             ctx.clearRect(0, 0, w, h);
 
+            // Subtle twilight vignette behind bursts during peak show so saturated sparks pop immediately
+            var vigAlpha = 0;
+            if (elapsed < 450) {
+              vigAlpha = (elapsed / 450) * 0.24;
+            } else if (elapsed < 4900) {
+              vigAlpha = 0.24;
+            } else if (elapsed < FADE_MS) {
+              vigAlpha = 0.24 * (1 - (elapsed - 4900) / (FADE_MS - 4900));
+            }
+            if (vigAlpha > 0.005) {
+              var grad = ctx.createRadialGradient(w * 0.5, h * 0.26, Math.min(w, h) * 0.06, w * 0.5, h * 0.35, Math.max(w, h) * 0.78);
+              grad.addColorStop(0, "rgba(19, 42, 76, " + (vigAlpha * 1.15).toFixed(3) + ")");
+              grad.addColorStop(1, "rgba(19, 42, 76, " + (vigAlpha * 0.32).toFixed(3) + ")");
+              ctx.fillStyle = grad;
+              ctx.fillRect(0, 0, w, h);
+            }
+
+            // Launch staggered rockets
             for (var s = 0; s < schedule.length; s++) {
               if (!launched[s] && elapsed >= schedule[s].delay) {
                 launched[s] = true;
                 var sc = schedule[s];
+                var startY = h * 0.98;
+                var targetY = sc.yFrac * h;
                 rockets.push({
                   x: sc.xFrac * w,
-                  y: h * 0.96,
-                  targetY: sc.yFrac * h,
-                  vy: -((h * 0.96 - sc.yFrac * h) / 28),
+                  y: startY,
+                  targetY: targetY,
+                  vy: -((startY - targetY) / 26),
                   color: sc.color,
+                  accent: sc.accent,
+                  power: sc.power,
                   trail: []
                 });
               }
             }
 
-            // Update & draw rising rockets
+            // Update & draw rising rockets with bright streaked trails
             for (var r = rockets.length - 1; r >= 0; r--) {
               var rk = rockets[r];
               rk.trail.push({ x: rk.x, y: rk.y });
-              if (rk.trail.length > 7) rk.trail.shift();
+              if (rk.trail.length > 14) rk.trail.shift();
               rk.y += rk.vy;
-              rk.vy *= 0.985;
+              rk.vy *= 0.986;
 
-              for (var tr = 0; tr < rk.trail.length; tr++) {
-                var pt = rk.trail[tr];
-                ctx.globalAlpha = (tr / rk.trail.length) * 0.55;
-                ctx.fillStyle = "#f6e7c1";
-                ctx.beginPath();
-                ctx.arc(pt.x, pt.y, 1.4, 0, Math.PI * 2);
-                ctx.fill();
+              if (rk.trail.length > 1) {
+                for (var tr = 1; tr < rk.trail.length; tr++) {
+                  var p0 = rk.trail[tr - 1];
+                  var p1 = rk.trail[tr];
+                  var tRatio = tr / rk.trail.length;
+                  ctx.globalAlpha = tRatio * 0.85;
+                  ctx.strokeStyle = tr % 2 === 0 ? rk.color : "#e6a800";
+                  ctx.lineWidth = 1.6 + tRatio * 2.6;
+                  ctx.lineCap = "round";
+                  ctx.beginPath();
+                  ctx.moveTo(p0.x, p0.y);
+                  ctx.lineTo(p1.x, p1.y);
+                  ctx.stroke();
+                }
               }
-              ctx.globalAlpha = 0.9;
+              ctx.globalAlpha = 1;
               ctx.fillStyle = rk.color;
               ctx.beginPath();
-              ctx.arc(rk.x, rk.y, 2.2, 0, Math.PI * 2);
+              ctx.arc(rk.x, rk.y, 3.8, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = "#e6a800";
+              ctx.beginPath();
+              ctx.arc(rk.x, rk.y, 1.9, 0, Math.PI * 2);
               ctx.fill();
 
-              if (rk.y <= rk.targetY || rk.vy >= -0.8) {
-                burst(rk.x, rk.y, rk.color);
+              if (rk.y <= rk.targetY || rk.vy >= -0.9) {
+                burst(rk.x, rk.y, rk.color, rk.accent, rk.power);
                 rockets.splice(r, 1);
               }
             }
 
-            // Update & draw burst particles
+            // Soft colored burst halos for extra visual pop
+            for (var f = flashes.length - 1; f >= 0; f--) {
+              var fl = flashes[f];
+              fl.life += 1;
+              if (fl.life >= fl.maxLife) {
+                flashes.splice(f, 1);
+                continue;
+              }
+              var fr = 1 - (fl.life / fl.maxLife);
+              var fg = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, fl.r * (0.65 + (1 - fr) * 0.55));
+              fg.addColorStop(0, fl.color);
+              fg.addColorStop(1, "rgba(19, 42, 76, 0)");
+              ctx.globalAlpha = fr * 0.34;
+              ctx.fillStyle = fg;
+              ctx.beginPath();
+              ctx.arc(fl.x, fl.y, fl.r * (0.65 + (1 - fr) * 0.55), 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Update & draw burst particles with long tapered trails and bright heads
             for (var p = particles.length - 1; p >= 0; p--) {
               var par = particles[p];
+              par.trail.push({ x: par.x, y: par.y });
+              if (par.trail.length > 9) par.trail.shift();
+
               par.life += 1;
               if (par.life >= par.maxLife) {
                 particles.splice(p, 1);
@@ -5975,15 +6045,40 @@
               }
               par.x += par.vx;
               par.y += par.vy;
-              par.vx *= 0.972;
-              par.vy = par.vy * 0.972 + 0.055;
+              par.vx *= 0.968;
+              par.vy = par.vy * 0.968 + 0.062;
 
               var ratio = 1 - (par.life / par.maxLife);
-              var shimmer = 0.78 + 0.22 * Math.sin(par.life * 0.55 + par.twinkle);
-              ctx.globalAlpha = Math.max(0, ratio * shimmer);
+              var shimmer = 0.78 + 0.22 * Math.sin(par.life * 0.6 + par.twinkle);
+              var alpha = Math.max(0, ratio * shimmer);
+
+              if (par.trail.length > 1) {
+                for (var pt = 1; pt < par.trail.length; pt++) {
+                  var tp0 = par.trail[pt - 1];
+                  var tp1 = par.trail[pt];
+                  var segRatio = pt / par.trail.length;
+                  ctx.globalAlpha = alpha * segRatio * 0.72;
+                  ctx.strokeStyle = par.color;
+                  ctx.lineWidth = Math.max(0.8, par.size * segRatio * 1.15);
+                  ctx.lineCap = "round";
+                  ctx.beginPath();
+                  ctx.moveTo(tp0.x, tp0.y);
+                  ctx.lineTo(tp1.x, tp1.y);
+                  ctx.stroke();
+                }
+              }
+
+              // Spark head with dark halo ring so it reads crisply even over cream
+              ctx.globalAlpha = alpha * 0.55;
+              ctx.fillStyle = "#132a4c";
+              ctx.beginPath();
+              ctx.arc(par.x, par.y, par.size * (0.55 + ratio * 0.62) + 0.9, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.globalAlpha = alpha;
               ctx.fillStyle = par.color;
               ctx.beginPath();
-              ctx.arc(par.x, par.y, par.size * (0.45 + ratio * 0.55), 0, Math.PI * 2);
+              ctx.arc(par.x, par.y, par.size * (0.55 + ratio * 0.62), 0, Math.PI * 2);
               ctx.fill();
             }
 
