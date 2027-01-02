@@ -1,7 +1,7 @@
 {
   "date_cst": "2027-01-02",
   "first_published_cst": "7:36 AM CST",
-  "last_checked_cst": "7:36 AM CST",
+  "last_checked_cst": "9:39 AM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -163,8 +163,17 @@
     "executive_actions:exec-2025-7|2025 wisconsin act 242 - 2026-04-10",
     "executive_actions:exec-2025-8|2025 wisconsin act 241 - 2026-04-10",
     "executive_actions:exec-2025-9|2025 wisconsin act 240 - 2026-04-10",
+    "governor_updates:gov-brk-cabinet-final-round-dec-30-full-roster-n|cabinet — final round dec. 30, full roster now set",
+    "governor_updates:gov-brk-day-one-agenda-affordability-withholding|day-one agenda — affordability, withholding, $15 wage",
     "governor_updates:gov-brk-december-2026-wdva-enews|december 2026 wdva enews",
+    "governor_updates:gov-brk-elections-2028-positioning|elections / 2028 positioning",
     "governor_updates:gov-brk-gov-elect-crowley-announces-third-round-|gov.-elect crowley: announces third round of key cabinet appointments",
+    "governor_updates:gov-brk-inauguration-today-and-monday|inauguration — today and monday",
+    "governor_updates:gov-brk-inherited-file-mobile-sports-betting-com|inherited file — mobile sports betting compacts",
+    "governor_updates:gov-brk-jeff|jeff —",
+    "governor_updates:gov-brk-legislature-free-school-meals-first-act-|legislature — free school meals first, act 10 fight behind it",
+    "governor_updates:gov-brk-milwaukee-county-succession|milwaukee county succession",
+    "governor_updates:gov-brk-pressure-from-the-left-before-day-one|pressure from the left, before day one",
     "governor_updates:gov-brk-wisconsineye-wiseye-membership-activatio|wisconsineye wiseye membership activation",
     "governor_updates:gov-gd-10|press release: gov. evers, dnr announce 14 percent decrease in greenhouse gas emissions in",
     "governor_updates:gov-gd-11|press release: gov. evers, first lady celebrate kwanzaa in wisconsin",
@@ -257,12 +266,29 @@
       "We are also seeing the legislative graveyard get a little more crowded, with 2025 Assembly Bill 37 sitting firmly on the shelf regarding gold star family personalized plate fees. At the same exact time, 2025 Assembly Bill 40 is trying to grease the wheels for school safety grants, and 2025 Assembly Bill 47 is stepping up to bat for veteran tuition and fee remissions."
     ],
     "bottom_line": "Governor-elect Crowley gets the shiny new cabinet, the state agencies foot the budget bill, and taxpayers across Milwaukee and Eau Claire are left wondering which pocket gets picked next.",
-    "updates": [],
+    "updates": [
+      {
+        "timestamp_cst": "9:39 AM CST",
+        "headline": "9:39 AM CST Update: CABINET , FINAL ROUND DEC. 30, FULL ROSTER NOW SET",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 9:39 AM CST: CABINET , FINAL ROUND DEC. 30, FULL ROSTER NOW SET; DAY-ONE AGENDA , AFFORDABILITY, WITHHOLDING, $15 WAGE; ELECTIONS / 2028 POSITIONING (plus 6 more).",
+          "The morning column above stays untouched, while these late additions join the day's watchlist for taxpayers and local offices across Wisconsin."
+        ],
+        "summary_1line": "9 new item(s) led by CABINET , FINAL ROUND DEC. 30, FULL ROSTER NOW SET",
+        "item_count": 9,
+        "id": "update-1"
+      }
+    ],
     "first_published_cst": "7:36 AM CST",
-    "last_checked_cst": "7:36 AM CST",
+    "last_checked_cst": "9:39 AM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
-    "notice": null
+    "notice": {
+      "type": "new_items",
+      "since_cst": "7:36 AM CST",
+      "message": "New since 7:36 AM CST: 9 new item(s) led by CABINET , FINAL ROUND DEC. 30, FULL ROSTER NOW SET",
+      "target_id": "update-1"
+    }
   }
 }
