@@ -1,7 +1,7 @@
 {
   "date_cst": "2027-01-02",
   "first_published_cst": "7:36 AM CST",
-  "last_checked_cst": "9:39 AM CST",
+  "last_checked_cst": "9:49 AM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -171,6 +171,7 @@
     "governor_updates:gov-brk-inauguration-today-and-monday|inauguration — today and monday",
     "governor_updates:gov-brk-inherited-file-mobile-sports-betting-com|inherited file — mobile sports betting compacts",
     "governor_updates:gov-brk-jeff|jeff —",
+    "governor_updates:gov-brk-ksd-digest-2027-01-02-09-45-cst-0-items|ksd digest - 2027-01-02 09:45 cst (0 items)",
     "governor_updates:gov-brk-legislature-free-school-meals-first-act-|legislature — free school meals first, act 10 fight behind it",
     "governor_updates:gov-brk-milwaukee-county-succession|milwaukee county succession",
     "governor_updates:gov-brk-pressure-from-the-left-before-day-one|pressure from the left, before day one",
@@ -277,18 +278,29 @@
         "summary_1line": "9 new item(s) led by CABINET , FINAL ROUND DEC. 30, FULL ROSTER NOW SET",
         "item_count": 9,
         "id": "update-1"
+      },
+      {
+        "timestamp_cst": "9:49 AM CST",
+        "headline": "9:49 AM CST Update: KSD Digest - 2027-01-02 09:45 CST (0 items)",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 9:49 AM CST: KSD Digest - 2027-01-02 09:45 CST (0 items).",
+          "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+        ],
+        "summary_1line": "1 new item(s) led by KSD Digest - 2027-01-02 09:45 CST (0 items)",
+        "item_count": 1,
+        "id": "update-2"
       }
     ],
     "first_published_cst": "7:36 AM CST",
-    "last_checked_cst": "9:39 AM CST",
+    "last_checked_cst": "9:49 AM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "7:36 AM CST",
-      "message": "New since 7:36 AM CST: 9 new item(s) led by CABINET , FINAL ROUND DEC. 30, FULL ROSTER NOW SET",
-      "target_id": "update-1"
+      "since_cst": "9:39 AM CST",
+      "message": "New since 9:39 AM CST: 1 new item(s) led by KSD Digest - 2027-01-02 09:45 CST (0 items)",
+      "target_id": "update-2"
     }
   }
 }
