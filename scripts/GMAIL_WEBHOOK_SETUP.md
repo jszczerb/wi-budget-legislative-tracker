@@ -72,3 +72,38 @@ From then on, Apps Script checks `KSD/Breaking` every 5 minutes, sends **one bat
 - **Privacy / signature stripping:** Both Apps Script (`cleanPlainBody_()`) and Python (`_clean_breaking_body()`) strip email signatures starting at `\n--`, inline `<https://...>` link bloat, and WisPolitics breadcrumb lines before forwarding or feeding Gemini.
 - **Auto-updating `cabinet_tracker` & per-person Special Reports:** Cabinet announcements automatically upsert `data["cabinet_tracker"]` (flipping `Pending` → `Announced` and adding missing seats like `DFI`, `DATCP`, and `DOA Division of Executive Budget & Finance`) and queue **one deduped Special Report per named person** (`cabinet-profile-<slug>`), up to `8` per run (`timeout-minutes: 8`).
 - **Scheduled refresh protection:** `update.yml` preserves `source: "breaking_email"` rows in `governor_updates` and `data_origin: "auto_extracted"` entries in `cabinet_tracker` across scheduled runs.
+
+
+---
+
+## 2-Hour Multi-Story Digest Email Template (`v7.9.29`)
+
+Send plain-text emails to **`jszczerb+ksd@gmail.com`** (labeled `KSD/Breaking`). Each story block is separated by `---` and processed independently (deduped by title + URL, checked for cabinet changes, and routed through Auggie Special Reports as needed). Empty digests (e.g., `"No new items"`) are skipped cleanly with zero churn.
+
+```text
+Subject: KSD Digest — 2027-01-02 10:00 CST (3 items)
+
+Headline: Gov.-elect Crowley announces final cabinet picks
+URL: https://www.wispolitics.com/2026/crowley-announces-final-cabinet-picks/
+Source: WisPolitics
+Date: 2026-12-30
+Summary: Crowley named Shakita LaGrant-McClain (DHS), Kelly Westlund (DSPS), and Noah A. Fenceroy (OCI) to round out his incoming cabinet.
+Body: Full plain-text excerpt or article text goes here.
+
+---
+
+Headline: Second story headline here
+URL: https://example.org/second-story
+Source: WPR
+Date: 2027-01-02
+Summary: Short 1–2 sentence summary of the second story.
+Body: Optional fuller text for deeper Auggie reporting.
+
+---
+
+Headline: Third story headline here
+URL: https://example.org/third-story
+Source: Milwaukee Journal Sentinel
+Date: 2027-01-02
+Summary: Short 1–2 sentence summary of the third story.
+```

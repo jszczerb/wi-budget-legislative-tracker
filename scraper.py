@@ -4620,6 +4620,7 @@ def build_seeded_governor_data(config: dict[str, Any]) -> tuple[list[dict[str, A
     policy_url = sources.get("crowley_policy_url", "https://crowley.wi.gov/Pages/PolicyCommittees.aspx")
     r1_url = "https://www.wispolitics.com/2026/gov-elect-crowley-announces-key-cabinet-appointments/"
     r2_url = "https://www.wispolitics.com/2026/gov-elect-crowley-announces-second-round-of-key-cabinet-appointments/"
+    r4_url = "https://www.wispolitics.com/2026/crowley-announces-final-cabinet-picks/"
     evers_cab = sources.get("evers_cabinet_url", "https://evers.wi.gov/Pages/about/cabinet.aspx")
 
     cabinet = [
@@ -4631,11 +4632,11 @@ def build_seeded_governor_data(config: dict[str, Any]) -> tuple[list[dict[str, A
         {"agency": "Department of Veterans Affairs (DVA)", "agency_code": "DVA", "focus": False, "incoming_name": "Deborah McGrath", "status": "Announced", "outgoing_name": "James Bond", "announced_date": "2026-12-17", "source_url": r2_url, "data_origin": "seeded_sample"},
         {"agency": "Department of Corrections (DOC)", "agency_code": "DOC", "focus": False, "incoming_name": "Jared Hoy", "status": "Carryover", "outgoing_name": "Jared Hoy", "announced_date": "2026-12-17", "source_url": r2_url, "data_origin": "seeded_sample"},
         {"agency": "Department of Natural Resources (DNR)", "agency_code": "DNR", "focus": False, "incoming_name": "Karen Hyun", "status": "Carryover", "outgoing_name": "Karen Hyun", "announced_date": "2026-12-16", "source_url": r2_url, "data_origin": "seeded_sample"},
-        {"agency": "Department of Health Services (DHS)", "agency_code": "DHS", "focus": True, "incoming_name": "", "status": "Pending", "outgoing_name": "Kirsten Johnson", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
+        {"agency": "Department of Health Services (DHS)", "agency_code": "DHS", "focus": True, "incoming_name": "Shakita LaGrant-McClain", "status": "Announced", "outgoing_name": "Kirsten Johnson", "announced_date": "2026-12-30", "source_url": r4_url, "data_origin": "seeded_sample"},
         {"agency": "Department of Transportation (DOT)", "agency_code": "DOT", "focus": True, "incoming_name": "", "status": "Pending", "outgoing_name": "Kristina Boardman", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
         {"agency": "Department of Employee Trust Funds (ETF)", "agency_code": "ETF", "focus": True, "incoming_name": "", "status": "Pending", "outgoing_name": "John Voelker", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
-        {"agency": "Dept. of Safety & Professional Services (DSPS)", "agency_code": "DSPS", "focus": False, "incoming_name": "", "status": "Pending", "outgoing_name": "Dan Hereth", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
-        {"agency": "Office of the Commissioner of Insurance (OCI)", "agency_code": "OCI", "focus": False, "incoming_name": "", "status": "Pending", "outgoing_name": "Nathan Houdek", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
+        {"agency": "Dept. of Safety & Professional Services (DSPS)", "agency_code": "DSPS", "focus": False, "incoming_name": "Kelly Westlund", "status": "Announced", "outgoing_name": "Dan Hereth", "announced_date": "2026-12-30", "source_url": r4_url, "data_origin": "seeded_sample"},
+        {"agency": "Office of the Commissioner of Insurance (OCI)", "agency_code": "OCI", "focus": False, "incoming_name": "Noah A. Fenceroy", "status": "Announced", "outgoing_name": "Nathan Houdek", "announced_date": "2026-12-30", "source_url": r4_url, "data_origin": "seeded_sample"},
         {"agency": "Department of Tourism", "agency_code": "Tourism", "focus": False, "incoming_name": "", "status": "Pending", "outgoing_name": "Anne Sayers", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
         {"agency": "WEDC (Economic Development Corp.)", "agency_code": "WEDC", "focus": False, "incoming_name": "", "status": "Pending", "outgoing_name": "Missy Hughes", "announced_date": "", "source_url": evers_cab, "data_origin": "seeded_sample"},
     ]
@@ -4848,6 +4849,8 @@ def _fetch_wispolitics_rss_items(
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Poll free public WisPolitics RSS feeds, filter for cabinet/agency releases, and dedupe."""
     sources = (config or {}).get("sources") or {}
+    if not sources.get("wispolitics_rss_enabled", False):
+        return [], []
     feed_urls = list(sources.get("wispolitics_rss_urls") or _WISPOLITICS_RSS_DEFAULTS)
     items: list[dict[str, Any]] = []
     errors: list[str] = []
@@ -5011,10 +5014,12 @@ def scrape_governor_transition(config: dict[str, Any]) -> tuple[list[dict[str, A
         ("crowleyforwi.com", sources.get("crowley_campaign_url", "https://www.crowleyforwi.com/"), True, False),
         ("evers.wi.gov/cabinet", sources.get("evers_cabinet_url", "https://evers.wi.gov/Pages/about/cabinet.aspx"), False, True),
     ]
-    # Poll free public WisPolitics RSS feeds (news + press releases) alongside GovDelivery RSS
-    wp_urls = list(sources.get("wispolitics_rss_urls") or _WISPOLITICS_RSS_DEFAULTS)
-    for wp_u in wp_urls:
-        urls.append(("wispolitics.com/rss", wp_u, True, False))
+    # WisPolitics RSS disabled by default in v7.9.29 (Cloudflare/Kinsta WAF returns HTTP 403 to GitHub Actions).
+    # Set sources.wispolitics_rss_enabled=true in config.json to re-enable.
+    if sources.get("wispolitics_rss_enabled", False):
+        wp_urls = list(sources.get("wispolitics_rss_urls") or _WISPOLITICS_RSS_DEFAULTS)
+        for wp_u in wp_urls:
+            urls.append(("wispolitics.com/rss", wp_u, True, False))
     kw = _net_kwargs(config, timeout_override=15)
     kw["max_retries"] = 1
     kw["legis_delay_sec"] = 0.8
@@ -6434,9 +6439,69 @@ def _preserve_breaking_and_cabinet_state(
                 cur_cab.append(ac)
                 by_code[c] = ac
         data_sections["cabinet_tracker"] = cur_cab
+    data_sections["cabinet_tracker"] = _backfill_dec30_cabinet_round(data_sections.get("cabinet_tracker") or [])
 
 
-def _clean_breaking_body(raw_body: str, max_chars: int = 12000) -> str:
+_FINAL_CABINET_ROUND_DEC30 = [
+    {
+        "agency_code": "DHS",
+        "agency": "Department of Health Services (DHS)",
+        "focus": True,
+        "incoming_name": "Shakita LaGrant-McClain",
+        "status": "Announced",
+        "outgoing_name": "Kirsten Johnson",
+        "announced_date": "2026-12-30",
+        "source_url": "https://www.wispolitics.com/2026/crowley-announces-final-cabinet-picks/",
+        "data_origin": "seeded_sample",
+    },
+    {
+        "agency_code": "DSPS",
+        "agency": "Dept. of Safety & Professional Services (DSPS)",
+        "focus": False,
+        "incoming_name": "Kelly Westlund",
+        "status": "Announced",
+        "outgoing_name": "Dan Hereth",
+        "announced_date": "2026-12-30",
+        "source_url": "https://www.wispolitics.com/2026/crowley-announces-final-cabinet-picks/",
+        "data_origin": "seeded_sample",
+    },
+    {
+        "agency_code": "OCI",
+        "agency": "Office of the Commissioner of Insurance (OCI)",
+        "focus": False,
+        "incoming_name": "Noah A. Fenceroy",
+        "status": "Announced",
+        "outgoing_name": "Nathan Houdek",
+        "announced_date": "2026-12-30",
+        "source_url": "https://www.wispolitics.com/2026/crowley-announces-final-cabinet-picks/",
+        "data_origin": "seeded_sample",
+    },
+]
+
+
+def _backfill_dec30_cabinet_round(cabinet_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Idempotently fill DHS, DSPS, and OCI from Gov.-elect Crowley's Dec 30, 2026 final cabinet round
+    only when those seats are still Pending / empty. Never overwrites newer auto_extracted entries.
+    """
+    rows = [dict(r) for r in (cabinet_rows or []) if isinstance(r, dict)]
+    by_code = {str(r.get("agency_code") or "").upper(): r for r in rows}
+    for seed in _FINAL_CABINET_ROUND_DEC30:
+        code = seed["agency_code"]
+        cur = by_code.get(code)
+        if cur is None:
+            rows.append(dict(seed))
+            by_code[code] = rows[-1]
+        elif str(cur.get("status") or "").lower() == "pending" and not str(cur.get("incoming_name") or "").strip():
+            cur["incoming_name"] = seed["incoming_name"]
+            cur["status"] = seed["status"]
+            cur["announced_date"] = seed["announced_date"]
+            cur["source_url"] = seed["source_url"]
+            if not cur.get("outgoing_name"):
+                cur["outgoing_name"] = seed["outgoing_name"]
+    return rows
+
+
+def _clean_breaking_body(raw_body: str, max_chars: int = 24000) -> str:
     """Strip email signatures ('\n--'), inline '<https://...>' link bloat, and WisPolitics breadcrumbs."""
     if not raw_body:
         return ""
@@ -6457,7 +6522,7 @@ def _clean_breaking_body(raw_body: str, max_chars: int = 12000) -> str:
 
 def _strip_email_signature(raw_body: str) -> str:
     """Backwards-compatible alias for _clean_breaking_body()."""
-    return _clean_breaking_body(raw_body, max_chars=12000)
+    return _clean_breaking_body(raw_body, max_chars=24000)
 
 
 def _norm_title_key(title: str) -> str:
@@ -6486,6 +6551,216 @@ def _extract_breaking_headline(subject: str, body: str) -> str:
     return subj[:220] or "Wisconsin Official Announcement"
 
 
+_EMPTY_DIGEST_RE = re.compile(
+    r"\b(no\s+new\s+(?:items?|stories?|articles?|updates?|releases?|news|bulletins?)|"
+    r"0\s+new\s+(?:items?|stories?|articles?|updates?)|"
+    r"nothing\s+new(?:\s+to\s+report)?|"
+    r"no\s+updates?(?:\s+this\s+cycle|\s+found|\s+since\b)?|"
+    r"empty\s+digest)\b",
+    re.IGNORECASE,
+)
+_DIGEST_DELIM_RE = re.compile(r"(?:^|\n)[ \t]*(?:-{3,}|={3,}|\*{3,})[ \t]*(?:\n|$)")
+_DIGEST_URL_RE = re.compile(r'https?://[^\s"\x27<>\)\]]+', re.IGNORECASE)
+
+
+def _is_valid_digest_item_url(url: str) -> bool:
+    """Allow clean public http(s) news story URLs while blocking unsubscribe/signup noise."""
+    u = str(url or "").strip().rstrip(".,;:")
+    if not u.lower().startswith(("http://", "https://")):
+        return False
+    ul = u.lower()
+    if any(bad in ul for bad in ("/subscriber/", "subscriber/new", "unsubscribe", "optout", "opt-out", "mailto:")):
+        return False
+    return True
+
+
+def _is_empty_breaking_digest(subject: str, body: str, fallback_url: str = "") -> bool:
+    """Detect empty / 'no new items' digest emails so they never create bogus rows or Daily Brief churn."""
+    subj = str(subject or "").strip()
+    b = str(body or "").strip()
+    if _EMPTY_DIGEST_RE.search(subj) and len(b) < 220:
+        return True
+    if not b and not _is_valid_digest_item_url(fallback_url):
+        return True
+    if b and len(b) < 220 and _EMPTY_DIGEST_RE.search(b) and not _DIGEST_URL_RE.search(b):
+        return True
+    return False
+
+
+def _parse_digest_block(block: str, fallback_date: str = "") -> dict[str, str] | None:
+    """Parse a single story block (field-labeled or free-text) into {title, url, summary, body, date, source}."""
+    txt = str(block or "").strip()
+    if not txt or len(txt) < 12:
+        return None
+    if _EMPTY_DIGEST_RE.search(txt) and len(txt) < 160 and not _DIGEST_URL_RE.search(txt):
+        return None
+
+    fields: dict[str, list[str]] = {"title": [], "url": [], "source": [], "date": [], "summary": [], "body": []}
+    cur_key = ""
+    has_labels = False
+    for raw_ln in txt.split("\n"):
+        ln = raw_ln.strip()
+        m = re.match(r"^(headline|title|url|link|source|date|published|summary|excerpt|body|text|details)\s*:\s*(.*)$", ln, re.IGNORECASE)
+        if m:
+            has_labels = True
+            k = m.group(1).lower()
+            v = m.group(2).strip()
+            if k in ("headline", "title"):
+                cur_key = "title"
+            elif k in ("url", "link"):
+                cur_key = "url"
+            elif k in ("source",):
+                cur_key = "source"
+            elif k in ("date", "published"):
+                cur_key = "date"
+            elif k in ("summary", "excerpt"):
+                cur_key = "summary"
+            else:
+                cur_key = "body"
+            if v:
+                fields[cur_key].append(v)
+        elif cur_key and ln:
+            fields[cur_key].append(ln)
+        elif ln and not has_labels:
+            fields["body"].append(ln)
+
+    title = " ".join(fields["title"]).strip()
+    # Strip leading numbering like "1. " or "2) "
+    title = re.sub(r"^\d+[.)]\s+", "", title).strip()
+    url_raw = " ".join(fields["url"]).strip()
+    url_match = _DIGEST_URL_RE.search(url_raw or txt)
+    item_url = url_match.group(0).rstrip(".,;:") if url_match else ""
+    if item_url and not _is_valid_digest_item_url(item_url):
+        item_url = ""
+
+    summary = " ".join(fields["summary"]).strip()
+    body_txt = "\n".join(fields["body"]).strip()
+    src_name = " ".join(fields["source"]).strip()
+    item_date = _extract_iso_date_str(" ".join(fields["date"])) or fallback_date
+
+    if not title:
+        # Derive title from first non-URL, non-boilerplate line
+        for raw_ln in txt.split("\n"):
+            ln = re.sub(r"^\d+[.)]\s+", "", raw_ln.strip()).strip()
+            if not ln or ln.lower().startswith(("http://", "https://", "url:", "link:", "source:", "date:")):
+                continue
+            title = ln[:220]
+            break
+    if not title:
+        return None
+    if not body_txt:
+        body_txt = summary or txt
+    if not summary:
+        summary = re.sub(r"\s+", " ", body_txt).strip()[:420]
+    return {
+        "title": title[:220],
+        "url": item_url,
+        "source_name": src_name,
+        "date": item_date,
+        "summary": summary[:420],
+        "body": body_txt[:12000],
+    }
+
+
+def _split_digest_with_gemini(subject: str, body: str, fallback_date: str = "") -> list[dict[str, str]]:
+    """Optional Gemini fallback to split ambiguous multi-story digest emails into structured items."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key or requests is None:
+        return []
+    prompt = (
+        "Split this news digest email into separate news story JSON objects. "
+        "Return ONLY a JSON array of objects with keys: title, url, source_name, date (YYYY-MM-DD or empty), summary, body. "
+        "Skip headers, footers, greetings, and 'no new items' notices.\n\n"
+        f"Subject: {subject[:200]}\n\nBody:\n{body[:16000]}"
+    )
+    try:
+        resp = requests.post(
+            f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}",
+            json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"}},
+            timeout=25,
+        )
+        if resp.status_code != 200:
+            return []
+        data = resp.json()
+        raw_txt = data["candidates"][0]["content"]["parts"][0]["text"]
+        arr = json.loads(raw_txt)
+        if not isinstance(arr, list):
+            return []
+        out = []
+        for it in arr:
+            if isinstance(it, dict) and str(it.get("title") or "").strip():
+                u = str(it.get("url") or "").strip()
+                out.append({
+                    "title": str(it.get("title") or "").strip()[:220],
+                    "url": u if _is_valid_digest_item_url(u) else "",
+                    "source_name": str(it.get("source_name") or "").strip(),
+                    "date": _extract_iso_date_str(str(it.get("date") or "")) or fallback_date,
+                    "summary": str(it.get("summary") or "").strip()[:420],
+                    "body": str(it.get("body") or it.get("summary") or "").strip()[:12000],
+                })
+        return out
+    except Exception:
+        return []
+
+
+def _split_breaking_digest_items(
+    subject: str,
+    body: str,
+    fallback_url: str = "",
+    fallback_date: str = "",
+    snippet: str = "",
+) -> list[dict[str, str]]:
+    """Split a multi-story digest email into structured items, or fall back cleanly to single-item mode."""
+    b = _clean_breaking_body(body, max_chars=24000)
+    if _is_empty_breaking_digest(subject, b, fallback_url):
+        return []
+
+    raw_blocks: list[str] = []
+    # Strategy 1: explicit horizontal delimiters (---, ===, ***)
+    if _DIGEST_DELIM_RE.search(b):
+        raw_blocks = [blk.strip() for blk in _DIGEST_DELIM_RE.split(b) if blk.strip()]
+    # Strategy 2: multiple Headline:/Title: markers without ---
+    elif len(re.findall(r"(?im)^(?:headline|title)\s*:", b)) >= 2:
+        raw_blocks = [blk.strip() for blk in re.split(r"(?im)(?=^(?:headline|title)\s*:)", b) if blk.strip()]
+    # Strategy 3: numbered headings (1. ... / 2. ...) with multiple URLs
+    elif len(re.findall(r"(?m)^\d+[.)]\s+\S", b)) >= 2 and len(_DIGEST_URL_RE.findall(b)) >= 2:
+        raw_blocks = [blk.strip() for blk in re.split(r"(?m)(?=^\d+[.)]\s+\S)", b) if blk.strip()]
+
+    items: list[dict[str, str]] = []
+    for blk in raw_blocks:
+        parsed = _parse_digest_block(blk, fallback_date=fallback_date)
+        if parsed:
+            items.append(parsed)
+
+    # Strategy 4: optional Gemini fallback if multiple URLs appear without clear delimiters
+    if not items and len(set(u.lower() for u in _DIGEST_URL_RE.findall(b))) >= 2 and len(b) >= 180:
+        gem_items = _split_digest_with_gemini(subject, b, fallback_date=fallback_date)
+        if len(gem_items) >= 2:
+            return gem_items
+
+    if items:
+        return items
+
+    # Graceful single-item fallback (normal GovDelivery forward or single WisPolitics paste)
+    valid_fb = fallback_url if _is_valid_digest_item_url(fallback_url) else ""
+    if not valid_fb:
+        m_u = _DIGEST_URL_RE.search(b)
+        if m_u and _is_valid_digest_item_url(m_u.group(0)):
+            valid_fb = m_u.group(0).rstrip(".,;:")
+    title = _extract_breaking_headline(subject, b)
+    summary = (re.sub(r"\s+", " ", b).strip()[:420] if b else (snippet[:420] or title))[:420]
+    if not title or (len(b) < 20 and not valid_fb):
+        return []
+    return [{
+        "title": title[:220],
+        "url": valid_fb,
+        "source_name": "",
+        "date": fallback_date,
+        "summary": summary,
+        "body": b[:12000],
+    }]
+
+
 def run_breaking_only(
     config_path: Path,
     output_path: Path,
@@ -6505,11 +6780,14 @@ def run_breaking_only(
     sender_clean = str(sender or "").strip()
     date_clean = str(date_str or "").strip()
     snip_clean = str(snippet or "").strip()
-    body_clean = _strip_email_signature(body)
+    body_clean = _clean_breaking_body(body, max_chars=24000)
 
     if subj_clean and _BREAKING_NOISE_RE.search(subj_clean):
         _log(f"[breaking-only] skipping subscription noise email: {subj_clean!r}")
         return {"skipped": True, "reason": "subscription_noise", "subject": subj_clean}
+    if subj_clean and _is_empty_breaking_digest(subj_clean, body_clean, url_clean):
+        _log(f"[breaking-only] skipping empty/no-new-items digest email: {subj_clean!r}")
+        return {"skipped": True, "reason": "empty_digest", "subject": subj_clean}
 
     config = load_config(config_path)
     if not output_path.exists():
@@ -6549,41 +6827,59 @@ def run_breaking_only(
     if wp_errs:
         _log(f"[breaking-only] WisPolitics RSS notes: {'; '.join(wp_errs[:3])}")
     candidates = list(rss_items) + list(wp_items)
-    has_valid_url = _is_valid_breaking_url(url_clean)
-    has_substantive_body = len(body_clean) >= 60
     rss_title_keys = {_norm_title_key(c.get("title") or "") for c in candidates}
     rss_url_keys = {str(c.get("url") or "").strip().lower() for c in candidates}
-    if has_valid_url or has_substantive_body:
-        fetched_txt = _fetch_breaking_bulletin_text(url_clean) if has_valid_url else ""
-        full_txt = body_clean if len(body_clean) >= len(fetched_txt) else fetched_txt
-        b_title = _extract_breaking_headline(subj_clean, body_clean)
-        b_tkey = _norm_title_key(b_title)
-        already_in_rss = (has_valid_url and url_clean.lower() in rss_url_keys) or (b_tkey and b_tkey in rss_title_keys)
-        if not already_in_rss:
-            b_summary = (re.sub(r"\s+", " ", full_txt).strip()[:420] if full_txt else snip_clean[:420] or b_title)[:420]
-            is_cab, cab_type = _detect_cabinet_change(b_title, full_txt or b_summary)
-            agencies = _detect_focus_agencies(f"{b_title} {full_txt or b_summary}") or ["Executive"]
-            focus = _detect_focus_agencies(f"{b_title} {full_txt or b_summary}")
-            iso_d = _extract_iso_date_str(date_clean) or _today_cst_iso()
-            candidates.insert(0, {
-                "id": f"gov-brk-{re.sub(r'[^a-z0-9]+', '-', b_title.lower()).strip('-')[:40] or 'item'}",
-                "title": b_title[:220],
-                "category": "Cabinet Departure" if cab_type == "departure" else ("Cabinet Appointment" if cab_type == "appointment" else _classify_governor_update(b_title)),
-                "agencies": agencies,
-                "focus_agencies": focus,
-                "is_focus_agency": bool(focus),
-                "date": iso_d,
-                "published_cst": _fmt_chicago_time(dt.datetime.now(dt.timezone.utc)),
-                "status": "Cabinet Departure" if cab_type == "departure" else ("Cabinet Appointment" if cab_type == "appointment" else "Press Release"),
-                "summary": b_summary,
-                "full_text": full_txt[:12000] if full_txt else "",
-                "url": url_clean if has_valid_url else "",
-                "source_host": "govdelivery/wi.gov" if has_valid_url else "forwarded_email",
-                "source": "breaking_email",
-                "data_origin": "live",
-                "is_cabinet_change": is_cab,
-                "cabinet_change_type": cab_type,
-            })
+    split_items = _split_breaking_digest_items(
+        subj_clean,
+        body_clean,
+        fallback_url=url_clean,
+        fallback_date=_extract_iso_date_str(date_clean) or _today_cst_iso(),
+        snippet=snip_clean,
+    )
+    if len(split_items) > 1:
+        _log(f"[breaking-only] split multi-story digest email into {len(split_items)} item(s)")
+    from urllib.parse import urlparse as _urlparse
+    for s_idx, si in enumerate(reversed(split_items)):
+        s_title = str(si.get("title") or "").strip()
+        s_url = str(si.get("url") or "").strip()
+        s_body = str(si.get("body") or "").strip()
+        s_sum = str(si.get("summary") or "").strip()
+        s_date = str(si.get("date") or _extract_iso_date_str(date_clean) or _today_cst_iso())
+        s_src_name = str(si.get("source_name") or "").strip()
+        s_tkey = _norm_title_key(s_title)
+        already_in_rss = (s_url and s_url.lower() in rss_url_keys) or (s_tkey and s_tkey in rss_title_keys)
+        if already_in_rss:
+            continue
+        fetched_txt = _fetch_breaking_bulletin_text(s_url) if _is_valid_breaking_url(s_url) else ""
+        full_txt = s_body if len(s_body) >= len(fetched_txt) else fetched_txt
+        b_summary = (s_sum or (re.sub(r"\s+", " ", full_txt).strip()[:420] if full_txt else s_title))[:420]
+        is_cab, cab_type = _detect_cabinet_change(s_title, full_txt or b_summary)
+        agencies = _detect_focus_agencies(f"{s_title} {full_txt or b_summary}") or ["Executive"]
+        focus = _detect_focus_agencies(f"{s_title} {full_txt or b_summary}")
+        s_host = (_urlparse(s_url).hostname or "").lower().removeprefix("www.") if s_url else (s_src_name or "forwarded_email")
+        candidates.insert(0, {
+            "id": f"gov-brk-{re.sub(r'[^a-z0-9]+', '-', s_title.lower()).strip('-')[:40] or f'item-{s_idx}'}",
+            "title": s_title[:220],
+            "category": "Cabinet Departure" if cab_type == "departure" else ("Cabinet Appointment" if cab_type == "appointment" else _classify_governor_update(s_title)),
+            "agencies": agencies,
+            "focus_agencies": focus,
+            "is_focus_agency": bool(focus),
+            "date": s_date,
+            "published_cst": _fmt_chicago_time(dt.datetime.now(dt.timezone.utc)),
+            "status": "Cabinet Departure" if cab_type == "departure" else ("Cabinet Appointment" if cab_type == "appointment" else "Press Release"),
+            "summary": b_summary,
+            "full_text": full_txt[:12000] if full_txt else "",
+            "url": s_url,
+            "source_host": s_host,
+            "source": "breaking_email",
+            "data_origin": "live",
+            "is_cabinet_change": is_cab,
+            "cabinet_change_type": cab_type,
+        })
+        if s_tkey:
+            rss_title_keys.add(s_tkey)
+        if s_url:
+            rss_url_keys.add(s_url.lower())
 
     def _gov_rank(row: dict[str, Any]) -> int:
         u = str(row.get("url") or "").lower()
@@ -6738,6 +7034,7 @@ def run_breaking_only(
             )
             person_profiles_created += p_cnt
             cab_item["cabinet_extracted"] = True
+    payload["cabinet_tracker"] = _backfill_dec30_cabinet_round(payload.get("cabinet_tracker") or [])
     meta["cabinet_summary"] = compute_cabinet_summary(payload.get("cabinet_tracker"))
     if person_profiles_created == 0:
         updated_specials = maybe_add_daily_special(sections_view, cur_specials, today_cst, allow_auto_generate=True)

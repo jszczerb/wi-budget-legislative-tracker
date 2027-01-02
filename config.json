@@ -1,6 +1,6 @@
 {
   "project": "The King Street Desk",
-  "version": "7.9.28",
+  "version": "7.9.29",
   "biennium": "2027-29",
   "legislative_sessions": [
     "2027",
@@ -92,7 +92,8 @@
     "wispolitics_rss_urls": [
       "https://www.wispolitics.com/category/news/feed/",
       "https://www.wispolitics.com/category/press-releases/feed/"
-    ]
+    ],
+    "wispolitics_rss_enabled": false
   },
   "agencies": [
     {

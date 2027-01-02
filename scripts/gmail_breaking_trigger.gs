@@ -18,7 +18,7 @@ const GITHUB_OWNER = 'jszczerb';
 const GITHUB_REPO = 'wi-budget-legislative-tracker';
 const DISPATCH_EVENT = 'ksd_breaking_news';
 const MAX_DISPATCHES_PER_RUN = 5;
-const MAX_BODY_CHARS = 12000;
+const MAX_BODY_CHARS = 24000;
 
 function cleanPlainBody_(raw) {
   if (!raw) return '';
