@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The King Street Desk (v7.9.30)</title>
+  <title>The King Street Desk (v7.9.31)</title>
   <meta name="description" content="The King Street Desk — Official public Wisconsin government budget, legislative, audit, lobbying, and Capitol commentary tracker." />
   <meta property="og:site_name" content="The King Street Desk" />
   <meta property="og:title" content="The King Street Desk" />
@@ -1211,7 +1211,7 @@
       }
     }
   </style>
-  <meta name="wi-tracker-asset-version" content="7.9.30" />
+  <meta name="wi-tracker-asset-version" content="7.9.31" />
 </head>
 <body>
   <header>
@@ -1224,7 +1224,7 @@
         <div class="meta-badges">
           <a class="badge badge-neutral header-health-link" id="badgeSchedule" href="#footerHealth" title="Jump to Official Source Health &amp; Diagnostics">Updates 5 AM · 12 PM · 5 PM CST</a>
           <span class="badge badge-header-time" id="badgeTimestamp">Updated: &mdash;</span>
-          <span class="badge badge-version" id="badgeVersion">v7.9.30</span>
+          <span class="badge badge-version" id="badgeVersion">v7.9.31</span>
         </div>
       </div>
     </div>
@@ -1617,7 +1617,7 @@
     function renderHeaderAndHealth() {
       const meta = state.data.metadata || {};
       const _bvEl = document.getElementById("badgeVersion");
-      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.30");
+      if (_bvEl) _bvEl.textContent = "v" + (meta.version || "7.9.31");
       const _lsEl = document.getElementById("badgeLobSession");
       if (_lsEl) _lsEl.textContent = meta.lobbying_session || "2025REG";
       const rm = String(meta.run_mode || "unknown");
@@ -3050,7 +3050,7 @@
 
       return `${snapHtml}
       <article class="newsletter">
-        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.30" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
+        <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.31" alt="The King Street Desk — Auggie Kowalski" class="dispatch-banner" loading="eager" />
         <div class="nl-masthead">
           <div>
             <div class="nl-kicker">Auggie Kowalski &bull; Wisconsin Column</div>
@@ -3077,7 +3077,7 @@
             <a href="#archive" class="btn-archive-link" data-open-archive="1" style="background:#0f172a;color:#fff;text-decoration:none;border-radius:999px;padding:0.35rem 0.85rem;font-size:0.82rem;font-weight:600;">Past Articles Archive &rarr;</a>
           </div>
           ${renderAuggieShareBar("daily", (d.digest && d.digest.date_cst) || "", (d.digest && d.digest.long_headline) || "Auggie Kowalski — The King Street Desk")}
-          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.30" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+          <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.31" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
         </div>
       </article>`;
     }
@@ -3603,7 +3603,7 @@
             ? `<div style="margin-top:0.9rem;font-size:0.84rem;color:#475569;"><strong>Official sources:</strong> ${sp.source_urls.map(u => `<a href="${safeUrl(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join(" &middot; ")}</div>`
             : "";
           return `<article class="newsletter">
-            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.30" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
+            <img src="assets/wisconsin-dispatch-header.jpg?v=7.9.31" alt="The King Street Desk — Auggie Kowalski Special Report" class="dispatch-banner" loading="eager" />
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
               <button type="button" class="btn-secondary" data-arch-sub="specials">&larr; All Special Reports</button>
               <button type="button" class="btn-secondary" data-back-home="1">Back to Today's Column</button>
@@ -3622,7 +3622,7 @@
               })()}
               ${srcHtml}
               ${renderAuggieShareBar("special", sp.slug || "", sp.headline || sp.subject || "Auggie Kowalski Special Report")}
-              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.30" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
+              <img src="assets/auggie-kowalski-signoff.jpg?v=7.9.31" alt="Auggie Kowalski — The King Street Desk Sign-Off" class="dispatch-banner dispatch-banner-signoff" loading="lazy" />
             </div>
           </article>`;
         }
@@ -5793,6 +5793,224 @@
         });
       }
     }
+  </script>
+
+  <script id="ksdLaunchFireworks">
+    /* v7.9.31: Special-occasion, first-visit-only editorial launch fireworks overlay (pure HTML5 Canvas, auto-removes after ~3.9s) */
+    (function () {
+      try {
+        if (typeof window === "undefined" || typeof document === "undefined") return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        // Easy-to-edit special-occasion dates (YYYY-MM-DD, America/Chicago)
+        var FIREWORKS_DATES = [
+          "2027-01-02", // Saturday, Jan 2, 2027 — Inauguration Gala night
+          "2027-01-04"  // Monday, Jan 4, 2027 — Wisconsin Inauguration Day
+        ];
+        var todayChicago = "";
+        try {
+          var _parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Chicago",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).formatToParts(new Date());
+          var _pm = {};
+          for (var _pi = 0; _pi < _parts.length; _pi++) _pm[_parts[_pi].type] = _parts[_pi].value;
+          todayChicago = _pm.year + "-" + _pm.month + "-" + _pm.day;
+        } catch (_dErr) {
+          return;
+        }
+        if (FIREWORKS_DATES.indexOf(todayChicago) === -1) return;
+
+        var seenKey = "ksd_fireworks_seen_" + todayChicago;
+        try {
+          if (window.localStorage && window.localStorage.getItem(seenKey) === "1") return;
+        } catch (_lsReadErr) {}
+
+        var startFireworks = function () {
+          try {
+            if (window.localStorage) window.localStorage.setItem(seenKey, "1");
+          } catch (_lsWriteErr) {}
+          var canvas = document.createElement("canvas");
+          canvas.setAttribute("aria-hidden", "true");
+          canvas.style.position = "fixed";
+          canvas.style.inset = "0";
+          canvas.style.width = "100vw";
+          canvas.style.height = "100vh";
+          canvas.style.pointerEvents = "none";
+          canvas.style.zIndex = "9999";
+          canvas.style.transition = "opacity 0.65s ease-out";
+          canvas.style.opacity = "1";
+          document.body.appendChild(canvas);
+
+          var ctx = canvas.getContext("2d");
+          if (!ctx) {
+            if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+            return;
+          }
+
+          var dpr = 1, w = 0, h = 0;
+          function resize() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = Math.max(window.innerWidth || 0, 320);
+            h = Math.max(window.innerHeight || 0, 320);
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          resize();
+          window.addEventListener("resize", resize, { passive: true });
+
+          // Warm King Street Desk editorial palette
+          var PALETTE = [
+            "#d4a64a", // brass gold
+            "#f6e7c1", // champagne cream
+            "#c77b30", // muted amber
+            "#b84a39", // warm terracotta
+            "#1e3a5f", // deep navy sparkle
+            "#fff8e7"  // soft ivory highlight
+          ];
+
+          var particles = [];
+          var rockets = [];
+          var isNarrow = w < 640;
+
+          // 5 staggered launches across the upper viewport
+          var schedule = [
+            { delay: 80,   xFrac: 0.22, yFrac: 0.26, color: "#d4a64a" },
+            { delay: 420,  xFrac: 0.76, yFrac: 0.22, color: "#b84a39" },
+            { delay: 780,  xFrac: 0.50, yFrac: 0.17, color: "#f6e7c1" },
+            { delay: 1180, xFrac: 0.34, yFrac: 0.32, color: "#c77b30" },
+            { delay: 1520, xFrac: 0.66, yFrac: 0.29, color: "#d4a64a" }
+          ];
+
+          function burst(x, y, baseColor) {
+            var count = isNarrow ? 34 : 52;
+            for (var i = 0; i < count; i++) {
+              var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+              var speed = (isNarrow ? 1.5 : 2.1) + Math.random() * (isNarrow ? 2.4 : 3.4);
+              var color = (i % 5 === 0) ? "#fff8e7" : (i % 3 === 0 ? PALETTE[i % PALETTE.length] : baseColor);
+              particles.push({
+                x: x,
+                y: y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 0.35,
+                life: 0,
+                maxLife: 48 + Math.random() * 28,
+                size: 1.5 + Math.random() * 1.9,
+                color: color,
+                twinkle: Math.random() * Math.PI * 2
+              });
+            }
+          }
+
+          var t0 = performance.now();
+          var launched = schedule.map(function () { return false; });
+          var TOTAL_MS = 3900;
+          var FADE_MS = 3250;
+          var fading = false;
+          var rafId = null;
+
+          function cleanup() {
+            if (rafId !== null) cancelAnimationFrame(rafId);
+            window.removeEventListener("resize", resize);
+            if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+          }
+
+          function frame(now) {
+            var elapsed = now - t0;
+            ctx.clearRect(0, 0, w, h);
+
+            for (var s = 0; s < schedule.length; s++) {
+              if (!launched[s] && elapsed >= schedule[s].delay) {
+                launched[s] = true;
+                var sc = schedule[s];
+                rockets.push({
+                  x: sc.xFrac * w,
+                  y: h * 0.96,
+                  targetY: sc.yFrac * h,
+                  vy: -((h * 0.96 - sc.yFrac * h) / 28),
+                  color: sc.color,
+                  trail: []
+                });
+              }
+            }
+
+            // Update & draw rising rockets
+            for (var r = rockets.length - 1; r >= 0; r--) {
+              var rk = rockets[r];
+              rk.trail.push({ x: rk.x, y: rk.y });
+              if (rk.trail.length > 7) rk.trail.shift();
+              rk.y += rk.vy;
+              rk.vy *= 0.985;
+
+              for (var tr = 0; tr < rk.trail.length; tr++) {
+                var pt = rk.trail[tr];
+                ctx.globalAlpha = (tr / rk.trail.length) * 0.55;
+                ctx.fillStyle = "#f6e7c1";
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, 1.4, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.globalAlpha = 0.9;
+              ctx.fillStyle = rk.color;
+              ctx.beginPath();
+              ctx.arc(rk.x, rk.y, 2.2, 0, Math.PI * 2);
+              ctx.fill();
+
+              if (rk.y <= rk.targetY || rk.vy >= -0.8) {
+                burst(rk.x, rk.y, rk.color);
+                rockets.splice(r, 1);
+              }
+            }
+
+            // Update & draw burst particles
+            for (var p = particles.length - 1; p >= 0; p--) {
+              var par = particles[p];
+              par.life += 1;
+              if (par.life >= par.maxLife) {
+                particles.splice(p, 1);
+                continue;
+              }
+              par.x += par.vx;
+              par.y += par.vy;
+              par.vx *= 0.972;
+              par.vy = par.vy * 0.972 + 0.055;
+
+              var ratio = 1 - (par.life / par.maxLife);
+              var shimmer = 0.78 + 0.22 * Math.sin(par.life * 0.55 + par.twinkle);
+              ctx.globalAlpha = Math.max(0, ratio * shimmer);
+              ctx.fillStyle = par.color;
+              ctx.beginPath();
+              ctx.arc(par.x, par.y, par.size * (0.45 + ratio * 0.55), 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            ctx.globalAlpha = 1;
+
+            if (!fading && elapsed >= FADE_MS) {
+              fading = true;
+              canvas.style.opacity = "0";
+            }
+
+            if (elapsed >= TOTAL_MS) {
+              cleanup();
+              return;
+            }
+            rafId = requestAnimationFrame(frame);
+          }
+
+          rafId = requestAnimationFrame(frame);
+        };
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", startFireworks, { once: true });
+        } else {
+          startFireworks();
+        }
+      } catch (_err) {}
+    })();
   </script>
 </body>
 </html>
