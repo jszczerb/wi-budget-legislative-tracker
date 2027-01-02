@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Annual Holiday Routine for The King Street Desk (v7.9.25).
+"""Annual Holiday Routine for The King Street Desk (v7.9.27).
 
 Evaluates the current America/Chicago date dynamically across years for 7 US/Wisconsin
 holidays:
@@ -642,10 +642,186 @@ def _upsert_special(specials: list[dict[str, Any]], new_entry: dict[str, Any]) -
     return out
 
 
+
+def _entry_to_update_block(entry: dict[str, Any]) -> dict[str, Any]:
+    """Convert a holiday Special Report entry into an index.html digest.updates block."""
+    date_str = str(entry.get("date") or "")
+    slot = str(entry.get("holiday_slot") or "update")
+    ts = str(entry.get("published_cst") or "")
+    headline = str(entry.get("headline") or entry.get("subject") or "Holiday Update")
+    paras = [str(p).strip() for p in (entry.get("paragraphs") or []) if str(p).strip()]
+    if not paras:
+        for sec in entry.get("sections") or []:
+            for p in sec.get("paragraphs") or []:
+                if str(p).strip():
+                    paras.append(str(p).strip())
+    return {
+        "id": f"holiday-{date_str}-{slot}",
+        "slot": slot,
+        "slug": str(entry.get("slug") or ""),
+        "timestamp_cst": ts,
+        "headline": f"{slot.title()} Holiday Dispatch: {headline}",
+        "paragraphs": paras,
+        "is_holiday_edition": True,
+        "is_cabinet_change": False,
+    }
+
+
+def _digest_has_slot(digest: dict[str, Any], date_str: str, slot_key: str) -> bool:
+    if not isinstance(digest, dict) or str(digest.get("date_cst") or "") != date_str:
+        return False
+    if slot_key == "morning":
+        return bool(digest.get("is_holiday_edition")) and bool(digest.get("story_paragraphs"))
+    target_id = f"holiday-{date_str}-{slot_key}"
+    return any(str(u.get("id") or "") == target_id for u in (digest.get("updates") or []) if isinstance(u, dict))
+
+
+def _sync_entry_to_front_page(
+    data_obj: dict[str, Any],
+    editions: list[dict[str, Any]],
+    article_state_path: Path | None,
+    holiday: dict[str, str],
+    entry: dict[str, Any],
+    local_dt: dt.datetime,
+) -> tuple[dict[str, Any], list[dict[str, Any]], bool]:
+    """Update data.json['digest'], article_archive['editions'], and article_state.json for a holiday slot."""
+    date_str = str(entry.get("date") or local_dt.date().isoformat())
+    slot = str(entry.get("holiday_slot") or "morning")
+    ts_short = str(entry.get("published_cst") or local_dt.strftime("%I:%M %p %Z")).replace(f"{date_str} ", "")
+    digest = data_obj.get("digest") if isinstance(data_obj.get("digest"), dict) else {}
+
+    # Preserve non-holiday fields (highlights, by_agency, cabinet_summary) while rolling the front-page column
+    same_holiday_day = (
+        str(digest.get("date_cst") or "") == date_str and bool(digest.get("is_holiday_edition"))
+    )
+    if not same_holiday_day:
+        digest = dict(digest)
+        digest["date_cst"] = date_str
+        digest["columnist"] = "Auggie Kowalski"
+        digest["writing_style"] = "Velvet Scalpel (Holiday Edition)"
+        digest["author_mode"] = str(entry.get("generated_by") or "holiday_routine")
+        digest["is_holiday_edition"] = True
+        digest["holiday_key"] = holiday["key"]
+        digest["holiday_name"] = holiday["name"]
+        digest["is_cabinet_change"] = False
+        digest["first_published_cst"] = ts_short
+        digest["last_checked_cst"] = ts_short
+        digest["updates"] = []
+        digest["long_headline"] = str(entry.get("headline") or holiday["name"])
+        digest["story_paragraphs"] = list(entry.get("paragraphs") or [])
+        digest["bottom_line"] = str(entry.get("bottom_line") or "")
+        digest["featured_special"] = {
+            "slug": str(entry.get("slug") or ""),
+            "headline": str(entry.get("headline") or ""),
+            "subject": str(entry.get("subject") or ""),
+            "category": "Holiday Edition",
+            "date": date_str,
+        }
+        digest["notice"] = {
+            "type": "new_items",
+            "since_cst": ts_short,
+            "message": f"{holiday['name']} Edition: {entry.get('subject') or entry.get('headline')}",
+            "target_id": "",
+        }
+        changed = True
+    else:
+        changed = False
+        if slot == "morning":
+            if digest.get("long_headline") != entry.get("headline"):
+                digest["long_headline"] = str(entry.get("headline") or holiday["name"])
+                digest["story_paragraphs"] = list(entry.get("paragraphs") or [])
+                digest["bottom_line"] = str(entry.get("bottom_line") or "")
+                digest["featured_special"] = {
+                    "slug": str(entry.get("slug") or ""),
+                    "headline": str(entry.get("headline") or ""),
+                    "subject": str(entry.get("subject") or ""),
+                    "category": "Holiday Edition",
+                    "date": date_str,
+                }
+                changed = True
+        else:
+            updates = list(digest.get("updates") or [])
+            upd = _entry_to_update_block(entry)
+            if not any(str(u.get("id") or "") == upd["id"] for u in updates if isinstance(u, dict)):
+                updates.append(upd)
+                # Keep ordered morning -> midday -> afternoon -> evening
+                order = {"morning": 0, "midday": 1, "afternoon": 2, "evening": 3}
+                updates.sort(key=lambda u: order.get(str(u.get("slot") or ""), 9))
+                digest["updates"] = updates
+                digest["last_checked_cst"] = ts_short
+                digest["notice"] = {
+                    "type": "new_items",
+                    "since_cst": ts_short,
+                    "message": f"New {holiday['name']} dispatch ({slot}): {entry.get('headline')}",
+                    "target_id": upd["id"],
+                }
+                changed = True
+
+    if changed:
+        digest["generated_at_utc"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+        data_obj["digest"] = digest
+        # Sync article_archive["editions"]
+        ed_entry = {
+            "date": date_str,
+            "columnist": digest.get("columnist", "Auggie Kowalski"),
+            "writing_style": digest.get("writing_style", "Velvet Scalpel (Holiday Edition)"),
+            "author_mode": digest.get("author_mode", "holiday_routine"),
+            "first_published_cst": digest.get("first_published_cst", ts_short),
+            "last_checked_cst": digest.get("last_checked_cst", ts_short),
+            "headline": digest.get("long_headline", ""),
+            "story_paragraphs": list(digest.get("story_paragraphs") or []),
+            "bottom_line": digest.get("bottom_line", ""),
+            "updates": list(digest.get("updates") or []),
+            "is_holiday_edition": True,
+            "is_cabinet_change": False,
+        }
+        new_editions = [e for e in editions if str(e.get("date") or "") != date_str]
+        new_editions.insert(0, ed_entry)
+        editions = new_editions
+        data_obj["article_archive"] = editions
+        # Sync article_state.json so scraper.py's build_or_roll_auggie_edition() never overwrites it
+        if article_state_path is not None:
+            art_state = load_json_safe(article_state_path, {})
+            if not isinstance(art_state, dict):
+                art_state = {}
+            art_state["date_cst"] = date_str
+            art_state["first_published_cst"] = ed_entry["first_published_cst"]
+            art_state["last_checked_cst"] = ed_entry["last_checked_cst"]
+            art_state["edition"] = ed_entry
+            art_state["is_holiday_edition"] = True
+            save_json(article_state_path, art_state)
+    return data_obj, editions, changed
+
+
+def _find_missing_backfill_slots(
+    date_str: str,
+    state: dict[str, Any],
+    data_obj: dict[str, Any],
+    specials: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Find already-published holiday slots for today that are missing from data.json['digest']."""
+    digest = data_obj.get("digest") if isinstance(data_obj.get("digest"), dict) else {}
+    published = state.get("published_slots") or {}
+    by_slug = {str(s.get("slug") or ""): s for s in specials if isinstance(s, dict)}
+    missing: list[dict[str, Any]] = []
+    for skey, _h, _m, _label in HOLIDAY_SLOTS:
+        rec = published.get(f"{date_str}:{skey}")
+        if not isinstance(rec, dict):
+            continue
+        if _digest_has_slot(digest, date_str, skey):
+            continue
+        slug = str(rec.get("slug") or "")
+        sp = by_slug.get(slug)
+        if sp:
+            missing.append(sp)
+    return missing
+
+
 def run_holiday_routine(
     data_path: Path,
     archive_path: Path,
     state_path: Path,
+    article_state_path: Path | None = None,
     now_dt: dt.datetime | None = None,
     force_slot: str | None = None,
     check_only: bool = False,
@@ -653,13 +829,16 @@ def run_holiday_routine(
 ) -> dict[str, Any]:
     local_dt = (now_dt or now_chicago()).astimezone(CHICAGO_TZ)
     local_date = local_dt.date()
+    date_str = local_date.isoformat()
     holiday = get_holiday_for_date(local_date)
     if not holiday:
         return {
             "is_holiday": False,
-            "date": local_date.isoformat(),
+            "date": date_str,
+            "due_slots": [],
+            "backfilled": [],
             "published": [],
-            "message": f"{local_date.isoformat()} is not one of the 7 scheduled holidays; fast exit.",
+            "message": f"{date_str} is not one of the 7 scheduled holidays; fast exit.",
         }
 
     state = load_json_safe(state_path, {"published_slots": {}, "history_by_holiday": {}})
@@ -667,29 +846,6 @@ def run_holiday_routine(
         state = {"published_slots": {}, "history_by_holiday": {}}
     state.setdefault("published_slots", {})
     state.setdefault("history_by_holiday", {})
-
-    due = get_due_slots(local_dt, state, force_slot=force_slot)
-    if check_only:
-        return {
-            "is_holiday": True,
-            "holiday": holiday["name"],
-            "date": local_date.isoformat(),
-            "due_slots": [s[0] for s in due],
-            "published": [],
-        }
-
-    if not due:
-        return {
-            "is_holiday": True,
-            "holiday": holiday["name"],
-            "date": local_date.isoformat(),
-            "due_slots": [],
-            "published": [],
-            "message": f"All due slots for {holiday['name']} ({local_date.isoformat()}) are already published.",
-        }
-
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 
     archive_obj = load_json_safe(archive_path, {"editions": [], "specials": []})
     if isinstance(archive_obj, dict):
@@ -700,18 +856,67 @@ def run_holiday_routine(
         specials = []
 
     data_obj = load_json_safe(data_path, {})
-    data_specials = list(data_obj.get("special_reports") or []) if isinstance(data_obj, dict) else []
+    if not isinstance(data_obj, dict):
+        data_obj = {}
+    data_specials = list(data_obj.get("special_reports") or [])
 
+    due = get_due_slots(local_dt, state, force_slot=force_slot)
+    backfill_entries = _find_missing_backfill_slots(date_str, state, data_obj, specials or data_specials)
+
+    if check_only:
+        return {
+            "is_holiday": True,
+            "holiday": holiday["name"],
+            "date": date_str,
+            "due_slots": [s[0] for s in due],
+            "backfill_slots": [str(e.get("holiday_slot") or "") for e in backfill_entries],
+            "published": [],
+        }
+
+    if not due and not backfill_entries:
+        return {
+            "is_holiday": True,
+            "holiday": holiday["name"],
+            "date": date_str,
+            "due_slots": [],
+            "backfilled": [],
+            "published": [],
+            "message": f"All due slots for {holiday['name']} ({date_str}) are already published and synced to the front page.",
+        }
+
+    # 1. Backfill any already-published slots missing from today's front-page Daily Brief (0 Gemini calls, no dupes)
+    backfilled_records: list[dict[str, Any]] = []
+    front_changed = False
+    for sp in backfill_entries:
+        data_obj, editions, ch = _sync_entry_to_front_page(
+            data_obj, editions, None if dry_run else article_state_path, holiday, sp, local_dt
+        )
+        if ch:
+            front_changed = True
+            backfilled_records.append({
+                "slot": str(sp.get("holiday_slot") or ""),
+                "slug": str(sp.get("slug") or ""),
+                "headline": str(sp.get("headline") or ""),
+            })
+
+    # 2. Publish newly due slots to Special Reports AND front-page Daily Brief
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
     published_records: list[dict[str, Any]] = []
     for slot_key, slot_label in due:
         entry = build_holiday_special(holiday, slot_key, slot_label, local_dt, state, api_key, model)
         specials = _upsert_special(specials, entry)
         data_specials = _upsert_special(data_specials, entry)
+        data_obj, editions, ch = _sync_entry_to_front_page(
+            data_obj, editions, None if dry_run else article_state_path, holiday, entry, local_dt
+        )
+        if ch:
+            front_changed = True
 
-        slot_id = f"{local_date.isoformat()}:{slot_key}"
+        slot_id = f"{date_str}:{slot_key}"
         state["published_slots"][slot_id] = {
             "slug": entry["slug"],
-            "date": local_date.isoformat(),
+            "date": date_str,
             "slot": slot_key,
             "holiday_key": holiday["key"],
             "holiday_name": holiday["name"],
@@ -722,7 +927,7 @@ def run_holiday_routine(
         }
         hist = list(state["history_by_holiday"].get(holiday["key"]) or [])
         hist.append({
-            "date": local_date.isoformat(),
+            "date": date_str,
             "slot": slot_key,
             "headline": entry["headline"],
         })
@@ -734,28 +939,30 @@ def run_holiday_routine(
             "generated_by": entry["generated_by"],
         })
 
-    if not dry_run:
+    if not dry_run and (published_records or front_changed):
         save_json(archive_path, {"editions": editions, "specials": specials})
-        if isinstance(data_obj, dict):
-            data_obj["special_reports"] = data_specials
-            save_json(data_path, data_obj)
-        save_json(state_path, state)
+        data_obj["special_reports"] = data_specials
+        save_json(data_path, data_obj)
+        if published_records:
+            save_json(state_path, state)
 
     return {
         "is_holiday": True,
         "holiday": holiday["name"],
-        "date": local_date.isoformat(),
+        "date": date_str,
         "due_slots": [s[0] for s in due],
+        "backfilled": backfilled_records,
         "published": published_records,
         "dry_run": dry_run,
     }
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="The King Street Desk Annual Holiday Routine (v7.9.25)")
+    p = argparse.ArgumentParser(description="The King Street Desk Annual Holiday Routine (v7.9.27)")
     p.add_argument("--data", type=Path, default=Path("data/data.json"))
     p.add_argument("--archive", type=Path, default=Path("data/article_archive.json"))
     p.add_argument("--state", type=Path, default=Path("data/holiday_state.json"))
+    p.add_argument("--article-state", type=Path, default=Path("data/article_state.json"))
     p.add_argument("--date", type=str, default="", help="Optional ISO datetime override (America/Chicago) for testing")
     p.add_argument("--slot", type=str, default="", choices=["", "morning", "midday", "afternoon", "evening"])
     p.add_argument("--check-only", action="store_true", help="Exit 0 after printing JSON status without writing files")
@@ -773,6 +980,7 @@ def main(argv: list[str] | None = None) -> int:
         data_path=args.data,
         archive_path=args.archive,
         state_path=args.state,
+        article_state_path=args.article_state,
         now_dt=now_dt,
         force_slot=args.slot or None,
         check_only=args.check_only,

@@ -3676,7 +3676,7 @@ def pick_special_topic(
                 continue
             is_cab_chg = bool(row.get("is_cabinet_change"))
             cab_chg_type = str(row.get("cabinet_change_type") or "")
-            if sec == "governor_updates" and row.get("source") != "govdelivery_rss" and not is_cab_chg:
+            if sec == "governor_updates" and row.get("source") not in ("govdelivery_rss", "wispolitics_rss") and not is_cab_chg:
                 if not _is_credible_governor_story(title, url=row_url, date_str=str(row.get("date") or "")):
                     continue
             low_t = title.lower()
@@ -3689,7 +3689,7 @@ def pick_special_topic(
             score = base_score
             if is_cab_chg:
                 score += 100
-            elif row.get("source") == "govdelivery_rss":
+            elif row.get("source") in ("govdelivery_rss", "wispolitics_rss"):
                 score += 5
             if row.get("is_it_related"):
                 score += 2
@@ -4665,12 +4665,226 @@ _CABINET_APPT_RE = re.compile(
     re.I,
 )
 _GOVDELIVERY_RSS_DEFAULT = "https://content.govdelivery.com/accounts/WIGOV/feed.rss"
+_WISPOLITICS_RSS_DEFAULTS = [
+    "https://www.wispolitics.com/category/news/feed/",
+    "https://www.wispolitics.com/category/press-releases/feed/",
+]
+_WISPOLITICS_NOISE_RE = re.compile(
+    r"\b(campaign|endorse[sd]?|endorsement|fundrais(?:e|ing|er)|poll(?:ing|s)?|"
+    r"rewind:|week in review|year in preview|upfront|pundit|winners,\s*losers|"
+    r"debate|rally|ad\s+buy|tv\s+ad|press\s+release\s+roundup|michael\s+best|"
+    r"strategies:|institute:|packers|badgers|brewers|bucks|county\s+executive|"
+    r"milwaukee\s+county:|dane\s+county:|baby\s+box|sham)\b",
+    re.IGNORECASE,
+)
+_WISPOLITICS_RELEVANT_RE = re.compile(
+    r"\b(cabinet|secretar(?:y|ies)|commissioner|transition|appoint(?:s|ed|ment|ments|ee|ees)?|"
+    r"nominat(?:e|ed|es|ion|ions)|resign(?:s|ed|ation)?|depart(?:s|ed|ure)?|step(?:s|ped)?\s+down|"
+    r"retir(?:e|es|ed|ing|ement)|chief\s+of\s+staff|general\s+counsel|deputy\s+secretary|"
+    r"executive\s+order|commutation[s]?|pardon[s]?|special\s+election|veto(?:es|ed)?|"
+    r"state\s+budget|biennial\s+budget|joint\s+finance|jfc|agency\s+request|"
+    r"gov\.?\s+(?:evers|crowley)|gov\.-elect\s+crowley|crowley\s+announces|"
+    r"department\s+of\s+(?:administration|health\s+services|transportation|revenue|corrections|"
+    r"natural\s+resources|workforce\s+development|children\s+and\s+families|"
+    r"safety\s+and\s+professional\s+services|veterans\s+affairs|tourism|"
+    r"financial\s+institutions|agriculture|justice|employee\s+trust\s+funds)|"
+    r"office\s+of\s+the\s+commissioner\s+of\s+insurance|wheda|wedc|"
+    r"wisconsin\s+(?:doa|dhs|dot|wisdot|dor|doc|dnr|dwd|dcf|dsps|dva|dfi|datcp|oci|etf|doj))\b",
+    re.IGNORECASE,
+)
+
+
+def _is_relevant_wispolitics_item(title: str, summary: str = "") -> bool:
+    """Positive gate + noise deny-list for free public WisPolitics RSS items.
+    Only accepts cabinet/transition/agency/gubernatorial/budget announcements; skips campaign chatter and fluff.
+    """
+    t = str(title or "").strip()
+    if not t or _WISPOLITICS_NOISE_RE.search(t):
+        return False
+    return bool(_WISPOLITICS_RELEVANT_RE.search(f"{t} {str(summary or '')[:400]}"))
+
+
+def _extract_wispolitics_body_html(raw_html: str, max_chars: int = 8000) -> str:
+    """Extract clean release text from a public WisPolitics article page (prefers div.post-content)."""
+    if not raw_html:
+        return ""
+    txt = ""
+    if BeautifulSoup is not None:
+        soup = BeautifulSoup(raw_html, "html.parser")
+        for sel in ("div.post-content", "article .entry-content", ".entry-content", "article", "main"):
+            el = soup.select_one(sel)
+            if el is not None:
+                for tag in el(["script", "style", "noscript", "aside", "nav"]):
+                    tag.decompose()
+                cand = re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
+                if len(cand) >= 80:
+                    txt = cand
+                    break
+    if not txt:
+        txt = _strip_html_plain(raw_html)
+    for marker in ("See the release:", "Share this:", "Related Posts", "Copyright ©"):
+        pos = txt.find(marker)
+        if pos > 250:
+            txt = txt[:pos].strip()
+    return txt[:max_chars]
+
+
+def _fetch_wispolitics_article_text(url: str, timeout: int = 12, max_chars: int = 8000) -> str:
+    """Fetch public release text from a verified wispolitics.com URL."""
+    u = str(url or "").strip()
+    if not u.lower().startswith(("http://", "https://")) or requests is None:
+        return ""
+    from urllib.parse import urlparse
+    host = (urlparse(u).hostname or "").lower()
+    if not (host == "wispolitics.com" or host.endswith(".wispolitics.com")):
+        return ""
+    try:
+        resp = requests.get(
+            u,
+            timeout=timeout,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.28)"},
+        )
+        if resp.status_code != 200 or not resp.text:
+            return ""
+        return _extract_wispolitics_body_html(resp.text, max_chars=max_chars)
+    except Exception:
+        return ""
+
+
+def _parse_wispolitics_rss(
+    xml_bytes: bytes,
+    source_url: str = "",
+    fetch_body: bool = False,
+    max_body_fetches: int = 6,
+) -> list[dict[str, Any]]:
+    """Parse free public WisPolitics RSS XML into filtered governor_updates rows."""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    import html as _html
+
+    out: list[dict[str, Any]] = []
+    if not xml_bytes:
+        return out
+    try:
+        root = ET.fromstring(xml_bytes)
+    except Exception:
+        return out
+
+    fetched_bodies = 0
+    for idx, it in enumerate(root.findall(".//item"), start=1):
+        title = re.sub(r"\s+", " ", _html.unescape(it.findtext("title") or "")).strip()
+        link = (it.findtext("link") or "").strip()
+        pub_raw = (it.findtext("pubDate") or "").strip()
+        desc_raw = it.findtext("description") or ""
+        if not title or not link:
+            continue
+        desc_plain = _html.unescape(_strip_html_plain(desc_raw))
+        if not _is_relevant_wispolitics_item(title, desc_plain):
+            continue
+
+        iso_date = ""
+        pub_cst = ""
+        if pub_raw:
+            try:
+                pdt = parsedate_to_datetime(pub_raw)
+                if pdt.tzinfo is None:
+                    pdt = pdt.replace(tzinfo=dt.timezone.utc)
+                local_pdt = pdt.astimezone(_chicago_tz())
+                iso_date = local_pdt.strftime("%Y-%m-%d")
+                pub_cst = _fmt_chicago_time(pdt)
+            except Exception:
+                iso_date = _extract_iso_date_str(pub_raw) or ""
+
+        summary = desc_plain[:420].strip() if desc_plain else title[:240]
+        is_cab, cab_type = _detect_cabinet_change(title, desc_plain)
+        full_text = ""
+        if fetch_body and fetched_bodies < max_body_fetches and (is_cab or _CABINET_ROLE_RE.search(f"{title} {desc_plain}") or re.search(r"\b(cabinet|transition|appoint|nominat|resign|depart)\b", f"{title} {desc_plain}", re.IGNORECASE)):
+            full_text = _fetch_wispolitics_article_text(link)
+            if full_text:
+                fetched_bodies += 1
+                is_cab2, cab_type2 = _detect_cabinet_change(title, full_text)
+                if is_cab2:
+                    is_cab, cab_type = is_cab2, cab_type2
+                if len(summary) < 180:
+                    summary = full_text[:420].strip()
+
+        blob = f"{title} {full_text or summary}"
+        agencies = _detect_focus_agencies(blob) or ["Executive"]
+        focus = _detect_focus_agencies(blob)
+        cat = _classify_governor_update(title)
+        if is_cab:
+            cat = "Cabinet Departure" if cab_type == "departure" else "Cabinet Appointment"
+
+        slug_tail = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:36] or str(idx)
+        row: dict[str, Any] = {
+            "id": f"gov-wp-{slug_tail}",
+            "title": title[:220],
+            "category": cat,
+            "agencies": agencies,
+            "focus_agencies": focus,
+            "is_focus_agency": bool(focus),
+            "date": iso_date,
+            "published_cst": pub_cst,
+            "status": "Cabinet Departure" if cab_type == "departure" else ("Cabinet Appointment" if cab_type == "appointment" else "Press Release"),
+            "summary": summary,
+            "url": link,
+            "source_host": "wispolitics.com",
+            "source": "wispolitics_rss",
+            "feed_url": source_url,
+            "data_origin": "live",
+            "is_cabinet_change": is_cab,
+            "cabinet_change_type": cab_type,
+        }
+        if full_text:
+            row["full_text"] = full_text
+        out.append(row)
+    return out
+
+
+def _fetch_wispolitics_rss_items(
+    config: dict[str, Any],
+    timeout: int = 12,
+    fetch_body: bool = True,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Poll free public WisPolitics RSS feeds, filter for cabinet/agency releases, and dedupe."""
+    sources = (config or {}).get("sources") or {}
+    feed_urls = list(sources.get("wispolitics_rss_urls") or _WISPOLITICS_RSS_DEFAULTS)
+    items: list[dict[str, Any]] = []
+    errors: list[str] = []
+    seen_urls: set[str] = set()
+    seen_titles: set[str] = set()
+    if requests is None:
+        return items, ["requests unavailable"]
+    for fu in feed_urls:
+        try:
+            resp = requests.get(
+                fu,
+                timeout=timeout,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; WI-Budget-Tracker/7.9.28)"},
+            )
+            if resp.status_code != 200 or not resp.content:
+                errors.append(f"{fu}: HTTP {resp.status_code}")
+                continue
+            parsed = _parse_wispolitics_rss(resp.content, source_url=fu, fetch_body=fetch_body)
+            for row in parsed:
+                uk = str(row.get("url") or "").strip().lower()
+                tk = _norm_title_key(row.get("title") or "")
+                if (uk and uk in seen_urls) or (tk and tk in seen_titles):
+                    continue
+                if uk:
+                    seen_urls.add(uk)
+                if tk:
+                    seen_titles.add(tk)
+                items.append(row)
+        except Exception as exc:
+            errors.append(f"{fu}: {type(exc).__name__}: {str(exc)[:100]}")
+    return items, errors
 
 
 def _detect_cabinet_change(title: str, summary: str = "") -> tuple[bool, str]:
     """Detect Wisconsin cabinet/agency leadership departures or appointments from official press releases or forwarded text."""
     blob = f"{title} {summary[:12000]}"
-    if re.search(r"\b(cabinet\s+appointments?|appointment\s+of\s+secretaries|round\s+of\s+(?:key\s+)?cabinet|names?\s+secretaries|appoints?\s+secretaries)\b", blob, re.IGNORECASE):
+    if re.search(r"\b(cabinet\s+(?:appointments?|picks?|selections?|slate|team)|final\s+(?:round\s+of\s+)?cabinet|appointment\s+of\s+secretaries|round\s+of\s+(?:key\s+)?cabinet|names?\s+(?:final\s+)?(?:cabinet|secretaries)|appoints?\s+(?:cabinet|secretaries))\b", blob, re.IGNORECASE):
         return True, "appointment"
     if not _CABINET_ROLE_RE.search(blob):
         return False, ""
@@ -4797,8 +5011,10 @@ def scrape_governor_transition(config: dict[str, Any]) -> tuple[list[dict[str, A
         ("crowleyforwi.com", sources.get("crowley_campaign_url", "https://www.crowleyforwi.com/"), True, False),
         ("evers.wi.gov/cabinet", sources.get("evers_cabinet_url", "https://evers.wi.gov/Pages/about/cabinet.aspx"), False, True),
     ]
-    if sources.get("wispolitics_press_url"):
-        urls.append(("wispolitics.com/rss", sources["wispolitics_press_url"], True, False))
+    # Poll free public WisPolitics RSS feeds (news + press releases) alongside GovDelivery RSS
+    wp_urls = list(sources.get("wispolitics_rss_urls") or _WISPOLITICS_RSS_DEFAULTS)
+    for wp_u in wp_urls:
+        urls.append(("wispolitics.com/rss", wp_u, True, False))
     kw = _net_kwargs(config, timeout_override=15)
     kw["max_retries"] = 1
     kw["legis_delay_sec"] = 0.8
@@ -4822,28 +5038,12 @@ def scrape_governor_transition(config: dict[str, Any]) -> tuple[list[dict[str, A
                 parsed = _parse_govdelivery_rss(raw)
                 cab_hits = sum(1 for p in parsed if p.get("is_cabinet_change"))
                 _log(f"  [govdelivery] parsed {len(parsed)} bulletins ({cab_hits} cabinet change(s))")
+            elif "wispolitics.com" in u.lower() and (u.endswith("/feed/") or b"<rss" in raw[:500].lower()):
+                parsed = _parse_wispolitics_rss(raw, source_url=u, fetch_body=True)
+                wp_cab_hits = sum(1 for p in parsed if p.get("is_cabinet_change"))
+                _log(f"  [wispolitics-rss] {u} -> {len(parsed)} relevant release(s) ({wp_cab_hits} cabinet change(s))")
             elif u.endswith("/feed/") or b"<rss" in raw[:500].lower():
-                parsed = []
-                if BeautifulSoup is not None:
-                    xsoup = BeautifulSoup(raw, "xml") if "xml" else BeautifulSoup(raw, "html.parser")
-                    for it in xsoup.find_all("item"):
-                        t_el, l_el, d_el = it.find("title"), it.find("link"), it.find("pubDate")
-                        title = re.sub(r"\s+", " ", t_el.get_text(" ", strip=True)) if t_el else ""
-                        link = (l_el.get_text(strip=True) if l_el else "").strip()
-                        if title and link and (not filt or _GOV_FILTER_RE.search(title)):
-                            parsed.append({
-                                "id": f"gov-rss-{len(parsed)+1}",
-                                "title": title[:200],
-                                "category": _classify_governor_update(title),
-                                "agencies": _detect_focus_agencies(title) or ["Executive"],
-                                "focus_agencies": _detect_focus_agencies(title),
-                                "date": _extract_iso_date_str(d_el.get_text(strip=True)) if d_el else "",
-                                "status": "Reported",
-                                "summary": title[:240],
-                                "url": link,
-                                "source_host": "wispolitics.com",
-                                "data_origin": "live",
-                            })
+                parsed = _parse_wispolitics_rss(raw, source_url=u, fetch_body=False)
             else:
                 parsed = parse_governor_transition_html(raw, u, filter_keywords=filt)
             status["raw_links_found"] += len(parsed)
@@ -5785,6 +5985,56 @@ def run_tracker(
     normalize_calendar_fields(data_sections)
     archive_file = output_path.parent / "article_archive.json"
     state_file = output_path.parent / "article_state.json"
+    # v7.9.28: Automatically process any un-extracted cabinet_change rows from GovDelivery or WisPolitics RSS
+    # during scheduled update.yml runs (idempotent via cabinet_extracted=True).
+    pending_cab_main = [
+        r for r in (data_sections.get("governor_updates") or [])
+        if isinstance(r, dict) and r.get("is_cabinet_change") and not r.get("cabinet_extracted")
+    ]
+    if pending_cab_main:
+        today_cst_main = _today_cst_iso()
+        existing_arch_main: Any = {}
+        if archive_file.exists():
+            try:
+                existing_arch_main = json.loads(archive_file.read_text(encoding="utf-8"))
+            except Exception:
+                existing_arch_main = {}
+        if isinstance(existing_arch_main, dict):
+            arch_editions = list(existing_arch_main.get("editions") or [])
+            arch_specials = list(existing_arch_main.get("specials") or [])
+        else:
+            arch_editions = list(existing_arch_main) if isinstance(existing_arch_main, list) else []
+            arch_specials = []
+        cab_up_main = 0
+        prof_main = 0
+        for cab_item in pending_cab_main:
+            c_title = str(cab_item.get("title") or "")
+            c_full = str(cab_item.get("full_text") or cab_item.get("summary") or "")
+            c_date = str(cab_item.get("date") or today_cst_main)
+            c_url = str(cab_item.get("url") or "")
+            if len(c_full) < 400 and "wispolitics.com" in c_url.lower():
+                fetched_wp = _fetch_wispolitics_article_text(c_url)
+                if fetched_wp:
+                    c_full = fetched_wp
+                    cab_item["full_text"] = fetched_wp
+            people = _extract_cabinet_people_with_gemini(c_title, c_full, c_date, c_url)
+            if people:
+                data_sections["cabinet_tracker"], u_cnt = _upsert_cabinet_tracker(
+                    data_sections.get("cabinet_tracker") or [], people, fallback_date=c_date, fallback_url=c_url
+                )
+                cab_up_main += u_cnt
+                arch_specials, p_cnt = _queue_cabinet_person_specials(
+                    people, c_title, c_full, c_date, c_url, arch_specials, max_profiles_per_run=8
+                )
+                prof_main += p_cnt
+                cab_item["cabinet_extracted"] = True
+        if cab_up_main or prof_main:
+            archive_file.parent.mkdir(parents=True, exist_ok=True)
+            archive_file.write_text(
+                json.dumps({"editions": arch_editions, "specials": arch_specials}, indent=2, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            _log(f"  [cabinet-auto] updated {cab_up_main} seat(s), queued {prof_main} profile(s) from pending RSS release(s)")
     digest, article_archive, digest_state = build_digest(
         data_sections, focus_agencies, state_path=state_file, archive_path=archive_file
     )
@@ -6293,7 +6543,12 @@ def run_breaking_only(
             rss_err = f"{type(exc).__name__}: {str(exc)[:140]}"
             _log(f"[breaking-only] GovDelivery RSS error: {rss_err}")
 
-    candidates = list(rss_items)
+    wp_items, wp_errs = _fetch_wispolitics_rss_items(config, fetch_body=True)
+    if wp_items:
+        _log(f"[breaking-only] WisPolitics RSS parsed {len(wp_items)} relevant release(s)")
+    if wp_errs:
+        _log(f"[breaking-only] WisPolitics RSS notes: {'; '.join(wp_errs[:3])}")
+    candidates = list(rss_items) + list(wp_items)
     has_valid_url = _is_valid_breaking_url(url_clean)
     has_substantive_body = len(body_clean) >= 60
     rss_title_keys = {_norm_title_key(c.get("title") or "") for c in candidates}
@@ -6335,6 +6590,8 @@ def run_breaking_only(
         if "content.govdelivery.com" in u:
             return 3
         if row.get("source") == "govdelivery_rss":
+            return 3
+        if row.get("source") == "wispolitics_rss":
             return 2
         if u:
             return 1
@@ -6465,6 +6722,11 @@ def run_breaking_only(
         c_full = str(cab_item.get("full_text") or cab_item.get("summary") or "")
         c_date = str(cab_item.get("date") or today_cst)
         c_url = str(cab_item.get("url") or "")
+        if len(c_full) < 400 and "wispolitics.com" in c_url.lower():
+            fetched_wp = _fetch_wispolitics_article_text(c_url)
+            if fetched_wp:
+                c_full = fetched_wp
+                cab_item["full_text"] = fetched_wp
         people = _extract_cabinet_people_with_gemini(c_title, c_full, c_date, c_url)
         if people:
             payload["cabinet_tracker"], u_cnt = _upsert_cabinet_tracker(

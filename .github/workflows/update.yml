@@ -76,7 +76,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
         run: |
-          python -u scripts/holiday_routine.py --data data/data.json --archive data/article_archive.json --state data/holiday_state.json
+          python -u scripts/holiday_routine.py --data data/data.json --archive data/article_archive.json --state data/holiday_state.json --article-state data/article_state.json
 
       - name: Print source diagnostics summary (v7.9.18)
         run: |

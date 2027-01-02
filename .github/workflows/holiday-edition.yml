@@ -53,7 +53,7 @@ jobs:
           fi
           OUT="$(python scripts/holiday_routine.py --check-only --data data/data.json --archive data/article_archive.json --state data/holiday_state.json $DATE_ARG $SLOT_ARG)"
           echo "$OUT"
-          DUE_COUNT="$(python -c 'import json,sys; d=json.loads(sys.stdin.read()); print(len(d.get("due_slots") or []))' <<< "$OUT")"
+          DUE_COUNT="$(python -c 'import json,sys; d=json.loads(sys.stdin.read()); print(len(d.get("due_slots") or []) + len(d.get("backfill_slots") or []))' <<< "$OUT")"
           echo "due_count=$DUE_COUNT" >> "$GITHUB_OUTPUT"
 
       - name: Publish due Holiday Edition slots
@@ -73,14 +73,14 @@ jobs:
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             EXTRA="$EXTRA --dry-run"
           fi
-          python -u scripts/holiday_routine.py --data data/data.json --archive data/article_archive.json --state data/holiday_state.json $EXTRA
+          python -u scripts/holiday_routine.py --data data/data.json --archive data/article_archive.json --state data/holiday_state.json --article-state data/article_state.json $EXTRA
 
       - name: Commit & push updated Holiday Editions (conflict-proof)
         if: steps.check.outputs.due_count != '0' && github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          CANDIDATES="data/holiday_state.json data/article_archive.json data/data.json"
+          CANDIDATES="data/holiday_state.json data/article_archive.json data/article_state.json data/data.json"
           EXISTING=""
           for f in $CANDIDATES; do
             if [ -f "$f" ]; then
