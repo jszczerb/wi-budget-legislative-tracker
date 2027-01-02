@@ -1,7 +1,7 @@
 {
   "date_cst": "2027-01-02",
   "first_published_cst": "7:36 AM CST",
-  "last_checked_cst": "11:49 AM CST",
+  "last_checked_cst": "1:49 PM CST",
   "seen_fingerprints": [
     "admin_rules:rule-10|cr 26-015 ( text ) department of workforce development (dwd) relating to child labor and s",
     "admin_rules:rule-11|cr 26-014 ( text ) department of children and families (dcf) relating to wisconsin works w",
@@ -173,6 +173,7 @@
     "governor_updates:gov-brk-jeff|jeff —",
     "governor_updates:gov-brk-ksd-digest-2027-01-02-09-45-cst-0-items|ksd digest - 2027-01-02 09:45 cst (0 items)",
     "governor_updates:gov-brk-ksd-digest-2027-01-02-11-45-cst-0-items|ksd digest - 2027-01-02 11:45 cst (0 items)",
+    "governor_updates:gov-brk-ksd-digest-2027-01-02-13-45-cst-0-items|ksd digest - 2027-01-02 13:45 cst (0 items)",
     "governor_updates:gov-brk-legislature-free-school-meals-first-act-|legislature — free school meals first, act 10 fight behind it",
     "governor_updates:gov-brk-milwaukee-county-succession|milwaukee county succession",
     "governor_updates:gov-brk-pressure-from-the-left-before-day-one|pressure from the left, before day one",
@@ -301,18 +302,29 @@
         "summary_1line": "1 new item(s) led by KSD Digest - 2027-01-02 11:45 CST (0 items)",
         "item_count": 1,
         "id": "update-3"
+      },
+      {
+        "timestamp_cst": "1:49 PM CST",
+        "headline": "1:49 PM CST Update: KSD Digest - 2027-01-02 13:45 CST (0 items)",
+        "paragraphs": [
+          "Fresh movement crossed the Capitol desk before 1:49 PM CST: KSD Digest - 2027-01-02 13:45 CST (0 items).",
+          "The morning edition above stands as written; check the updated tabs if you want the full paper trail."
+        ],
+        "summary_1line": "1 new item(s) led by KSD Digest - 2027-01-02 13:45 CST (0 items)",
+        "item_count": 1,
+        "id": "update-4"
       }
     ],
     "first_published_cst": "7:36 AM CST",
-    "last_checked_cst": "11:49 AM CST",
+    "last_checked_cst": "1:49 PM CST",
     "author_mode": "gemini_api",
     "columnist": "Auggie Kowalski",
     "writing_style": "Velvet Scalpel",
     "notice": {
       "type": "new_items",
-      "since_cst": "11:40 AM CST",
-      "message": "New since 11:40 AM CST: 1 new item(s) led by KSD Digest - 2027-01-02 11:45 CST (0 items)",
-      "target_id": "update-3"
+      "since_cst": "11:49 AM CST",
+      "message": "New since 11:49 AM CST: 1 new item(s) led by KSD Digest - 2027-01-02 13:45 CST (0 items)",
+      "target_id": "update-4"
     }
   }
 }
