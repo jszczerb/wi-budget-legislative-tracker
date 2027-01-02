@@ -1,6 +1,23 @@
 {
   "editions": [
     {
+      "date": "2027-01-02",
+      "headline": "Crowley Starts Shuffling the Deck While Madison Keeps the Lights On",
+      "story_paragraphs": [
+        "Welcome to Saturday, January 2, 2027, where the statehouse is already humming louder than a deep fryer at the Marathon County Fair. Governor-elect Crowley is busy stacking the deck for the 2027-28 legislative session and the upcoming 2029-31 budget, officially locking in 14 of 18 cabinet chairs with eleven fresh announcements, three trusty carryovers, and four seats still hanging in the balance.",
+        "While the executive suite gets a fresh coat of political paint, the paperwork brigade is marching right along. Over in agriculture, Secretary Romanski is hanging up the official cap after decades of public service, leaving behind an Evers administration legacy just as the Department of Agriculture, Trade and Consumer Protection files its heavy-duty 2027-29 budget request.",
+        "Not to be outdone by the barnyard ledger, the Department of Financial Institutions and the Office of the Commissioner of Insurance are also tossing their respective budget wish lists onto the pile. Meanwhile, 934 lobbying principals are currently roaming the marble halls, hoping to catch an ear before the Joint Legislative Audit Committee bangs its gavel in room 411 South.",
+        "We are also seeing the legislative graveyard get a little more crowded, with 2025 Assembly Bill 37 sitting firmly on the shelf regarding gold star family personalized plate fees. At the same exact time, 2025 Assembly Bill 40 is trying to grease the wheels for school safety grants, and 2025 Assembly Bill 47 is stepping up to bat for veteran tuition and fee remissions."
+      ],
+      "bottom_line": "Governor-elect Crowley gets the shiny new cabinet, the state agencies foot the budget bill, and taxpayers across Milwaukee and Eau Claire are left wondering which pocket gets picked next.",
+      "updates": [],
+      "first_published_cst": "7:36 AM CST",
+      "last_checked_cst": "7:36 AM CST",
+      "author_mode": "gemini_api",
+      "columnist": "Auggie Kowalski",
+      "writing_style": "Velvet Scalpel"
+    },
+    {
       "date": "2027-01-01",
       "headline": "Crowley's Cabinet Shuffle and the Capitol's New Year Shindig",
       "story_paragraphs": [
@@ -12,12 +29,34 @@
       "updates": [],
       "first_published_cst": "12:04 PM CST",
       "last_checked_cst": "12:58 PM CST",
-      "author_mode": "gemini_api",
       "columnist": "Auggie Kowalski",
       "writing_style": "Velvet Scalpel"
     }
   ],
   "specials": [
+    {
+      "slug": "governor-updates-press-release-gov-evers-grants-21-commutations",
+      "date": "2027-01-02",
+      "category": "Cabinet & Transition",
+      "subject": "Press Release: Gov. Evers Grants 21 Commutations",
+      "headline": "Evers Grants 21 Commutations, Bringing Total to 35 Under Revived Process",
+      "subhead": "Governor Tony Evers has approved 21 additional sentence commutations following recommendations from the Commutation Advisory Board.",
+      "paragraphs": [
+        "Governor Tony Evers announced today that he has granted 21 additional commutations, bringing his total number of granted commutations to 35 since he reinstated the state's commutation process earlier this year. This move makes him the first Wisconsin governor to issue commutations since former Republican Governor Tommy Thompson left office decades ago. The announcement follows a series of public hearings held by the Governor's Commutation Advisory Board on October 23, November 6, and November 20, 2026, during which a total of 34 individuals were heard.",
+        "Unlike a pardon, which offers forgiveness and restores certain civil rights after an individual has completed their entire sentence and spent at least five years off paper, a commutation may reduce a sentence currently being served. However, the administration emphasized that receiving a commutation does not automatically mean an incarcerated individual will be released immediately or have their sentence shortened. Instead, these actions may make individuals eligible for supervised release earlier based on continued positive behavior, factor in age-related research regarding youth offenders, or make someone eligible to apply for parole before a board of experienced criminal justice commissioners.",
+        "Supporters of the governor's clemency actions argue that reinstating the commutation process provides a vital incentive for rehabilitation within the correctional system. According to Executive Order #287, offering a path to a second chance rewards incarcerated individuals who demonstrate personal growth, accountability, and a commitment to change. Proponents maintain that recognizing rehabilitation helps individuals become productive community members, make amends, and improve their lives while maintaining institutional safety through diligent review.",
+        "Skeptics and fiscal hawks often approach executive clemency with caution, pointing to the delicate balance required between offering second chances and ensuring community safety. While the source text details the strict criteria mandated by Executive Order #287, including evaluating the impact on victims and survivors, public safety alignment, prison conduct items, and completed rehabilitative programs, critics generally press for absolute transparency to ensure that public trust is maintained and that public safety remains the paramount priority in every individual case.",
+        "The 21 granted commutations are part of a larger pool reviewed by the Commutation Advisory Board, which is formally charged with vetting applicants and forwarding recommendations to the governor. The board evaluated applications by weighing multiple factors, including an applicant's treatment history, educational milestones, and work history during incarceration, alongside the core requirement of serving the interests of justice.",
+        "Not all applicants who appeared before the board received favorable outcomes from the governor. Out of the 34 individuals heard during the autumn public hearings, 13 applications were officially denied by Governor Evers at this time. The individuals whose applications were denied are James Foote, Christopher Bunch, George Gibson, Cassandra Staab, Toby Hill, Michael House, Heather Grisius, Kane Robinson, Reginald Clytus, Dustin Harwick, Harry Robinson, Anthony Dotts, and James Franklin.",
+        "Alongside his use of commutations, Governor Evers has maintained a historic pace with pardons during his tenure, granting over 2,700 official pardons. Unlike the newly revived commutation process, the pardon process remains strictly limited to individuals who have completely finished serving their sentences and met the mandatory five-year waiting period, while continuing to exclude registered sex offenders and those with pending criminal charges.",
+        "As the state closes out the year with these 35 total commutations issued under the revived framework, the administration points interested citizens to official resources for further details. Additional information regarding executive clemency types, frequently asked questions, and past gubernatorial practices documented by the nonpartisan Legislative Reference Bureau remains accessible through the governor's official website and state press releases."
+      ],
+      "bottom_line": "Watch for future updates from the Governor's Office and the Commutation Advisory Board regarding potential 2027 application cycles and any further implementation data on the 35 total commutations issued to date.",
+      "source_urls": [
+        "https://content.govdelivery.com/accounts/WIGOV/bulletins/4380ce0"
+      ],
+      "generated_by": "gemini_api"
+    },
     {
       "slug": "new_years_day-2027-evening",
       "date": "2027-01-01",
