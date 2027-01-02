@@ -1,10 +1,10 @@
 {
   "version": "7.9.24",
-  "generated_at_utc": "2027-01-01T21:52:25+00:00",
+  "generated_at_utc": "2027-01-02T20:15:47+00:00",
   "data_origin": "live",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
   "crawl_state": {
-    "current_year": 2025,
+    "current_year": 2024,
     "year_order": [
       2026,
       2025,
@@ -12,36 +12,37 @@
       2023,
       2022
     ],
-    "agency_cursor": 60,
+    "agency_cursor": 0,
     "total_agencies": 67,
     "completed_years": [
-      2026
+      2026,
+      2025
     ],
-    "total_rows": 25897,
+    "total_rows": 27417,
     "status": "in_progress",
-    "last_run_utc": "2027-01-01T21:52:24+00:00",
-    "last_note": "FY2025 60/67 agencies processed (+900 new rows in 175.2s); 5 errors (e.g. 625 - Circuit Courts: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov', p)."
+    "last_run_utc": "2027-01-02T20:15:47+00:00",
+    "last_note": "Completed FY2025 (67 agencies). Next run starts FY2024."
   },
   "totals": {
-    "rows": 25897,
-    "spend": 8640284024265.79,
+    "rows": 27417,
+    "spend": 9047906548796.7,
     "lobbying_vendor_matches": 0
   },
   "by_fiscal_year": [
     {
       "fiscal_year": 2025,
-      "rows": 8629,
-      "total_amount": 2959379033873.49
+      "rows": 9137,
+      "total_amount": 3112502327726.91
     },
     {
       "fiscal_year": 2024,
-      "rows": 8639,
-      "total_amount": 2871369443735.67
+      "rows": 9145,
+      "total_amount": 3003721783582.88
     },
     {
       "fiscal_year": 2023,
-      "rows": 8629,
-      "total_amount": 2809535546656.63
+      "rows": 9135,
+      "total_amount": 2931682437486.91
     }
   ],
   "by_agency": [
@@ -76,6 +77,12 @@
       "is_focus": true
     },
     {
+      "agency_code": "DOR",
+      "rows": 1020,
+      "total_amount": 394445253880.11,
+      "is_focus": true
+    },
+    {
       "agency_code": "DOA/DET",
       "rows": 1752,
       "total_amount": 248267877443.17,
@@ -106,16 +113,22 @@
       "is_focus": false
     },
     {
-      "agency_code": "DOR",
-      "rows": 576,
-      "total_amount": 21217603705.98,
-      "is_focus": true
+      "agency_code": "855 - Miscellaneous Appropriations",
+      "rows": 276,
+      "total_amount": 15761422687.44,
+      "is_focus": false
     },
     {
       "agency_code": "OCI",
       "rows": 156,
       "total_amount": 10778395145.18,
       "is_focus": true
+    },
+    {
+      "agency_code": "866 - Public Debt",
+      "rows": 20,
+      "total_amount": 10431743577.36,
+      "is_focus": false
     },
     {
       "agency_code": "DATCP",
@@ -133,6 +146,18 @@
       "agency_code": "550 - Public Defender Board",
       "rows": 192,
       "total_amount": 5513707689.28,
+      "is_focus": false
+    },
+    {
+      "agency_code": "867 - Building Commission",
+      "rows": 624,
+      "total_amount": 4763399358.12,
+      "is_focus": false
+    },
+    {
+      "agency_code": "765 - Legislature",
+      "rows": 156,
+      "total_amount": 3438308733.86,
       "is_focus": false
     },
     {
@@ -260,35 +285,23 @@
       "rows": 36,
       "total_amount": 2715369.93,
       "is_focus": false
-    },
-    {
-      "agency_code": "585 - Treasurer, State",
-      "rows": 24,
-      "total_amount": 741485.94,
-      "is_focus": false
-    },
-    {
-      "agency_code": "373 - Fox River Navigational System Auth",
-      "rows": 3,
-      "total_amount": 376200.0,
-      "is_focus": false
     }
   ],
   "by_category": [
     {
       "category": "Fund PR",
-      "rows": 7056,
-      "total_amount": 3010068452655.04
+      "rows": 7152,
+      "total_amount": 3051723241464.53
     },
     {
       "category": "Fund GPR",
-      "rows": 4306,
-      "total_amount": 2429675452407.39
+      "rows": 5218,
+      "total_amount": 2645402862366.29
     },
     {
       "category": "Fund SEG",
-      "rows": 10719,
-      "total_amount": 1747938101003.51
+      "rows": 11159,
+      "total_amount": 1886866616941.61
     },
     {
       "category": "Fund FED",
@@ -297,13 +310,13 @@
     },
     {
       "category": "Fund CLR",
-      "rows": 1236,
-      "total_amount": 47877641391.42
+      "rows": 1296,
+      "total_amount": 58504171968.56
     },
     {
       "category": "Fund CUST",
-      "rows": 384,
-      "total_amount": 3268052049.39
+      "rows": 396,
+      "total_amount": 3953331296.67
     }
   ],
   "top_vendors": [
@@ -416,12 +429,30 @@
       "lobbying_principal": null
     },
     {
+      "vendor": "Tax relief",
+      "agency_code": "DOR",
+      "category": "Fund GPR",
+      "is_it": true,
+      "tx_count": 132,
+      "total_amount": 110959571673.39,
+      "lobbying_principal": null
+    },
+    {
       "vendor": "Aids for local educational programming",
       "agency_code": "DPI",
       "category": "Fund PR",
       "is_it": false,
       "tx_count": 48,
       "total_amount": 105214527979.36,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Shared revenue payments",
+      "agency_code": "DOR",
+      "category": "Fund SEG",
+      "is_it": false,
+      "tx_count": 108,
+      "total_amount": 90785104096.41,
       "lobbying_principal": null
     },
     {
@@ -440,6 +471,15 @@
       "is_it": false,
       "tx_count": 468,
       "total_amount": 63979547276.19,
+      "lobbying_principal": null
+    },
+    {
+      "vendor": "Shared revenue payments",
+      "agency_code": "DOR",
+      "category": "Fund GPR",
+      "is_it": false,
+      "tx_count": 72,
+      "total_amount": 60523402730.94,
       "lobbying_principal": null
     },
     {
@@ -548,33 +588,6 @@
       "is_it": false,
       "tx_count": 312,
       "total_amount": 22087810460.04,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Mental health and developmental disabilities services; facilities",
-      "agency_code": "DHS",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 132,
-      "total_amount": 21138058395.74,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "Mental health and developmental disabilities services; facilities",
-      "agency_code": "DHS",
-      "category": "Fund GPR",
-      "is_it": false,
-      "tx_count": 120,
-      "total_amount": 19216416723.4,
-      "lobbying_principal": null
-    },
-    {
-      "vendor": "State highway facilities",
-      "agency_code": "DOT",
-      "category": "Fund PR",
-      "is_it": false,
-      "tx_count": 36,
-      "total_amount": 17148601806.09,
       "lobbying_principal": null
     }
   ],

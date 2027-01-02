@@ -1,6 +1,6 @@
 {
   "version": "7.9.24",
-  "current_year": 2025,
+  "current_year": 2024,
   "year_order": [
     2026,
     2025,
@@ -8,15 +8,16 @@
     2023,
     2022
   ],
-  "agency_cursor": 60,
+  "agency_cursor": 0,
   "page_cursor": 1,
   "completed_years": [
-    2026
+    2026,
+    2025
   ],
-  "last_run_utc": "2027-01-02T10:48:27+00:00",
-  "total_rows": 25897,
-  "status": "endpoint_unreachable",
+  "last_run_utc": "2027-01-02T20:15:47+00:00",
+  "total_rows": 27417,
+  "status": "in_progress",
   "endpoint": "https://openbook.wi.gov/ExpenditureDetailReport.aspx",
-  "last_note": "GET failed: ReadTimeout: HTTPSConnectionPool(host='openbook.wi.gov', port=443): Read timed out. (read timeout=30). Preserved archive.",
+  "last_note": "Completed FY2025 (67 agencies). Next run starts FY2024.",
   "total_agencies": 67
 }
