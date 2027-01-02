@@ -19,6 +19,36 @@
   ],
   "specials": [
     {
+      "slug": "new_years_day-2027-evening",
+      "date": "2027-01-01",
+      "category": "Holiday Edition",
+      "subject": "Evening wrap on King Street winter calm",
+      "headline": "Moonlight over the marble floor",
+      "subhead": "The Capitol rests while lawmakers plot twelve months of fiscal sparring.",
+      "sections": [
+        {
+          "heading": "Shadows lengthening on the granite steps",
+          "paragraphs": [
+            "Darkness settles across East Washington Avenue tonight, leaving the Capitol building to stand like a monolithic snow sculpture against the starry January sky. The lobby guards are trading whispers about holiday leftovers, and the oak chamber doors remain securely bolted against any rogue lobbyists trying to hand out calendar pads a day early. Down here on King Street, the tavern windows glow with amber light, offering shelter to stray policy nerds nursing a final splash of cranberry bitters.",
+            "Today gave our usual arena a rare, breathless pause. Without the usual clatter of hurried briefings or committee room stampedes, the stone lions guarding the governor's office look almost relaxed. It is the annual fiction that state government sleeps, though we all know the draft folders are quietly stacking up in home offices across Madison, waiting for the sunrise alarms to ring."
+          ]
+        }
+      ],
+      "paragraphs": [
+        "Darkness settles across East Washington Avenue tonight, leaving the Capitol building to stand like a monolithic snow sculpture against the starry January sky. The lobby guards are trading whispers about holiday leftovers, and the oak chamber doors remain securely bolted against any rogue lobbyists trying to hand out calendar pads a day early. Down here on King Street, the tavern windows glow with amber light, offering shelter to stray policy nerds nursing a final splash of cranberry bitters.",
+        "Today gave our usual arena a rare, breathless pause. Without the usual clatter of hurried briefings or committee room stampedes, the stone lions guarding the governor's office look almost relaxed. It is the annual fiction that state government sleeps, though we all know the draft folders are quietly stacking up in home offices across Madison, waiting for the sunrise alarms to ring."
+      ],
+      "bottom_line": "Enjoy the quiet evening because tomorrow the amendment printer starts humming again.",
+      "source_urls": [],
+      "generated_by": "gemini:gemini-3.5-flash-lite",
+      "is_cabinet_change": false,
+      "is_holiday_edition": true,
+      "holiday_key": "new_years_day",
+      "holiday_name": "New Year's Day",
+      "holiday_slot": "evening",
+      "published_cst": "2027-01-01 08:37 PM CST"
+    },
+    {
       "slug": "new_years_day-2027-afternoon",
       "date": "2027-01-01",
       "category": "Holiday Edition",

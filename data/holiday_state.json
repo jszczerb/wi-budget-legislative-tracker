@@ -76,6 +76,17 @@
       "themes": "Afternoon Dispatch from King Street Desk",
       "generated_by": "gemini:gemini-3.5-flash-lite",
       "published_cst": "2027-01-01 01:44 PM CST"
+    },
+    "2027-01-01:evening": {
+      "slug": "new_years_day-2027-evening",
+      "date": "2027-01-01",
+      "slot": "evening",
+      "holiday_key": "new_years_day",
+      "holiday_name": "New Year's Day",
+      "headline": "Moonlight over the marble floor",
+      "themes": "Evening wrap on King Street winter calm",
+      "generated_by": "gemini:gemini-3.5-flash-lite",
+      "published_cst": "2027-01-01 08:37 PM CST"
     }
   },
   "history_by_holiday": {
@@ -116,6 +127,11 @@
         "date": "2027-01-01",
         "slot": "afternoon",
         "headline": "A Quiet Spoonful of Statehouse Brandy"
+      },
+      {
+        "date": "2027-01-01",
+        "slot": "evening",
+        "headline": "Moonlight over the marble floor"
       }
     ]
   }
